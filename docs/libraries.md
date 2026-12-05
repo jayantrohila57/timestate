@@ -6,12 +6,12 @@ The [scaffolder](../scripts/repo-new-package.sh) registers each workspace on the
 
 ## Layer model
 
-| Layer          | Purpose                                                                                | Examples                                                                  |
-| -------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| **`packages`** | **Install, configure, init** external systems — clients, env, migrations, health pings | `db`, `storage`, `queue`, `ollama`, `logger`, `config`                    |
-| **`feature`**  | **Not business**, reusable anywhere — logic built on packages                          | `actions`, `permissions`, `events`, `audit`, `realtime`, `object-storage` |
-| **`module`**   | **Business** domains — routes, services, repositories, module-specific catalogs        | `health`, future `bank`                                                   |
-| **`apps`**     | Screens and entrypoints — compose **modules** (thin glue)                              | `web`, `worker`                                                           |
+| Layer          | Purpose                                                                                | Examples                                                                          |
+| -------------- | -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| **`packages`** | **Install, configure, init** external systems — clients, env, migrations, health pings | `db`, `storage`, `queue`, `ollama`, `logger`, `config`                            |
+| **`feature`**  | **Not business**, reusable anywhere — logic built on packages                          | `auth`, `actions`, `permissions`, `events`, `audit`, `realtime`, `object-storage` |
+| **`module`**   | **Business** domains — routes, services, repositories, module-specific catalogs        | `health`, future `bank`                                                           |
+| **`apps`**     | Screens and entrypoints — compose **modules** (thin glue)                              | `web`, `worker`                                                                   |
 
 Also in **`packages`**: **`errors`** and **`rpc`** — RPC/envelope contracts and ORPC wiring used by integrations and modules (no separate “install”, but they sit below features in the dependency graph).
 
@@ -104,6 +104,7 @@ Reference: [packages/ollama](../src/packages/ollama/src/), [packages/db](../src/
 | Audit                  | [Audit](audit.md)                   | [feature/audit](../src/feature/audit/)                   |
 | Realtime               | [Realtime](realtime.md)             | [feature/realtime](../src/feature/realtime/)             |
 | Object storage helpers | [Object storage](object-storage.md) | [feature/object-storage](../src/feature/object-storage/) |
+| Auth (Better Auth)     | [Auth](auth.md)                     | [feature/auth](../src/feature/auth/)                     |
 
 ## Package guides (integrations)
 

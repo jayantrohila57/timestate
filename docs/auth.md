@@ -1,0 +1,82 @@
+# Auth (Better Auth)
+
+Identity for humans (later SSO, MCP, and service actors) lives in **`@timestate/feature/auth`**. Authorization stays in [Permissions](permissions.md). Database tables are in [Database](database.md) (`db.auth.schema.ts`).
+
+## Decisions
+
+| Topic          | Choice                                                                                                                        |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Library        | [Better Auth](https://www.better-auth.com/)                                                                                   |
+| Layer          | **`feature/auth`** — not `packages` (product mechanics on top of `packages/db`)                                               |
+| Persistence    | Drizzle adapter → Postgres (`user`, `session`, `account`, `verification`)                                                     |
+| Roles          | Better Auth **Admin** plugin — `user.role` (comma-separated); default `user`; product policy in [Permissions](permissions.md) |
+| HTTP (today)   | Node `toNodeHandler` on **`/api/auth/*`** (current Web app)                                                                   |
+| HTTP (planned) | Next.js `app/api/auth/[...all]/route.ts` via `toNextJsHandler` — same `createTimestateAuth` instance                          |
+| RPC            | `auth.api.getSession` + `fromNodeHeaders` → `TimestateRpcContext.user`                                                        |
+| Future         | SSO / MCP / AI as extra **actor strategies** inside `feature/auth` (not separate packages)                                    |
+
+## Environment
+
+| Variable             | Role                                                      |
+| -------------------- | --------------------------------------------------------- |
+| `BETTER_AUTH_SECRET` | Encryption secret (32+ characters)                        |
+| `BETTER_AUTH_URL`    | Public base URL of the app (e.g. `http://localhost:4001`) |
+
+See [Environment](environment.md). Web [.env.example](../src/apps/web/.env.example) includes placeholders.
+
+## Create the auth instance (app bootstrap)
+
+```ts
+import { createTimestateAuth } from "@timestate/feature/auth";
+
+export const auth = createTimestateAuth({
+  db: database.db,
+  secret: env.BETTER_AUTH_SECRET,
+  baseURL: env.BETTER_AUTH_URL,
+});
+```
+
+## Mount routes
+
+**Node Web (current):** `toNodeHandler(auth)` before RPC — see [Web app](web-app.md).
+
+**Next.js (planned):**
+
+```ts
+import { auth } from "@/auth";
+import { toNextJsHandler } from "better-auth/next-js";
+
+export const { GET, POST } = toNextJsHandler(auth);
+```
+
+## RPC session
+
+```ts
+import { resolveRpcUser } from "@timestate/feature/auth";
+
+const user = await resolveRpcUser(auth, request.headers);
+```
+
+`user` includes **`id`** and **`roles`** parsed from Better Auth. Use directly with `appPermissionPolicy.can(context.user, …)` — same shape as `PermissionSubject`.
+
+## Regenerate schema
+
+```bash
+pnpm dlx @better-auth/cli generate --config src/feature/auth/auth.cli.ts \
+  --output src/packages/db/src/db.auth.schema.ts -y
+```
+
+Rename exports to `authUser`, `authSession`, … if the CLI overwrites with `user`, `session`.
+
+## Migrations
+
+```bash
+export DATABASE_URL=postgresql://timestate:localdev@localhost:4003/timestate
+pnpm --filter @timestate/packages-db db:generate
+pnpm --filter @timestate/packages-db db:migrate
+```
+
+## Related
+
+- [Libraries](libraries.md) — layer rules
+- [oRPC](rpc.md) — `context.user`, `unauthorizedResponse`

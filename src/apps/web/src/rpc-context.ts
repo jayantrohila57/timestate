@@ -1,4 +1,5 @@
 import type { IncomingMessage } from "node:http";
+import { resolveRpcUser, type TimestateAuth } from "@timestate/feature/auth";
 import type { ObjectStorageService } from "@timestate/feature/object-storage";
 import type { Database } from "@timestate/packages/db";
 import type { Logger } from "@timestate/packages/logger";
@@ -14,12 +15,15 @@ export type WebRpcDeps = {
   s3: S3Client;
   objectStorage: ObjectStorageService;
   ollama: OllamaClient;
+  auth: TimestateAuth;
 };
 
-export function createWebRpcContext(
+export async function createWebRpcContext(
   deps: WebRpcDeps,
   request: IncomingMessage,
-): TimestateRpcContext {
+): Promise<TimestateRpcContext> {
+  const user = await resolveRpcUser(deps.auth, request.headers);
+
   return {
     env: deps.env,
     logger: deps.logger,
@@ -27,7 +31,7 @@ export function createWebRpcContext(
     s3: deps.s3,
     objectStorage: deps.objectStorage,
     ollama: deps.ollama,
-    user: null,
+    user,
     requestId: "",
     headers: readRpcRequestHeaders(request),
   };

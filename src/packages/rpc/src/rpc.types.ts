@@ -3,8 +3,10 @@ import type { Logger } from "@timestate/packages-logger";
 import type { OllamaClient } from "@timestate/packages-ollama";
 import type { S3Client } from "@timestate/packages-storage";
 
+/** Authenticated actor — same fields as `PermissionSubject` in feature/permissions. */
 export type RpcUser = {
   id: string;
+  roles: readonly string[];
 };
 
 export type RpcObjectStorage = {

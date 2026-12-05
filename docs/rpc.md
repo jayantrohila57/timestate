@@ -66,9 +66,16 @@ Module agents guide: [module/health](../src/module/health/AGENTS.md).
 
 Web uses the same data-plane variables as the worker when RPC needs DB/S3: `DATABASE_URL`, `S3_*`, and `OLLAMA_BASE_URL` for `health.ai.*` (see [Object storage](object-storage.md), [Ollama](ollama.md), [Environment](environment.md)).
 
-## Auth (initial)
+## Auth
 
-`user` is **`null`** until session/JWT middleware exists. Protected handlers call `unauthorizedResponse()` or return `failed(..., { code: 'UNAUTHORIZED' })` — no `throw`.
+**Context:** Web (and later Next) builds `TimestateRpcContext` with `resolveRpcUser(auth, headers)` — `user` is `{ id, roles }` or `null` (anonymous).
+
+| Procedure                                       | Use                                                                             |
+| ----------------------------------------------- | ------------------------------------------------------------------------------- |
+| `publicProcedure`                               | Anyone (`health.*`, …)                                                          |
+| `authenticatedProcedure` / `protectedProcedure` | Requires `context.user`; otherwise returns envelope `UNAUTHORIZED` (no `throw`) |
+
+Per-action checks: `policy.can(context.user, permission)` + `forbiddenResponse()` for `FORBIDDEN`.
 
 ## Verification
 

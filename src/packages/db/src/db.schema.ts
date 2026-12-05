@@ -1,3 +1,5 @@
+export * from "./db.auth.schema.js";
+
 import { jsonb, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 
 /** Key/value store for app-wide metadata (placeholder until domain tables land). */

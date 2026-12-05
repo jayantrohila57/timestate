@@ -4,6 +4,26 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.20.0 - 2026-12-06
+
+### Added
+
+- `@timestate/feature-auth`: Better Auth wrapper (Admin plugin, `/api/auth/*`, `resolveRpcUser` with roles) — [Auth](docs/auth.md).
+- Postgres Better Auth tables and `audit_log` migration `0001_cheerful_young_avengers.sql`; Admin columns in `0002_flat_mariko_yashida.sql`.
+- oRPC `authenticatedProcedure` / `protectedProcedure` (envelope `UNAUTHORIZED` when no session).
+- Web: `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`; async RPC context with session user.
+
+### Changed
+
+- `RpcUser` includes `roles` (aligned with [Permissions](docs/permissions.md) `PermissionSubject`).
+- Web Compose `Dockerfile`: `pnpm --filter @timestate/web... build` so auth and dependency features compile in the image.
+- [Libraries](docs/libraries.md), [oRPC](docs/rpc.md), [Web app](docs/web-app.md): auth integration docs.
+
+### Migration
+
+- Add `BETTER_AUTH_SECRET` (32+ chars) and `BETTER_AUTH_URL` to Web env (see `src/apps/web/.env.example`).
+- `pnpm --filter @timestate/packages-db db:migrate` after upgrading (replaces removed `0001_audit_log.sql` if you never applied it; fresh DBs apply `0000`–`0002`).
+
 ## 0.19.0 - 2026-12-05
 
 ### Changed

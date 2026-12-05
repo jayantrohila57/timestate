@@ -9,7 +9,7 @@ export type RoleDefinition = z.output<typeof roleDefinitionSchema>;
 
 export type RoleDefinitionInput = z.input<typeof roleDefinitionSchema>;
 
-/** Actor for authorization checks — populated by auth middleware later. */
+/** Actor for authorization checks — same shape as RPC `user` when signed in (`id` + `roles`). */
 export type PermissionSubject = {
   readonly id: string;
   readonly roles: readonly string[];

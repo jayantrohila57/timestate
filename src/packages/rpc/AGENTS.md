@@ -1,6 +1,6 @@
 # @timestate/packages/rpc
 
-Shared oRPC setup: `TimestateRpcContext`, `publicProcedure`, `rpcBase`, `runEnvelope`, `unauthorizedResponse`. All procedures return [envelope](errors.md) outputs. Routers live in `module/*`.
+Shared oRPC setup: `TimestateRpcContext`, `publicProcedure`, `authenticatedProcedure`, `rpcBase`, `runEnvelope`, `unauthorizedResponse`. All procedures return [envelope](errors.md) outputs. Routers live in `module/*`.
 
 **Import:** `@timestate/packages/rpc` · **Filter:** `@timestate/packages-rpc`
 

@@ -3,7 +3,7 @@ import { rpcProcedureInput, timestateResponseSchema } from "@timestate/packages-
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import { runEnvelope } from "./rpc.envelope.js";
-import { publicProcedure } from "./rpc.procedures.js";
+import { authenticatedProcedure, publicProcedure } from "./rpc.procedures.js";
 import type { TimestateRpcContext } from "./rpc.types.js";
 
 function baseContext(overrides?: Partial<TimestateRpcContext>): TimestateRpcContext {
@@ -20,6 +20,28 @@ function baseContext(overrides?: Partial<TimestateRpcContext>): TimestateRpcCont
     ...overrides,
   };
 }
+
+describe("authenticatedProcedure", () => {
+  it("returns unauthorized envelope when user is null", async () => {
+    const dataSchema = z.object({ secret: z.literal(true) });
+    const procedureInput = rpcProcedureInput({ body: z.object({}) });
+    const route = authenticatedProcedure
+      .input(procedureInput.clientSchema)
+      .output(timestateResponseSchema(dataSchema))
+      .handler(({ context, input }) =>
+        runEnvelope(context, { procedure: "test.secret" }, procedureInput, input, async () => ({
+          secret: true as const,
+        })),
+      );
+
+    await expect(call(route, {}, { context: baseContext() })).resolves.toEqual({
+      status: "failed",
+      message: "Unauthorized",
+      data: null,
+      error: { code: "UNAUTHORIZED" },
+    });
+  });
+});
 
 describe("publicProcedure", () => {
   it("runs enveloped handler without throw", async () => {

@@ -26,6 +26,7 @@ Keep each guide focused on one topic. Capture only what someone needs to underst
 | Use structured logging (Pino)                              | [Logger](logger.md)                                                                   |
 | Handle failures without throwing                           | [Errors](errors.md)                                                                   |
 | Action IDs and registry (`verb.resource`)                  | [Actions](actions.md)                                                                 |
+| Authentication (Better Auth)                               | [Auth](auth.md)                                                                       |
 | Role-based permission checks (server-only)                 | [Permissions](permissions.md)                                                         |
 | Domain events and in-process bus (`resource.verb`)         | [Events](events.md)                                                                   |
 | Auditable action log (`audit_log`)                         | [Audit](audit.md)                                                                     |

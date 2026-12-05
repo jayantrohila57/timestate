@@ -10,7 +10,7 @@ Server-only **who may run which action** checks. Permission strings match action
 | ------------- | ----------------------------------------------------------------------------- |
 | Permission ID | Same string as action `id` / `permission`                                     |
 | Policy        | Static **roles** → permission sets (in-memory TypeScript)                     |
-| Subject       | `id` + `roles[]` — filled by auth middleware later                            |
+| Subject       | `id` + `roles[]` — from `resolveRpcUser` (Better Auth Admin `user.role`)      |
 | Registry      | Optional `registry` validates role permissions at policy build time           |
 | UI            | `capabilities(subject)` — union of permissions granted by the subject’s roles |
 | Deny          | `forbiddenResponse()` → envelope `failed` with `code: "FORBIDDEN"`            |

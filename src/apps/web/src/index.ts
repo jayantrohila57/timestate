@@ -1,4 +1,5 @@
 import { RPCHandler } from "@orpc/server/node";
+import { createAuthNodeHandler, createTimestateAuth } from "@timestate/feature/auth";
 import { createObjectStorageService } from "@timestate/feature/object-storage";
 import { closeDb, createDb } from "@timestate/packages/db";
 import { createLogger } from "@timestate/packages/logger";
@@ -29,8 +30,15 @@ export function main(): void {
       logger.warn({ err, bucket: env.S3_BUCKET }, "object storage bucket ensure failed"),
   );
 
-  const deps: WebRpcDeps = { env, logger, database, s3, objectStorage, ollama };
+  const auth = createTimestateAuth({
+    db: database.db,
+    secret: env.BETTER_AUTH_SECRET,
+    baseURL: env.BETTER_AUTH_URL,
+  });
+
+  const deps: WebRpcDeps = { env, logger, database, s3, objectStorage, ollama, auth };
   const rpcHandler = new RPCHandler(appRouter);
+  const authHandler = createAuthNodeHandler(auth);
 
   const shutdown = (): void => {
     s3.destroy();
@@ -45,9 +53,10 @@ export function main(): void {
     env,
     logger,
     rpcHandler: rpcHandler as import("@/server.js").NodeRpcHandler,
+    authHandler,
     createRpcContext: (request) => createWebRpcContext(deps, request),
   }).listen(env.PORT, () => {
-    logger.info({ port: env.PORT, rpcPrefix: "/api/rpc" }, "listening");
+    logger.info({ port: env.PORT, rpcPrefix: "/api/rpc", authPrefix: "/api/auth" }, "listening");
   });
 }
 

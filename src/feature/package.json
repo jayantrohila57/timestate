@@ -5,6 +5,7 @@
   "type": "module",
   "dependencies": {
     "@timestate/feature-actions": "workspace:*",
+    "@timestate/feature-auth": "workspace:*",
     "@timestate/feature-audit": "workspace:*",
     "@timestate/feature-events": "workspace:*",
     "@timestate/feature-object-storage": "workspace:*",
@@ -12,6 +13,10 @@
     "@timestate/feature-realtime": "workspace:*"
   },
   "exports": {
+    "./auth": {
+      "types": "./auth/dist/index.d.ts",
+      "default": "./auth/dist/index.js"
+    },
     "./actions": {
       "types": "./actions/dist/index.d.ts",
       "default": "./actions/dist/index.js"

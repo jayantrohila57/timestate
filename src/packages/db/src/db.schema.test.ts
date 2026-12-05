@@ -1,6 +1,6 @@
 import { getTableName } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
-import { appMeta, auditLog } from "./db.schema.js";
+import { appMeta, auditLog, authUser } from "./db.schema.js";
 
 describe("schema", () => {
   it("defines app_meta table", () => {
@@ -9,5 +9,9 @@ describe("schema", () => {
 
   it("defines audit_log table", () => {
     expect(getTableName(auditLog)).toBe("audit_log");
+  });
+
+  it("defines Better Auth user table", () => {
+    expect(getTableName(authUser)).toBe("user");
   });
 });
