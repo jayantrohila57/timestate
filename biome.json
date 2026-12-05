@@ -31,7 +31,7 @@
       }
     },
     {
-      "includes": ["src/packages/db/drizzle.config.ts"],
+      "includes": ["src/packages/db/drizzle.config.ts", "src/apps/web/next.config.ts"],
       "linter": {
         "rules": {
           "complexity": {

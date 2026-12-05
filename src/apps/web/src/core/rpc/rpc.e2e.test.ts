@@ -34,7 +34,7 @@ async function serverReachable(): Promise<boolean> {
   }
 }
 
-describe("web RPC e2e", () => {
+describe("RPC e2e", () => {
   it("health procedures return TimestateResponse envelopes", async () => {
     if (!(await serverReachable())) {
       return;

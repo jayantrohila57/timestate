@@ -6,4 +6,13 @@
 4. Define `dev`, `build`, `check-types`, and `test` scripts for the app's runtime. Use [shared environment validation](environment.md) if the app needs environment variables.
 5. Run `pnpm install` and follow [verification](verification.md). Try `pnpm --filter @timestate/<name> dev` after building any workspace dependencies that export from `dist/`.
 
-The [Web app](web-app.md) and [Worker app](worker.md) are plain Node.js TypeScript entry points.
+The [Web app](web-app.md) is **Next.js** (UI + `/api/auth`, `/api/rpc`). Under `src/core/` and `src/shared/`, nest by area and name files by **role** (`env.ts`, `router.ts`, …) — no `web` prefix in symbols; the package is already `@timestate/web`. Shared libraries still use `<name>.<role>.ts` because they are imported across packages. [Worker](worker.md) is a plain Node.js TypeScript entry point.
+
+### Web source layout (`@timestate/web`)
+
+| Folder               | Role files                          |
+| -------------------- | ----------------------------------- |
+| `src/core/env/`      | `env.ts` (`envSchema`, `loadEnv`)   |
+| `src/core/runtime/`  | `deps.ts` (`getDeps`)               |
+| `src/core/rpc/`      | `router.ts`, `rpc-context.ts`       |
+| `src/shared/<area>/` | `<role>.ts` (e.g. `greet/greet.ts`) |

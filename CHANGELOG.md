@@ -4,6 +4,18 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.25.0 - 2026-12-06
+
+### Changed
+
+- `@timestate/web`: **Next.js 16** App Router replaces the standalone Node `http` server. One process serves the UI, `GET /health`, `/api/auth/*`, and `/api/rpc`. Docker image runs Next standalone (`node src/apps/web/server.js`) — [Web app](docs/web-app.md).
+- Web source layout: `src/core/` (env, runtime deps, oRPC), `src/shared/` (app-local helpers), thin `src/app/` routes.
+
+### Migration
+
+- Local dev: `pnpm --filter @timestate/web dev` (default port **4001**). Do not use `node src/apps/web/dist/index.js`.
+- Remove any stale `src/apps/web/dist/` from old `tsc` builds.
+
 ## 0.24.0 - 2026-12-06
 
 ### Added

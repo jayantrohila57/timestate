@@ -16,7 +16,7 @@ Reserve **`4007+`** for more infra in the same project. `PORT` is in each app’
 
 Web and Worker images use **Node 26** (`node:26-bookworm-slim`, digest-pinned in each `Dockerfile`) and **pnpm 12** at build time.
 
-Web and Worker run a small HTTP server on `PORT`: `GET /health` → `ok`, `GET /` → greeting or worker message. Web waits for healthy Postgres and MinIO (`depends_on`); Worker waits for healthy Postgres and MinIO.
+Web runs **Next.js** on `PORT` (`GET /health` → `ok`, UI on `/`, API on `/api/*`). Worker runs a small Node HTTP server on `PORT` (`GET /health`, `GET /`). Web waits for healthy Postgres and MinIO (`depends_on`); Worker waits for healthy Postgres and MinIO.
 
 Labels on each service: `com.timestate.service`, `com.timestate.port`, `com.timestate.autoheal` (for optional [autoheal](#optional-autoheal)).
 

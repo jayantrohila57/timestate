@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { envSchema, loadWebEnv } from "./env.js";
+import { envSchema, loadEnv } from "./env";
 
-describe("web env", () => {
+describe("env", () => {
   it("schema supplies defaults", () => {
     expect(envSchema.parse({})).toEqual({
       NODE_ENV: "development",
@@ -19,8 +19,8 @@ describe("web env", () => {
     });
   });
 
-  it("loadWebEnv accepts overrides", () => {
-    expect(loadWebEnv({ NODE_ENV: "test", LOG_LEVEL: "warn" })).toEqual({
+  it("loadEnv accepts overrides", () => {
+    expect(loadEnv({ NODE_ENV: "test", LOG_LEVEL: "warn" })).toEqual({
       NODE_ENV: "test",
       LOG_LEVEL: "warn",
       PORT: 4001,

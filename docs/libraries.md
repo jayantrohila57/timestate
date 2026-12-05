@@ -77,7 +77,7 @@ Module root: **`<module>.router.ts`** and `index.ts`. Reference: [module/health]
 1. `pnpm new:package module <kebab-name>`
 2. Document in **`AGENTS.md`** and [docs/README.md](README.md) when user-facing
 3. Add `*.actions.ts` / event catalogs when the domain needs them
-4. Mount router on Web [app-router.ts](../src/apps/web/src/app-router.ts)
+4. Mount router on Web [router.ts](../src/apps/web/src/core/rpc/router.ts)
 5. `pnpm verify`
 
 ## `src/packages/*` file names
