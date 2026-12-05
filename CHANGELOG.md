@@ -4,6 +4,18 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.14.0 - 2026-12-05
+
+### Added
+
+- Compose **`timestate-ollama`** (profile `ollama`, host port `4006`) and [Ollama](docs/ollama.md) / [AI](docs/ai.md) guides.
+- `@timestate/packages-ollama` (`@timestate/packages/ollama`): Ollama HTTP client and `pingOllama`.
+- `@timestate/module-ai` (`@timestate/module/ai`): public RPC **`ai.health`** on `/api/rpc`; AI SDK streaming procedures planned under the same router.
+
+### Changed
+
+- Web RPC context includes `ollama` (`OLLAMA_BASE_URL`); Docker build adds `packages-ollama` and `module-ai`.
+
 ## 0.13.0 - 2026-12-05
 
 ### Added

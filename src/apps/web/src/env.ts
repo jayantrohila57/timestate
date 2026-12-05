@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import { loadAppEnv } from "@timestate/packages/config";
 import { databaseUrlSchema } from "@timestate/packages/db";
 import { logLevelSchema } from "@timestate/packages/logger";
+import { ollamaBaseUrlSchema } from "@timestate/packages/ollama";
 import { s3BucketSchema, s3ClientConfigSchema } from "@timestate/packages/storage";
 import { z } from "zod";
 
@@ -20,6 +21,7 @@ export const envSchema = z.object({
   S3_SECRET_ACCESS_KEY: s3ClientConfigSchema.shape.secretAccessKey.default("localdev"),
   S3_REGION: s3ClientConfigSchema.shape.region.default("us-east-1"),
   S3_BUCKET: s3BucketSchema.default("timestate"),
+  OLLAMA_BASE_URL: ollamaBaseUrlSchema.default("http://localhost:4006"),
 });
 
 export type Env = z.infer<typeof envSchema>;

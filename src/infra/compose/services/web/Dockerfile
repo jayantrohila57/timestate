@@ -11,8 +11,10 @@ RUN pnpm install --frozen-lockfile --ignore-scripts \
   && pnpm --filter @timestate/packages-storage build \
   && pnpm --filter @timestate/packages-logger build \
   && pnpm --filter @timestate/packages-rpc build \
+  && pnpm --filter @timestate/packages-ollama build \
   && pnpm --filter @timestate/feature-object-storage build \
   && pnpm --filter @timestate/module-system build \
+  && pnpm --filter @timestate/module-ai build \
   && pnpm --filter @timestate/web build \
   && pnpm --filter @timestate/web --prod deploy /out --legacy --ignore-scripts
 

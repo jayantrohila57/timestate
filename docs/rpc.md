@@ -10,13 +10,15 @@ Typed HTTP API on **Web** (`@timestate/web`), path **`/api/rpc`**, using [oRPC](
 | Worker          | Separate **internal** oRPC later (incl. WebSocket) — not in initial scope                 |
 | Endpoint        | `/api/rpc` (`RPCHandler` prefix `/api/rpc`)                                               |
 | Access          | **Authenticated** app API by default; **`ping`** and **`health`** are public              |
-| Context         | `env`, `logger`, `database`, `s3`, `objectStorage`, `user`, `requestId`                   |
+| Context         | `env`, `logger`, `database`, `s3`, `objectStorage`, `ollama`, `user`, `requestId`         |
 | Adapter         | `@orpc/server/node` now; `@orpc/server/fetch` under Next later                            |
 | Shared setup    | [`@timestate/packages/rpc`](../src/packages/rpc) — builder, context types, middleware     |
 | Modules         | [`@timestate/module/*`](../src/module/) — routers assembled from layered procedure files  |
 | Storage (later) | Private buckets; presigned URLs and signed download via procedures — not in initial scope |
 
-Plain **`GET /health`** on the web server remains for Compose/load balancers. RPC **`health`** checks Postgres and MinIO the same way as the worker.
+Plain **`GET /health`** on the web server remains for Compose/load balancers. RPC **`system.health`** checks Postgres and MinIO the same way as the worker. **`ai.health`** checks Ollama ([AI](ai.md)).
+
+All AI features (streaming chat, embeddings, metadata) will be **`ai.*`** procedures on this same `/api/rpc` mount using [AI SDK + oRPC transport](ai.md) — no extra HTTP API prefixes.
 
 ## Layering (per feature)
 
@@ -46,13 +48,13 @@ system.router.ts    → rpcBase.router({ health: healthRoute, ping: pingRoute })
 
 ```text
 src/packages/rpc/     → procedure builders, RpcContext
-src/module/<feature>/ → routes + controllers + services + repositories
+src/module/<feature>/ → routes + controllers + services + repositories (`system`, `ai`, …)
 src/apps/web/         → RPCHandler mount, context factory
 ```
 
 ## Environment
 
-Web uses the same data-plane variables as the worker when RPC needs DB/S3: `DATABASE_URL`, `S3_*` (see [Object storage](object-storage.md), [Environment](environment.md)).
+Web uses the same data-plane variables as the worker when RPC needs DB/S3: `DATABASE_URL`, `S3_*`, and `OLLAMA_BASE_URL` for `ai.*` (see [Object storage](object-storage.md), [Ollama](ollama.md), [Environment](environment.md)).
 
 ## Auth (initial)
 

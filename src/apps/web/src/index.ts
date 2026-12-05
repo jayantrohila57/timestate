@@ -2,6 +2,7 @@ import { RPCHandler } from "@orpc/server/node";
 import { createObjectStorageService } from "@timestate/feature/object-storage";
 import { closeDb, createDb } from "@timestate/packages/db";
 import { createLogger } from "@timestate/packages/logger";
+import { createOllamaClient } from "@timestate/packages/ollama";
 import { createS3Client } from "@timestate/packages/storage";
 import { appRouter } from "@/app-router.js";
 import { loadWebEnv } from "@/env.js";
@@ -20,6 +21,7 @@ export function main(): void {
     forcePathStyle: true,
   });
   const objectStorage = createObjectStorageService({ client: s3, bucket: env.S3_BUCKET });
+  const ollama = createOllamaClient({ baseUrl: env.OLLAMA_BASE_URL });
 
   void objectStorage.ensureBucket().then(
     () => logger.info({ bucket: env.S3_BUCKET }, "object storage bucket ready"),
@@ -27,7 +29,7 @@ export function main(): void {
       logger.warn({ err, bucket: env.S3_BUCKET }, "object storage bucket ensure failed"),
   );
 
-  const deps: WebRpcDeps = { env, logger, database, s3, objectStorage };
+  const deps: WebRpcDeps = { env, logger, database, s3, objectStorage, ollama };
   const rpcHandler = new RPCHandler(appRouter);
 
   const shutdown = (): void => {

@@ -11,6 +11,7 @@ describe("pingRoute", () => {
       database: {} as never,
       s3: {} as never,
       objectStorage: { bucket: "b", ensureBucket: vi.fn() },
+      ollama: { baseUrl: "http://localhost:4006" },
       user: null,
       requestId: "rid",
     };

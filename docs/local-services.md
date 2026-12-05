@@ -96,4 +96,23 @@ Stop:
 docker compose -f src/infra/compose/docker-compose.yml --project-directory src/infra/compose stop timestate-minio
 ```
 
+## Ollama (`timestate-ollama`)
+
+Optional LLM runtime (no models until you `ollama pull` inside the container). App access via RPC `ai.*` — [AI](ai.md), [Ollama](ollama.md).
+
+| Item            | Value                                                                           |
+| --------------- | ------------------------------------------------------------------------------- |
+| Compose service | `timestate-ollama` (profile **`ollama`**)                                       |
+| Container       | `timestate-ollama`                                                              |
+| Host port       | `4006` → `11434` (`OLLAMA_PORT`)                                                |
+| Volume          | `timestate-ollama-data`                                                         |
+| Config          | [services/ollama/compose.yml](../src/infra/compose/services/ollama/compose.yml) |
+
+```bash
+docker compose -f src/infra/compose/docker-compose.yml \
+  --project-directory src/infra/compose \
+  --profile ollama up -d timestate-ollama
+curl -sf http://localhost:4006/api/tags
+```
+
 When you add another service, add a folder under `services/`, add it to `include` in `docker-compose.yml`, then document it here.

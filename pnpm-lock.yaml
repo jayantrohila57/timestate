@@ -337,9 +337,37 @@ importers:
 
   src/module:
     dependencies:
+      '@timestate/module-ai':
+        specifier: workspace:*
+        version: link:ai
       '@timestate/module-system':
         specifier: workspace:*
         version: link:system
+
+  src/module/ai:
+    dependencies:
+      '@timestate/packages-ollama':
+        specifier: workspace:*
+        version: link:../../packages/ollama
+      '@timestate/packages-rpc':
+        specifier: workspace:*
+        version: link:../../packages/rpc
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@timestate/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(vite@7.3.8(@types/node@26.6.11)(tsx@4.23.15))
 
   src/module/system:
     dependencies:
@@ -383,6 +411,9 @@ importers:
       '@timestate/packages-logger':
         specifier: workspace:*
         version: link:logger
+      '@timestate/packages-ollama':
+        specifier: workspace:*
+        version: link:ollama
       '@timestate/packages-queue':
         specifier: workspace:*
         version: link:queue
@@ -465,6 +496,25 @@ importers:
         specifier: 'catalog:'
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(vite@7.3.8(@types/node@26.6.11)(tsx@4.23.15))
 
+  src/packages/ollama:
+    dependencies:
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@timestate/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(vite@7.3.8(@types/node@26.6.11)(tsx@4.23.15))
+
   src/packages/queue:
     dependencies:
       '@timestate/packages-db':
@@ -501,6 +551,9 @@ importers:
       '@timestate/packages-logger':
         specifier: workspace:*
         version: link:../logger
+      '@timestate/packages-ollama':
+        specifier: workspace:*
+        version: link:../ollama
       '@timestate/packages-storage':
         specifier: workspace:*
         version: link:../storage

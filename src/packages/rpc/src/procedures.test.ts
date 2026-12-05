@@ -10,6 +10,7 @@ function baseContext(overrides?: Partial<TimestateRpcContext>): TimestateRpcCont
     database: {} as never,
     s3: { send: vi.fn() } as never,
     objectStorage: { bucket: "b", ensureBucket: vi.fn() },
+    ollama: { baseUrl: "http://localhost:4006" },
     user: null,
     requestId: "test-id",
     ...overrides,

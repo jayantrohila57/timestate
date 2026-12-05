@@ -1,9 +1,10 @@
 # Project name: timestate (docker compose -p timestate …).
-# Services: web :4001, worker :4002, postgres :4003, minio :4004/:4005 — see docs/local-services.md.
+# Services: web :4001, worker :4002, postgres :4003, minio :4004/:4005, ollama :4006 (profile ollama) — see docs/local-services.md.
 name: timestate
 
 include:
   - path: services/postgres/compose.yml
   - path: services/minio/compose.yml
+  - path: services/ollama/compose.yml
   - path: services/web/compose.yml
   - path: services/worker/compose.yml

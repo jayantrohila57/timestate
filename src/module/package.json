@@ -4,12 +4,17 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@timestate/module-system": "workspace:*"
+    "@timestate/module-system": "workspace:*",
+    "@timestate/module-ai": "workspace:*"
   },
   "exports": {
     "./system": {
       "types": "./system/dist/index.d.ts",
       "default": "./system/dist/index.js"
+    },
+    "./ai": {
+      "types": "./ai/dist/index.d.ts",
+      "default": "./ai/dist/index.js"
     }
   }
 }

@@ -9,7 +9,8 @@
     "@timestate/packages-logger": "workspace:*",
     "@timestate/packages-storage": "workspace:*",
     "@timestate/packages-rpc": "workspace:*",
-    "@timestate/packages-queue": "workspace:*"
+    "@timestate/packages-queue": "workspace:*",
+    "@timestate/packages-ollama": "workspace:*"
   },
   "exports": {
     "./config": {
@@ -35,6 +36,10 @@
     "./queue": {
       "types": "./queue/dist/index.d.ts",
       "default": "./queue/dist/index.js"
+    },
+    "./ollama": {
+      "types": "./ollama/dist/index.d.ts",
+      "default": "./ollama/dist/index.js"
     },
     "./typescript-config/app.json": "./typescript-config/app.json",
     "./typescript-config/library.json": "./typescript-config/library.json",

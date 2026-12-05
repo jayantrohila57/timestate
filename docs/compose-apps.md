@@ -10,8 +10,9 @@ Compose project **`timestate`**. Each app has a folder under **`src/infra/compos
 | `timestate-worker`   | `timestate-worker`   | `timestate-worker:local`   | `4002` → `4002`                                                             |
 | `timestate-postgres` | `timestate-postgres` | `postgres:19-alpine`       | `4003` → `5432` (see [Local services](local-services.md))                   |
 | `timestate-minio`    | `timestate-minio`    | `cgr.dev/chainguard/minio` | `4004` → S3 API, `4005` → console (see [Local services](local-services.md)) |
+| `timestate-ollama`   | `timestate-ollama`   | `ollama/ollama`            | `4006` → `11434` (Compose profile `ollama`; see [Ollama](ollama.md))        |
 
-Reserve **`4006+`** for more infra in the same project. `PORT` is in each app’s Zod schema and in `services/<app>/.env.example`.
+Reserve **`4007+`** for more infra in the same project. `PORT` is in each app’s Zod schema and in `services/<app>/.env.example`.
 
 Web and Worker images use **Node 26** (`node:26-bookworm-slim`, digest-pinned in each `Dockerfile`) and **pnpm 12** at build time.
 
@@ -56,6 +57,7 @@ src/infra/compose/
     worker/   → timestate-worker :4002
     postgres/ → timestate-postgres :4003
     minio/    → timestate-minio :4004 (API), :4005 (console)
+    ollama/   → timestate-ollama :4006 (profile ollama)
 ```
 
 Host dev (`pnpm --filter @timestate/web dev`): same HTTP routes on `PORT` from `src/apps/<app>/.env`.

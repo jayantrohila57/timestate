@@ -1,5 +1,6 @@
 import type { Database } from "@timestate/packages-db";
 import type { Logger } from "@timestate/packages-logger";
+import type { OllamaClient } from "@timestate/packages-ollama";
 import type { S3Client } from "@timestate/packages-storage";
 
 export type RpcUser = {
@@ -18,6 +19,7 @@ export type TimestateRpcContext = {
   database: Database;
   s3: S3Client;
   objectStorage: RpcObjectStorage;
+  ollama: OllamaClient;
   user: RpcUser | null;
   requestId: string;
 };

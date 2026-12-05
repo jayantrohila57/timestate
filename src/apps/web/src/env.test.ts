@@ -13,6 +13,7 @@ describe("web env", () => {
       S3_SECRET_ACCESS_KEY: "localdev",
       S3_REGION: "us-east-1",
       S3_BUCKET: "timestate",
+      OLLAMA_BASE_URL: "http://localhost:4006",
     });
   });
 
@@ -27,6 +28,7 @@ describe("web env", () => {
       S3_SECRET_ACCESS_KEY: "localdev",
       S3_REGION: "us-east-1",
       S3_BUCKET: "timestate",
+      OLLAMA_BASE_URL: "http://localhost:4006",
     });
   });
 });
