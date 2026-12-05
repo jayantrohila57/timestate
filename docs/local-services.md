@@ -1,5 +1,17 @@
 # Local services
 
-[Docker Compose](../src/infra/compose/docker-compose.yml) is the entry point for local services. Its service list is currently empty.
+[Docker Compose](../src/infra/compose/docker-compose.yml) starts local containers (database, cache, etc.).
 
-When a service is added, record what needs it and how to run it here. Start configured services from the repo root with `docker compose -f src/infra/compose/docker-compose.yml up -d`. Put shared runtime settings in the [environment schema](environment.md).
+## Infra environment file
+
+- Copy [`.env.example`](../src/infra/compose/.env.example) to `src/infra/compose/.env`.
+- Use it **only** for Compose (`env_file`, `${VAR}` in the compose file).
+- **No Zod** and no `@timestate/config` — Docker reads the file directly.
+
+Start services from the repo root:
+
+```bash
+docker compose -f src/infra/compose/docker-compose.yml up -d
+```
+
+When you add a service, document it here. Apps connect using their **own** [app `.env`](environment.md) (e.g. `DATABASE_URL` pointing at the published port).

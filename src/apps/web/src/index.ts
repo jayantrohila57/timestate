@@ -1,8 +1,8 @@
-import { loadEnv } from "@timestate/config";
+import { loadWebEnv } from "@/env.js";
 import { greet } from "@/lib/greet.js";
 
 export function main(): string {
-  loadEnv();
+  loadWebEnv();
   return greet("timestate");
 }
 

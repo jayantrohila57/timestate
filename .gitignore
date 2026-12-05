@@ -9,9 +9,11 @@ out
 coverage
 *.tsbuildinfo
 
-# Env (if you add local env files later)
+# Local env files (keep .env.example)
 .env
 .env.*
+!.env.example
+!**/.env.example
 
 # Logs
 *.log

@@ -1,10 +1,12 @@
 ---
 
-description: Infra packages, env, and Docker compose
+description: Infra folder — Compose and future db/observability
 globs: src/infra/**/*
 alwaysApply: false
 ---
 
 # Infra
 
-Read `docs/environment.md` for environment validation and `docs/local-services.md` for Compose.
+`src/infra/` is for local services and infrastructure code (Compose, future `db/`, `observability/`). Read `docs/local-services.md`.
+
+App environment variables live in `@timestate/config` under `src/packages/config/` — see `docs/environment.md`.

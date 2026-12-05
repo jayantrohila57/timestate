@@ -4,6 +4,19 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.2.0 - 2026-12-05
+
+### Changed
+
+- Split environment configuration: Compose uses `src/infra/compose/.env` only (no Zod); each app uses its own `.env` and Zod schema.
+- Moved `@timestate/config` to `src/packages/config` as `loadAppEnv()` helper; app schemas live in app packages (Web: `src/apps/web/src/env.ts`).
+- Infra folder is Compose-only; updated docs and Cursor rules.
+
+### Migration
+
+- Replace `loadEnv()` from `@timestate/config` with per-app `env.ts` calling `loadAppEnv(schema, { rootDir })`.
+- Copy `src/apps/web/.env.example` to `src/apps/web/.env` for local overrides; use `src/infra/compose/.env` for Docker separately.
+
 ## 0.1.0 - 2026-12-05
 
 ### Added

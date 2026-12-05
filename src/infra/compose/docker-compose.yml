@@ -1,4 +1,4 @@
 # Local infrastructure for offline development.
+# Env: copy .env.example to .env in this folder (Compose only — not app Zod config).
 # From repo root: docker compose -f src/infra/compose/docker-compose.yml up -d
-# Or: cd src/infra/compose && docker compose up -d
 services: {}
