@@ -18,6 +18,7 @@ Keep each guide focused on one topic. Capture only what someone needs to underst
 | Choose where code belongs or add a dependency              | [Workspace](workspace.md)                                                             |
 | Create an app                                              | [Apps](apps.md), then [TypeScript](typescript.md) and [Verification](verification.md) |
 | Run or change the existing Web example                     | [Web app](web-app.md)                                                                 |
+| Run or change the Worker example                           | [Worker app](worker.md)                                                               |
 | Create a domain module, feature, or infrastructure library | [Libraries](libraries.md)                                                             |
 | Change aliases, TypeScript settings, or imports            | [TypeScript](typescript.md)                                                           |
 | Set up VS Code, format on save, or locate editor schemas   | [Editor](editor.md)                                                                   |

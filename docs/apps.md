@@ -6,4 +6,4 @@
 4. Define `dev`, `build`, `check-types`, and `test` scripts for the app's runtime. Use [shared environment validation](environment.md) if the app needs environment variables.
 5. Run `pnpm install` and follow [verification](verification.md). Try `pnpm --filter @timestate/<name> dev` after building any workspace dependencies that export from `dist/`.
 
-The [Web app](web-app.md) is the existing example for a plain Node.js TypeScript entry point.
+The [Web app](web-app.md) and [Worker app](worker.md) are plain Node.js TypeScript entry points.

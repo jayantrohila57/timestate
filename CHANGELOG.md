@@ -4,6 +4,12 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.3.0 - 2026-12-05
+
+### Added
+
+- `@timestate/worker` example app under `src/apps/worker` (console hello world) and [Worker app](docs/worker.md) guide.
+
 ## 0.2.0 - 2026-12-05
 
 ### Changed
