@@ -1,6 +1,6 @@
 # Ollama (local LLM)
 
-Ollama runs in Docker under [Compose](../src/infra/compose/docker-compose.yml). Apps do not install Ollama on the host. Model pulls come later (`ollama pull` inside the container).
+Ollama runs in Docker under [Compose](../src/infra/compose/docker-compose.yml). Apps do not install Ollama on the host. Pull models **inside** the `timestate-ollama` container (data persists on `timestate-ollama-data`).
 
 Application access is through **`/api/rpc`** (`ai.health`, future `ai.chat` / `ai.embed`) — see [AI](ai.md). Do not add separate Next.js or `/api/llm` HTTP routes.
 
@@ -25,6 +25,21 @@ docker compose -f src/infra/compose/docker-compose.yml \
 curl -sf http://localhost:4006/api/tags
 ```
 
+### Test models (local smoke)
+
+| Role       | Tag                          | Purpose                                       |
+| ---------- | ---------------------------- | --------------------------------------------- |
+| Chat       | `smollm2:135m-instruct-q4_0` | Small instruct model for generate/chat probes |
+| Embeddings | `embeddinggemma:300m`        | Embedding vectors for search probes           |
+
+```bash
+docker exec timestate-ollama ollama pull smollm2:135m-instruct-q4_0
+docker exec timestate-ollama ollama pull embeddinggemma:300m
+docker exec timestate-ollama ollama list
+```
+
+Constants `OLLAMA_TEST_CHAT_MODEL` and `OLLAMA_TEST_EMBED_MODEL` live in `@timestate/packages/ollama`. With Ollama reachable on `OLLAMA_INTEGRATION_URL` (default `http://localhost:4006`), `src/packages/ollama` integration tests verify tags, generate, and embed.
+
 Stop:
 
 ```bash
@@ -43,6 +58,6 @@ Set in [web `.env.example`](../src/apps/web/.env.example). Validated with `ollam
 
 ## Client package
 
-`createOllamaClient`, `pingOllama` live in `@timestate/packages/ollama`. Web puts the client on [RPC context](rpc.md) as `context.ollama`.
+`createOllamaClient`, `pingOllama`, and `listOllamaModels` live in `@timestate/packages/ollama`. Web puts the client on [RPC context](rpc.md) as `context.ollama`.
 
 Run [verification](verification.md) after changing compose or the ollama package.

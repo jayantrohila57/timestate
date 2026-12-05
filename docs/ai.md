@@ -2,7 +2,7 @@
 
 All application AI traffic goes through **`/api/rpc`** on Web — not separate Next.js or `/api/llm` routes. The UI uses [AI SDK](https://ai-sdk.dev/) with [oRPC as transport](https://orpc.dev/docs/integrations/ai-sdk) (v7+): streaming via `streamToAsyncIteratorObject` on the server and a custom `useChat` transport on the client.
 
-Inference runs against [Ollama](ollama.md) in Docker (`OLLAMA_BASE_URL`). Models are pulled inside the container when you are ready.
+Inference runs against [Ollama](ollama.md) in Docker (`OLLAMA_BASE_URL`). For local smoke tests, pull **`smollm2:135m-instruct-q4_0`** (chat) and **`embeddinggemma:300m`** (embed) inside the container — see [Ollama](ollama.md#test-models-local-smoke).
 
 ## Data flow
 

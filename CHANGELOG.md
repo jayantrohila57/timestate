@@ -4,6 +4,13 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.14.1 - 2026-12-05
+
+### Added
+
+- `@timestate/packages/ollama`: `listOllamaModels`, test model constants (`OLLAMA_TEST_CHAT_MODEL`, `OLLAMA_TEST_EMBED_MODEL`), and Ollama integration tests (tags, generate, embed) when `OLLAMA_INTEGRATION_URL` / default `:4006` is up.
+- [Ollama](docs/ollama.md) / [AI](docs/ai.md): documented local smoke models `smollm2:135m-instruct-q4_0` and `embeddinggemma:300m` (pull inside `timestate-ollama`).
+
 ## 0.14.0 - 2026-12-05
 
 ### Added
