@@ -4,6 +4,12 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.24.0 - 2026-12-06
+
+### Added
+
+- `@timestate/packages-files`: magic-byte detection, MIME/extension, filename sanitization, size formatting, metadata, validation, byte conversion — [Files](docs/files.md). Stream helpers on `@timestate/packages/files/node` and `/browser`. No storage or upload/download.
+
 ## 0.23.0 - 2026-12-06
 
 ### Added

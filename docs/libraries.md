@@ -115,6 +115,7 @@ Reference: [packages/ollama](../src/packages/ollama/src/), [packages/db](../src/
 | Database                    | [Database](database.md)                                                     |
 | Crypto (hash, HMAC, tokens) | [Crypto](crypto.md)                                                         |
 | Date / time utilities       | [Time](time.md)                                                             |
+| File utilities (no storage) | [Files](files.md)                                                           |
 | Queue, Ollama, storage      | [Queue](queue.md), [Ollama](ollama.md), [Object storage](object-storage.md) |
 
 Run [verification](verification.md) after moving or adding libraries.

@@ -34,6 +34,11 @@ catalog:
   "@noble/hashes": ^2.4.0
   luxon: ^3.7.2
   "@types/luxon": ^3.7.6
+  file-type: ^22.3.0
+  mime-types: ^3.0.2
+  sanitize-filename: ^1.6.5
+  pretty-bytes: ^7.2.0
+  "@types/mime-types": ^3.0.1
 
 minimumReleaseAgeExclude:
   - lefthook-android-arm64@2.3.1

@@ -13,7 +13,8 @@
     "@timestate/packages-queue": "workspace:*",
     "@timestate/packages-ollama": "workspace:*",
     "@timestate/packages-crypto": "workspace:*",
-    "@timestate/packages-time": "workspace:*"
+    "@timestate/packages-time": "workspace:*",
+    "@timestate/packages-files": "workspace:*"
   },
   "exports": {
     "./errors": {
@@ -55,6 +56,18 @@
     "./time": {
       "types": "./time/dist/index.d.ts",
       "default": "./time/dist/index.js"
+    },
+    "./files": {
+      "types": "./files/dist/index.d.ts",
+      "default": "./files/dist/index.js"
+    },
+    "./files/node": {
+      "types": "./files/dist/files.stream.node.d.ts",
+      "default": "./files/dist/files.stream.node.js"
+    },
+    "./files/browser": {
+      "types": "./files/dist/files.stream.browser.d.ts",
+      "default": "./files/dist/files.stream.browser.js"
     },
     "./typescript-config/app.json": "./typescript-config/app.json",
     "./typescript-config/library.json": "./typescript-config/library.json",
