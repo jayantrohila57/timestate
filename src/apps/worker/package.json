@@ -10,6 +10,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@timestate/feature": "workspace:*",
     "@timestate/packages": "workspace:*",
     "zod": "catalog:"
   },

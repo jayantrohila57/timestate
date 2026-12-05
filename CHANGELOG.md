@@ -4,6 +4,19 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.11.0 - 2026-12-05
+
+### Added
+
+- `@timestate/packages-storage` (`@timestate/packages/storage`): S3/MinIO client, `s3ClientConfigSchema`, `pingS3`, and [Object storage](docs/object-storage.md).
+- `@timestate/feature-object-storage` (`@timestate/feature/object-storage`): `createObjectStorageService` (put/get/list/delete, bucket ensure).
+- Worker `S3_*` env, bucket ensure on startup, and `/health` S3 ping with Postgres.
+
+### Changed
+
+- Docs: `src/infra` is Compose/devops only; apps use `@timestate/feature/*` for storage helpers.
+- Umbrella `@timestate/packages` / `@timestate/feature` exports and worker Dockerfile build chain for storage packages.
+
 ## 0.10.0 - 2026-12-05
 
 ### Added

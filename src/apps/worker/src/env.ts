@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import { loadAppEnv } from "@timestate/packages/config";
 import { databaseUrlSchema } from "@timestate/packages/db";
 import { logLevelSchema } from "@timestate/packages/logger";
+import { s3BucketSchema, s3ClientConfigSchema } from "@timestate/packages/storage";
 import { z } from "zod";
 
 const appRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -15,6 +16,11 @@ export const envSchema = z.object({
   DATABASE_URL: databaseUrlSchema.default(
     "postgresql://timestate:localdev@localhost:4003/timestate",
   ),
+  S3_ENDPOINT: s3ClientConfigSchema.shape.endpoint.default("http://localhost:4004"),
+  S3_ACCESS_KEY_ID: s3ClientConfigSchema.shape.accessKeyId.default("timestate"),
+  S3_SECRET_ACCESS_KEY: s3ClientConfigSchema.shape.secretAccessKey.default("localdev"),
+  S3_REGION: s3ClientConfigSchema.shape.region.default("us-east-1"),
+  S3_BUCKET: s3BucketSchema.default("timestate"),
 });
 
 export type Env = z.infer<typeof envSchema>;

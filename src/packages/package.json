@@ -6,7 +6,8 @@
   "dependencies": {
     "@timestate/packages-config": "workspace:*",
     "@timestate/packages-db": "workspace:*",
-    "@timestate/packages-logger": "workspace:*"
+    "@timestate/packages-logger": "workspace:*",
+    "@timestate/packages-storage": "workspace:*"
   },
   "exports": {
     "./config": {
@@ -20,6 +21,10 @@
     "./db": {
       "types": "./db/dist/index.d.ts",
       "default": "./db/dist/index.js"
+    },
+    "./storage": {
+      "types": "./storage/dist/index.d.ts",
+      "default": "./storage/dist/index.js"
     },
     "./typescript-config/app.json": "./typescript-config/app.json",
     "./typescript-config/library.json": "./typescript-config/library.json",

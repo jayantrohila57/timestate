@@ -3,6 +3,13 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "dependencies": {},
-  "exports": {}
+  "dependencies": {
+    "@timestate/feature-object-storage": "workspace:*"
+  },
+  "exports": {
+    "./object-storage": {
+      "types": "./object-storage/dist/index.d.ts",
+      "default": "./object-storage/dist/index.js"
+    }
+  }
 }

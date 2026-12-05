@@ -8,6 +8,21 @@ const { info } = vi.hoisted(() => ({
   info: vi.fn(),
 }));
 
+vi.mock("@timestate/feature/object-storage", () => ({
+  createObjectStorageService: () => ({
+    ensureBucket: vi.fn().mockResolvedValue(undefined),
+  }),
+}));
+
+vi.mock("@timestate/packages/storage", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@timestate/packages/storage")>();
+  return {
+    ...actual,
+    createS3Client: () => ({ destroy: vi.fn() }),
+    pingS3: vi.fn().mockResolvedValue(undefined),
+  };
+});
+
 vi.mock("@timestate/packages/db", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@timestate/packages/db")>();
   return {
@@ -38,6 +53,11 @@ describe("main", () => {
       WORKER_MESSAGE: "hello world",
       PORT: 4002,
       DATABASE_URL: "postgresql://timestate:localdev@localhost:4003/timestate",
+      S3_ENDPOINT: "http://localhost:4004",
+      S3_ACCESS_KEY_ID: "timestate",
+      S3_SECRET_ACCESS_KEY: "localdev",
+      S3_REGION: "us-east-1",
+      S3_BUCKET: "timestate",
     });
     const listen = vi.fn((_port: number, cb?: () => void) => {
       cb?.();
