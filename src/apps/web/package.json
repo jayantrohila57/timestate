@@ -1,0 +1,17 @@
+{
+  "name": "@timestate/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc && tsc-alias -p tsconfig.json",
+    "check-types": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@timestate/typescript-config": "workspace:*",
+    "tsc-alias": "^1.8.16",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}
