@@ -9,6 +9,7 @@
   "exports": {
     "./base.json": "./base.json",
     "./strict.json": "./strict.json",
-    "./app.json": "./app.json"
+    "./app.json": "./app.json",
+    "./library.json": "./library.json"
   }
 }

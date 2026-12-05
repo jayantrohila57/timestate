@@ -1,0 +1,15 @@
+---
+
+description: timestate monorepo layout, verify gate, and offline workflow
+alwaysApply: true
+---
+
+# timestate core
+
+- Monorepo root: `pnpm` workspaces under `src/{apps,packages,module,feature,infra}`.
+- Quality gate: `pnpm verify` (install → biome + types + tests → build). Git hooks run this on commit/push.
+- Tooling: Biome (not ESLint/Prettier), Turborepo tasks in `turbo.json`, shared TS in `@timestate/typescript-config`.
+- Offline: no cloud CI required; see `AGENTS.md` and `README.md`.
+
+When adding code, match existing package scripts: `build`, `check-types`, `test` where applicable.
+New libraries: `pnpm new:package <module|feature|infra> <kebab-name>`.

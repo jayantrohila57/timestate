@@ -1,0 +1,14 @@
+---
+
+description: TypeScript and path aliases in timestate
+globs: **/*.{ts,tsx,json}
+alwaysApply: false
+---
+
+# TypeScript
+
+- Apps extend `@timestate/typescript-config/app.json` and define `"paths": { "@/*": ["./src/*"] }` in that app’s `tsconfig.json`.
+- Libraries extend `library.json`; no `@/` unless added locally.
+- Do not add `baseUrl` for path mapping (deprecated TS 6+).
+- ESM: `type: "module"`, `verbatimModuleSyntax`; use `.js` extensions in TS import specifiers when emitting/bundling as today’s apps do.
+- Apps that emit with `tsc`: use `tsc-alias` after compile if they use `@/` aliases.

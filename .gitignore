@@ -6,11 +6,12 @@ dist
 .next
 .turbo
 out
+coverage
+*.tsbuildinfo
 
-# Env
+# Env (if you add local env files later)
 .env
 .env.*
-!.env.example
 
 # Logs
 *.log

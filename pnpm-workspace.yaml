@@ -5,5 +5,15 @@ packages:
   - src/feature/*
   - src/infra/*
 
+catalog:
+  typescript: ^5.9.3
+  vitest: ^3.2.4
+  zod: ^3.25.76
+  tsx: ^4.21.0
+  tsc-alias: ^1.8.16
+  "@types/node": ^22.19.1
+  lefthook: ^1.13.6
+
 onlyBuiltDependencies:
   - esbuild
+  - lefthook

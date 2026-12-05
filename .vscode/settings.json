@@ -3,6 +3,18 @@
     {
       "fileMatch": ["package.json", "**/package.json"],
       "url": "./schemas/package.schema.json"
+    },
+    {
+      "fileMatch": ["tsconfig.json", "**/tsconfig.json"],
+      "url": "./schemas/tsconfig.schema.json"
+    },
+    {
+      "fileMatch": ["biome.json", "**/biome.json"],
+      "url": "./schemas/biome.schema.json"
+    },
+    {
+      "fileMatch": ["turbo.json", "**/turbo.json"],
+      "url": "./schemas/turbo.schema.json"
     }
   ],
   "editor.formatOnSave": true,

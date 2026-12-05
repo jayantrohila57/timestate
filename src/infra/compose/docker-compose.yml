@@ -1,0 +1,4 @@
+# Local infrastructure for offline development.
+# From repo root: docker compose -f src/infra/compose/docker-compose.yml up -d
+# Or: cd src/infra/compose && docker compose up -d
+services: {}

@@ -1,0 +1,14 @@
+---
+
+description: Infra packages, env, and Docker compose
+globs: src/infra/**/*
+alwaysApply: false
+---
+
+# Infra
+
+- **`@timestate/config`**: extend `envSchema` / `loadEnv()` for new env vars; keep defaults in Zod.
+- **Docker**: only `src/infra/compose/docker-compose.yml` — `docker compose -f src/infra/compose/docker-compose.yml up -d`.
+- Future: `src/infra/db`, `src/infra/observability` per README — keep infra concerns out of `apps/` and feature modules.
+
+Do not reintroduce a root `.env.example` unless the user asks; wire file loading through `@timestate/config` if added later.
