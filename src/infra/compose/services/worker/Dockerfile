@@ -7,6 +7,7 @@ COPY src ./src
 RUN find src -name '*.tsbuildinfo' -delete
 RUN pnpm install --frozen-lockfile --ignore-scripts \
   && pnpm --filter @timestate/packages-config build \
+  && pnpm --filter @timestate/packages-db build \
   && pnpm --filter @timestate/packages-logger build \
   && pnpm --filter @timestate/worker build \
   && pnpm --filter @timestate/worker --prod deploy /out --legacy --ignore-scripts

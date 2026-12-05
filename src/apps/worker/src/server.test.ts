@@ -10,6 +10,7 @@ describe("createWorkerServer", () => {
       LOG_LEVEL: "info" as const,
       WORKER_MESSAGE: "hello world",
       PORT: 4002,
+      DATABASE_URL: "postgresql://timestate:localdev@localhost:4003/timestate",
     };
     const logger = createLogger({ name: "worker-test", level: "info" });
     const logSpy = vi.spyOn(logger, "info");

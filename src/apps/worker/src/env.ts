@@ -1,6 +1,7 @@
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadAppEnv } from "@timestate/packages/config";
+import { databaseUrlSchema } from "@timestate/packages/db";
 import { logLevelSchema } from "@timestate/packages/logger";
 import { z } from "zod";
 
@@ -11,6 +12,9 @@ export const envSchema = z.object({
   LOG_LEVEL: logLevelSchema.default("info"),
   WORKER_MESSAGE: z.string().min(1).default("hello world"),
   PORT: z.coerce.number().int().positive().default(4002),
+  DATABASE_URL: databaseUrlSchema.default(
+    "postgresql://timestate:localdev@localhost:4003/timestate",
+  ),
 });
 
 export type Env = z.infer<typeof envSchema>;

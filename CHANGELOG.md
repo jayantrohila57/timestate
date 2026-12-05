@@ -4,6 +4,17 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.10.0 - 2026-12-05
+
+### Added
+
+- `@timestate/packages-db` (`@timestate/packages/db`): Drizzle schema, migrations, `databaseUrlSchema`, `createDb` / `pingDb` / `closeDb`, and [Database](docs/database.md) guide.
+- Worker `DATABASE_URL` env and `/health` Postgres ping; Compose worker `.env.example` uses `timestate-postgres` hostname.
+
+### Changed
+
+- Umbrella `@timestate/packages` exports and deploy dependency on `packages-db`; app Dockerfiles build `packages-db` before apps.
+
 ## 0.9.0 - 2026-12-05
 
 ### Added

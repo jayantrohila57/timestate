@@ -8,6 +8,7 @@ describe("worker env", () => {
       LOG_LEVEL: "info",
       WORKER_MESSAGE: "hello world",
       PORT: 4002,
+      DATABASE_URL: "postgresql://timestate:localdev@localhost:4003/timestate",
     });
   });
 
@@ -19,6 +20,7 @@ describe("worker env", () => {
       LOG_LEVEL: "warn",
       WORKER_MESSAGE: "custom",
       PORT: 4002,
+      DATABASE_URL: "postgresql://timestate:localdev@localhost:4003/timestate",
     });
   });
 });

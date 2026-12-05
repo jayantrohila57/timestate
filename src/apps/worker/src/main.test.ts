@@ -8,6 +8,19 @@ const { info } = vi.hoisted(() => ({
   info: vi.fn(),
 }));
 
+vi.mock("@timestate/packages/db", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@timestate/packages/db")>();
+  return {
+    ...actual,
+    createDb: () => ({
+      db: {},
+      pool: { end: vi.fn().mockResolvedValue(undefined) },
+    }),
+    closeDb: vi.fn().mockResolvedValue(undefined),
+    pingDb: vi.fn().mockResolvedValue(undefined),
+  };
+});
+
 vi.mock("@timestate/packages/logger", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@timestate/packages/logger")>();
   return {
@@ -24,6 +37,7 @@ describe("main", () => {
       LOG_LEVEL: "info",
       WORKER_MESSAGE: "hello world",
       PORT: 4002,
+      DATABASE_URL: "postgresql://timestate:localdev@localhost:4003/timestate",
     });
     const listen = vi.fn((_port: number, cb?: () => void) => {
       cb?.();

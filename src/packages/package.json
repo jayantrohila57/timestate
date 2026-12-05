@@ -5,6 +5,7 @@
   "type": "module",
   "dependencies": {
     "@timestate/packages-config": "workspace:*",
+    "@timestate/packages-db": "workspace:*",
     "@timestate/packages-logger": "workspace:*"
   },
   "exports": {
@@ -15,6 +16,10 @@
     "./logger": {
       "types": "./logger/dist/index.d.ts",
       "default": "./logger/dist/index.js"
+    },
+    "./db": {
+      "types": "./db/dist/index.d.ts",
+      "default": "./db/dist/index.js"
     },
     "./typescript-config/app.json": "./typescript-config/app.json",
     "./typescript-config/library.json": "./typescript-config/library.json",

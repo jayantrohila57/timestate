@@ -29,6 +29,16 @@
           }
         }
       }
+    },
+    {
+      "includes": ["src/packages/db/drizzle.config.ts"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "useLiteralKeys": "off"
+          }
+        }
+      }
     }
   ],
   "formatter": {

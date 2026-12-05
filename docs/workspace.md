@@ -2,13 +2,13 @@
 
 Timestate is an offline-first pnpm and Turborepo monorepo. [pnpm-workspace.yaml](../pnpm-workspace.yaml) defines package locations and shared dependency versions.
 
-| Path             | Purpose                                                          |
-| ---------------- | ---------------------------------------------------------------- |
-| `src/apps/*`     | Runnable applications                                            |
-| `src/packages/*` | Shared tooling (TypeScript configs, env schema, …)               |
-| `src/module/*`   | Domain logic                                                     |
-| `src/feature/*`  | Feature packages                                                 |
-| `src/infra/*`    | Local services (Compose) and infra libraries (e.g. future `db/`) |
+| Path             | Purpose                                                                   |
+| ---------------- | ------------------------------------------------------------------------- |
+| `src/apps/*`     | Runnable applications                                                     |
+| `src/packages/*` | Shared tooling (TypeScript configs, env schema, …)                        |
+| `src/module/*`   | Domain logic                                                              |
+| `src/feature/*`  | Feature packages                                                          |
+| `src/infra/*`    | Infra libraries (Compose lives under `compose/`, not a workspace package) |
 
 Add packages directly under these workspace paths. Declare internal dependencies with `workspace:*` and prefer `catalog:` for shared external versions.
 
@@ -26,7 +26,7 @@ Environment validation is [`@timestate/packages/config`](../src/packages/config)
 
 Structured logging is [`@timestate/packages/logger`](../src/packages/logger) (Pino). See [Logger](logger.md).
 
-Infra **libraries** (e.g. future `db/`) use `@timestate/infra/<name>` like other library areas. [Docker Compose](../src/infra/compose/docker-compose.yml) under `src/infra/compose/` is not a workspace package — only folders with their own `package.json` are.
+Drizzle/Postgres is [`@timestate/packages/db`](database.md) under `src/packages/db`. Other infra **libraries** use `@timestate/infra/<name>`. [Docker Compose](../src/infra/compose/docker-compose.yml) under `src/infra/compose/` is not a workspace package — only folders with their own `package.json` are.
 
 Run `pnpm install` after changing the workspace package set or dependency declarations so the lockfile matches before [verification](verification.md).
 
