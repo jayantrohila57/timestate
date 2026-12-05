@@ -186,6 +186,9 @@ catalogs:
     '@aws-sdk/client-s3':
       specifier: ^3.948.0
       version: 3.1184.0
+    '@noble/hashes':
+      specifier: ^2.4.0
+      version: 2.4.0
     '@orpc/server':
       specifier: ^1.17.3
       version: 1.17.3
@@ -554,6 +557,9 @@ importers:
       '@timestate/packages-config':
         specifier: workspace:*
         version: link:config
+      '@timestate/packages-crypto':
+        specifier: workspace:*
+        version: link:crypto
       '@timestate/packages-db':
         specifier: workspace:*
         version: link:db
@@ -581,6 +587,25 @@ importers:
       zod:
         specifier: 'catalog:'
         version: 4.6.7
+    devDependencies:
+      '@timestate/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(vite@7.3.8(@types/node@26.6.11)(tsx@4.23.15))
+
+  src/packages/crypto:
+    dependencies:
+      '@noble/hashes':
+        specifier: 'catalog:'
+        version: 2.4.0
     devDependencies:
       '@timestate/packages-typescript-config':
         specifier: workspace:*

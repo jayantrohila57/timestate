@@ -11,7 +11,8 @@
     "@timestate/packages-storage": "workspace:*",
     "@timestate/packages-rpc": "workspace:*",
     "@timestate/packages-queue": "workspace:*",
-    "@timestate/packages-ollama": "workspace:*"
+    "@timestate/packages-ollama": "workspace:*",
+    "@timestate/packages-crypto": "workspace:*"
   },
   "exports": {
     "./errors": {
@@ -45,6 +46,10 @@
     "./ollama": {
       "types": "./ollama/dist/index.d.ts",
       "default": "./ollama/dist/index.js"
+    },
+    "./crypto": {
+      "types": "./crypto/dist/index.d.ts",
+      "default": "./crypto/dist/index.js"
     },
     "./typescript-config/app.json": "./typescript-config/app.json",
     "./typescript-config/library.json": "./typescript-config/library.json",

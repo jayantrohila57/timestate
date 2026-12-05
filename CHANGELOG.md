@@ -4,6 +4,12 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.21.0 - 2026-12-06
+
+### Added
+
+- `@timestate/packages-crypto`: SHA-256 checksums (incremental `createSha256`), HMAC-SHA256, secure tokens, timing-safe compare — [Crypto](docs/crypto.md). Hashing via `@noble/hashes` (encapsulated); encryption deferred until `@noble/ciphers`.
+
 ## 0.20.0 - 2026-12-06
 
 ### Added

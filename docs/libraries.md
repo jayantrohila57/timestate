@@ -108,10 +108,11 @@ Reference: [packages/ollama](../src/packages/ollama/src/), [packages/db](../src/
 
 ## Package guides (integrations)
 
-| Topic                  | Guide                                                                       |
-| ---------------------- | --------------------------------------------------------------------------- |
-| Errors / RPC envelope  | [Errors](errors.md), [oRPC](rpc.md)                                         |
-| Database               | [Database](database.md)                                                     |
-| Queue, Ollama, storage | [Queue](queue.md), [Ollama](ollama.md), [Object storage](object-storage.md) |
+| Topic                       | Guide                                                                       |
+| --------------------------- | --------------------------------------------------------------------------- |
+| Errors / RPC envelope       | [Errors](errors.md), [oRPC](rpc.md)                                         |
+| Database                    | [Database](database.md)                                                     |
+| Crypto (hash, HMAC, tokens) | [Crypto](crypto.md)                                                         |
+| Queue, Ollama, storage      | [Queue](queue.md), [Ollama](ollama.md), [Object storage](object-storage.md) |
 
 Run [verification](verification.md) after moving or adding libraries.

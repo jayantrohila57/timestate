@@ -34,6 +34,7 @@ Keep each guide focused on one topic. Capture only what someone needs to underst
 | Postgres schema, migrations, Drizzle client                | [Database](database.md)                                                               |
 | Background jobs (pg-boss on Postgres)                      | [Queue](queue.md)                                                                     |
 | AI via oRPC + AI SDK (Ollama backend)                      | [AI](ai.md), [Ollama](ollama.md)                                                      |
+| Hashing, HMAC, checksums, secure tokens                    | [Crypto](crypto.md)                                                                   |
 | S3 / MinIO client and object helpers                       | [Object storage](object-storage.md)                                                   |
 | oRPC API on Web (`/api/rpc`)                               | [oRPC](rpc.md)                                                                        |
 | RPC dependency health (`health.db.ok`, …)                  | [Health](health.md)                                                                   |
