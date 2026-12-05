@@ -4,6 +4,12 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.12.1 - 2026-12-05
+
+### Changed
+
+- `pnpm dev` runs Turbo only for `src/apps/*`; library scaffolds no longer define a `dev` script.
+
 ## 0.12.0 - 2026-12-05
 
 ### Added

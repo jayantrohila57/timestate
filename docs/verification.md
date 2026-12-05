@@ -4,7 +4,7 @@ Use Node 26+ and the pnpm version in [package.json](../package.json).
 
 | Command       | What it runs                                                        |
 | ------------- | ------------------------------------------------------------------- |
-| `pnpm dev`    | Workspace dev scripts through Turbo                                 |
+| `pnpm dev`    | App dev servers only (`src/apps/*` via Turbo)                       |
 | `pnpm check`  | Biome, TypeScript checks, and Vitest                                |
 | `pnpm test`   | Workspace test scripts through Turbo                                |
 | `pnpm build`  | Workspace build scripts through Turbo                               |

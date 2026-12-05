@@ -13,8 +13,7 @@
   "scripts": {
     "build": "tsc",
     "check-types": "tsc --noEmit",
-    "test": "vitest run",
-    "dev": "vitest"
+    "test": "vitest run"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "catalog:",

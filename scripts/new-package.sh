@@ -52,8 +52,7 @@ cat >"$PKG_DIR/package.json" <<EOF
   "scripts": {
     "build": "tsc",
     "check-types": "tsc --noEmit",
-    "test": "vitest run",
-    "dev": "vitest"
+    "test": "vitest run"
   },
   "devDependencies": {
     "@timestate/packages-typescript-config": "workspace:*",
