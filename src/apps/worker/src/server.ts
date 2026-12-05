@@ -5,6 +5,7 @@ import type { Env } from "./env.js";
 export type WorkerServerOptions = {
   pingDatabase?: () => Promise<void>;
   pingObjectStorage?: () => Promise<void>;
+  pingQueue?: () => Promise<void>;
 };
 
 export function createWorkerServer(
@@ -25,6 +26,9 @@ export function createWorkerServer(
           }
           if (options?.pingObjectStorage) {
             await options.pingObjectStorage();
+          }
+          if (options?.pingQueue) {
+            await options.pingQueue();
           }
           res.writeHead(200, { "content-type": "text/plain" });
           res.end("ok");

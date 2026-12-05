@@ -26,7 +26,7 @@ Environment validation is [`@timestate/packages/config`](../src/packages/config)
 
 Structured logging is [`@timestate/packages/logger`](../src/packages/logger) (Pino). See [Logger](logger.md).
 
-Drizzle/Postgres is [`@timestate/packages/db`](database.md) under `src/packages/db`. The S3/MinIO client is [`@timestate/packages/storage`](object-storage.md). Object helpers are [`@timestate/feature/object-storage`](object-storage.md). oRPC shared setup is [`@timestate/packages/rpc`](rpc.md); system procedures live in [`@timestate/module/system`](rpc.md). [Docker Compose](../src/infra/compose/docker-compose.yml) under `src/infra/compose/` is devops config, not imported by apps.
+Drizzle/Postgres is [`@timestate/packages/db`](database.md) under `src/packages/db`. Job queues use [`@timestate/packages/queue`](queue.md) (pg-boss). The S3/MinIO client is [`@timestate/packages/storage`](object-storage.md). Object helpers are [`@timestate/feature/object-storage`](object-storage.md). oRPC shared setup is [`@timestate/packages/rpc`](rpc.md); system procedures live in [`@timestate/module/system`](rpc.md). [Docker Compose](../src/infra/compose/docker-compose.yml) under `src/infra/compose/` is devops config, not imported by apps.
 
 Run `pnpm install` after changing the workspace package set or dependency declarations so the lockfile matches before [verification](verification.md).
 

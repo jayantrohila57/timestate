@@ -36,6 +36,13 @@ vi.mock("@timestate/packages/db", async (importOriginal) => {
   };
 });
 
+vi.mock("@timestate/packages/queue", () => ({
+  createPgBoss: vi.fn(() => ({})),
+  startPgBoss: vi.fn().mockResolvedValue({}),
+  stopPgBoss: vi.fn().mockResolvedValue(undefined),
+  pingQueue: vi.fn().mockResolvedValue(undefined),
+}));
+
 vi.mock("@timestate/packages/logger", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@timestate/packages/logger")>();
   return {
@@ -45,7 +52,7 @@ vi.mock("@timestate/packages/logger", async (importOriginal) => {
 });
 
 describe("main", () => {
-  it("logs startup and listens", () => {
+  it("logs startup and listens", async () => {
     info.mockClear();
     vi.spyOn(env, "loadWorkerEnv").mockReturnValue({
       NODE_ENV: "test",
@@ -63,7 +70,7 @@ describe("main", () => {
       cb?.();
     });
     vi.spyOn(server, "createWorkerServer").mockReturnValue({ listen } as unknown as Server);
-    main();
+    await main();
     expect(listen).toHaveBeenCalledWith(4002, expect.any(Function));
     expect(info).toHaveBeenCalledWith({ port: 4002, message: "hello world" }, "listening");
   });

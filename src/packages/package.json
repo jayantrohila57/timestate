@@ -8,7 +8,8 @@
     "@timestate/packages-db": "workspace:*",
     "@timestate/packages-logger": "workspace:*",
     "@timestate/packages-storage": "workspace:*",
-    "@timestate/packages-rpc": "workspace:*"
+    "@timestate/packages-rpc": "workspace:*",
+    "@timestate/packages-queue": "workspace:*"
   },
   "exports": {
     "./config": {
@@ -30,6 +31,10 @@
     "./rpc": {
       "types": "./rpc/dist/index.d.ts",
       "default": "./rpc/dist/index.js"
+    },
+    "./queue": {
+      "types": "./queue/dist/index.d.ts",
+      "default": "./queue/dist/index.js"
     },
     "./typescript-config/app.json": "./typescript-config/app.json",
     "./typescript-config/library.json": "./typescript-config/library.json",

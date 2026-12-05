@@ -4,6 +4,17 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.13.0 - 2026-12-05
+
+### Added
+
+- `@timestate/packages-queue` (`@timestate/packages/queue`): pg-boss client helpers, `pingQueue`, Postgres integration test, and [Queue](docs/queue.md) guide.
+- Worker starts pg-boss on `DATABASE_URL` and includes the queue in `GET /health`.
+
+### Changed
+
+- Worker Docker build compiles `packages-queue`.
+
 ## 0.12.1 - 2026-12-05
 
 ### Changed

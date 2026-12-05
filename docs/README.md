@@ -25,6 +25,7 @@ Keep each guide focused on one topic. Capture only what someone needs to underst
 | Add or use environment variables                           | [Environment](environment.md)                                                         |
 | Use structured logging (Pino)                              | [Logger](logger.md)                                                                   |
 | Postgres schema, migrations, Drizzle client                | [Database](database.md)                                                               |
+| Background jobs (pg-boss on Postgres)                      | [Queue](queue.md)                                                                     |
 | S3 / MinIO client and object helpers                       | [Object storage](object-storage.md)                                                   |
 | oRPC API on Web (`/api/rpc`)                               | [oRPC](rpc.md)                                                                        |
 | Add or run a local service                                 | [Local services](local-services.md)                                                   |
