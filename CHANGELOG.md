@@ -4,6 +4,12 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.14.3 - 2026-12-05
+
+### Added
+
+- `AGENTS.md` at each `src/packages/*` package root for agents (purpose, file map, verify filter, doc links); [Libraries](docs/libraries.md) notes the pattern and [Ollama](docs/ollama.md) links to its package guide.
+
 ## 0.14.2 - 2026-12-05
 
 ### Changed

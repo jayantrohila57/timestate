@@ -60,4 +60,4 @@ Set in [web `.env.example`](../src/apps/web/.env.example). Validated with `ollam
 
 `createOllamaClient`, `pingOllama`, and `listOllamaModels` live in `@timestate/packages/ollama`. Web puts the client on [RPC context](rpc.md) as `context.ollama`.
 
-Package source layout: [Libraries — packages file names](libraries.md#srcpackages-file-names). Run [verification](verification.md) after changing compose or the ollama package.
+Package agents guide: [src/packages/ollama/AGENTS.md](../src/packages/ollama/AGENTS.md). File names: [Libraries](libraries.md#srcpackages-file-names). Run [verification](verification.md) after changing compose or the ollama package.

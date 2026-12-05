@@ -26,4 +26,6 @@ Flat `src/` only (no `types/` or `constants/` folders). Use **`<package>.<role>.
 
 `index.ts` re-exports the public API only — no logic. Reference layout: [packages/ollama](../src/packages/ollama/src/).
 
+Each package under `src/packages/<name>/` has an **`AGENTS.md`** at the package root (purpose, file map, verify filter, doc links). Update it when you change package scope or layout.
+
 Replace the scaffold export and test with the library implementation. Add `"@timestate/module": "workspace:*"` (or `feature` / `infra`) to any consumer `package.json`. See [Workspace](workspace.md) and run [verification](verification.md). Shared tooling, Drizzle (`db`), pg-boss (`queue`), Ollama (`ollama`), and the S3 client (`storage`) under `src/packages/*` use `@timestate/packages/<name>` — see [Database](database.md), [Queue](queue.md), [Ollama](ollama.md), and [Object storage](object-storage.md).
