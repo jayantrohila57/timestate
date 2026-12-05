@@ -9,6 +9,18 @@
     "ignoreUnknown": false,
     "includes": ["**", "!**/.vscode", "!**/dist", "!**/.next", "!**/.turbo", "!**/coverage"]
   },
+  "overrides": [
+    {
+      "includes": ["src/apps/**/src/**"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noConsole": "error"
+          }
+        }
+      }
+    }
+  ],
   "formatter": {
     "enabled": true,
     "indentStyle": "space",

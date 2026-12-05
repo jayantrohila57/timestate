@@ -1,12 +1,14 @@
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadAppEnv } from "@timestate/config";
+import { logLevelSchema } from "@timestate/logger";
 import { z } from "zod";
 
 const appRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 export const envSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+  LOG_LEVEL: logLevelSchema.default("info"),
   WORKER_MESSAGE: z.string().min(1).default("hello world"),
   PORT: z.coerce.number().int().positive().default(4002),
 });

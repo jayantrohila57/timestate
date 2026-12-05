@@ -4,19 +4,33 @@ import * as env from "./env.js";
 import { main } from "./main.js";
 import * as server from "./server.js";
 
+const { info } = vi.hoisted(() => ({
+  info: vi.fn(),
+}));
+
+vi.mock("@timestate/logger", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@timestate/logger")>();
+  return {
+    ...actual,
+    createLogger: () => ({ info }),
+  };
+});
+
 describe("main", () => {
-  it("logs the worker message and listens", () => {
+  it("logs startup and listens", () => {
+    info.mockClear();
     vi.spyOn(env, "loadWorkerEnv").mockReturnValue({
       NODE_ENV: "test",
+      LOG_LEVEL: "info",
       WORKER_MESSAGE: "hello world",
       PORT: 4002,
     });
-    const listen = vi.fn();
+    const listen = vi.fn((_port: number, cb?: () => void) => {
+      cb?.();
+    });
     vi.spyOn(server, "createWorkerServer").mockReturnValue({ listen } as unknown as Server);
-    const log = vi.spyOn(console, "log").mockImplementation(() => {});
     main();
-    expect(listen).toHaveBeenCalledWith(4002);
-    expect(log).toHaveBeenCalledWith("hello world");
-    log.mockRestore();
+    expect(listen).toHaveBeenCalledWith(4002, expect.any(Function));
+    expect(info).toHaveBeenCalledWith({ port: 4002, message: "hello world" }, "listening");
   });
 });

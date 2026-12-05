@@ -1,9 +1,13 @@
+import { createLogger } from "@timestate/logger";
 import { loadWebEnv } from "@/env.js";
 import { createWebServer } from "@/server.js";
 
 export function main(): void {
   const env = loadWebEnv();
-  createWebServer(env).listen(env.PORT);
+  const logger = createLogger({ name: "web", level: env.LOG_LEVEL });
+  createWebServer(env).listen(env.PORT, () => {
+    logger.info({ port: env.PORT }, "listening");
+  });
 }
 
 void main();

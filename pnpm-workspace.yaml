@@ -13,6 +13,7 @@ catalog:
   tsc-alias: ^1.8.16
   "@types/node": ^22.19.1
   lefthook: ^1.13.6
+  pino: ^9.9.0
 
 onlyBuiltDependencies:
   - esbuild

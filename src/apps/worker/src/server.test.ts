@@ -1,0 +1,35 @@
+import { request } from "node:http";
+import { createLogger } from "@timestate/logger";
+import { describe, expect, it, vi } from "vitest";
+import { createWorkerServer } from "./server.js";
+
+describe("createWorkerServer", () => {
+  it("logs each HTTP request", async () => {
+    const env = {
+      NODE_ENV: "test" as const,
+      LOG_LEVEL: "info" as const,
+      WORKER_MESSAGE: "hello world",
+      PORT: 4002,
+    };
+    const logger = createLogger({ name: "worker-test", level: "info" });
+    const logSpy = vi.spyOn(logger, "info");
+
+    const server = createWorkerServer(env, logger);
+    await new Promise<void>((resolve) => server.listen(0, resolve));
+    const port = (server.address() as { port: number }).port;
+
+    await new Promise<void>((resolve, reject) => {
+      request(`http://127.0.0.1:${port}/health`, (res) => {
+        res.resume();
+        res.on("end", () => resolve());
+        res.on("error", reject);
+      }).end();
+    });
+
+    expect(logSpy).toHaveBeenCalledWith({ method: "GET", url: "/health" }, "request");
+    logSpy.mockRestore();
+    await new Promise<void>((resolve, reject) =>
+      server.close((err) => (err ? reject(err) : resolve())),
+    );
+  });
+});

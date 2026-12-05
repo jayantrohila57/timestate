@@ -4,6 +4,18 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.6.0 - 2026-12-05
+
+### Added
+
+- `@timestate/logger` workspace package (Pino, `createLogger`, `logLevelSchema`) and [Logger](docs/logger.md) guide.
+- Startup logging for Web and Worker; per-request logging on Worker HTTP handlers.
+- Biome `noConsole` lint for `src/apps/*/src`.
+
+### Changed
+
+- Web and Worker depend on `@timestate/logger` instead of `console.log`; Worker env and Compose `.env.example` add `LOG_LEVEL`.
+
 ## 0.5.0 - 2026-12-05
 
 ### Added

@@ -23,6 +23,7 @@ Keep each guide focused on one topic. Capture only what someone needs to underst
 | Change aliases, TypeScript settings, or imports            | [TypeScript](typescript.md)                                                           |
 | Set up VS Code, format on save, or locate editor schemas   | [Editor](editor.md)                                                                   |
 | Add or use environment variables                           | [Environment](environment.md)                                                         |
+| Use structured logging (Pino)                              | [Logger](logger.md)                                                                   |
 | Add or run a local service                                 | [Local services](local-services.md)                                                   |
 | Build or run Web or Worker in Docker                       | [App containers](compose-apps.md)                                                     |
 | Run, test, build, or verify a change                       | [Verification](verification.md)                                                       |

@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@timestate/config": "workspace:*",
+    "@timestate/logger": "workspace:*",
     "zod": "catalog:"
   },
   "devDependencies": {
