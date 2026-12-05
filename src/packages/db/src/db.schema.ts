@@ -6,7 +6,7 @@ export const appMeta = pgTable("app_meta", {
   updatedAt: timestamp("updated_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
 });
 
-/** Append-only log of auditable actions (see packages/audit). */
+/** Append-only log of auditable actions (see feature/audit). */
 export const auditLog = pgTable("audit_log", {
   id: text("id").primaryKey(),
   actionId: text("action_id").notNull(),

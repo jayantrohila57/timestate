@@ -1,4 +1,4 @@
-import { actionIdSchema } from "@timestate/packages-actions";
+import { actionIdSchema } from "@timestate/feature-actions";
 import { z } from "zod";
 
 const roleIdSchema = z

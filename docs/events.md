@@ -2,7 +2,7 @@
 
 After successful work, publish **domain events** with names like `bank.created`. These are **not** action IDs (`create.bank`). See [Actions](actions.md).
 
-**Library:** [`@timestate/packages/events`](../src/packages/events/)
+**Library:** [`@timestate/feature/events`](../src/feature/events/)
 
 ## Decisions
 
@@ -20,7 +20,7 @@ After successful work, publish **domain events** with names like `bank.created`.
 
 ```ts
 import { z } from "zod";
-import { defineModuleEvents } from "@timestate/packages/events";
+import { defineModuleEvents } from "@timestate/feature/events";
 
 export const bankEvents = defineModuleEvents("bank", [
   {

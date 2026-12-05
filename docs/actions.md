@@ -2,28 +2,28 @@
 
 A single vocabulary of **action IDs** (`verb.resource`) for permissions, audit, logging, analytics, and (later) correlating RPC and worker work. Definitions are **data only** — safe to import in frontend and backend. Authorization policy and execution stay server-side.
 
-**Library:** [`@timestate/packages/actions`](../src/packages/actions/)
+**Library:** [`@timestate/feature/actions`](../src/feature/actions/)
 
 ## Decisions
 
-| Topic         | Choice                                                                |
-| ------------- | --------------------------------------------------------------------- |
-| ID format     | `verb.resource` (e.g. `create.bank`, `list.bank`)                     |
-| Definitions   | Per business **module** (`defineModuleActions`)                       |
-| App catalog   | `createActionRegistry` merges modules                                 |
-| Types         | `ActionId` union inferred from registered definitions                 |
-| Permission    | Same string as action `id`                                            |
-| RPC           | Explicit `actionId` metadata on procedures (later)                    |
-| Execution ID  | Unique per business execution (later; separate from action id)        |
-| Worker        | `actionId` on job context (later)                                     |
-| Audit         | `audit: boolean` per action                                           |
-| Domain events | Explicit event names — **not** the same as action IDs (later package) |
-| Persistence   | None — registry is in-memory TypeScript data                          |
+| Topic         | Choice                                                                            |
+| ------------- | --------------------------------------------------------------------------------- |
+| ID format     | `verb.resource` (e.g. `create.bank`, `list.bank`)                                 |
+| Definitions   | Per business **module** file (e.g. `bank.actions.ts`; uses `defineModuleActions`) |
+| App catalog   | `createActionRegistry` merges modules                                             |
+| Types         | `ActionId` union inferred from registered definitions                             |
+| Permission    | Same string as action `id`                                                        |
+| RPC           | Explicit `actionId` metadata on procedures (later)                                |
+| Execution ID  | Unique per business execution (later; separate from action id)                    |
+| Worker        | `actionId` on job context (later)                                                 |
+| Audit         | `audit: boolean` per action                                                       |
+| Domain events | Explicit event names — **not** the same as action IDs ([Events](events.md))       |
+| Persistence   | None — registry is in-memory TypeScript data                                      |
 
 ## Module definitions
 
 ```ts
-import { defineModuleActions } from "@timestate/packages/actions";
+import { defineModuleActions } from "@timestate/feature/actions";
 
 export const bankActions = defineModuleActions("bank", [
   {
@@ -42,7 +42,7 @@ export const bankActions = defineModuleActions("bank", [
 ## Global registry
 
 ```ts
-import { createActionRegistry } from "@timestate/packages/actions";
+import { createActionRegistry } from "@timestate/feature/actions";
 import { bankActions } from "@timestate/module/bank/bank.actions"; // future
 
 export const appActionRegistry = createActionRegistry(bankActions);

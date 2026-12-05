@@ -1,4 +1,4 @@
-import type { DomainEvent } from "@timestate/packages-events";
+import type { DomainEvent } from "@timestate/feature-events";
 
 export type RealtimeListener = (event: DomainEvent) => void;
 

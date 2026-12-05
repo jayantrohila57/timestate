@@ -4,6 +4,18 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.19.0 - 2026-12-05
+
+### Changed
+
+- **Breaking:** Cross-cutting libraries live under `src/feature/*` with imports `@timestate/feature/{actions,permissions,events,audit,realtime}` (workspace `@timestate/feature-*`). They are no longer on `@timestate/packages/*`.
+- [Libraries](docs/libraries.md) and [Workspace](docs/workspace.md): layer rules (`packages` = integrations; `features` = shared non-business logic; `modules` = business; import direction and exceptions).
+
+### Migration
+
+- Replace `@timestate/packages/actions` → `@timestate/feature/actions` (and the same pattern for permissions, events, audit, realtime).
+- Depend on `@timestate/feature` umbrella or the specific `@timestate/feature-*` workspace in `package.json`.
+
 ## 0.18.0 - 2026-12-05
 
 ### Added

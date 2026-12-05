@@ -1,4 +1,4 @@
-import type { DomainEvent } from "@timestate/packages-events";
+import type { DomainEvent } from "@timestate/feature-events";
 import type { RealtimeHub, RealtimeListener } from "./realtime.types.js";
 
 export function createRealtimeHub(): RealtimeHub {

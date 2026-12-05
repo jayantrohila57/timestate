@@ -5,9 +5,9 @@ Timestate is an offline-first pnpm and Turborepo monorepo. [pnpm-workspace.yaml]
 | Path             | Purpose                                                                                                                                                                  |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `src/apps/*`     | Runnable applications                                                                                                                                                    |
-| `src/packages/*` | Shared tooling (TypeScript configs, env schema, …)                                                                                                                       |
-| `src/module/*`   | Domain logic                                                                                                                                                             |
-| `src/feature/*`  | Feature packages                                                                                                                                                         |
+| `src/packages/*` | Installed integrations (DB, S3, queue, …) plus RPC/error tooling — see [Libraries](libraries.md)                                                                         |
+| `src/feature/*`  | Shared non-business capabilities (actions, permissions, events, …)                                                                                                       |
+| `src/module/*`   | Business domain logic                                                                                                                                                    |
 | `src/infra/*`    | DevOps only — [Compose](../src/infra/compose/), [scripts](../src/infra/scripts/), [data](../src/infra/data/) (local backups/logs); apps do not import `@timestate/infra` |
 
 Add packages directly under these workspace paths. Declare internal dependencies with `workspace:*` and prefer `catalog:` for shared external versions.
@@ -26,7 +26,15 @@ Environment validation is [`@timestate/packages/config`](../src/packages/config)
 
 Structured logging is [`@timestate/packages/logger`](../src/packages/logger) (Pino). See [Logger](logger.md).
 
-Drizzle/Postgres is [`@timestate/packages/db`](database.md) under `src/packages/db`. Job queues use [`@timestate/packages/queue`](queue.md) (pg-boss). Ollama client helpers live in [`@timestate/packages/ollama`](ollama.md). Product AI will use [`feature/ai`](ai.md) when added. The S3/MinIO client is [`@timestate/packages/storage`](object-storage.md). Object helpers are [`@timestate/feature/object-storage`](object-storage.md). oRPC shared setup is [`@timestate/packages/rpc`](rpc.md); dependency health RPC lives in [`@timestate/module/health`](health.md). [Docker Compose](../src/infra/compose/docker-compose.yml) under `src/infra/compose/` is devops config, not imported by apps.
+Layering and import rules: [Libraries](libraries.md).
+
+**Packages:** Drizzle/Postgres [`@timestate/packages/db`](database.md), queue [`@timestate/packages/queue`](queue.md), Ollama [`@timestate/packages/ollama`](ollama.md), S3 client [`@timestate/packages/storage`](object-storage.md), oRPC setup [`@timestate/packages/rpc`](rpc.md), envelopes [`@timestate/packages/errors`](errors.md).
+
+**Features:** object helpers [`@timestate/feature/object-storage`](object-storage.md), action registry [Actions](actions.md), permissions, events, audit, realtime (see [Libraries](libraries.md)).
+
+**Modules:** dependency health RPC in [`@timestate/module/health`](health.md). Product AI will use [`feature/ai`](ai.md) when added.
+
+[Docker Compose](../src/infra/compose/docker-compose.yml) is devops config; apps do not import `@timestate/infra`.
 
 Run `pnpm install` after changing the workspace package set or dependency declarations so the lockfile matches before [verification](verification.md).
 

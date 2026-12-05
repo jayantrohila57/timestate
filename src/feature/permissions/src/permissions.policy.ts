@@ -1,4 +1,4 @@
-import type { ActionRegistry } from "@timestate/packages-actions";
+import type { ActionRegistry } from "@timestate/feature-actions";
 import {
   DuplicateRoleError,
   PermissionDeniedError,

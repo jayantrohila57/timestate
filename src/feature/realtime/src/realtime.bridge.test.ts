@@ -1,8 +1,4 @@
-import {
-  createEventBus,
-  createEventRegistry,
-  defineModuleEvents,
-} from "@timestate/packages-events";
+import { createEventBus, createEventRegistry, defineModuleEvents } from "@timestate/feature-events";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { connectEventBusToRealtime } from "./realtime.bridge.js";

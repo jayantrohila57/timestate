@@ -1,4 +1,4 @@
-import type { EventBus } from "@timestate/packages-events";
+import type { EventBus } from "@timestate/feature-events";
 import type { RealtimeHub } from "./realtime.types.js";
 
 /** Forward every bus event to the realtime hub. Returns unsubscribe. */

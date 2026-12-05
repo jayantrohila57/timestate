@@ -2,7 +2,7 @@
 
 Forward [domain events](events.md) to **subscribers** inside the server process. WebSocket or SSE adapters can attach to the hub later without duplicating the event catalog.
 
-**Library:** [`@timestate/packages/realtime`](../src/packages/realtime/)
+**Library:** [`@timestate/feature/realtime`](../src/feature/realtime/)
 
 ## Decisions
 
@@ -16,7 +16,7 @@ Forward [domain events](events.md) to **subscribers** inside the server process.
 ## Wire bus → hub
 
 ```ts
-import { connectEventBusToRealtime, createRealtimeHub } from "@timestate/packages/realtime";
+import { connectEventBusToRealtime, createRealtimeHub } from "@timestate/feature/realtime";
 
 const hub = createRealtimeHub();
 const disconnect = connectEventBusToRealtime(eventBus, hub);

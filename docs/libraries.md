@@ -1,89 +1,116 @@
 # Libraries
 
-Choose `module` for business domain logic, `feature` for a single reusable capability, or `infra` for an infrastructure library. From the repo root, run `pnpm new:package <module|feature|infra> <kebab-name>`.
+Choose **`module`** for business domain logic, **`feature`** for shared non-business capabilities, or **`infra`** for DevOps-only assets. From the repo root, run `pnpm new:package <module|feature|infra> <kebab-name>`.
 
-The [scaffolder](../scripts/repo-new-package.sh) creates a private ESM package, registers a subpath on the matching umbrella (`@timestate/module`, `@timestate/feature`, or `@timestate/infra`), and adds a matching `dependencies` entry on that umbrella (`workspace:*`) so `pnpm deploy` and Docker images include each library’s runtime deps. Consumers depend on the umbrella and import subpaths — for example `@timestate/module/billing-core` resolves to `dist/index.js` after build.
+The [scaffolder](../scripts/repo-new-package.sh) registers each workspace on the matching umbrella (`@timestate/module`, `@timestate/feature`, or `@timestate/infra`) with `workspace:*` dependencies for `pnpm deploy` and Docker images.
 
-The sample export in `src/index.ts` holds the import path string. For `billing-core` under `module`, the workspace build name is `@timestate/module-billing-core` and apps import `@timestate/module/billing-core`.
+## Layer model
 
-| Layer      | Purpose                                               | Composes                |
-| ---------- | ----------------------------------------------------- | ----------------------- |
-| `packages` | Infra integrations (DB, Ollama HTTP, RPC builders, …) | —                       |
-| `feature`  | One capability (forms, AI tools, object helpers, …)   | `packages`              |
-| `module`   | Business domains (user, bank, profile, system, …)     | `features` + `packages` |
+| Layer          | Purpose                                                                                | Examples                                                                  |
+| -------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| **`packages`** | **Install, configure, init** external systems — clients, env, migrations, health pings | `db`, `storage`, `queue`, `ollama`, `logger`, `config`                    |
+| **`feature`**  | **Not business**, reusable anywhere — logic built on packages                          | `actions`, `permissions`, `events`, `audit`, `realtime`, `object-storage` |
+| **`module`**   | **Business** domains — routes, services, repositories, module-specific catalogs        | `health`, future `bank`                                                   |
+| **`apps`**     | Screens and entrypoints — compose **modules** (thin glue)                              | `web`, `worker`                                                           |
 
-Modules wire oRPC procedures and business rules; they call **features** for shared capabilities and **packages** for low-level clients. See [oRPC](rpc.md).
+Also in **`packages`**: **`errors`** and **`rpc`** — RPC/envelope contracts and ORPC wiring used by integrations and modules (no separate “install”, but they sit below features in the dependency graph).
+
+### Dependency direction (hard rule)
+
+```text
+apps  →  modules, features, packages   (prefer modules for business UI)
+modules  →  features, packages
+features  →  packages only
+packages  →  other packages (e.g. db uses errors for Result)
+
+❌ never: feature → module
+❌ never: package → feature or module
+```
+
+The **default** stack is `app → module → feature → package`. **Exceptions** are allowed for small, non-domain glue (e.g. a one-off upload route may call `feature/object-storage` or `packages/storage` without a full module). Do not import a **module** from a feature or package.
+
+### Multi-app sharing
+
+Define actions, permissions, events, and business procedures **once** per layer. Multiple apps mount the same modules and reuse the same feature libraries — avoid redefining catalogs per app.
+
+### Business catalogs live in modules
+
+Features provide **machinery** (`defineModuleActions`, `createPermissionPolicy`, `createEventBus`, …). Each **module** owns its **data**: e.g. `bank.actions.ts`, `bank.events.ts`, routers, and permission role maps for that domain. Apps bootstrap by merging module catalogs at startup.
+
+### Layering shape (consistent idea)
+
+| Layer       | Typical flow                                              |
+| ----------- | --------------------------------------------------------- |
+| **Module**  | route/controller → service → repository                   |
+| **Feature** | public API → core logic → adapter to a **package** client |
+| **Package** | env + client + health (+ schema for DB)                   |
 
 ## `src/feature/*` file names
 
-Flat `src/` only — same rules as **`src/packages/*`**: one workspace, one capability, predictable paths.
+Flat `src/` only. Use **`<feature>.<role>.ts`** (same suffix ideas as packages where they fit):
 
-Use **`<feature>.<role>.ts`**. Prefer the same role suffixes as packages where they fit:
+| Suffix / role                                  | Purpose                                  |
+| ---------------------------------------------- | ---------------------------------------- |
+| `.client`                                      | Factory + runtime API                    |
+| `.types`                                       | Shared types                             |
+| `.schema`                                      | Zod definitions                          |
+| `.registry` / `.policy` / `.bus` / `.recorder` | Domain mechanics (see existing features) |
+| `.test`                                        | Vitest next to the unit under test       |
 
-| Suffix / role                 | Purpose                                         |
-| ----------------------------- | ----------------------------------------------- |
-| `.client`                     | Factory + runtime API for the capability        |
-| `.types`                      | Shared TypeScript types (export via `index.ts`) |
-| `.env`                        | Zod for feature-specific config (when needed)   |
-| `.utils`                      | Shared helpers (only when needed)               |
-| `.test` / `.integration.test` | Vitest next to the unit under test              |
+Examples: [feature/object-storage](../src/feature/object-storage/src/), [feature/actions](../src/feature/actions/src/).
 
-Example: [feature/object-storage](../src/feature/object-storage/src/) — `object-storage.client.ts`, `object-storage.types.ts`.
-
-`index.ts` re-exports the public API only. Each workspace has **`AGENTS.md`** at the package root.
+Each workspace has **`AGENTS.md`** at the package root.
 
 ## `src/module/*` layout
 
-Business modules **nest by subdomain** under `src/` (for example `health/`, `ping/`, later `accounts/` under `bank/`).
+Business modules **nest by subdomain** under `src/` (e.g. `health/`, later `bank/accounts/`).
 
-Inside each component folder, nest procedure subdomains (`ok/`, `summary/`, …). **Prefix matches the folder you are in:**
+| Location            | File pattern            | Example                            |
+| ------------------- | ----------------------- | ---------------------------------- |
+| Component root      | `<component>.<role>.ts` | `db.repository.ts`, `db.router.ts` |
+| Procedure subfolder | `<procedure>.<role>.ts` | `ok.route.ts`, `ok.service.ts`     |
 
-| Location             | File pattern            | Example                                  |
-| -------------------- | ----------------------- | ---------------------------------------- |
-| Component root       | `<component>.<role>.ts` | `db.repository.ts`, `db.router.ts`       |
-| `ok/` subfolder      | `ok.<role>.ts`          | `ok.schema.ts` … `ok.route.ts`           |
-| `summary/` subfolder | `summary.<role>.ts`     | `summary.schema.ts` … `summary.route.ts` |
+Module root: **`<module>.router.ts`** and `index.ts`. Reference: [module/health](../src/module/health/). See [oRPC layering](rpc.md#layering-per-feature).
 
-Shared IO for a component lives at the component root (e.g. `db/db.repository.ts`).
+### Adding a module
 
-At the module root: **`<module>.router.ts`** (for example `health.router.ts`) and `index.ts` re-exports only.
-
-Layering details: [oRPC](rpc.md#layering-per-feature). **Reference implementation:** [module/health](../src/module/health/) — copy its folder shape when adding components or a new module.
-
-Each workspace has **`AGENTS.md`** at the package root (purpose, file map, verify filter, links).
-
-### Adding a new module workspace
-
-1. **Scaffold:** `pnpm new:package module <kebab-name>` (umbrella export + `workspace:*` dep on [module/package.json](../src/module/package.json)).
-2. **Document first:** add or update the module’s **`AGENTS.md`**; add a guide under `docs/` and a row in [docs/README.md](README.md) if the module is user-facing.
-3. **Layout:** nest by subdomain under `src/` (e.g. `accounts/`, `invoices/`). For each oRPC procedure group, use a subfolder (`ok/`, `summary/`, or domain names like `create/`). **File prefix = folder name** (table above).
-4. **Layers per procedure:** `*.schema.ts` → `*.service.ts` → `*.controller.ts` → `*.route.ts`; shared IO in `<component>.repository.ts` at the component root. Routes only wire Zod `.input()` / `.output()` to the controller — see [oRPC layering](rpc.md#layering-per-feature).
-5. **Mount:** export `<module>Router` from `index.ts`; register on Web in [app-router.ts](../src/apps/web/src/app-router.ts). Update Docker build paths if the image must compile the new workspace.
-6. **Verify:** `pnpm --filter @timestate/module-<name> test` and repo root `pnpm verify`.
+1. `pnpm new:package module <kebab-name>`
+2. Document in **`AGENTS.md`** and [docs/README.md](README.md) when user-facing
+3. Add `*.actions.ts` / event catalogs when the domain needs them
+4. Mount router on Web [app-router.ts](../src/apps/web/src/app-router.ts)
+5. `pnpm verify`
 
 ## `src/packages/*` file names
 
-Flat `src/` only (no `types/` or `constants/` folders). Use **`<package>.<role>.ts`** so paths are predictable in grep and IDE tabs.
+Only **integrations** and shared RPC/error tooling. Flat `src/` with **`<package>.<role>.ts`**:
 
-| Suffix / role                 | Purpose                                         |
-| ----------------------------- | ----------------------------------------------- |
-| `.client`                     | Factory + runtime API for the integration       |
-| `.env`                        | Zod schemas for env vars                        |
-| `.health`                     | Reachability / ping helpers (`Result<void>`)    |
-| `.types`                      | Shared TypeScript types (export via `index.ts`) |
-| `.constants`                  | Fixed strings (model names, defaults)           |
-| `.utils`                      | Shared helpers (only when needed)               |
-| `.schema`                     | Drizzle table definitions (`db` package)        |
-| `.procedures`                 | oRPC procedure builders (`rpc` package)         |
-| `.registry` / module catalog  | Action definitions (`actions` package)          |
-| `.policy`                     | Role permission policy (`permissions` package)  |
-| `.bus`                        | Domain event bus (`events` package)             |
-| `.recorder` / `.memory`       | Audit log (`audit` package)                     |
-| `.hub` / `.bridge`            | Realtime fan-out (`realtime` package)           |
-| `.test` / `.integration.test` | Vitest next to the unit under test              |
+| Suffix        | Purpose                       |
+| ------------- | ----------------------------- |
+| `.client`     | Factory + runtime API         |
+| `.env`        | Env Zod                       |
+| `.health`     | Reachability (`Result<void>`) |
+| `.schema`     | Drizzle tables (`db`)         |
+| `.procedures` | oRPC builders (`rpc`)         |
 
-`index.ts` re-exports the public API only — no logic. Reference layout: [packages/ollama](../src/packages/ollama/src/). Shared failure types: [packages/errors](../src/packages/errors/) — [Errors](errors.md). Action catalog: [packages/actions](../src/packages/actions/) — [Actions](actions.md). Authorization policy: [packages/permissions](../src/packages/permissions/) — [Permissions](permissions.md). Domain events: [packages/events](../src/packages/events/) — [Events](events.md). Audit log: [packages/audit](../src/packages/audit/) — [Audit](audit.md). Realtime hub: [packages/realtime](../src/packages/realtime/) — [Realtime](realtime.md).
+Reference: [packages/ollama](../src/packages/ollama/src/), [packages/db](../src/packages/db/).
 
-Each package under `src/packages/<name>/` has an **`AGENTS.md`** at the package root (purpose, file map, verify filter, doc links). Update it when you change package scope or layout.
+## Feature guides (non-business)
 
-Replace the scaffold export and test with the library implementation. Add `"@timestate/module": "workspace:*"` (or `feature` / `infra`) to any consumer `package.json`. See [Workspace](workspace.md) and run [verification](verification.md). Shared tooling, Drizzle (`db`), pg-boss (`queue`), Ollama (`ollama`), and the S3 client (`storage`) under `src/packages/*` use `@timestate/packages/<name>` — see [Database](database.md), [Queue](queue.md), [Ollama](ollama.md), and [Object storage](object-storage.md).
+| Topic                  | Guide                               | Code                                                     |
+| ---------------------- | ----------------------------------- | -------------------------------------------------------- |
+| Action IDs             | [Actions](actions.md)               | [feature/actions](../src/feature/actions/)               |
+| Permissions            | [Permissions](permissions.md)       | [feature/permissions](../src/feature/permissions/)       |
+| Events                 | [Events](events.md)                 | [feature/events](../src/feature/events/)                 |
+| Audit                  | [Audit](audit.md)                   | [feature/audit](../src/feature/audit/)                   |
+| Realtime               | [Realtime](realtime.md)             | [feature/realtime](../src/feature/realtime/)             |
+| Object storage helpers | [Object storage](object-storage.md) | [feature/object-storage](../src/feature/object-storage/) |
+
+## Package guides (integrations)
+
+| Topic                  | Guide                                                                       |
+| ---------------------- | --------------------------------------------------------------------------- |
+| Errors / RPC envelope  | [Errors](errors.md), [oRPC](rpc.md)                                         |
+| Database               | [Database](database.md)                                                     |
+| Queue, Ollama, storage | [Queue](queue.md), [Ollama](ollama.md), [Object storage](object-storage.md) |
+
+Run [verification](verification.md) after moving or adding libraries.

@@ -1,5 +1,5 @@
 {
-  "name": "@timestate/packages-actions",
+  "name": "@timestate/feature-permissions",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -16,6 +16,8 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@timestate/feature-actions": "workspace:*",
+    "@timestate/packages-errors": "workspace:*",
     "zod": "catalog:"
   },
   "devDependencies": {

@@ -1,5 +1,5 @@
 {
-  "name": "@timestate/packages-events",
+  "name": "@timestate/feature-realtime",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -16,13 +16,14 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@timestate/packages-actions": "workspace:*",
-    "zod": "catalog:"
+    "@timestate/feature-events": "workspace:*"
   },
   "devDependencies": {
+    "@timestate/feature-actions": "workspace:*",
     "@timestate/packages-typescript-config": "workspace:*",
     "@types/node": "catalog:",
     "typescript": "catalog:",
-    "vitest": "catalog:"
+    "vitest": "catalog:",
+    "zod": "catalog:"
   }
 }

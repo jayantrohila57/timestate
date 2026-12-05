@@ -5,12 +5,7 @@
   "type": "module",
   "dependencies": {
     "@timestate/packages-config": "workspace:*",
-    "@timestate/packages-actions": "workspace:*",
     "@timestate/packages-errors": "workspace:*",
-    "@timestate/packages-permissions": "workspace:*",
-    "@timestate/packages-events": "workspace:*",
-    "@timestate/packages-audit": "workspace:*",
-    "@timestate/packages-realtime": "workspace:*",
     "@timestate/packages-db": "workspace:*",
     "@timestate/packages-logger": "workspace:*",
     "@timestate/packages-storage": "workspace:*",
@@ -19,29 +14,9 @@
     "@timestate/packages-ollama": "workspace:*"
   },
   "exports": {
-    "./actions": {
-      "types": "./actions/dist/index.d.ts",
-      "default": "./actions/dist/index.js"
-    },
     "./errors": {
       "types": "./errors/dist/index.d.ts",
       "default": "./errors/dist/index.js"
-    },
-    "./permissions": {
-      "types": "./permissions/dist/index.d.ts",
-      "default": "./permissions/dist/index.js"
-    },
-    "./events": {
-      "types": "./events/dist/index.d.ts",
-      "default": "./events/dist/index.js"
-    },
-    "./audit": {
-      "types": "./audit/dist/index.d.ts",
-      "default": "./audit/dist/index.js"
-    },
-    "./realtime": {
-      "types": "./realtime/dist/index.d.ts",
-      "default": "./realtime/dist/index.js"
     },
     "./config": {
       "types": "./config/dist/index.d.ts",

@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import type { ActionRegistry } from "@timestate/packages-actions";
+import type { ActionRegistry } from "@timestate/feature-actions";
 import { auditRecordInputSchema } from "./audit.schema.js";
 import type { AuditRecord, AuditRecorder, AuditStore } from "./audit.types.js";
 

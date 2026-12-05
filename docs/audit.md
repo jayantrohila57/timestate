@@ -2,7 +2,7 @@
 
 Durable **who did which action when** records for operations marked `audit: true` in the [Actions](actions.md) registry.
 
-**Library:** [`@timestate/packages/audit`](../src/packages/audit/)  
+**Library:** [`@timestate/feature/audit`](../src/feature/audit/)  
 **Table:** `audit_log` in [Database](database.md) (Postgres via Drizzle)
 
 ## Decisions

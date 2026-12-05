@@ -1,4 +1,4 @@
-import type { ActionId } from "@timestate/packages-actions";
+import type { ActionId } from "@timestate/feature-actions";
 import type { z } from "zod";
 import type { eventDefinitionSchema, eventIdSchema } from "./events.schema.js";
 

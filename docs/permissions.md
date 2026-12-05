@@ -2,7 +2,7 @@
 
 Server-only **who may run which action** checks. Permission strings match action IDs from the [Actions](actions.md) registry (`permission` defaults to `id`, e.g. `create.bank`).
 
-**Library:** [`@timestate/packages/permissions`](../src/packages/permissions/)
+**Library:** [`@timestate/feature/permissions`](../src/feature/permissions/)
 
 ## Decisions
 
@@ -21,7 +21,7 @@ Action definitions stay client-safe; **roles and policy live on the server** onl
 ## Define roles
 
 ```ts
-import { createPermissionPolicy, defineRole } from "@timestate/packages/permissions";
+import { createPermissionPolicy, defineRole } from "@timestate/feature/permissions";
 import { appActionRegistry } from "./app-actions";
 
 export const appPermissionPolicy = createPermissionPolicy({

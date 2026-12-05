@@ -1,4 +1,4 @@
-import { createActionRegistry, defineModuleActions } from "@timestate/packages-actions";
+import { createActionRegistry, defineModuleActions } from "@timestate/feature-actions";
 import { describe, expect, it } from "vitest";
 import {
   DuplicateRoleError,
