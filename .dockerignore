@@ -1,0 +1,10 @@
+.git
+.turbo
+**/node_modules
+**/dist
+**/.env
+!.env.example
+**/*.tsbuildinfo
+**/*.md
+.cursor
+.vscode

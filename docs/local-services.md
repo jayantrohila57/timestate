@@ -1,17 +1,17 @@
 # Local services
 
-[Docker Compose](../src/infra/compose/docker-compose.yml) starts local containers (database, cache, etc.).
+[Docker Compose](../src/infra/compose/docker-compose.yml) is the entry point. Each **service** lives in its own folder under [`services/`](../src/infra/compose/services/) (`compose.yml`, `Dockerfile`, `.env`). See [App containers](compose-apps.md) for Web and Worker.
 
 ## Infra environment file
 
 - Copy [`.env.example`](../src/infra/compose/.env.example) to `src/infra/compose/.env`.
-- Use it **only** for Compose (`env_file`, `${VAR}` in the compose file).
-- **No Zod** and no `@timestate/config` — Docker reads the file directly.
+- Use it for **shared** stack variables (e.g. `POSTGRES_*` when you add a database).
+- **No Zod** — Compose reads files directly.
 
-Start services from the repo root:
+From the repo root:
 
 ```bash
 docker compose -f src/infra/compose/docker-compose.yml up -d
 ```
 
-When you add a service, document it here. Apps connect using their **own** [app `.env`](environment.md) (e.g. `DATABASE_URL` pointing at the published port).
+When you add a service, add a folder under `services/`, wire it in `include` in `docker-compose.yml`, then document it here.

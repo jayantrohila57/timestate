@@ -4,6 +4,13 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.4.0 - 2026-12-05
+
+### Added
+
+- Docker Compose project `timestate` with per-app folders under `src/infra/compose/services/` (`timestate-web` :4001, `timestate-worker` :4002), Dockerfiles, and [App containers](docs/compose-apps.md) guide.
+- Worker `WORKER_MESSAGE` and shared `PORT` in Web/Worker Zod env; `.dockerignore` for image builds.
+
 ## 0.3.0 - 2026-12-05
 
 ### Added

@@ -5,5 +5,6 @@
 Copy [`.env.example`](../src/apps/web/.env.example) to `.env` in the same directory for local overrides.
 
 - `pnpm --filter @timestate/web... build` builds the app and its workspace dependencies. Then `node src/apps/web/dist/index.js` runs the built entry point.
+- [Docker](compose-apps.md) — `src/infra/compose/services/web/`.
 - After building the dependencies, `pnpm --filter @timestate/web dev` runs the entry point with `tsx` in watch mode.
 - [Vitest config](../src/apps/web/vitest.config.ts) resolves `@/` to the app's source directory and collects `src/**/*.test.ts`.

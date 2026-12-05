@@ -24,6 +24,7 @@ Keep each guide focused on one topic. Capture only what someone needs to underst
 | Set up VS Code, format on save, or locate editor schemas   | [Editor](editor.md)                                                                   |
 | Add or use environment variables                           | [Environment](environment.md)                                                         |
 | Add or run a local service                                 | [Local services](local-services.md)                                                   |
+| Build or run Web or Worker in Docker                       | [App containers](compose-apps.md)                                                     |
 | Run, test, build, or verify a change                       | [Verification](verification.md)                                                       |
 | Commit changes, choose a version, or create a tag          | [Semantic versioning](versioning.md)                                                  |
 | Find AI and Cursor instructions                            | [AGENTS.md](../AGENTS.md) and [Cursor rules](../.cursor/rules/)                       |

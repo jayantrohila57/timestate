@@ -2,12 +2,13 @@
 
 ## Two separate places
 
-| Location                 | Purpose                                                                                                                                                 |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/infra/compose/.env` | **Docker Compose only** — variables for containers (e.g. `POSTGRES_*`). No Zod, no Node. Copy from [`.env.example`](../src/infra/compose/.env.example). |
-| `src/apps/<app>/.env`    | **That app only** — validated with Zod in the app package. Copy from the app's `.env.example`.                                                          |
+| Location                                | Purpose                                                                                                      |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `src/infra/compose/.env`                | **Shared infra Compose** — e.g. `POSTGRES_*`. Copy from [`.env.example`](../src/infra/compose/.env.example). |
+| `src/infra/compose/services/<app>/.env` | **That app's container** — copy from `services/<app>/.env.example`. See [App containers](compose-apps.md).   |
+| `src/apps/<app>/.env`                   | **That app on the host** — Zod in the app package. Copy from the app's `.env.example`.                       |
 
-Do not put app secrets in the compose `.env` unless a container needs them. Do not point Compose at an app `.env`.
+Use `services/<app>/.env` for container runtime; use the root compose `.env` only for shared infrastructure.
 
 ## Apps (Zod + `@timestate/config`)
 

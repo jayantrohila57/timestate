@@ -74,6 +74,13 @@ importers:
         version: 3.2.7(@types/node@22.20.7)(tsx@4.23.15)
 
   src/apps/worker:
+    dependencies:
+      '@timestate/config':
+        specifier: workspace:*
+        version: link:../../packages/config
+      zod:
+        specifier: 'catalog:'
+        version: 3.25.76
     devDependencies:
       '@timestate/typescript-config':
         specifier: workspace:*

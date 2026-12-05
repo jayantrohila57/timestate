@@ -1,3 +1,6 @@
+import { loadWorkerEnv } from "./env.js";
+
 export function main(): void {
-  console.log("hello world");
+  const env = loadWorkerEnv();
+  console.log(env.WORKER_MESSAGE);
 }

@@ -9,6 +9,10 @@
     "check-types": "tsc --noEmit",
     "test": "vitest run"
   },
+  "dependencies": {
+    "@timestate/config": "workspace:*",
+    "zod": "catalog:"
+  },
   "devDependencies": {
     "@timestate/typescript-config": "workspace:*",
     "@types/node": "catalog:",

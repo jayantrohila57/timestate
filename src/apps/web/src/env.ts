@@ -8,6 +8,7 @@ const appRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const envSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   LOG_LEVEL: z.enum(["debug", "info", "warn", "error"]).default("info"),
+  PORT: z.coerce.number().int().positive().default(4001),
 });
 
 export type Env = z.infer<typeof envSchema>;

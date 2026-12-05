@@ -6,6 +6,7 @@ describe("web env", () => {
     expect(envSchema.parse({})).toEqual({
       NODE_ENV: "development",
       LOG_LEVEL: "info",
+      PORT: 4001,
     });
   });
 
@@ -13,6 +14,7 @@ describe("web env", () => {
     expect(loadWebEnv({ NODE_ENV: "test", LOG_LEVEL: "warn" })).toEqual({
       NODE_ENV: "test",
       LOG_LEVEL: "warn",
+      PORT: 4001,
     });
   });
 });

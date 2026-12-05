@@ -1,0 +1,19 @@
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { loadAppEnv } from "@timestate/config";
+import { z } from "zod";
+
+const appRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+
+export const envSchema = z.object({
+  NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+  WORKER_MESSAGE: z.string().min(1).default("hello world"),
+  PORT: z.coerce.number().int().positive().default(4002),
+});
+
+export type Env = z.infer<typeof envSchema>;
+
+export function loadWorkerEnv(input?: Record<string, string | undefined>): Env {
+  const base = loadAppEnv(envSchema, { rootDir: appRoot });
+  return input ? envSchema.parse({ ...base, ...input }) : base;
+}
