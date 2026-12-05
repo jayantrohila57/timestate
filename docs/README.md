@@ -1,0 +1,27 @@
+# Timestate documentation
+
+This directory is the source of truth for project conventions, decisions, and how each part works.
+
+## Before making a change
+
+1. Start here and read only the guides related to the request.
+2. Check the code or configuration linked from those guides. If the docs are missing or disagree with the implementation, resolve the gap before proceeding. Ask the user when a necessary decision cannot be determined from the request or repository.
+3. Before adding an app, library, feature, environment variable, or infrastructure service, or changing behavior or conventions, record the intended change in the relevant guide. Create and index a short page if the topic has no home. Typos, formatting fixes, and test-only changes that preserve behavior can skip this step.
+4. After implementation, check that the relevant guides match the result.
+
+Keep each guide focused on one topic. Capture only what someone needs to understand, change, or verify it. Link to related guides and implementation instead of duplicating instructions.
+
+## Table of contents
+
+| If you need to…                                            | Read                                                                                  |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Choose where code belongs or add a dependency              | [Workspace](workspace.md)                                                             |
+| Create an app                                              | [Apps](apps.md), then [TypeScript](typescript.md) and [Verification](verification.md) |
+| Run or change the existing Web example                     | [Web app](web-app.md)                                                                 |
+| Create a domain module, feature, or infrastructure library | [Libraries](libraries.md)                                                             |
+| Change aliases, TypeScript settings, or imports            | [TypeScript](typescript.md)                                                           |
+| Set up VS Code, format on save, or locate editor schemas   | [Editor](editor.md)                                                                   |
+| Add or use environment variables                           | [Environment](environment.md)                                                         |
+| Add or run a local service                                 | [Local services](local-services.md)                                                   |
+| Run, test, build, or verify a change                       | [Verification](verification.md)                                                       |
+| Find AI and Cursor instructions                            | [AGENTS.md](../AGENTS.md) and [Cursor rules](../.cursor/rules/)                       |

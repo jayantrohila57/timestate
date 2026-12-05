@@ -1,15 +1,13 @@
 ---
 
-description: timestate monorepo layout, verify gate, and offline workflow
+description: Timestate documentation workflow and verification
 alwaysApply: true
 ---
 
 # timestate core
 
-- Monorepo root: `pnpm` workspaces under `src/{apps,packages,module,feature,infra}`.
-- Quality gate: `pnpm verify` (install → biome + types + tests → build). Git hooks run this on commit/push.
-- Tooling: Biome (not ESLint/Prettier), Turborepo tasks in `turbo.json`, shared TS in `@timestate/typescript-config`.
-- Offline: no cloud CI required; see `AGENTS.md` and `README.md`.
+Follow `AGENTS.md`. Start with `docs/README.md` and follow its workflow for documenting changes before implementation.
 
-When adding code, match existing package scripts: `build`, `check-types`, `test` where applicable.
-New libraries: `pnpm new:package <module|feature|infra> <kebab-name>`.
+- Apps and shared tooling live in `src/apps/*` and `src/packages/*`.
+- Domain modules, features, and infrastructure live in `src/module/*`, `src/feature/*`, and `src/infra/*`.
+- Run `pnpm verify` before finishing.

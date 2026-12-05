@@ -1,0 +1,21 @@
+# Verification
+
+Use Node 22+ and the pnpm version in [package.json](../package.json).
+
+| Command       | What it runs                           |
+| ------------- | -------------------------------------- |
+| `pnpm dev`    | Workspace dev scripts through Turbo    |
+| `pnpm check`  | Biome, TypeScript checks, and Vitest   |
+| `pnpm test`   | Workspace test scripts through Turbo   |
+| `pnpm build`  | Workspace build scripts through Turbo  |
+| `pnpm verify` | Frozen install, check, test, and build |
+
+Use `pnpm install` to set up dependencies and `pnpm verify` to run the full gate before finishing work. Use `pnpm check:fix` to apply Biome fixes. [pnpm-workspace.yaml](../pnpm-workspace.yaml) already permits install scripts for Lefthook and esbuild.
+
+## Git hooks
+
+`pnpm install` runs the root `prepare` script. Run `pnpm prepare` to reinstall the hooks directly. [Lefthook](../lefthook.yml) runs `pnpm verify` on pre-commit and pre-push, and a failure blocks the operation. Use `git commit --no-verify` only if the user explicitly asks.
+
+The gate runs locally. If GitHub CI is introduced, have its workflow run `pnpm verify`.
+
+See [turbo.json](../turbo.json) for task dependencies and [scripts/ci.sh](../scripts/ci.sh) for the verification sequence.
