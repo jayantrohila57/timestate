@@ -1,5 +1,5 @@
 import { createServer, type Server } from "node:http";
-import type { Logger } from "@timestate/logger";
+import type { Logger } from "@timestate/packages/logger";
 import type { Env } from "./env.js";
 
 export function createWorkerServer(env: Env, logger: Logger): Server {

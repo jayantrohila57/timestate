@@ -18,7 +18,9 @@ esac
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PKG_DIR="$ROOT/src/$KIND/$NAME"
-PKG_NAME="@timestate/$NAME"
+UMBRELLA="$ROOT/src/$KIND/package.json"
+PKG_NAME="@timestate/$KIND-$NAME"
+IMPORT_PATH="@timestate/$KIND/$NAME"
 # Valid JS identifier for exports (kebab-case → camelCase).
 SYMBOL="$(echo "$NAME" | sed -E 's/-([a-zA-Z0-9])/\U\1/g' | sed -E 's/[^a-zA-Z0-9_]//g')"
 if [[ ! "$SYMBOL" =~ ^[a-zA-Z] ]]; then
@@ -27,6 +29,11 @@ fi
 
 if [[ -e "$PKG_DIR" ]]; then
   echo "Already exists: $PKG_DIR" >&2
+  exit 1
+fi
+
+if [[ ! -f "$UMBRELLA" ]]; then
+  echo "Missing umbrella package: $UMBRELLA" >&2
   exit 1
 fi
 
@@ -49,7 +56,7 @@ cat >"$PKG_DIR/package.json" <<EOF
     "dev": "vitest"
   },
   "devDependencies": {
-    "@timestate/typescript-config": "workspace:*",
+    "@timestate/packages-typescript-config": "workspace:*",
     "@types/node": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
@@ -59,7 +66,7 @@ EOF
 
 cat >"$PKG_DIR/tsconfig.json" <<EOF
 {
-  "extends": "@timestate/typescript-config/library.json",
+  "extends": "@timestate/packages-typescript-config/library.json",
   "compilerOptions": {
     "outDir": "dist",
     "rootDir": "src"
@@ -69,16 +76,16 @@ cat >"$PKG_DIR/tsconfig.json" <<EOF
 EOF
 
 cat >"$PKG_DIR/src/index.ts" <<EOF
-export const $SYMBOL = "$PKG_NAME";
+export const $SYMBOL = "$IMPORT_PATH";
 EOF
 
 cat >"$PKG_DIR/src/index.test.ts" <<EOF
 import { describe, expect, it } from "vitest";
 import { $SYMBOL } from "./index.js";
 
-describe("$PKG_NAME", () => {
-  it("exports package name", () => {
-    expect($SYMBOL).toBe("$PKG_NAME");
+describe("$IMPORT_PATH", () => {
+  it("exports import path", () => {
+    expect($SYMBOL).toBe("$IMPORT_PATH");
   });
 });
 EOF
@@ -93,5 +100,22 @@ export default defineConfig({
 });
 EOF
 
+UMBRELLA="$UMBRELLA" NAME="$NAME" node <<'NODE'
+const fs = require("node:fs");
+const umbrellaPath = process.env.UMBRELLA;
+const name = process.env.NAME;
+const pkg = JSON.parse(fs.readFileSync(umbrellaPath, "utf8"));
+pkg.exports = pkg.exports ?? {};
+const key = "./" + name;
+if (pkg.exports[key]) {
+  console.error("Export already registered in umbrella: " + key);
+  process.exit(1);
+}
+pkg.exports[key] = "./" + name + "/dist/index.js";
+fs.writeFileSync(umbrellaPath, JSON.stringify(pkg, null, 2) + "\n");
+NODE
+
 echo "Created $PKG_DIR"
+echo "Import: $IMPORT_PATH"
+echo "Consumers: add \"@timestate/$KIND\": \"workspace:*\" and import \"$IMPORT_PATH\""
 echo "Run: pnpm install && pnpm check"

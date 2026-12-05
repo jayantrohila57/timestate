@@ -1,8 +1,12 @@
 packages:
   - src/apps/*
+  - src/packages
   - src/packages/*
+  - src/module
   - src/module/*
+  - src/feature
   - src/feature/*
+  - src/infra
   - src/infra/*
 
 catalog:

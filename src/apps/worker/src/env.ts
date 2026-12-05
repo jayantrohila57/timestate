@@ -1,7 +1,7 @@
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadAppEnv } from "@timestate/config";
-import { logLevelSchema } from "@timestate/logger";
+import { loadAppEnv } from "@timestate/packages/config";
+import { logLevelSchema } from "@timestate/packages/logger";
 import { z } from "zod";
 
 const appRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");

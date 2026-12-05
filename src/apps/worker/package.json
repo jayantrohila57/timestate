@@ -10,12 +10,10 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@timestate/config": "workspace:*",
-    "@timestate/logger": "workspace:*",
+    "@timestate/packages": "workspace:*",
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@timestate/typescript-config": "workspace:*",
     "@types/node": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:",

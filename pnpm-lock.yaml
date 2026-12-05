@@ -50,19 +50,13 @@ importers:
 
   src/apps/web:
     dependencies:
-      '@timestate/config':
+      '@timestate/packages':
         specifier: workspace:*
-        version: link:../../packages/config
-      '@timestate/logger':
-        specifier: workspace:*
-        version: link:../../packages/logger
+        version: link:../../packages
       zod:
         specifier: 'catalog:'
         version: 3.25.76
     devDependencies:
-      '@timestate/typescript-config':
-        specifier: workspace:*
-        version: link:../../packages/typescript-config
       '@types/node':
         specifier: 'catalog:'
         version: 22.20.7
@@ -81,19 +75,13 @@ importers:
 
   src/apps/worker:
     dependencies:
-      '@timestate/config':
+      '@timestate/packages':
         specifier: workspace:*
-        version: link:../../packages/config
-      '@timestate/logger':
-        specifier: workspace:*
-        version: link:../../packages/logger
+        version: link:../../packages
       zod:
         specifier: 'catalog:'
         version: 3.25.76
     devDependencies:
-      '@timestate/typescript-config':
-        specifier: workspace:*
-        version: link:../../packages/typescript-config
       '@types/node':
         specifier: 'catalog:'
         version: 22.20.7
@@ -107,13 +95,21 @@ importers:
         specifier: 'catalog:'
         version: 3.2.7(@types/node@22.20.7)(tsx@4.23.15)
 
+  src/feature: {}
+
+  src/infra: {}
+
+  src/module: {}
+
+  src/packages: {}
+
   src/packages/config:
     dependencies:
       zod:
         specifier: 'catalog:'
         version: 3.25.76
     devDependencies:
-      '@timestate/typescript-config':
+      '@timestate/packages-typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
       '@types/node':
@@ -135,7 +131,7 @@ importers:
         specifier: 'catalog:'
         version: 3.25.76
     devDependencies:
-      '@timestate/typescript-config':
+      '@timestate/packages-typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
       '@types/node':

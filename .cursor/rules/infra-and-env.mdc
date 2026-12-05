@@ -9,4 +9,4 @@ alwaysApply: false
 
 `src/infra/` is for local services and infrastructure code (Compose, future `db/`, `observability/`). Read `docs/local-services.md`.
 
-App environment variables live in `@timestate/config` under `src/packages/config/` — see `docs/environment.md`.
+App environment variables use `@timestate/packages/config` under `src/packages/config/` — see `docs/environment.md`.

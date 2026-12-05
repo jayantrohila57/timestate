@@ -1,4 +1,4 @@
-import { createLogger } from "@timestate/logger";
+import { createLogger } from "@timestate/packages/logger";
 import { loadWebEnv } from "@/env.js";
 import { createWebServer } from "@/server.js";
 

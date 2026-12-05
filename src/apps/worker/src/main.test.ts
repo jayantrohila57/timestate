@@ -8,8 +8,8 @@ const { info } = vi.hoisted(() => ({
   info: vi.fn(),
 }));
 
-vi.mock("@timestate/logger", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@timestate/logger")>();
+vi.mock("@timestate/packages/logger", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@timestate/packages/logger")>();
   return {
     ...actual,
     createLogger: () => ({ info }),

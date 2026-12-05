@@ -10,12 +10,22 @@ Timestate is an offline-first pnpm and Turborepo monorepo. [pnpm-workspace.yaml]
 | `src/feature/*`  | Feature packages                                                 |
 | `src/infra/*`    | Local services (Compose) and infra libraries (e.g. future `db/`) |
 
-Add packages directly under these workspace paths. Name workspace packages `@timestate/<name>`. Declare internal dependencies with `workspace:*` and prefer `catalog:` for shared external versions.
+Add packages directly under these workspace paths. Declare internal dependencies with `workspace:*` and prefer `catalog:` for shared external versions.
 
-Environment validation is [`@timestate/config`](../src/packages/config) under `packages/`, not `infra/`. See [Environment](environment.md).
+| Location              | Import (in code)             | Workspace `name` in `package.json`         |
+| --------------------- | ---------------------------- | ------------------------------------------ |
+| `src/packages/<name>` | `@timestate/packages/<name>` | `@timestate/packages-<name>` (build)       |
+| `src/module/<name>`   | `@timestate/module/<name>`   | `@timestate/module-<name>` (build)         |
+| `src/feature/<name>`  | `@timestate/feature/<name>`  | `@timestate/feature-<name>` (build)        |
+| `src/infra/<name>`    | `@timestate/infra/<name>`    | `@timestate/infra-<name>` (infra lib only) |
+| `src/apps/<name>`     | `@timestate/<name>`          | `@timestate/<name>`                        |
 
-Structured logging is [`@timestate/logger`](../src/packages/logger) (Pino). See [Logger](logger.md).
+Consumers depend on the matching umbrella (`"@timestate/packages": "workspace:*"`, `"@timestate/module": "workspace:*"`, …). Subpath imports (`@timestate/packages/config`, `@timestate/module/core`, …) are listed in each area’s `package.json` `exports` ([packages](../src/packages/package.json), [module](../src/module/package.json), [feature](../src/feature/package.json), [infra](../src/infra/package.json)). npm allows only one `/` in a package name, so each build unit uses a hyphenated workspace name. `pnpm new:package` registers new library exports on the umbrella.
 
-If introduced, database clients and migrations belong in `src/infra/db`, and metrics belong in `src/infra/observability`. [Docker Compose](../src/infra/compose/docker-compose.yml) lives under `src/infra/compose/`.
+Environment validation is [`@timestate/packages/config`](../src/packages/config) under `packages/`, not `infra/`. See [Environment](environment.md).
+
+Structured logging is [`@timestate/packages/logger`](../src/packages/logger) (Pino). See [Logger](logger.md).
+
+Infra **libraries** (e.g. future `db/`) use `@timestate/infra/<name>` like other library areas. [Docker Compose](../src/infra/compose/docker-compose.yml) under `src/infra/compose/` is not a workspace package — only folders with their own `package.json` are.
 
 Run `pnpm install` after changing the workspace package set or dependency declarations so the lockfile matches before [verification](verification.md).

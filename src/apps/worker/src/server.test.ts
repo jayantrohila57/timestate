@@ -1,5 +1,5 @@
 import { request } from "node:http";
-import { createLogger } from "@timestate/logger";
+import { createLogger } from "@timestate/packages/logger";
 import { describe, expect, it, vi } from "vitest";
 import { createWorkerServer } from "./server.js";
 

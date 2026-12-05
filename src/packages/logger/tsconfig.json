@@ -1,5 +1,5 @@
 {
-  "extends": "@timestate/typescript-config/library.json",
+  "extends": "@timestate/packages-typescript-config/library.json",
   "compilerOptions": {
     "outDir": "dist",
     "rootDir": "src"

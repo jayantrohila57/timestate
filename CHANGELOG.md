@@ -4,6 +4,23 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.7.0 - 2026-12-05
+
+### Added
+
+- Umbrella workspace packages `@timestate/packages`, `@timestate/module`, `@timestate/feature`, and `@timestate/infra` with subpath `exports` for shared and library code.
+- `pnpm new:package` registers subpaths on the matching umbrella for `module`, `feature`, and `infra` libraries.
+
+### Changed
+
+- Apps import shared tooling via `@timestate/packages/config`, `@timestate/packages/logger`, and `@timestate/packages/typescript-config/*` (depend on `"@timestate/packages": "workspace:*"`).
+- Workspace build units use hyphenated names (e.g. `@timestate/packages-config`).
+
+### Migration
+
+- Replace `@timestate/config`, `@timestate/logger`, and `@timestate/typescript-config` imports with `@timestate/packages/*` subpaths.
+- Use `@timestate/module/<name>`, `@timestate/feature/<name>`, and `@timestate/infra/<name>` for libraries under those trees (not bare `@timestate/<name>`).
+
 ## 0.6.0 - 2026-12-05
 
 ### Added
