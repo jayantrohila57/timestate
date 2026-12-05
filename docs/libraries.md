@@ -69,7 +69,7 @@ Flat `src/` only (no `types/` or `constants/` folders). Use **`<package>.<role>.
 | ----------------------------- | ----------------------------------------------- |
 | `.client`                     | Factory + runtime API for the integration       |
 | `.env`                        | Zod schemas for env vars                        |
-| `.health`                     | Reachability / ping helpers                     |
+| `.health`                     | Reachability / ping helpers (`Result<void>`)    |
 | `.types`                      | Shared TypeScript types (export via `index.ts`) |
 | `.constants`                  | Fixed strings (model names, defaults)           |
 | `.utils`                      | Shared helpers (only when needed)               |
@@ -77,7 +77,7 @@ Flat `src/` only (no `types/` or `constants/` folders). Use **`<package>.<role>.
 | `.procedures`                 | oRPC procedure builders (`rpc` package)         |
 | `.test` / `.integration.test` | Vitest next to the unit under test              |
 
-`index.ts` re-exports the public API only — no logic. Reference layout: [packages/ollama](../src/packages/ollama/src/).
+`index.ts` re-exports the public API only — no logic. Reference layout: [packages/ollama](../src/packages/ollama/src/). Shared failure types: [packages/errors](../src/packages/errors/) — [Errors](errors.md).
 
 Each package under `src/packages/<name>/` has an **`AGENTS.md`** at the package root (purpose, file map, verify filter, doc links). Update it when you change package scope or layout.
 

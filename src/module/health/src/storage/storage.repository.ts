@@ -1,8 +1,9 @@
+import type { Result } from "@timestate/packages-errors";
 import type { S3Client } from "@timestate/packages-storage";
 import { pingS3 } from "@timestate/packages-storage";
 
 export const storageRepository = {
-  async ping(s3: S3Client): Promise<void> {
-    await pingS3(s3);
+  ping(s3: S3Client): Promise<Result<void>> {
+    return pingS3(s3);
   },
 };

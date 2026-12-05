@@ -18,7 +18,7 @@ export type WebServerOptions = {
   env: Env;
   logger: Logger;
   rpcHandler: NodeRpcHandler;
-  createRpcContext: () => TimestateRpcContext;
+  createRpcContext: (request: IncomingMessage) => TimestateRpcContext;
 };
 
 export function createWebServer(options: WebServerOptions): Server {
@@ -36,14 +36,14 @@ async function handleRequest(
   req: IncomingMessage,
   res: ServerResponse,
   rpcHandler: NodeRpcHandler,
-  createRpcContext: () => TimestateRpcContext,
+  createRpcContext: (request: IncomingMessage) => TimestateRpcContext,
 ): Promise<void> {
   const url = req.url?.split("?")[0] ?? "/";
 
   if (url === RPC_PREFIX || url.startsWith(`${RPC_PREFIX}/`)) {
     const { matched } = await rpcHandler.handle(req, res, {
       prefix: RPC_PREFIX,
-      context: createRpcContext(),
+      context: createRpcContext(req),
     });
     if (matched) {
       return;

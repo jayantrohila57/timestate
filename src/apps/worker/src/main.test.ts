@@ -19,7 +19,7 @@ vi.mock("@timestate/packages/storage", async (importOriginal) => {
   return {
     ...actual,
     createS3Client: () => ({ destroy: vi.fn() }),
-    pingS3: vi.fn().mockResolvedValue(undefined),
+    pingS3: vi.fn().mockResolvedValue({ ok: true, value: undefined }),
   };
 });
 
@@ -32,7 +32,7 @@ vi.mock("@timestate/packages/db", async (importOriginal) => {
       pool: { end: vi.fn().mockResolvedValue(undefined) },
     }),
     closeDb: vi.fn().mockResolvedValue(undefined),
-    pingDb: vi.fn().mockResolvedValue(undefined),
+    pingDb: vi.fn().mockResolvedValue({ ok: true, value: undefined }),
   };
 });
 
@@ -40,7 +40,7 @@ vi.mock("@timestate/packages/queue", () => ({
   createPgBoss: vi.fn(() => ({})),
   startPgBoss: vi.fn().mockResolvedValue({}),
   stopPgBoss: vi.fn().mockResolvedValue(undefined),
-  pingQueue: vi.fn().mockResolvedValue(undefined),
+  pingQueue: vi.fn().mockResolvedValue({ ok: true, value: undefined }),
 }));
 
 vi.mock("@timestate/packages/logger", async (importOriginal) => {

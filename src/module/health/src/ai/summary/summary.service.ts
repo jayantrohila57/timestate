@@ -1,10 +1,14 @@
+import { isOk, success, type TimestateResponse } from "@timestate/packages-errors";
 import type { TimestateRpcContext } from "@timestate/packages-rpc";
 import { aiRepository } from "../ai.repository.js";
-import type { SummaryOutput } from "./summary.schema.js";
+import type { SummaryInput, SummaryOutput } from "./summary.schema.js";
 
 export const summaryService = {
-  async check(ctx: TimestateRpcContext): Promise<SummaryOutput> {
-    await aiRepository.ping(ctx.ollama);
-    return { ok: true, component: "ai" };
+  async check(
+    ctx: TimestateRpcContext,
+    _input: SummaryInput,
+  ): Promise<TimestateResponse<SummaryOutput>> {
+    const ping = await aiRepository.ping(ctx.ollama);
+    return success({ ok: isOk(ping), component: "ai" });
   },
 };

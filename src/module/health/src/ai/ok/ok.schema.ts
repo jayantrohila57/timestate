@@ -1,7 +1,9 @@
+import { rpcProcedureInput } from "@timestate/packages-errors";
 import { z } from "zod";
 
 export const okInputSchema = z.object({});
-export const okOutputSchema = z.object({ ok: z.literal(true) });
+export const okProcedureInput = rpcProcedureInput({ body: okInputSchema });
+export const okDataSchema = z.object({ ok: z.literal(true) });
 
 export type OkInput = z.infer<typeof okInputSchema>;
-export type OkOutput = z.infer<typeof okOutputSchema>;
+export type OkData = z.infer<typeof okDataSchema>;

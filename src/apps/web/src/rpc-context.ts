@@ -1,8 +1,9 @@
+import type { IncomingMessage } from "node:http";
 import type { ObjectStorageService } from "@timestate/feature/object-storage";
 import type { Database } from "@timestate/packages/db";
 import type { Logger } from "@timestate/packages/logger";
 import type { OllamaClient } from "@timestate/packages/ollama";
-import type { TimestateRpcContext } from "@timestate/packages/rpc";
+import { readRpcRequestHeaders, type TimestateRpcContext } from "@timestate/packages/rpc";
 import type { S3Client } from "@timestate/packages/storage";
 import type { Env } from "@/env.js";
 
@@ -15,7 +16,10 @@ export type WebRpcDeps = {
   ollama: OllamaClient;
 };
 
-export function createWebRpcContext(deps: WebRpcDeps): TimestateRpcContext {
+export function createWebRpcContext(
+  deps: WebRpcDeps,
+  request: IncomingMessage,
+): TimestateRpcContext {
   return {
     env: deps.env,
     logger: deps.logger,
@@ -25,5 +29,6 @@ export function createWebRpcContext(deps: WebRpcDeps): TimestateRpcContext {
     ollama: deps.ollama,
     user: null,
     requestId: "",
+    headers: readRpcRequestHeaders(request),
   };
 }

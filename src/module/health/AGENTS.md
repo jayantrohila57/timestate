@@ -15,15 +15,15 @@ Unified dependency health on `/api/rpc`: **`health.<component>.ok`** and **`heal
 | `health.ai.ok`           | Ollama (`context.ollama`)               |
 | `health.ai.summary`      | Same + `component: "ai"`                |
 
-Public procedures. **`ok`** returns `{ ok: true }` or fails the call; **`summary`** adds a component label for dashboards.
+Public procedures. Client input `{ query, params, body }` via `okProcedureInput` / `summaryProcedureInput`; HTTP headers on `context.headers` only. Output `{ status, message, data, error }`. **`ok`** `data` is `{ ok: true }` when up; **`summary`** adds `{ ok, component }` for dashboards.
 
 ## Layout (`src/`)
 
 ```text
 db/
   db.repository.ts, db.router.ts
-  ok/          → ok.schema.ts … ok.route.ts (`okRoute`, `okService`, …)
-  summary/     → summary.schema.ts … summary.route.ts
+  ok/          → ok.schema.ts … ok.route.ts (`okRoute`, `okController`, `okService`)
+  summary/     → summary.schema.ts … summary.route.ts (`summaryService` → `*.repository.ts`)
 storage/, ai/  → same pattern (`storage.*` / `ai.*` at root; `ok.*` / `summary.*` in subfolders)
 health.router.ts, index.ts
 ```

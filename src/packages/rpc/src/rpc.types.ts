@@ -22,4 +22,6 @@ export type TimestateRpcContext = {
   ollama: OllamaClient;
   user: RpcUser | null;
   requestId: string;
+  /** From the incoming HTTP request only — never merge client RPC input. */
+  headers: Readonly<Record<string, string>>;
 };

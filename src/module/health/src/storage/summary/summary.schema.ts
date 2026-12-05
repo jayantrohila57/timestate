@@ -1,6 +1,8 @@
+import { rpcProcedureInput } from "@timestate/packages-errors";
 import { z } from "zod";
 
 export const summaryInputSchema = z.object({});
+export const summaryProcedureInput = rpcProcedureInput({ body: summaryInputSchema });
 export const summaryOutputSchema = z.object({
   ok: z.boolean(),
   component: z.literal("storage"),

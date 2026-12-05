@@ -1,8 +1,13 @@
-import { publicProcedure } from "@timestate/packages-rpc";
+import { timestateResponseSchema } from "@timestate/packages-errors";
+import { publicProcedure, runEnvelope } from "@timestate/packages-rpc";
 import { summaryController } from "./summary.controller.js";
-import { summaryInputSchema, summaryOutputSchema } from "./summary.schema.js";
+import { summaryOutputSchema, summaryProcedureInput } from "./summary.schema.js";
 
 export const summaryRoute = publicProcedure
-  .input(summaryInputSchema)
-  .output(summaryOutputSchema)
-  .handler(({ context, input }) => summaryController.check(context, input));
+  .input(summaryProcedureInput.clientSchema)
+  .output(timestateResponseSchema(summaryOutputSchema))
+  .handler(({ context, input }) =>
+    runEnvelope(context, { procedure: "health.db.summary" }, summaryProcedureInput, input, (req) =>
+      summaryController.check(context, req.body),
+    ),
+  );

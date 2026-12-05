@@ -1,8 +1,9 @@
 import type { Database } from "@timestate/packages-db";
 import { pingDb } from "@timestate/packages-db";
+import type { Result } from "@timestate/packages-errors";
 
 export const dbRepository = {
-  async ping(database: Database): Promise<void> {
-    await pingDb(database.db);
+  ping(database: Database): Promise<Result<void>> {
+    return pingDb(database.db);
   },
 };

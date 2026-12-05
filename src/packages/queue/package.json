@@ -16,6 +16,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@timestate/packages-errors": "workspace:*",
     "@timestate/packages-db": "workspace:*",
     "pg-boss": "catalog:",
     "zod": "catalog:"

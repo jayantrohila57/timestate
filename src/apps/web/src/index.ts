@@ -45,7 +45,7 @@ export function main(): void {
     env,
     logger,
     rpcHandler: rpcHandler as import("@/server.js").NodeRpcHandler,
-    createRpcContext: () => createWebRpcContext(deps),
+    createRpcContext: (request) => createWebRpcContext(deps, request),
   }).listen(env.PORT, () => {
     logger.info({ port: env.PORT, rpcPrefix: "/api/rpc" }, "listening");
   });

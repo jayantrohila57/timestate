@@ -4,6 +4,20 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.17.0 - 2026-12-05
+
+### Added
+
+- `@timestate/packages-errors`: `Result`, `TimestateResponse` envelope (`success` / `failed` / `error`), `rpcProcedureInput`, validation helpers — [Errors](docs/errors.md).
+- RPC `runEnvelope`, `readRpcRequestHeaders`; HTTP headers on `TimestateRpcContext` only (not client input).
+
+### Changed
+
+- **Breaking:** `/api/rpc` request–response shape: client input `{ query, params, body }`; output `{ status, message, data, error }`. Health procedures return the envelope (not bare `{ ok: true }`).
+- `module/health`: route → controller → **service** → repository; pings use `Result` (no throw).
+- Package health helpers (`db`, `storage`, `queue`, `ollama`) return `Result<void>`; worker health uses them.
+- Web RPC context built per request with normalized HTTP headers.
+
 ## 0.16.1 - 2026-12-05
 
 ### Changed

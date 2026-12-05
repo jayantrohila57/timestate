@@ -1,11 +1,12 @@
 import { createServer, type Server } from "node:http";
+import { isOk, type Result } from "@timestate/packages/errors";
 import type { Logger } from "@timestate/packages/logger";
 import type { Env } from "./env.js";
 
 export type WorkerServerOptions = {
-  pingDatabase?: () => Promise<void>;
-  pingObjectStorage?: () => Promise<void>;
-  pingQueue?: () => Promise<void>;
+  pingDatabase?: () => Promise<Result<void>>;
+  pingObjectStorage?: () => Promise<Result<void>>;
+  pingQueue?: () => Promise<Result<void>>;
 };
 
 export function createWorkerServer(
@@ -20,23 +21,29 @@ export function createWorkerServer(
 
     if (req.url === "/health") {
       void (async () => {
-        try {
-          if (options?.pingDatabase) {
-            await options.pingDatabase();
-          }
-          if (options?.pingObjectStorage) {
-            await options.pingObjectStorage();
-          }
-          if (options?.pingQueue) {
-            await options.pingQueue();
-          }
-          res.writeHead(200, { "content-type": "text/plain" });
-          res.end("ok");
-        } catch (err) {
-          logger.warn({ err }, "health check failed");
-          res.writeHead(503, { "content-type": "text/plain" });
-          res.end("unavailable");
+        const checks: Array<() => Promise<Result<void>>> = [];
+        if (options?.pingDatabase) {
+          checks.push(options.pingDatabase);
         }
+        if (options?.pingObjectStorage) {
+          checks.push(options.pingObjectStorage);
+        }
+        if (options?.pingQueue) {
+          checks.push(options.pingQueue);
+        }
+
+        for (const run of checks) {
+          const result = await run();
+          if (!isOk(result)) {
+            logger.warn({ problem: result.problem }, "health check failed");
+            res.writeHead(503, { "content-type": "text/plain" });
+            res.end("unavailable");
+            return;
+          }
+        }
+
+        res.writeHead(200, { "content-type": "text/plain" });
+        res.end("ok");
       })();
       return;
     }

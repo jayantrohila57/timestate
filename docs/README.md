@@ -24,6 +24,7 @@ Keep each guide focused on one topic. Capture only what someone needs to underst
 | Set up VS Code, format on save, or locate editor schemas   | [Editor](editor.md)                                                                   |
 | Add or use environment variables                           | [Environment](environment.md)                                                         |
 | Use structured logging (Pino)                              | [Logger](logger.md)                                                                   |
+| Handle failures without throwing                           | [Errors](errors.md)                                                                   |
 | Postgres schema, migrations, Drizzle client                | [Database](database.md)                                                               |
 | Background jobs (pg-boss on Postgres)                      | [Queue](queue.md)                                                                     |
 | AI via oRPC + AI SDK (Ollama backend)                      | [AI](ai.md), [Ollama](ollama.md)                                                      |

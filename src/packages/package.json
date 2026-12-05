@@ -5,6 +5,7 @@
   "type": "module",
   "dependencies": {
     "@timestate/packages-config": "workspace:*",
+    "@timestate/packages-errors": "workspace:*",
     "@timestate/packages-db": "workspace:*",
     "@timestate/packages-logger": "workspace:*",
     "@timestate/packages-storage": "workspace:*",
@@ -13,6 +14,10 @@
     "@timestate/packages-ollama": "workspace:*"
   },
   "exports": {
+    "./errors": {
+      "types": "./errors/dist/index.d.ts",
+      "default": "./errors/dist/index.js"
+    },
     "./config": {
       "types": "./config/dist/index.d.ts",
       "default": "./config/dist/index.js"

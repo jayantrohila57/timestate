@@ -1,8 +1,13 @@
-import { publicProcedure } from "@timestate/packages-rpc";
+import { timestateResponseSchema } from "@timestate/packages-errors";
+import { publicProcedure, runEnvelope } from "@timestate/packages-rpc";
 import { okController } from "./ok.controller.js";
-import { okInputSchema, okOutputSchema } from "./ok.schema.js";
+import { okDataSchema, okProcedureInput } from "./ok.schema.js";
 
 export const okRoute = publicProcedure
-  .input(okInputSchema)
-  .output(okOutputSchema)
-  .handler(({ context, input }) => okController.check(context, input));
+  .input(okProcedureInput.clientSchema)
+  .output(timestateResponseSchema(okDataSchema))
+  .handler(({ context, input }) =>
+    runEnvelope(context, { procedure: "health.storage.ok" }, okProcedureInput, input, (req) =>
+      okController.check(context, req.body),
+    ),
+  );

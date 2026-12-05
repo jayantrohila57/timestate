@@ -4,17 +4,20 @@ Typed HTTP API on **Web** (`@timestate/web`), path **`/api/rpc`**, using [oRPC](
 
 ## Decisions
 
-| Topic           | Choice                                                                                    |
-| --------------- | ----------------------------------------------------------------------------------------- |
-| Public API host | Web (Node HTTP now; **Next.js** + Fetch adapter later)                                    |
-| Worker          | Separate **internal** oRPC later (incl. WebSocket) — not in initial scope                 |
-| Endpoint        | `/api/rpc` (`RPCHandler` prefix `/api/rpc`)                                               |
-| Access          | **Authenticated** app API by default; **`health.*`** checks are public                    |
-| Context         | `env`, `logger`, `database`, `s3`, `objectStorage`, `ollama`, `user`, `requestId`         |
-| Adapter         | `@orpc/server/node` now; `@orpc/server/fetch` under Next later                            |
-| Shared setup    | [`@timestate/packages/rpc`](../src/packages/rpc) — builder, context types, middleware     |
-| Modules         | [`@timestate/module/*`](../src/module/) — routers assembled from layered procedure files  |
-| Storage (later) | Private buckets; presigned URLs and signed download via procedures — not in initial scope |
+| Topic           | Choice                                                                                                                                  |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Public API host | Web (Node HTTP now; **Next.js** + Fetch adapter later)                                                                                  |
+| Worker          | Separate **internal** oRPC later (incl. WebSocket) — not in initial scope                                                               |
+| Endpoint        | `/api/rpc` (`RPCHandler` prefix `/api/rpc`)                                                                                             |
+| Access          | **Authenticated** app API by default; **`health.*`** checks are public                                                                  |
+| Request shape   | Client `{ query, params, body }` via `rpcProcedureInput` + `.input(clientSchema)`; HTTP `headers` on context only ([Errors](errors.md)) |
+| Response shape  | Fixed `{ status, message, data, error }` on every procedure — no thrown oRPC errors for control flow                                    |
+| Context         | `env`, `logger`, `database`, `s3`, `objectStorage`, `ollama`, `user`, `requestId`, `headers` (from HTTP)                                |
+| Streaming / WS  | Separate typed contracts — not the request–response envelope ([Errors](errors.md))                                                      |
+| Adapter         | `@orpc/server/node` now; `@orpc/server/fetch` under Next later                                                                          |
+| Shared setup    | [`@timestate/packages/rpc`](../src/packages/rpc) — builder, context types, middleware                                                   |
+| Modules         | [`@timestate/module/*`](../src/module/) — routers assembled from layered procedure files                                                |
+| Storage (later) | Private buckets; presigned URLs and signed download via procedures — not in initial scope                                               |
 
 Plain **`GET /health`** on the web server remains for Compose/load balancers. RPC dependency checks use **`health.<component>.ok`** and **`health.<component>.summary`** ([Health](health.md)).
 
@@ -24,13 +27,13 @@ Product AI procedures (`chat`, `embed`, …) will mount on `/api/rpc` later via 
 
 oRPC **routes** stay thin: Zod **input** / **output** only, then delegate. No business logic in route files.
 
-| Layer          | File suffix       | Responsibility                                                        |
-| -------------- | ----------------- | --------------------------------------------------------------------- |
-| **Route**      | `*.route.ts`      | `publicProcedure` / `protectedProcedure`, schemas, wire to controller |
-| **Controller** | `*.controller.ts` | Map RPC context + input → service; no IO                              |
-| **Service**    | `*.service.ts`    | Business rules; calls repositories                                    |
-| **Repository** | `*.repository.ts` | Postgres, S3, and other external IO                                   |
-| **Schema**     | `*.schema.ts`     | Zod input/output types shared by route and tests                      |
+| Layer          | File suffix       | Responsibility                                                                                                |
+| -------------- | ----------------- | ------------------------------------------------------------------------------------------------------------- |
+| **Route**      | `*.route.ts`      | `rpcProcedureInput` + `.input` / `timestateResponseSchema` + `runEnvelope` → controller ([Errors](errors.md)) |
+| **Controller** | `*.controller.ts` | Map RPC context + input → service; no IO                                                                      |
+| **Service**    | `*.service.ts`    | Business rules; calls repositories; return `Result` or output unions — no `throw` ([Errors](errors.md))       |
+| **Repository** | `*.repository.ts` | Postgres, S3, and other external IO                                                                           |
+| **Schema**     | `*.schema.ts`     | Zod input/output types shared by route and tests                                                              |
 
 Example (`module/health`, component `db`):
 
@@ -65,7 +68,7 @@ Web uses the same data-plane variables as the worker when RPC needs DB/S3: `DATA
 
 ## Auth (initial)
 
-`user` is **`null`** until session/JWT middleware exists. **`protectedProcedure`** returns `UNAUTHORIZED` when `user` is missing. **`publicProcedure`** skips that check.
+`user` is **`null`** until session/JWT middleware exists. Protected handlers call `unauthorizedResponse()` or return `failed(..., { code: 'UNAUTHORIZED' })` — no `throw`.
 
 ## Verification
 

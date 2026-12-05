@@ -21,7 +21,7 @@
       }
     },
     {
-      "includes": ["src/packages/config/src/load-app-env.test.ts"],
+      "includes": ["src/packages/config/src/*.test.ts"],
       "linter": {
         "rules": {
           "complexity": {

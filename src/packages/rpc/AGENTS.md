@@ -1,6 +1,6 @@
 # @timestate/packages/rpc
 
-Shared oRPC setup: `TimestateRpcContext`, `publicProcedure`, `protectedProcedure`, `rpcBase`. Routers and business logic live in `module/*`; apps mount `RPCHandler` only.
+Shared oRPC setup: `TimestateRpcContext`, `publicProcedure`, `rpcBase`, `runEnvelope`, `unauthorizedResponse`. All procedures return [envelope](errors.md) outputs. Routers live in `module/*`.
 
 **Import:** `@timestate/packages/rpc` · **Filter:** `@timestate/packages-rpc`
 
@@ -9,7 +9,9 @@ Shared oRPC setup: `TimestateRpcContext`, `publicProcedure`, `protectedProcedure
 | File                | Role                                                 |
 | ------------------- | ---------------------------------------------------- |
 | `rpc.types.ts`      | `TimestateRpcContext`, `RpcUser`, `RpcObjectStorage` |
-| `rpc.procedures.ts` | Procedure builders + middleware                      |
+| `rpc.procedures.ts` | Procedure builders + request id middleware           |
+| `rpc.envelope.ts`   | `runEnvelope`, `logTimestateResponse`                |
+| `rpc.headers.ts`    | `readRpcRequestHeaders` → `context.headers`          |
 | `index.ts`          | Re-exports only                                      |
 
 Naming: [Libraries — packages file names](../../../docs/libraries.md#srcpackages-file-names).

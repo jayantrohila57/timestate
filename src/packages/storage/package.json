@@ -16,6 +16,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@timestate/packages-errors": "workspace:*",
     "@aws-sdk/client-s3": "catalog:",
     "zod": "catalog:"
   },

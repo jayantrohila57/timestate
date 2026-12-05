@@ -1,9 +1,10 @@
+import type { TimestateResponse } from "@timestate/packages-errors";
 import type { TimestateRpcContext } from "@timestate/packages-rpc";
-import type { OkInput, OkOutput } from "./ok.schema.js";
+import type { OkData, OkInput } from "./ok.schema.js";
 import { okService } from "./ok.service.js";
 
 export const okController = {
-  check(ctx: TimestateRpcContext, _input: OkInput): Promise<OkOutput> {
-    return okService.check(ctx);
+  check(ctx: TimestateRpcContext, input: OkInput): Promise<TimestateResponse<OkData>> {
+    return okService.check(ctx, input);
   },
 };

@@ -1,3 +1,4 @@
+import { isOk } from "@timestate/packages-errors";
 import { beforeAll, describe, expect, it } from "vitest";
 import { createPgBoss, startPgBoss, stopPgBoss } from "./queue.client.js";
 import { pingQueue } from "./queue.health.js";
@@ -17,9 +18,9 @@ beforeAll(async () => {
   const boss = createPgBoss(integrationUrl);
   try {
     await startPgBoss(boss);
-    await pingQueue(boss);
+    const ping = await pingQueue(boss);
     await stopPgBoss(boss);
-    integrationEnabled = true;
+    integrationEnabled = isOk(ping);
   } catch {
     integrationEnabled = false;
   }

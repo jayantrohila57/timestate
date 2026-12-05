@@ -349,6 +349,9 @@ importers:
       '@timestate/packages-db':
         specifier: workspace:*
         version: link:../../packages/db
+      '@timestate/packages-errors':
+        specifier: workspace:*
+        version: link:../../packages/errors
       '@timestate/packages-ollama':
         specifier: workspace:*
         version: link:../../packages/ollama
@@ -383,6 +386,9 @@ importers:
       '@timestate/packages-db':
         specifier: workspace:*
         version: link:db
+      '@timestate/packages-errors':
+        specifier: workspace:*
+        version: link:errors
       '@timestate/packages-logger':
         specifier: workspace:*
         version: link:logger
@@ -420,6 +426,9 @@ importers:
 
   src/packages/db:
     dependencies:
+      '@timestate/packages-errors':
+        specifier: workspace:*
+        version: link:../errors
       drizzle-orm:
         specifier: 'catalog:'
         version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(pg@8.23.1)
@@ -442,6 +451,25 @@ importers:
       drizzle-kit:
         specifier: 'catalog:'
         version: 0.31.11
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(vite@7.3.8(@types/node@26.6.11)(tsx@4.23.15))
+
+  src/packages/errors:
+    dependencies:
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@timestate/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
@@ -473,6 +501,9 @@ importers:
 
   src/packages/ollama:
     dependencies:
+      '@timestate/packages-errors':
+        specifier: workspace:*
+        version: link:../errors
       zod:
         specifier: 'catalog:'
         version: 4.6.7
@@ -495,6 +526,9 @@ importers:
       '@timestate/packages-db':
         specifier: workspace:*
         version: link:../db
+      '@timestate/packages-errors':
+        specifier: workspace:*
+        version: link:../errors
       pg-boss:
         specifier: 'catalog:'
         version: 12.41.0(@opentelemetry/api@1.10.0)
@@ -523,6 +557,9 @@ importers:
       '@timestate/packages-db':
         specifier: workspace:*
         version: link:../db
+      '@timestate/packages-errors':
+        specifier: workspace:*
+        version: link:../errors
       '@timestate/packages-logger':
         specifier: workspace:*
         version: link:../logger
@@ -554,6 +591,9 @@ importers:
       '@aws-sdk/client-s3':
         specifier: 'catalog:'
         version: 3.1184.0
+      '@timestate/packages-errors':
+        specifier: workspace:*
+        version: link:../errors
       zod:
         specifier: 'catalog:'
         version: 4.6.7

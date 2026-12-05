@@ -1,3 +1,4 @@
+import { isOk } from "@timestate/packages-errors";
 import { beforeAll, describe, expect, it } from "vitest";
 import { createOllamaClient } from "./ollama.client.js";
 import { OLLAMA_TEST_CHAT_MODEL, OLLAMA_TEST_EMBED_MODEL } from "./ollama.constants.js";
@@ -18,8 +19,8 @@ let client = createOllamaClient({ baseUrl: integrationBaseUrl() });
 beforeAll(async () => {
   client = createOllamaClient({ baseUrl: integrationBaseUrl() });
   try {
-    await pingOllama(client);
-    integrationEnabled = true;
+    const ping = await pingOllama(client);
+    integrationEnabled = isOk(ping);
   } catch {
     integrationEnabled = false;
   }
