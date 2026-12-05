@@ -4,6 +4,18 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.12.0 - 2026-12-05
+
+### Added
+
+- `@timestate/packages-rpc` (`@timestate/packages/rpc`): oRPC context, `publicProcedure` / `protectedProcedure`.
+- `@timestate/module-system` (`@timestate/module/system`): layered `ping` and `health` routes (schema, repository, service, controller, route) and [oRPC](docs/rpc.md) guide.
+- Web mounts **`/api/rpc`** (Node `RPCHandler`), DB/S3 context, and Compose `DATABASE_URL` / `S3_*` for the web service.
+
+### Changed
+
+- Web Docker image build includes `packages-rpc`, `feature-object-storage`, and `module-system`; web Compose waits on healthy MinIO.
+
 ## 0.11.0 - 2026-12-05
 
 ### Added

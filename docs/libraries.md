@@ -6,4 +6,6 @@ The [scaffolder](../scripts/new-package.sh) creates a private ESM package, regis
 
 The sample export in `src/index.ts` holds the import path string. For `billing-core` under `module`, the workspace build name is `@timestate/module-billing-core` and apps import `@timestate/module/billing-core`.
 
+Domain RPC modules use layered files (`*.route.ts`, `*.controller.ts`, `*.service.ts`, `*.repository.ts`, `*.schema.ts`); see [oRPC](rpc.md).
+
 Replace the scaffold export and test with the library implementation. Add `"@timestate/module": "workspace:*"` (or `feature` / `infra`) to any consumer `package.json`. See [Workspace](workspace.md) and run [verification](verification.md). Shared tooling, Drizzle (`db`), and the S3 client (`storage`) under `src/packages/*` use `@timestate/packages/<name>` — see [Database](database.md) and [Object storage](object-storage.md).

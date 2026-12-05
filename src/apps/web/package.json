@@ -10,6 +10,9 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@orpc/server": "catalog:",
+    "@timestate/feature": "workspace:*",
+    "@timestate/module": "workspace:*",
     "@timestate/packages": "workspace:*",
     "zod": "catalog:"
   },

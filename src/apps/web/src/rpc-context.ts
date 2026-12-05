@@ -1,0 +1,26 @@
+import type { ObjectStorageService } from "@timestate/feature/object-storage";
+import type { Database } from "@timestate/packages/db";
+import type { Logger } from "@timestate/packages/logger";
+import type { TimestateRpcContext } from "@timestate/packages/rpc";
+import type { S3Client } from "@timestate/packages/storage";
+import type { Env } from "@/env.js";
+
+export type WebRpcDeps = {
+  env: Env;
+  logger: Logger;
+  database: Database;
+  s3: S3Client;
+  objectStorage: ObjectStorageService;
+};
+
+export function createWebRpcContext(deps: WebRpcDeps): TimestateRpcContext {
+  return {
+    env: deps.env,
+    logger: deps.logger,
+    database: deps.database,
+    s3: deps.s3,
+    objectStorage: deps.objectStorage,
+    user: null,
+    requestId: "",
+  };
+}

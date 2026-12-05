@@ -7,6 +7,12 @@ describe("web env", () => {
       NODE_ENV: "development",
       LOG_LEVEL: "info",
       PORT: 4001,
+      DATABASE_URL: "postgresql://timestate:localdev@localhost:4003/timestate",
+      S3_ENDPOINT: "http://localhost:4004",
+      S3_ACCESS_KEY_ID: "timestate",
+      S3_SECRET_ACCESS_KEY: "localdev",
+      S3_REGION: "us-east-1",
+      S3_BUCKET: "timestate",
     });
   });
 
@@ -15,6 +21,12 @@ describe("web env", () => {
       NODE_ENV: "test",
       LOG_LEVEL: "warn",
       PORT: 4001,
+      DATABASE_URL: "postgresql://timestate:localdev@localhost:4003/timestate",
+      S3_ENDPOINT: "http://localhost:4004",
+      S3_ACCESS_KEY_ID: "timestate",
+      S3_SECRET_ACCESS_KEY: "localdev",
+      S3_REGION: "us-east-1",
+      S3_BUCKET: "timestate",
     });
   });
 });

@@ -1,15 +1,56 @@
-import { createServer, type Server } from "node:http";
+import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
+import type { TimestateRpcContext } from "@timestate/packages/rpc";
 import type { Env } from "@/env.js";
 import { greet } from "@/lib/greet.js";
 
-export function createWebServer(_env: Env): Server {
+export const RPC_PREFIX = "/api/rpc" as const;
+
+export type NodeRpcHandler = {
+  handle: (
+    request: IncomingMessage,
+    response: ServerResponse,
+    options: { prefix: typeof RPC_PREFIX; context: TimestateRpcContext },
+  ) => Promise<{ matched: boolean }>;
+};
+
+export type WebServerOptions = {
+  env: Env;
+  rpcHandler: NodeRpcHandler;
+  createRpcContext: () => TimestateRpcContext;
+};
+
+export function createWebServer(options: WebServerOptions): Server {
+  const { rpcHandler, createRpcContext } = options;
+
   return createServer((req, res) => {
-    if (req.url === "/health") {
-      res.writeHead(200, { "content-type": "text/plain" });
-      res.end("ok");
+    void handleRequest(req, res, rpcHandler, createRpcContext);
+  });
+}
+
+async function handleRequest(
+  req: IncomingMessage,
+  res: ServerResponse,
+  rpcHandler: NodeRpcHandler,
+  createRpcContext: () => TimestateRpcContext,
+): Promise<void> {
+  const url = req.url?.split("?")[0] ?? "/";
+
+  if (url === RPC_PREFIX || url.startsWith(`${RPC_PREFIX}/`)) {
+    const { matched } = await rpcHandler.handle(req, res, {
+      prefix: RPC_PREFIX,
+      context: createRpcContext(),
+    });
+    if (matched) {
       return;
     }
+  }
+
+  if (url === "/health") {
     res.writeHead(200, { "content-type": "text/plain" });
-    res.end(greet("timestate"));
-  });
+    res.end("ok");
+    return;
+  }
+
+  res.writeHead(200, { "content-type": "text/plain" });
+  res.end(greet("timestate"));
 }

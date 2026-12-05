@@ -1,6 +1,6 @@
 # Web app
 
-`@timestate/web` is a Node.js example in [src/apps/web](../src/apps/web). Its [entry point](../src/apps/web/src/index.ts) loads [app env](../src/apps/web/src/env.ts), serves HTTP on `PORT` (`GET /`, `GET /health`), and logs startup with [Pino](logger.md). No browser UI.
+`@timestate/web` is a Node.js example in [src/apps/web](../src/apps/web). Its [entry point](../src/apps/web/src/index.ts) loads [app env](../src/apps/web/src/env.ts), serves HTTP on `PORT` (`GET /`, `GET /health`), mounts oRPC at **`/api/rpc`** ([oRPC](rpc.md)), and logs startup with [Pino](logger.md). No browser UI yet; Next.js later.
 
 Copy [`.env.example`](../src/apps/web/.env.example) to `.env` in the same directory for local overrides.
 

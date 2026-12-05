@@ -1,0 +1,23 @@
+import type { Database } from "@timestate/packages-db";
+import type { Logger } from "@timestate/packages-logger";
+import type { S3Client } from "@timestate/packages-storage";
+
+export type RpcUser = {
+  id: string;
+};
+
+export type RpcObjectStorage = {
+  bucket: string;
+  ensureBucket(): Promise<void>;
+};
+
+/** Per-request RPC context (partial `requestId` filled by middleware). */
+export type TimestateRpcContext = {
+  env: unknown;
+  logger: Logger;
+  database: Database;
+  s3: S3Client;
+  objectStorage: RpcObjectStorage;
+  user: RpcUser | null;
+  requestId: string;
+};

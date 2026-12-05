@@ -3,6 +3,13 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "dependencies": {},
-  "exports": {}
+  "dependencies": {
+    "@timestate/module-system": "workspace:*"
+  },
+  "exports": {
+    "./system": {
+      "types": "./system/dist/index.d.ts",
+      "default": "./system/dist/index.js"
+    }
+  }
 }

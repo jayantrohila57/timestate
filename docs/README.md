@@ -26,6 +26,7 @@ Keep each guide focused on one topic. Capture only what someone needs to underst
 | Use structured logging (Pino)                              | [Logger](logger.md)                                                                   |
 | Postgres schema, migrations, Drizzle client                | [Database](database.md)                                                               |
 | S3 / MinIO client and object helpers                       | [Object storage](object-storage.md)                                                   |
+| oRPC API on Web (`/api/rpc`)                               | [oRPC](rpc.md)                                                                        |
 | Add or run a local service                                 | [Local services](local-services.md)                                                   |
 | Build or run Web or Worker in Docker                       | [App containers](compose-apps.md)                                                     |
 | Run, test, build, or verify a change                       | [Verification](verification.md)                                                       |

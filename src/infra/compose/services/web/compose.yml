@@ -19,3 +19,5 @@ services:
     depends_on:
       timestate-postgres:
         condition: service_healthy
+      timestate-minio:
+        condition: service_healthy
