@@ -24,4 +24,5 @@ Keep each guide focused on one topic. Capture only what someone needs to underst
 | Add or use environment variables                           | [Environment](environment.md)                                                         |
 | Add or run a local service                                 | [Local services](local-services.md)                                                   |
 | Run, test, build, or verify a change                       | [Verification](verification.md)                                                       |
+| Commit changes, choose a version, or create a tag          | [Semantic versioning](versioning.md)                                                  |
 | Find AI and Cursor instructions                            | [AGENTS.md](../AGENTS.md) and [Cursor rules](../.cursor/rules/)                       |

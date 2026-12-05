@@ -6,6 +6,9 @@ cd "$(dirname "$0")/.."
 echo "==> pnpm install (frozen lockfile)"
 pnpm install --frozen-lockfile
 
+echo "==> Check version and changelog"
+node scripts/check-version.mjs
+
 echo "==> pnpm check"
 pnpm check
 

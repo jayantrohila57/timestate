@@ -2,15 +2,17 @@
 
 Use Node 22+ and the pnpm version in [package.json](../package.json).
 
-| Command       | What it runs                           |
-| ------------- | -------------------------------------- |
-| `pnpm dev`    | Workspace dev scripts through Turbo    |
-| `pnpm check`  | Biome, TypeScript checks, and Vitest   |
-| `pnpm test`   | Workspace test scripts through Turbo   |
-| `pnpm build`  | Workspace build scripts through Turbo  |
-| `pnpm verify` | Frozen install, check, test, and build |
+| Command       | What it runs                                                        |
+| ------------- | ------------------------------------------------------------------- |
+| `pnpm dev`    | Workspace dev scripts through Turbo                                 |
+| `pnpm check`  | Biome, TypeScript checks, and Vitest                                |
+| `pnpm test`   | Workspace test scripts through Turbo                                |
+| `pnpm build`  | Workspace build scripts through Turbo                               |
+| `pnpm verify` | Frozen install, version and changelog check, check, test, and build |
 
 Use `pnpm install` to set up dependencies and `pnpm verify` to run the full gate before finishing work. Use `pnpm check:fix` to apply Biome fixes. [pnpm-workspace.yaml](../pnpm-workspace.yaml) already permits install scripts for Lefthook and esbuild.
+
+See [versioning](versioning.md) for the changelog, version bump, and tagging steps to follow when asked to commit.
 
 ## Git hooks
 
