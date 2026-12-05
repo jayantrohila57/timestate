@@ -14,14 +14,15 @@ Set `DATABASE_URL` in the app `.env` when you wire queries (see [Environment](en
 
 ## Package layout
 
-| Path                | Role                                           |
-| ------------------- | ---------------------------------------------- |
-| `src/schema.ts`     | Drizzle table definitions                      |
-| `src/client.ts`     | `createDb`, `closeDb`, types `Db` / `Database` |
-| `src/env.ts`        | `databaseUrlSchema` (Zod) for `DATABASE_URL`   |
-| `src/health.ts`     | `pingDb(db)` → `SELECT 1`                      |
-| `drizzle/`          | SQL migrations (`drizzle-kit generate`)        |
-| `drizzle.config.ts` | Drizzle Kit config (postgres dialect)          |
+| Path                | Role                                         |
+| ------------------- | -------------------------------------------- |
+| `src/db.schema.ts`  | Drizzle table definitions                    |
+| `src/db.client.ts`  | `createDb`, `closeDb`                        |
+| `src/db.types.ts`   | `Db`, `Database`, and related types          |
+| `src/db.env.ts`     | `databaseUrlSchema` (Zod) for `DATABASE_URL` |
+| `src/db.health.ts`  | `pingDb(db)` → `SELECT 1`                    |
+| `drizzle/`          | SQL migrations (`drizzle-kit generate`)      |
+| `drizzle.config.ts` | Drizzle Kit config (postgres dialect)        |
 
 ## Scripts (from repo root)
 
@@ -35,4 +36,4 @@ pnpm --filter @timestate/packages-db db:studio     # optional UI
 
 **Worker** uses `DATABASE_URL` in [env](../src/apps/worker/src/env.ts), calls `createDb` on startup, and runs `pingDb` on `GET /health` (503 if Postgres is down).
 
-Run [verification](verification.md) after schema or client changes. Add new tables in `schema.ts`, generate a migration, and apply it against local Postgres before relying on them in apps.
+Run [verification](verification.md) after schema or client changes. Add new tables in `db.schema.ts`, generate a migration, and apply it against local Postgres before relying on them in apps.

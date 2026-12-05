@@ -1,12 +1,13 @@
-export {
-  type CreateOllamaClientOptions,
-  createOllamaClient,
-  type OllamaClient,
-} from "./client.js";
-export { type OllamaBaseUrl, ollamaBaseUrlSchema } from "./env.js";
-export { pingOllama } from "./health.js";
-export { listOllamaModels } from "./models.js";
+export { createOllamaClient } from "./ollama.client.js";
 export {
   OLLAMA_TEST_CHAT_MODEL,
   OLLAMA_TEST_EMBED_MODEL,
-} from "./test-models.js";
+} from "./ollama.constants.js";
+export { ollamaBaseUrlSchema } from "./ollama.env.js";
+export { pingOllama } from "./ollama.health.js";
+export { listOllamaModels } from "./ollama.models.js";
+export type {
+  CreateOllamaClientOptions,
+  OllamaBaseUrl,
+  OllamaClient,
+} from "./ollama.types.js";

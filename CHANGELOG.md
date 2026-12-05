@@ -4,6 +4,12 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.14.2 - 2026-12-05
+
+### Changed
+
+- All `src/packages/*` sources use **`<package>.<role>.ts`** naming ([Libraries](docs/libraries.md)); public `@timestate/packages/*` imports unchanged.
+
 ## 0.14.1 - 2026-12-05
 
 ### Added

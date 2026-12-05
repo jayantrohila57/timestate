@@ -1,2 +1,2 @@
-export type { RpcObjectStorage, RpcUser, TimestateRpcContext } from "./context.js";
-export { protectedProcedure, publicProcedure, rpcBase } from "./procedures.js";
+export { protectedProcedure, publicProcedure, rpcBase } from "./rpc.procedures.js";
+export type { RpcObjectStorage, RpcUser, TimestateRpcContext } from "./rpc.types.js";

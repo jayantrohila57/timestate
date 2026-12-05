@@ -6,18 +6,13 @@ export type {
   WorkHandler,
 } from "pg-boss";
 export { policies, states } from "pg-boss";
-export {
-  type CreatePgBossOptions,
-  createPgBoss,
-  type PgBoss,
-  type PgBossStartOptions,
-  startPgBoss,
-  stopPgBoss,
-} from "./client.js";
-export {
-  type CreatePgBossConfig,
-  createPgBossConfigSchema,
-  type QueueConnection,
-  queueConnectionSchema,
-} from "./env.js";
-export { pingQueue } from "./health.js";
+export { createPgBoss, startPgBoss, stopPgBoss } from "./queue.client.js";
+export { createPgBossConfigSchema, queueConnectionSchema } from "./queue.env.js";
+export { pingQueue } from "./queue.health.js";
+export type {
+  CreatePgBossConfig,
+  CreatePgBossOptions,
+  PgBoss,
+  PgBossStartOptions,
+  QueueConnection,
+} from "./queue.types.js";

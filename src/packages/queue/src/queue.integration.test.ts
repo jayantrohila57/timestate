@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { createPgBoss, startPgBoss, stopPgBoss } from "./client.js";
-import { pingQueue } from "./health.js";
+import { createPgBoss, startPgBoss, stopPgBoss } from "./queue.client.js";
+import { pingQueue } from "./queue.health.js";
 
 function integrationEnv(name: "QUEUE_INTEGRATION_URL" | "DATABASE_URL"): string | undefined {
   return process.env[name];

@@ -23,11 +23,11 @@ Typical app variables (Zod in the app, schemas re-exported from the storage pack
 
 ## Package layout (`packages/storage`)
 
-| Path            | Role                                               |
-| --------------- | -------------------------------------------------- |
-| `src/env.ts`    | `s3ClientConfigSchema`, `s3BucketSchema` (Zod)     |
-| `src/client.ts` | `createS3Client` → AWS SDK `S3Client` (path-style) |
-| `src/health.ts` | `pingS3(client)` via `ListBuckets`                 |
+| Path                    | Role                                               |
+| ----------------------- | -------------------------------------------------- |
+| `src/storage.env.ts`    | `s3ClientConfigSchema`, `s3BucketSchema` (Zod)     |
+| `src/storage.client.ts` | `createS3Client` → AWS SDK `S3Client` (path-style) |
+| `src/storage.health.ts` | `pingS3(client)` via `ListBuckets`                 |
 
 ## Feature library (`feature/object-storage`)
 

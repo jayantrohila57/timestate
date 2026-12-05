@@ -47,7 +47,7 @@ system.router.ts    → rpcBase.router({ health: healthRoute, ping: pingRoute })
 ## Layout
 
 ```text
-src/packages/rpc/     → procedure builders, RpcContext
+src/packages/rpc/     → `rpc.procedures.ts`, `rpc.types.ts` (RpcContext)
 src/module/<feature>/ → routes + controllers + services + repositories (`system`, `ai`, …)
 src/apps/web/         → RPCHandler mount, context factory
 ```

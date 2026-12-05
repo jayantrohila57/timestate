@@ -1,1 +1,2 @@
-export { type LoadAppEnvOptions, loadAppEnv } from "./load-app-env.js";
+export { loadAppEnv } from "./config.client.js";
+export type { LoadAppEnvOptions } from "./config.types.js";
