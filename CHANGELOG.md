@@ -4,6 +4,17 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.5.0 - 2026-12-05
+
+### Added
+
+- `timestate-postgres` on host port **4003** (`services/postgres/`, volume, healthcheck) and documented `POSTGRES_*` in compose `.env.example`.
+- HTTP servers on Web/Worker `PORT` (`/` and `/health`) for long-running Compose stacks.
+
+### Changed
+
+- Compose apps use `restart: unless-stopped`, wait for healthy Postgres, and [full-stack `up -d`](docs/compose-apps.md) workflow.
+
 ## 0.4.0 - 2026-12-05
 
 ### Added

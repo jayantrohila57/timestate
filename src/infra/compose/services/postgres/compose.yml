@@ -1,0 +1,25 @@
+services:
+  timestate-postgres:
+    container_name: timestate-postgres
+    image: postgres:17-alpine
+    ports:
+      - "${POSTGRES_PORT:-4003}:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-timestate}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-localdev}
+      POSTGRES_DB: ${POSTGRES_DB:-timestate}
+    volumes:
+      - timestate-postgres-data:/var/lib/postgresql/data
+    labels:
+      com.timestate.service: postgres
+      com.timestate.port: "${POSTGRES_PORT:-4003}"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  timestate-postgres-data:

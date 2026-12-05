@@ -1,9 +1,9 @@
 import { loadWebEnv } from "@/env.js";
-import { greet } from "@/lib/greet.js";
+import { createWebServer } from "@/server.js";
 
-export function main(): string {
-  loadWebEnv();
-  return greet("timestate");
+export function main(): void {
+  const env = loadWebEnv();
+  createWebServer(env).listen(env.PORT);
 }
 
 void main();

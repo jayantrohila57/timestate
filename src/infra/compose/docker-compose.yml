@@ -1,7 +1,8 @@
 # Project name: timestate (docker compose -p timestate …).
-# Services: timestate-web :4001, timestate-worker :4002 — see docs/compose-apps.md.
+# Services: web :4001, worker :4002, postgres :4003 — see docs/local-services.md.
 name: timestate
 
 include:
+  - path: services/postgres/compose.yml
   - path: services/web/compose.yml
   - path: services/worker/compose.yml

@@ -15,4 +15,7 @@ services:
     labels:
       com.timestate.service: worker
       com.timestate.port: "4002"
-    restart: "no"
+    restart: unless-stopped
+    depends_on:
+      timestate-postgres:
+        condition: service_healthy

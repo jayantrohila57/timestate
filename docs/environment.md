@@ -8,7 +8,7 @@
 | `src/infra/compose/services/<app>/.env` | **That app's container** — copy from `services/<app>/.env.example`. See [App containers](compose-apps.md).   |
 | `src/apps/<app>/.env`                   | **That app on the host** — Zod in the app package. Copy from the app's `.env.example`.                       |
 
-Use `services/<app>/.env` for container runtime; use the root compose `.env` only for shared infrastructure.
+Use `services/<app>/.env` for app container runtime; use `src/infra/compose/.env` for shared infrastructure (`POSTGRES_*`, etc.). Connect apps via `DATABASE_URL` in the app `.env` (e.g. `postgresql://timestate:localdev@localhost:4003/timestate` — see [Local services](local-services.md)).
 
 ## Apps (Zod + `@timestate/config`)
 

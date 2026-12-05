@@ -1,6 +1,6 @@
 # Worker app
 
-`@timestate/worker` is a minimal Node.js worker in [src/apps/worker](../src/apps/worker). Its [entry point](../src/apps/worker/src/index.ts) loads [app env](../src/apps/worker/src/env.ts) and prints `WORKER_MESSAGE` (default `hello world`). No HTTP server.
+`@timestate/worker` is a minimal Node.js worker in [src/apps/worker](../src/apps/worker). Its [entry point](../src/apps/worker/src/index.ts) loads [app env](../src/apps/worker/src/env.ts) and prints `WORKER_MESSAGE` (default `hello world`). Serves HTTP on `PORT` (`GET /`, `GET /health`).
 
 Copy [`.env.example`](../src/apps/worker/.env.example) to `.env` in the app directory for local overrides.
 

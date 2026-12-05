@@ -4,16 +4,44 @@ Compose project **`timestate`**. Each app has a folder under **`src/infra/compos
 
 ## Naming and ports
 
-| Compose service    | Container name     | Image                    | Host → container port |
-| ------------------ | ------------------ | ------------------------ | --------------------- |
-| `timestate-web`    | `timestate-web`    | `timestate-web:local`    | `4001` → `4001`       |
-| `timestate-worker` | `timestate-worker` | `timestate-worker:local` | `4002` → `4002`       |
+| Compose service      | Container name       | Image                    | Host → container port                                     |
+| -------------------- | -------------------- | ------------------------ | --------------------------------------------------------- |
+| `timestate-web`      | `timestate-web`      | `timestate-web:local`    | `4001` → `4001`                                           |
+| `timestate-worker`   | `timestate-worker`   | `timestate-worker:local` | `4002` → `4002`                                           |
+| `timestate-postgres` | `timestate-postgres` | `postgres:17-alpine`     | `4003` → `5432` (see [Local services](local-services.md)) |
 
-Reserve **`4003+`** for future infra services in the same project. `PORT` is in each app’s Zod schema and in `services/<app>/.env.example`.
+Reserve **`4004+`** for more infra in the same project. `PORT` is in each app’s Zod schema and in `services/<app>/.env.example`.
 
-Web and Worker are still **one-shot** CLIs (no HTTP server yet). Port mappings and `EXPOSE` document the convention so a later HTTP listener can bind to `PORT`. Until then, published ports have nothing listening inside the container.
+Web and Worker run a small HTTP server on `PORT`: `GET /health` → `ok`, `GET /` → greeting or worker message. They use `restart: unless-stopped` and wait for healthy Postgres (`depends_on`).
 
 Labels on each service: `com.timestate.service`, `com.timestate.port`.
+
+## Run the full stack
+
+From the repo root (loads `src/infra/compose/.env` via `--project-directory`):
+
+```bash
+cp src/infra/compose/.env.example src/infra/compose/.env
+cp src/infra/compose/services/web/.env.example src/infra/compose/services/web/.env
+cp src/infra/compose/services/worker/.env.example src/infra/compose/services/worker/.env
+
+docker compose -f src/infra/compose/docker-compose.yml \
+  --project-directory src/infra/compose up -d --build
+```
+
+Check status:
+
+```bash
+docker compose -f src/infra/compose/docker-compose.yml --project-directory src/infra/compose ps
+curl -s http://localhost:4001/health
+curl -s http://localhost:4002/
+```
+
+Stop everything:
+
+```bash
+docker compose -f src/infra/compose/docker-compose.yml --project-directory src/infra/compose down
+```
 
 ## Layout
 
@@ -21,28 +49,11 @@ Labels on each service: `com.timestate.service`, `com.timestate.port`.
 src/infra/compose/
   docker-compose.yml    # name: timestate
   services/
-    web/     → timestate-web :4001
-    worker/  → timestate-worker :4002
+    web/      → timestate-web :4001
+    worker/   → timestate-worker :4002
+    postgres/ → timestate-postgres :4003
 ```
 
-## Web
-
-```bash
-cp src/infra/compose/services/web/.env.example src/infra/compose/services/web/.env
-docker compose -f src/infra/compose/docker-compose.yml build timestate-web
-docker compose -f src/infra/compose/docker-compose.yml run --rm timestate-web
-```
-
-## Worker
-
-```bash
-cp src/infra/compose/services/worker/.env.example src/infra/compose/services/worker/.env
-docker compose -f src/infra/compose/docker-compose.yml build timestate-worker
-docker compose -f src/infra/compose/docker-compose.yml run --rm timestate-worker
-```
-
-Host dev: `src/apps/web/.env` and `src/apps/worker/.env` use the same `PORT` defaults.
+Host dev (`pnpm --filter @timestate/web dev`): same HTTP routes on `PORT` from `src/apps/<app>/.env`.
 
 ## Shared infra
-
-Postgres and other stack services stay in the root compose [`.env`](../src/infra/compose/.env.example). See [Local services](local-services.md).
