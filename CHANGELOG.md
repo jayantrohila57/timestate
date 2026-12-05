@@ -4,6 +4,16 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.8.0 - 2026-12-05
+
+### Added
+
+- `timestate-minio` Compose service on host ports **4004** (S3 API) and **4005** (console), with `MINIO_*` in compose `.env.example` and docs in [Local services](docs/local-services.md).
+
+### Changed
+
+- Biome disables `useLiteralKeys` for `load-app-env.test.ts` so bracket `process.env` access stays compatible with `noPropertyAccessFromIndexSignature`.
+
 ## 0.7.0 - 2026-12-05
 
 ### Added

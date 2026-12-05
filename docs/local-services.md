@@ -5,7 +5,7 @@
 ## Infra environment file
 
 - Copy [`.env.example`](../src/infra/compose/.env.example) to `src/infra/compose/.env`.
-- Variables here drive **shared** services (`POSTGRES_*` for Postgres). Not loaded by Node apps or Zod.
+- Variables here drive **shared** services (`POSTGRES_*`, `MINIO_*`). Not loaded by Node apps or Zod.
 - Run Compose with project directory `src/infra/compose` so this `.env` is picked up:
 
 **Full stack** (Postgres + Web + Worker): see [App containers](compose-apps.md#run-the-full-stack).
@@ -47,6 +47,53 @@ Stop:
 
 ```bash
 docker compose -f src/infra/compose/docker-compose.yml --project-directory src/infra/compose stop timestate-postgres
+```
+
+## MinIO (`timestate-minio`)
+
+| Item            | Value                                                                         |
+| --------------- | ----------------------------------------------------------------------------- |
+| Compose service | `timestate-minio`                                                             |
+| Container       | `timestate-minio`                                                             |
+| Image           | `cgr.dev/chainguard/minio` (digest-pinned in compose)                         |
+| S3 API          | host `4004` → container `9000` (override with `MINIO_API_PORT`)               |
+| Web console     | host `4005` → container `9001` (override with `MINIO_CONSOLE_PORT`)           |
+| Data volume     | `timestate-minio-data`                                                        |
+| Config          | [services/minio/compose.yml](../src/infra/compose/services/minio/compose.yml) |
+
+The public `minio/minio` image was removed from Docker Hub; local dev uses the Chainguard community build (S3-compatible, same env vars and console).
+
+Defaults from `.env.example`: root user `timestate`, password `localdev` (`MINIO_ROOT_USER` / `MINIO_ROOT_PASSWORD`).
+
+**S3 endpoint** (for SDKs and CLI on the host):
+
+```text
+http://localhost:4004
+```
+
+**Web console:** [http://localhost:4005](http://localhost:4005) — sign in with the root credentials above, then create buckets (e.g. `timestate`) in the UI.
+
+When you wire apps, use the same access key and secret in app env (not Zod yet). Typical local settings: path-style URLs, region `us-east-1`. Example:
+
+```text
+S3_ENDPOINT=http://localhost:4004
+AWS_ACCESS_KEY_ID=timestate
+AWS_SECRET_ACCESS_KEY=localdev
+AWS_REGION=us-east-1
+```
+
+MinIO only:
+
+```bash
+cp src/infra/compose/.env.example src/infra/compose/.env
+docker compose -f src/infra/compose/docker-compose.yml --project-directory src/infra/compose up -d timestate-minio
+curl -sf http://localhost:4004/minio/health/live
+```
+
+Stop:
+
+```bash
+docker compose -f src/infra/compose/docker-compose.yml --project-directory src/infra/compose stop timestate-minio
 ```
 
 When you add another service, add a folder under `services/`, add it to `include` in `docker-compose.yml`, then document it here.

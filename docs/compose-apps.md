@@ -4,13 +4,14 @@ Compose project **`timestate`**. Each app has a folder under **`src/infra/compos
 
 ## Naming and ports
 
-| Compose service      | Container name       | Image                    | Host → container port                                     |
-| -------------------- | -------------------- | ------------------------ | --------------------------------------------------------- |
-| `timestate-web`      | `timestate-web`      | `timestate-web:local`    | `4001` → `4001`                                           |
-| `timestate-worker`   | `timestate-worker`   | `timestate-worker:local` | `4002` → `4002`                                           |
-| `timestate-postgres` | `timestate-postgres` | `postgres:17-alpine`     | `4003` → `5432` (see [Local services](local-services.md)) |
+| Compose service      | Container name       | Image                      | Host → container port                                                       |
+| -------------------- | -------------------- | -------------------------- | --------------------------------------------------------------------------- |
+| `timestate-web`      | `timestate-web`      | `timestate-web:local`      | `4001` → `4001`                                                             |
+| `timestate-worker`   | `timestate-worker`   | `timestate-worker:local`   | `4002` → `4002`                                                             |
+| `timestate-postgres` | `timestate-postgres` | `postgres:17-alpine`       | `4003` → `5432` (see [Local services](local-services.md))                   |
+| `timestate-minio`    | `timestate-minio`    | `cgr.dev/chainguard/minio` | `4004` → S3 API, `4005` → console (see [Local services](local-services.md)) |
 
-Reserve **`4004+`** for more infra in the same project. `PORT` is in each app’s Zod schema and in `services/<app>/.env.example`.
+Reserve **`4006+`** for more infra in the same project. `PORT` is in each app’s Zod schema and in `services/<app>/.env.example`.
 
 Web and Worker run a small HTTP server on `PORT`: `GET /health` → `ok`, `GET /` → greeting or worker message. They use `restart: unless-stopped` and wait for healthy Postgres (`depends_on`).
 
@@ -52,6 +53,7 @@ src/infra/compose/
     web/      → timestate-web :4001
     worker/   → timestate-worker :4002
     postgres/ → timestate-postgres :4003
+    minio/    → timestate-minio :4004 (API), :4005 (console)
 ```
 
 Host dev (`pnpm --filter @timestate/web dev`): same HTTP routes on `PORT` from `src/apps/<app>/.env`.

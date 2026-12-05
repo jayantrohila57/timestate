@@ -19,6 +19,16 @@
           }
         }
       }
+    },
+    {
+      "includes": ["src/packages/config/src/load-app-env.test.ts"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "useLiteralKeys": "off"
+          }
+        }
+      }
     }
   ],
   "formatter": {
