@@ -4,6 +4,27 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.15.0 - 2026-12-05
+
+### Added
+
+- `@timestate/module/health` (`@timestate/module/health`): public RPC **`health.<component>.ok`** and **`health.<component>.summary`** for Postgres, S3/MinIO, and Ollama; nested component layout (`ok/` / `summary/` files use the folder prefix).
+- [Health](docs/health.md) guide; [Libraries](docs/libraries.md) module checklist and folder-prefix naming.
+
+### Removed
+
+- `@timestate/module-system` and `@timestate/module-ai` ( **`system.*`**, **`ai.health`** ).
+
+### Changed
+
+- Web `/api/rpc` mounts **`health`** only; Docker web image builds `module-health` (Ollama package before `packages-rpc` in the Dockerfile).
+- Docs: [oRPC](docs/rpc.md), [AI](docs/ai.md), [Ollama](docs/ollama.md), [workspace](docs/workspace.md), [web-app](docs/web-app.md).
+
+### Migration
+
+- RPC: `system.ping` / `system.health` / `ai.health` → `health.db.ok`, `health.storage.ok`, `health.ai.ok`, and matching `.summary` procedures.
+- Compose: copy `OLLAMA_BASE_URL` from [services/web/.env.example](src/infra/compose/services/web/.env.example) when using the `ollama` profile so `health.ai.*` works from the web container.
+
 ## 0.14.4 - 2026-12-05
 
 ### Added

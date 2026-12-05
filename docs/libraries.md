@@ -36,21 +36,30 @@ Example: [feature/object-storage](../src/feature/object-storage/src/) — `objec
 
 Business modules **nest by subdomain** under `src/` (for example `health/`, `ping/`, later `accounts/` under `bank/`).
 
-Inside each folder, use the oRPC layers with **`<subdomain>.<role>.ts`**:
+Inside each component folder, nest procedure subdomains (`ok/`, `summary/`, …). **Prefix matches the folder you are in:**
 
-| File in `health/`      | Role                      |
-| ---------------------- | ------------------------- |
-| `health.schema.ts`     | Zod input/output          |
-| `health.repository.ts` | External IO               |
-| `health.service.ts`    | Business rules            |
-| `health.controller.ts` | Context + input → service |
-| `health.route.ts`      | Procedures + schemas      |
+| Location             | File pattern            | Example                                  |
+| -------------------- | ----------------------- | ---------------------------------------- |
+| Component root       | `<component>.<role>.ts` | `db.repository.ts`, `db.router.ts`       |
+| `ok/` subfolder      | `ok.<role>.ts`          | `ok.schema.ts` … `ok.route.ts`           |
+| `summary/` subfolder | `summary.<role>.ts`     | `summary.schema.ts` … `summary.route.ts` |
 
-At the module root: **`<module>.router.ts`** (for example `system.router.ts`) and `index.ts` re-exports only.
+Shared IO for a component lives at the component root (e.g. `db/db.repository.ts`).
 
-Layering details: [oRPC](rpc.md#layering-per-feature). Reference module: [module/system](../src/module/system/AGENTS.md).
+At the module root: **`<module>.router.ts`** (for example `health.router.ts`) and `index.ts` re-exports only.
 
-Each workspace has **`AGENTS.md`** at the package root.
+Layering details: [oRPC](rpc.md#layering-per-feature). **Reference implementation:** [module/health](../src/module/health/) — copy its folder shape when adding components or a new module.
+
+Each workspace has **`AGENTS.md`** at the package root (purpose, file map, verify filter, links).
+
+### Adding a new module workspace
+
+1. **Scaffold:** `pnpm new:package module <kebab-name>` (umbrella export + `workspace:*` dep on [module/package.json](../src/module/package.json)).
+2. **Document first:** add or update the module’s **`AGENTS.md`**; add a guide under `docs/` and a row in [docs/README.md](README.md) if the module is user-facing.
+3. **Layout:** nest by subdomain under `src/` (e.g. `accounts/`, `invoices/`). For each oRPC procedure group, use a subfolder (`ok/`, `summary/`, or domain names like `create/`). **File prefix = folder name** (table above).
+4. **Layers per procedure:** `*.schema.ts` → `*.service.ts` → `*.controller.ts` → `*.route.ts`; shared IO in `<component>.repository.ts` at the component root. Routes only wire Zod `.input()` / `.output()` to the controller — see [oRPC layering](rpc.md#layering-per-feature).
+5. **Mount:** export `<module>Router` from `index.ts`; register on Web in [app-router.ts](../src/apps/web/src/app-router.ts). Update Docker build paths if the image must compile the new workspace.
+6. **Verify:** `pnpm --filter @timestate/module-<name> test` and repo root `pnpm verify`.
 
 ## `src/packages/*` file names
 

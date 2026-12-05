@@ -4,17 +4,12 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@timestate/module-system": "workspace:*",
-    "@timestate/module-ai": "workspace:*"
+    "@timestate/module-health": "workspace:*"
   },
   "exports": {
-    "./system": {
-      "types": "./system/dist/index.d.ts",
-      "default": "./system/dist/index.js"
-    },
-    "./ai": {
-      "types": "./ai/dist/index.d.ts",
-      "default": "./ai/dist/index.js"
+    "./health": {
+      "types": "./health/dist/index.d.ts",
+      "default": "./health/dist/index.js"
     }
   }
 }

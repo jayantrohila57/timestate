@@ -1,6 +1,6 @@
 # @timestate/packages/ollama
 
-Ollama HTTP client (tags, ping, list models). **No** oRPC procedures — those are `module/ai`. Generate/embed helpers will grow here before `ai.chat` / `ai.embed`.
+Ollama HTTP client (tags, ping, list models). **No** oRPC procedures here — Ollama reachability is `health.ai.*` in `module/health`. Generate/embed helpers will grow here before `feature/ai`.
 
 **Import:** `@timestate/packages/ollama` · **Filter:** `@timestate/packages-ollama`
 

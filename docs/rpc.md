@@ -9,16 +9,16 @@ Typed HTTP API on **Web** (`@timestate/web`), path **`/api/rpc`**, using [oRPC](
 | Public API host | Web (Node HTTP now; **Next.js** + Fetch adapter later)                                    |
 | Worker          | Separate **internal** oRPC later (incl. WebSocket) — not in initial scope                 |
 | Endpoint        | `/api/rpc` (`RPCHandler` prefix `/api/rpc`)                                               |
-| Access          | **Authenticated** app API by default; **`ping`** and **`health`** are public              |
+| Access          | **Authenticated** app API by default; **`health.*`** checks are public                    |
 | Context         | `env`, `logger`, `database`, `s3`, `objectStorage`, `ollama`, `user`, `requestId`         |
 | Adapter         | `@orpc/server/node` now; `@orpc/server/fetch` under Next later                            |
 | Shared setup    | [`@timestate/packages/rpc`](../src/packages/rpc) — builder, context types, middleware     |
 | Modules         | [`@timestate/module/*`](../src/module/) — routers assembled from layered procedure files  |
 | Storage (later) | Private buckets; presigned URLs and signed download via procedures — not in initial scope |
 
-Plain **`GET /health`** on the web server remains for Compose/load balancers. RPC **`system.health`** checks Postgres and MinIO the same way as the worker. **`ai.health`** checks Ollama ([AI](ai.md)).
+Plain **`GET /health`** on the web server remains for Compose/load balancers. RPC dependency checks use **`health.<component>.ok`** and **`health.<component>.summary`** ([Health](health.md)).
 
-All AI features (streaming chat, embeddings, metadata) will be **`ai.*`** procedures on this same `/api/rpc` mount using [AI SDK + oRPC transport](ai.md) — no extra HTTP API prefixes.
+Product AI procedures (`chat`, `embed`, …) will mount on `/api/rpc` later via **`feature/ai`** and business modules — see [AI](ai.md).
 
 ## Layering (per feature)
 
@@ -32,22 +32,20 @@ oRPC **routes** stay thin: Zod **input** / **output** only, then delegate. No bu
 | **Repository** | `*.repository.ts` | Postgres, S3, and other external IO                                   |
 | **Schema**     | `*.schema.ts`     | Zod input/output types shared by route and tests                      |
 
-Example (`module/system`, nested subdomains):
+Example (`module/health`, component `db`):
 
 ```text
-health/
-  health.schema.ts
-  health.repository.ts
-  health.service.ts
-  health.controller.ts
-  health.route.ts
-ping/
-  ping.schema.ts
-  ping.service.ts
-  ping.controller.ts
-  ping.route.ts
-system.router.ts    → rpcBase.router({ health: healthRoute, ping: pingRoute })
+db/
+  db.repository.ts
+  ok/
+    ok.schema.ts … ok.route.ts
+  summary/
+    summary.schema.ts … summary.route.ts
+  db.router.ts    → rpcBase.router({ ok: okRoute, summary: summaryRoute })
+health.router.ts  → rpcBase.router({ db, storage, ai, … })
 ```
+
+**Prefix = current folder:** `db.*` at the component root; `ok.*` inside `ok/`; `summary.*` inside `summary/`.
 
 Module layout vs flat features/packages: [Libraries](libraries.md).
 
@@ -55,15 +53,15 @@ Module layout vs flat features/packages: [Libraries](libraries.md).
 
 ```text
 src/packages/rpc/     → `rpc.procedures.ts`, `rpc.types.ts` (RpcContext)
-src/module/<feature>/ → routes + controllers + services + repositories (`system`, `ai`, …)
+src/module/*          → business / platform routers (`health`, future `user`, …)
 src/apps/web/         → RPCHandler mount, context factory
 ```
 
-Package agents guides: [module/system](../src/module/system/AGENTS.md) · [module/ai](../src/module/ai/AGENTS.md).
+Module agents guide: [module/health](../src/module/health/AGENTS.md).
 
 ## Environment
 
-Web uses the same data-plane variables as the worker when RPC needs DB/S3: `DATABASE_URL`, `S3_*`, and `OLLAMA_BASE_URL` for `ai.*` (see [Object storage](object-storage.md), [Ollama](ollama.md), [Environment](environment.md)).
+Web uses the same data-plane variables as the worker when RPC needs DB/S3: `DATABASE_URL`, `S3_*`, and `OLLAMA_BASE_URL` for `health.ai.*` (see [Object storage](object-storage.md), [Ollama](ollama.md), [Environment](environment.md)).
 
 ## Auth (initial)
 

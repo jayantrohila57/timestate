@@ -2,7 +2,7 @@
 
 Ollama runs in Docker under [Compose](../src/infra/compose/docker-compose.yml). Apps do not install Ollama on the host. Pull models **inside** the `timestate-ollama` container (data persists on `timestate-ollama-data`).
 
-Application access is through **`/api/rpc`** (`ai.health`, future `ai.chat` / `ai.embed`) — see [AI](ai.md). Do not add separate Next.js or `/api/llm` HTTP routes.
+Ollama reachability on RPC is **`health.ai.ok`** / **`health.ai.summary`** ([Health](health.md)). Product AI (`chat`, `embed`, …) will use **`feature/ai`** — see [AI](ai.md). Do not add separate Next.js or `/api/llm` HTTP routes.
 
 ## Compose (`timestate-ollama`)
 
