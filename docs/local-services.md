@@ -22,9 +22,9 @@ docker compose -f src/infra/compose/docker-compose.yml --project-directory src/i
 | --------------- | ----------------------------------------------------------------------------------- |
 | Compose service | `timestate-postgres`                                                                |
 | Container       | `timestate-postgres`                                                                |
-| Image           | `postgres:17-alpine`                                                                |
+| Image           | `postgres:19-alpine` (digest-pinned in compose)                                     |
 | Host port       | `4003` → container `5432` (override with `POSTGRES_PORT`)                           |
-| Data volume     | `timestate-postgres-data`                                                           |
+| Data volume     | `timestate-postgres-data` (mounted at `/var/lib/postgresql` for PG 18/19+)          |
 | Config          | [services/postgres/compose.yml](../src/infra/compose/services/postgres/compose.yml) |
 
 Defaults from `.env.example`: user/database `timestate`, password `localdev`.

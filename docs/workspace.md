@@ -20,7 +20,7 @@ Add packages directly under these workspace paths. Declare internal dependencies
 | `src/infra/<name>`    | `@timestate/infra/<name>`    | `@timestate/infra-<name>` (infra lib only) |
 | `src/apps/<name>`     | `@timestate/<name>`          | `@timestate/<name>`                        |
 
-Consumers depend on the matching umbrella (`"@timestate/packages": "workspace:*"`, `"@timestate/module": "workspace:*"`, …). Subpath imports (`@timestate/packages/config`, `@timestate/module/core`, …) are listed in each area’s `package.json` `exports` ([packages](../src/packages/package.json), [module](../src/module/package.json), [feature](../src/feature/package.json), [infra](../src/infra/package.json)). npm allows only one `/` in a package name, so each build unit uses a hyphenated workspace name. `pnpm new:package` registers new library exports on the umbrella.
+Consumers depend on the matching umbrella (`"@timestate/packages": "workspace:*"`, `"@timestate/module": "workspace:*"`, …). Subpath imports (`@timestate/packages/config`, `@timestate/module/core`, …) are listed in each area’s `package.json` `exports`, and each exported library is also listed under that umbrella’s `dependencies` with `workspace:*` (required for `pnpm deploy` / app Docker images). See [packages](../src/packages/package.json), [module](../src/module/package.json), [feature](../src/feature/package.json), [infra](../src/infra/package.json). npm allows only one `/` in a package name, so each build unit uses a hyphenated workspace name. `pnpm new:package` registers exports and dependencies on the umbrella.
 
 Environment validation is [`@timestate/packages/config`](../src/packages/config) under `packages/`, not `infra/`. See [Environment](environment.md).
 
@@ -29,3 +29,5 @@ Structured logging is [`@timestate/packages/logger`](../src/packages/logger) (Pi
 Infra **libraries** (e.g. future `db/`) use `@timestate/infra/<name>` like other library areas. [Docker Compose](../src/infra/compose/docker-compose.yml) under `src/infra/compose/` is not a workspace package — only folders with their own `package.json` are.
 
 Run `pnpm install` after changing the workspace package set or dependency declarations so the lockfile matches before [verification](verification.md).
+
+Shared npm versions live in the `catalog` in [pnpm-workspace.yaml](../pnpm-workspace.yaml). The repo pins **pnpm** via `packageManager` in the root [package.json](../package.json). Install scripts for **esbuild** and **lefthook** are allowed via `allowBuilds` in `pnpm-workspace.yaml` (pnpm 12 defaults to denying other lifecycle scripts).

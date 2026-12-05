@@ -9,16 +9,30 @@ packages:
   - src/infra
   - src/infra/*
 
-catalog:
-  typescript: ^5.9.3
-  vitest: ^3.2.4
-  zod: ^3.25.76
-  tsx: ^4.21.0
-  tsc-alias: ^1.8.16
-  "@types/node": ^22.19.1
-  lefthook: ^1.13.6
-  pino: ^9.9.0
+allowBuilds:
+  esbuild: true
+  lefthook: true
 
-onlyBuiltDependencies:
-  - esbuild
-  - lefthook
+catalog:
+  typescript: ^7.0.2
+  vitest: ^5.1.2
+  zod: ^4.6.7
+  tsx: ^4.23.15
+  tsc-alias: ^1.9.12
+  "@types/node": ^26.6.11
+  lefthook: ^2.3.1
+  pino: ^10.4.0
+
+minimumReleaseAgeExclude:
+  - lefthook-android-arm64@2.3.1
+  - lefthook-darwin-arm64@2.3.1
+  - lefthook-darwin-x64@2.3.1
+  - lefthook-freebsd-arm64@2.3.1
+  - lefthook-freebsd-x64@2.3.1
+  - lefthook-linux-arm64@2.3.1
+  - lefthook-linux-x64@2.3.1
+  - lefthook-openbsd-arm64@2.3.1
+  - lefthook-openbsd-x64@2.3.1
+  - lefthook-windows-arm64@2.3.1
+  - lefthook-windows-x64@2.3.1
+  - lefthook@2.3.1

@@ -100,18 +100,21 @@ export default defineConfig({
 });
 EOF
 
-UMBRELLA="$UMBRELLA" NAME="$NAME" node <<'NODE'
+UMBRELLA="$UMBRELLA" NAME="$NAME" PKG_NAME="$PKG_NAME" node <<'NODE'
 const fs = require("node:fs");
 const umbrellaPath = process.env.UMBRELLA;
 const name = process.env.NAME;
+const pkgName = process.env.PKG_NAME;
 const pkg = JSON.parse(fs.readFileSync(umbrellaPath, "utf8"));
 pkg.exports = pkg.exports ?? {};
+pkg.dependencies = pkg.dependencies ?? {};
 const key = "./" + name;
 if (pkg.exports[key]) {
   console.error("Export already registered in umbrella: " + key);
   process.exit(1);
 }
 pkg.exports[key] = "./" + name + "/dist/index.js";
+pkg.dependencies[pkgName] = "workspace:*";
 fs.writeFileSync(umbrellaPath, JSON.stringify(pkg, null, 2) + "\n");
 NODE
 

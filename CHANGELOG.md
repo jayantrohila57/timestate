@@ -4,6 +4,20 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.9.0 - 2026-12-05
+
+### Added
+
+- Umbrella `dependencies` on `@timestate/packages` (and scaffolder support) so `pnpm deploy` and app Docker images include library runtime deps.
+- pnpm 12 `allowBuilds` for esbuild and lefthook in [pnpm-workspace.yaml](pnpm-workspace.yaml).
+
+### Changed
+
+- Upgrade catalog and root tooling: TypeScript 7, Vitest 5, Zod 4, Pino 10, lefthook 2, Biome 2.6, Turbo 2.11, pnpm 12.26, `@types/node` 26; require **Node 26+**.
+- Postgres Compose service to **19-alpine** (digest-pinned) with PG 18+ volume mount at `/var/lib/postgresql`.
+- App Dockerfiles: **Node 26** base, pnpm 12, sequential package builds, and typed `exports` on shared packages.
+- Shared tsconfig: `"types": ["node"]` for TypeScript 7.
+
 ## 0.8.0 - 2026-12-05
 
 ### Added

@@ -8,10 +8,12 @@ Compose project **`timestate`**. Each app has a folder under **`src/infra/compos
 | -------------------- | -------------------- | -------------------------- | --------------------------------------------------------------------------- |
 | `timestate-web`      | `timestate-web`      | `timestate-web:local`      | `4001` → `4001`                                                             |
 | `timestate-worker`   | `timestate-worker`   | `timestate-worker:local`   | `4002` → `4002`                                                             |
-| `timestate-postgres` | `timestate-postgres` | `postgres:17-alpine`       | `4003` → `5432` (see [Local services](local-services.md))                   |
+| `timestate-postgres` | `timestate-postgres` | `postgres:19-alpine`       | `4003` → `5432` (see [Local services](local-services.md))                   |
 | `timestate-minio`    | `timestate-minio`    | `cgr.dev/chainguard/minio` | `4004` → S3 API, `4005` → console (see [Local services](local-services.md)) |
 
 Reserve **`4006+`** for more infra in the same project. `PORT` is in each app’s Zod schema and in `services/<app>/.env.example`.
+
+Web and Worker images use **Node 26** (`node:26-bookworm-slim`, digest-pinned in each `Dockerfile`) and **pnpm 12** at build time.
 
 Web and Worker run a small HTTP server on `PORT`: `GET /health` → `ok`, `GET /` → greeting or worker message. They use `restart: unless-stopped` and wait for healthy Postgres (`depends_on`).
 

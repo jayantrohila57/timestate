@@ -1,6 +1,6 @@
 # Verification
 
-Use Node 22+ and the pnpm version in [package.json](../package.json).
+Use Node 26+ and the pnpm version in [package.json](../package.json).
 
 | Command       | What it runs                                                        |
 | ------------- | ------------------------------------------------------------------- |

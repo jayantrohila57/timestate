@@ -1,7 +1,7 @@
 services:
   timestate-postgres:
     container_name: timestate-postgres
-    image: postgres:17-alpine
+    image: postgres:19-alpine@sha256:cac45fb483caee3668946088a1c0532db89d5285c28dbfeac889b4068296e06f
     ports:
       - "${POSTGRES_PORT:-4003}:5432"
     environment:
@@ -9,7 +9,8 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-localdev}
       POSTGRES_DB: ${POSTGRES_DB:-timestate}
     volumes:
-      - timestate-postgres-data:/var/lib/postgresql/data
+      # Postgres 18+ stores data under /var/lib/postgresql/<major>/docker — mount the parent (19 → …/19/docker).
+      - timestate-postgres-data:/var/lib/postgresql
     labels:
       com.timestate.service: postgres
       com.timestate.port: "${POSTGRES_PORT:-4003}"

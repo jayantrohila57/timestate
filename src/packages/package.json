@@ -3,9 +3,19 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "dependencies": {
+    "@timestate/packages-config": "workspace:*",
+    "@timestate/packages-logger": "workspace:*"
+  },
   "exports": {
-    "./config": "./config/dist/index.js",
-    "./logger": "./logger/dist/index.js",
+    "./config": {
+      "types": "./config/dist/index.d.ts",
+      "default": "./config/dist/index.js"
+    },
+    "./logger": {
+      "types": "./logger/dist/index.d.ts",
+      "default": "./logger/dist/index.js"
+    },
     "./typescript-config/app.json": "./typescript-config/app.json",
     "./typescript-config/library.json": "./typescript-config/library.json",
     "./typescript-config/strict.json": "./typescript-config/strict.json",
