@@ -42,6 +42,25 @@ export async function createRpcContext(
   request: Request,
 ): Promise<TimestateRpcContext> {
   const nodeHeaders = headersFromRequest(request);
+  return buildRpcContext(deps, nodeHeaders);
+}
+
+/** Build RPC context from Next `headers()` (server-side client, no HTTP round-trip). */
+export async function createRpcContextFromHeaders(
+  deps: RpcDeps,
+  headerList: Headers,
+): Promise<TimestateRpcContext> {
+  const nodeHeaders: IncomingHttpHeaders = {};
+  headerList.forEach((value, key) => {
+    nodeHeaders[key] = value;
+  });
+  return buildRpcContext(deps, nodeHeaders);
+}
+
+async function buildRpcContext(
+  deps: RpcDeps,
+  nodeHeaders: IncomingHttpHeaders,
+): Promise<TimestateRpcContext> {
   const user = await resolveRpcUser(deps.auth, nodeHeaders);
 
   return {

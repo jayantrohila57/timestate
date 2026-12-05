@@ -14,7 +14,9 @@ Typed HTTP API on **Web** (`@timestate/web`), path **`/api/rpc`**, using [oRPC](
 | Response shape  | Fixed `{ status, message, data, error }` on every procedure — no thrown oRPC errors for control flow                                    |
 | Context         | `env`, `logger`, `database`, `s3`, `objectStorage`, `ollama`, `user`, `requestId`, `headers` (from HTTP)                                |
 | Streaming / WS  | Separate typed contracts — not the request–response envelope ([Errors](errors.md))                                                      |
-| Adapter         | `@orpc/server/fetch` in `src/app/api/rpc`                                                                                               |
+| Adapter         | `@orpc/server/fetch` — handler in `src/core/rpc/handler.ts`, Route Handler re-exports in `src/app/api/rpc`                              |
+| Browser client  | `getRpcClient()` — `@orpc/client/fetch` `RPCLink` → `/api/rpc`                                                                          |
+| Server client   | `getServerRpcClient()` — `createRouterClient` + per-request `TimestateRpcContext` (RSC / Server Actions)                                |
 | Shared setup    | [`@timestate/packages/rpc`](../src/packages/rpc) — builder, context types, middleware                                                   |
 | Modules         | [`@timestate/module/*`](../src/module/) — routers assembled from layered procedure files                                                |
 | Storage (later) | Private buckets; presigned URLs and signed download via procedures — not in initial scope                                               |
@@ -57,7 +59,13 @@ Module layout vs flat features/packages: [Libraries](libraries.md).
 ```text
 src/packages/rpc/     → `rpc.procedures.ts`, `rpc.types.ts` (RpcContext)
 src/module/*          → business / platform routers (`health`, future `user`, …)
-src/apps/web/src/core/rpc/  → `router.ts`, `rpc-context.ts`; routes in `src/app/api/rpc/`
+src/apps/web/src/core/rpc/
+  router.ts           → `appRouter`, `AppRouter`
+  rpc-context.ts      → `createRpcContext`, `createRpcContextFromHeaders`
+  handler.ts          → `RPCHandler`, `handleRpcRequest`, `RPC_PREFIX`
+  client.ts           → `getRpcClient` (browser)
+  server.ts           → `getServerRpcClient` (RSC)
+src/app/api/rpc/      → thin `route.ts` re-exports (`runtime: nodejs`)
 ```
 
 Module agents guide: [module/health](../src/module/health/AGENTS.md).

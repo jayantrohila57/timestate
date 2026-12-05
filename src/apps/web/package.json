@@ -10,6 +10,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@orpc/client": "catalog:",
     "@orpc/server": "catalog:",
     "@timestate/feature": "workspace:*",
     "@timestate/feature-intl": "workspace:*",

@@ -4,6 +4,16 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.27.0 - 2026-12-06
+
+### Added
+
+- `@timestate/web`: oRPC **handler**, typed **browser** (`getRpcClient`) and **RSC** (`getServerRpcClient`) clients, `@orpc/client` — [oRPC](docs/rpc.md).
+
+### Changed
+
+- `/api/rpc` Route Handler re-exports `core/rpc/handler` with `runtime: nodejs` and full HTTP methods.
+
 ## 0.26.0 - 2026-12-06
 
 ### Added

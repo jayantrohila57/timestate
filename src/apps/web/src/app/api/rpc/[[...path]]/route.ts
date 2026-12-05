@@ -1,28 +1,14 @@
-import { RPCHandler } from "@orpc/server/fetch";
-import { appRouter } from "@/core/rpc/router";
-import { createRpcContext } from "@/core/rpc/rpc-context";
-import { getDeps } from "@/core/runtime/deps";
+import { handleRpcRequest, RPC_PREFIX } from "@/core/rpc/handler";
 
-export const RPC_PREFIX = "/api/rpc" as const;
+export { RPC_PREFIX };
 
-const rpcHandler = new RPCHandler(appRouter);
+export const runtime = "nodejs";
 
-async function handleRpc(request: Request): Promise<Response> {
-  const deps = getDeps();
-  const pathname = new URL(request.url).pathname;
-  deps.logger.info({ method: request.method, url: pathname }, "request");
+const handler = handleRpcRequest;
 
-  const { matched, response } = await rpcHandler.handle(request, {
-    prefix: RPC_PREFIX,
-    context: await createRpcContext(deps, request),
-  });
-
-  if (!matched || response === undefined) {
-    return new Response("Not Found", { status: 404 });
-  }
-
-  return response;
-}
-
-export const GET = handleRpc;
-export const POST = handleRpc;
+export const HEAD = handler;
+export const GET = handler;
+export const POST = handler;
+export const PUT = handler;
+export const PATCH = handler;
+export const DELETE = handler;
