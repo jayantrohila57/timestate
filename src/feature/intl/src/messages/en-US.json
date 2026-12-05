@@ -1,0 +1,13 @@
+{
+  "Common": {
+    "appName": "Timestate"
+  },
+  "Errors": {
+    "unauthorized": "Please sign in to continue.",
+    "forbidden": "You don't have permission to do that."
+  },
+  "Auth": {
+    "signIn": "Sign in",
+    "signOut": "Sign out"
+  }
+}

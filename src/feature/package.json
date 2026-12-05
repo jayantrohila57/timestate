@@ -10,7 +10,8 @@
     "@timestate/feature-events": "workspace:*",
     "@timestate/feature-object-storage": "workspace:*",
     "@timestate/feature-permissions": "workspace:*",
-    "@timestate/feature-realtime": "workspace:*"
+    "@timestate/feature-realtime": "workspace:*",
+    "@timestate/feature-intl": "workspace:*"
   },
   "exports": {
     "./auth": {
@@ -40,6 +41,10 @@
     "./realtime": {
       "types": "./realtime/dist/index.d.ts",
       "default": "./realtime/dist/index.js"
+    },
+    "./intl": {
+      "types": "./intl/dist/index.d.ts",
+      "default": "./intl/dist/index.js"
     }
   }
 }

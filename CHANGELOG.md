@@ -4,6 +4,12 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.23.0 - 2026-12-06
+
+### Added
+
+- `@timestate/feature-intl`: shared locales (`en-IN`, `en-US`, `ur-IN`, `hi-IN`), message catalogs, regional profiles (time zone, currency), and next-intl-ready `buildNextIntlRequestConfig` — [Internationalization](docs/i18n.md). Next.js app and `next-intl` npm package deferred.
+
 ## 0.22.0 - 2026-12-06
 
 ### Added

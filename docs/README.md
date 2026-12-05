@@ -17,6 +17,7 @@ Keep each guide focused on one topic. Capture only what someone needs to underst
 | ---------------------------------------------------------- | ------------------------------------------------------------------------------------- |
 | Choose where code belongs or add a dependency              | [Workspace](workspace.md)                                                             |
 | Create an app                                              | [Apps](apps.md), then [TypeScript](typescript.md) and [Verification](verification.md) |
+| Plan or add UI locales (next-intl, Next.js)                | [Internationalization](i18n.md)                                                       |
 | Run or change the existing Web example                     | [Web app](web-app.md)                                                                 |
 | Run or change the Worker example                           | [Worker app](worker.md)                                                               |
 | Create a domain module, feature, or infrastructure library | [Libraries](libraries.md)                                                             |

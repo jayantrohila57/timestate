@@ -105,6 +105,7 @@ Reference: [packages/ollama](../src/packages/ollama/src/), [packages/db](../src/
 | Realtime               | [Realtime](realtime.md)             | [feature/realtime](../src/feature/realtime/)             |
 | Object storage helpers | [Object storage](object-storage.md) | [feature/object-storage](../src/feature/object-storage/) |
 | Auth (Better Auth)     | [Auth](auth.md)                     | [feature/auth](../src/feature/auth/)                     |
+| UI locales (next-intl) | [Internationalization](i18n.md)     | [feature/intl](../src/feature/intl/)                     |
 
 ## Package guides (integrations)
 
