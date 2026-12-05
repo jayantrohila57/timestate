@@ -32,6 +32,7 @@ Keep each guide focused on one topic. Capture only what someone needs to underst
 | RPC dependency health (`health.db.ok`, …)                  | [Health](health.md)                                                                   |
 | Add or run a local service                                 | [Local services](local-services.md)                                                   |
 | Build or run Web or Worker in Docker                       | [App containers](compose-apps.md)                                                     |
+| Back up, verify, or restore Compose data                   | [Backups](backups.md)                                                                 |
 | Run, test, build, or verify a change                       | [Verification](verification.md)                                                       |
 | Commit changes, choose a version, or create a tag          | [Semantic versioning](versioning.md)                                                  |
 | Find AI and Cursor instructions                            | [AGENTS.md](../AGENTS.md) and [Cursor rules](../.cursor/rules/)                       |

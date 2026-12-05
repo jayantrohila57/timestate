@@ -1,0 +1,15 @@
+# Optional: restarts labeled timestate containers when Compose marks them unhealthy.
+# Enable: docker compose --profile autoheal up -d timestate-autoheal
+services:
+  timestate-autoheal:
+    container_name: timestate-autoheal
+    profiles:
+      - autoheal
+    image: willfarrell/autoheal:1.2.0
+    environment:
+      AUTOHEAL_CONTAINER_LABEL: com.timestate.autoheal
+      AUTOHEAL_INTERVAL: 10
+      AUTOHEAL_START_PERIOD: 60
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped

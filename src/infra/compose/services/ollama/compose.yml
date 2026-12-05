@@ -11,6 +11,7 @@ services:
     labels:
       com.timestate.service: ollama
       com.timestate.port: "${OLLAMA_PORT:-4006}"
+      com.timestate.autoheal: "true"
     healthcheck:
       test: ["CMD", "ollama", "list"]
       interval: 15s

@@ -16,6 +16,7 @@ services:
       com.timestate.service: minio
       com.timestate.port: "${MINIO_API_PORT:-4004}"
       com.timestate.console.port: "${MINIO_CONSOLE_PORT:-4005}"
+      com.timestate.autoheal: "true"
     healthcheck:
       test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/127.0.0.1/9000'"]
       interval: 10s

@@ -16,9 +16,73 @@ Reserve **`4007+`** for more infra in the same project. `PORT` is in each app’
 
 Web and Worker images use **Node 26** (`node:26-bookworm-slim`, digest-pinned in each `Dockerfile`) and **pnpm 12** at build time.
 
-Web and Worker run a small HTTP server on `PORT`: `GET /health` → `ok`, `GET /` → greeting or worker message. They use `restart: unless-stopped` and wait for healthy Postgres (`depends_on`).
+Web and Worker run a small HTTP server on `PORT`: `GET /health` → `ok`, `GET /` → greeting or worker message. Web waits for healthy Postgres and MinIO (`depends_on`); Worker waits for healthy Postgres and MinIO.
 
-Labels on each service: `com.timestate.service`, `com.timestate.port`.
+Labels on each service: `com.timestate.service`, `com.timestate.port`, `com.timestate.autoheal` (for optional [autoheal](#optional-autoheal)).
+
+## Health checks
+
+Compose **`healthcheck`** marks a container **healthy** or **unhealthy** (visible in `docker compose ps`). **`depends_on: condition: service_healthy`** blocks apps until infra is ready.
+
+| Service              | Probe                                               | Notes                                                                      |
+| -------------------- | --------------------------------------------------- | -------------------------------------------------------------------------- |
+| `timestate-postgres` | `pg_isready`                                        | [postgres/compose.yml](../src/infra/compose/services/postgres/compose.yml) |
+| `timestate-minio`    | TCP `127.0.0.1:9000`                                | API port inside the container                                              |
+| `timestate-ollama`   | `ollama list`                                       | Profile `ollama` only                                                      |
+| `timestate-web`      | `GET http://127.0.0.1:4001/health` via Node `fetch` | Process up (plain `ok` text)                                               |
+| `timestate-worker`   | `GET http://127.0.0.1:4002/health` via Node `fetch` | **503** if Postgres, MinIO, or pg-boss ping fails                          |
+
+RPC dependency detail (`health.db.ok`, …) is separate — see [Health](health.md). App **`GET /health`** is the load-balancer / Compose probe.
+
+```bash
+docker compose -f src/infra/compose/docker-compose.yml \
+  --project-directory src/infra/compose ps
+curl -sf -o /dev/null -w '%{http_code}\n' http://localhost:4002/health
+```
+
+## Restart policies
+
+Every service in `src/infra/compose/services/*/compose.yml` sets **`restart: unless-stopped`**:
+
+| Service                              | Recover after crash?                                     | After `docker compose stop` / `down`?   |
+| ------------------------------------ | -------------------------------------------------------- | --------------------------------------- |
+| web, worker, postgres, minio, ollama | Yes — Docker restarts the container if the process exits | No — stays stopped until you `up` again |
+
+That is the default for local dev: crashed processes come back without manual `docker start`, but a deliberate `compose down` does not bring containers back on the next daemon reboot.
+
+Use `docker compose … ps` and `docker inspect --format '{{.State.Restarting}}' <container>` when debugging restart loops. Do not use `restart: always` here — it would restart containers you intentionally stopped.
+
+## Self-healing
+
+How the stack **detects** problems and **recovers** without manual `docker start` for every failure:
+
+| Situation                                      | Detection                                | Recovery (default)                                                                                                    |
+| ---------------------------------------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Process crash / OOM exit                       | Container exits                          | **`restart: unless-stopped`** starts a new container                                                                  |
+| Container missing (never created or removed)   | `compose ps` shows absent                | **`docker compose up -d`** reconciles desired state                                                                   |
+| Dependency not ready at boot                   | Healthcheck **starting** / **unhealthy** | **`depends_on: service_healthy`** delays web/worker until Postgres/MinIO are healthy                                  |
+| Still running but **unhealthy** (failed probe) | `compose ps` → `(unhealthy)`             | Not restarted by Docker alone — use optional [**autoheal**](#optional-autoheal) or `docker compose restart <service>` |
+
+**Reconcile the full stack** (safe to run on a schedule or after reboot):
+
+```bash
+docker compose -f src/infra/compose/docker-compose.yml \
+  --project-directory src/infra/compose up -d
+```
+
+Data survives recovery — [Persistent storage](#persistent-storage).
+
+### Optional autoheal
+
+[`timestate-autoheal`](../src/infra/compose/services/autoheal/compose.yml) (Compose profile **`autoheal`**) watches containers labeled **`com.timestate.autoheal=true`** and **restarts** them when they stay **unhealthy**. It only affects this project’s labeled services, not other Docker workloads on the host.
+
+```bash
+docker compose -f src/infra/compose/docker-compose.yml \
+  --project-directory src/infra/compose \
+  --profile autoheal up -d timestate-autoheal
+```
+
+Requires access to `/var/run/docker.sock` on the machine running Compose. Use only on trusted dev hosts.
 
 ## Run the full stack
 
@@ -47,6 +111,31 @@ Stop everything:
 docker compose -f src/infra/compose/docker-compose.yml --project-directory src/infra/compose down
 ```
 
+(`down` without **`-v`** keeps named volumes — see [Persistent storage](#persistent-storage).)
+
+## Persistent storage
+
+**Web** and **Worker** are stateless images (no data volumes). **Postgres**, **MinIO**, and **Ollama** mount **named volumes** so data survives `compose up --force-recreate`, image rebuilds, and container replacement:
+
+| Named volume (Compose key) | Service  | Mount in container    | What persists                    |
+| -------------------------- | -------- | --------------------- | -------------------------------- |
+| `timestate-postgres-data`  | postgres | `/var/lib/postgresql` | Database files (PG 18/19 layout) |
+| `timestate-minio-data`     | minio    | `/data`               | Buckets and objects              |
+| `timestate-ollama-data`    | ollama   | `/root/.ollama`       | Pulled models and Ollama state   |
+
+```bash
+docker volume ls --filter name=timestate
+docker compose -f src/infra/compose/docker-compose.yml \
+  --project-directory src/infra/compose up -d --force-recreate timestate-postgres
+```
+
+- **`docker compose down`** — containers removed; **volumes kept** (data remains).
+- **`docker compose down -v`** — **deletes** named volumes in this project; destroys local DB/MinIO/Ollama data. Avoid unless you intend a clean slate.
+
+Host dev (`pnpm dev`) uses the same URLs as Compose (`localhost:4003`, etc.) and reads/writes the data in these volumes when infra containers are running.
+
+**Backups & DR** — [backup service](../src/infra/compose/services/backup/), [scripts](../src/infra/scripts/), archives in [data/backups](../src/infra/data/) — see [Backups](backups.md).
+
 ## Layout
 
 ```
@@ -58,6 +147,7 @@ src/infra/compose/
     postgres/ → timestate-postgres :4003
     minio/    → timestate-minio :4004 (API), :4005 (console)
     ollama/   → timestate-ollama :4006 (profile ollama)
+    backup/   → timestate-backup (profile backup) → archives under src/infra/data/backups/
 ```
 
 Host dev (`pnpm --filter @timestate/web dev`): same HTTP routes on `PORT` from `src/apps/<app>/.env`.

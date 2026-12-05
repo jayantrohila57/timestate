@@ -15,6 +15,10 @@ coverage
 !.env.example
 !**/.env.example
 
+# Infra host data (local only)
+src/infra/data/backups/
+src/infra/data/logs/
+
 # Logs
 *.log
 

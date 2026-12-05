@@ -20,4 +20,4 @@ See [versioning](versioning.md) for the changelog, version bump, and tagging ste
 
 The gate runs locally. If GitHub CI is introduced, have its workflow run `pnpm verify`.
 
-See [turbo.json](../turbo.json) for task dependencies and [scripts/ci.sh](../scripts/ci.sh) for the verification sequence.
+See [turbo.json](../turbo.json) for task dependencies and [scripts/repo-ci.sh](../scripts/repo-ci.sh) for the verification sequence.

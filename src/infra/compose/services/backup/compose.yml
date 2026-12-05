@@ -1,0 +1,30 @@
+services:
+  timestate-backup:
+    container_name: timestate-backup
+    profiles:
+      - backup
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      POSTGRES_HOST: timestate-postgres
+      POSTGRES_USER: ${POSTGRES_USER:-timestate}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-localdev}
+      POSTGRES_DB: ${POSTGRES_DB:-timestate}
+      MINIO_ENDPOINT: http://timestate-minio:9000
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-timestate}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-localdev}
+      S3_BUCKET: ${S3_BUCKET:-timestate}
+      BACKUP_INTERVAL_SECONDS: ${BACKUP_INTERVAL_SECONDS:-86400}
+      BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-7}
+    volumes:
+      - ../../../data/backups:/backups
+    depends_on:
+      timestate-postgres:
+        condition: service_healthy
+      timestate-minio:
+        condition: service_healthy
+    labels:
+      com.timestate.service: backup
+      com.timestate.autoheal: "true"
+    restart: unless-stopped

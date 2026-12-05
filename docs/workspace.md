@@ -2,13 +2,13 @@
 
 Timestate is an offline-first pnpm and Turborepo monorepo. [pnpm-workspace.yaml](../pnpm-workspace.yaml) defines package locations and shared dependency versions.
 
-| Path             | Purpose                                                                               |
-| ---------------- | ------------------------------------------------------------------------------------- |
-| `src/apps/*`     | Runnable applications                                                                 |
-| `src/packages/*` | Shared tooling (TypeScript configs, env schema, …)                                    |
-| `src/module/*`   | Domain logic                                                                          |
-| `src/feature/*`  | Feature packages                                                                      |
-| `src/infra/*`    | DevOps only — [Compose](../src/infra/compose/); apps do not import `@timestate/infra` |
+| Path             | Purpose                                                                                                                                                                  |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `src/apps/*`     | Runnable applications                                                                                                                                                    |
+| `src/packages/*` | Shared tooling (TypeScript configs, env schema, …)                                                                                                                       |
+| `src/module/*`   | Domain logic                                                                                                                                                             |
+| `src/feature/*`  | Feature packages                                                                                                                                                         |
+| `src/infra/*`    | DevOps only — [Compose](../src/infra/compose/), [scripts](../src/infra/scripts/), [data](../src/infra/data/) (local backups/logs); apps do not import `@timestate/infra` |
 
 Add packages directly under these workspace paths. Declare internal dependencies with `workspace:*` and prefer `catalog:` for shared external versions.
 

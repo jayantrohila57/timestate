@@ -7,7 +7,7 @@ echo "==> pnpm install (frozen lockfile)"
 pnpm install --frozen-lockfile
 
 echo "==> Check version and changelog"
-node scripts/check-version.mjs
+node scripts/repo-check-version.mjs
 
 echo "==> pnpm check"
 pnpm check

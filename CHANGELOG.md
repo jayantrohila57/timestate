@@ -4,6 +4,20 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.16.0 - 2026-12-05
+
+### Added
+
+- Compose **backup/DR**: `timestate-backup` service ([`compose/services/backup/`](src/infra/compose/services/backup/)), host operators [`src/infra/scripts/compose-*.sh`](src/infra/scripts/), archives under [`src/infra/data/backups/`](src/infra/data/) — [Backups](docs/backups.md).
+- Optional Compose profile **`autoheal`** ([`services/autoheal/`](src/infra/compose/services/autoheal/)); `com.timestate.autoheal=true` on stack services.
+- Healthchecks on **web** and **worker** (`GET /health`); worker waits for healthy MinIO.
+- [`scripts/AGENTS.md`](scripts/AGENTS.md), [`src/infra/scripts/AGENTS.md`](src/infra/scripts/AGENTS.md), [`src/infra/data/AGENTS.md`](src/infra/data/AGENTS.md).
+
+### Changed
+
+- Repo scripts renamed with **`repo-`** prefix (`repo-ci.sh`, `repo-new-package.sh`, `repo-check-version.mjs`); `pnpm verify` / `new:package` updated.
+- [Compose apps](docs/compose-apps.md): persistent storage, self-healing, restart policy docs; [workspace](docs/workspace.md) infra layout.
+
 ## 0.15.0 - 2026-12-05
 
 ### Added

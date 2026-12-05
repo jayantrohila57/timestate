@@ -2,6 +2,8 @@
 
 [Docker Compose](../src/infra/compose/docker-compose.yml) is the entry point. Each **service** lives under [`services/`](../src/infra/compose/services/) (`compose.yml`, and for apps also `Dockerfile` + `.env`). See [App containers](compose-apps.md) for Web and Worker.
 
+Postgres, MinIO, and Ollama use **named volumes**, **`healthcheck`**, **`restart: unless-stopped`**, and optional **autoheal** for unhealthy containers — see [Persistent storage](compose-apps.md#persistent-storage), [Health checks](compose-apps.md#health-checks), [Restart policies](compose-apps.md#restart-policies), and [Self-healing](compose-apps.md#self-healing).
+
 ## Infra environment file
 
 - Copy [`.env.example`](../src/infra/compose/.env.example) to `src/infra/compose/.env`.
@@ -98,7 +100,7 @@ docker compose -f src/infra/compose/docker-compose.yml --project-directory src/i
 
 ## Ollama (`timestate-ollama`)
 
-Optional LLM runtime (no models until you `ollama pull` inside the container). App access via RPC `ai.*` — [AI](ai.md), [Ollama](ollama.md).
+Optional LLM runtime (no models until you `ollama pull` inside the container; models persist on `timestate-ollama-data`). Ollama reachability via RPC `health.ai.*` — [Health](health.md), [Ollama](ollama.md).
 
 | Item            | Value                                                                           |
 | --------------- | ------------------------------------------------------------------------------- |

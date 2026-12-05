@@ -14,6 +14,7 @@ services:
     labels:
       com.timestate.service: postgres
       com.timestate.port: "${POSTGRES_PORT:-4003}"
+      com.timestate.autoheal: "true"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 5s

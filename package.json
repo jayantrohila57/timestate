@@ -1,6 +1,6 @@
 {
   "name": "timestate",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "private": true,
   "license": "MIT",
   "scripts": {
@@ -12,8 +12,8 @@
     "check": "biome check . && turbo run check-types test",
     "check:fix": "biome check --write .",
     "format": "biome format --write .",
-    "verify": "bash scripts/ci.sh",
-    "new:package": "bash scripts/new-package.sh",
+    "verify": "bash scripts/repo-ci.sh",
+    "new:package": "bash scripts/repo-new-package.sh",
     "prepare": "lefthook install"
   },
   "devDependencies": {

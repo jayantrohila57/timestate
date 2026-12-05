@@ -1,5 +1,7 @@
 # Project name: timestate (docker compose -p timestate …).
 # Services: web :4001, worker :4002, postgres :4003, minio :4004/:4005, ollama :4006 (profile ollama) — see docs/local-services.md.
+# Stateful services use named volumes (postgres, minio, ollama) — docs/compose-apps.md#persistent-storage
+# Healthcheck + restart + optional profiles autoheal / backup — docs/compose-apps.md#self-healing , docs/backups.md
 name: timestate
 
 include:
@@ -8,3 +10,5 @@ include:
   - path: services/ollama/compose.yml
   - path: services/web/compose.yml
   - path: services/worker/compose.yml
+  - path: services/autoheal/compose.yml
+  - path: services/backup/compose.yml
