@@ -16,7 +16,7 @@ Reserve **`4007+`** for more infra in the same project. `PORT` is in each app’
 
 Web and Worker images use **Node 26** (`node:26-bookworm-slim`, digest-pinned in each `Dockerfile`) and **pnpm 12** at build time.
 
-Web runs **Next.js** on `PORT` (`GET /health` → `ok`, UI on `/`, API on `/api/*`). Worker runs a small Node HTTP server on `PORT` (`GET /health`, `GET /`). Web waits for healthy Postgres and MinIO (`depends_on`); Worker waits for healthy Postgres and MinIO.
+Web runs **Next.js** on `PORT` (`GET /api/health` → `ok`, UI on `/`, API on `/api/*`). Worker runs a small Node HTTP server on `PORT` (`GET /health`, `GET /`). Web waits for healthy Postgres and MinIO (`depends_on`); Worker waits for healthy Postgres and MinIO.
 
 Labels on each service: `com.timestate.service`, `com.timestate.port`, `com.timestate.autoheal` (for optional [autoheal](#optional-autoheal)).
 
@@ -24,15 +24,15 @@ Labels on each service: `com.timestate.service`, `com.timestate.port`, `com.time
 
 Compose **`healthcheck`** marks a container **healthy** or **unhealthy** (visible in `docker compose ps`). **`depends_on: condition: service_healthy`** blocks apps until infra is ready.
 
-| Service              | Probe                                               | Notes                                                                      |
-| -------------------- | --------------------------------------------------- | -------------------------------------------------------------------------- |
-| `timestate-postgres` | `pg_isready`                                        | [postgres/compose.yml](../src/infra/compose/services/postgres/compose.yml) |
-| `timestate-minio`    | TCP `127.0.0.1:9000`                                | API port inside the container                                              |
-| `timestate-ollama`   | `ollama list`                                       | Profile `ollama` only                                                      |
-| `timestate-web`      | `GET http://127.0.0.1:4001/health` via Node `fetch` | Process up (plain `ok` text)                                               |
-| `timestate-worker`   | `GET http://127.0.0.1:4002/health` via Node `fetch` | **503** if Postgres, MinIO, or pg-boss ping fails                          |
+| Service              | Probe                                                   | Notes                                                                      |
+| -------------------- | ------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `timestate-postgres` | `pg_isready`                                            | [postgres/compose.yml](../src/infra/compose/services/postgres/compose.yml) |
+| `timestate-minio`    | TCP `127.0.0.1:9000`                                    | API port inside the container                                              |
+| `timestate-ollama`   | `ollama list`                                           | Profile `ollama` only                                                      |
+| `timestate-web`      | `GET http://127.0.0.1:4001/api/health` via Node `fetch` | Process up (plain `ok` text)                                               |
+| `timestate-worker`   | `GET http://127.0.0.1:4002/health` via Node `fetch`     | **503** if Postgres, MinIO, or pg-boss ping fails                          |
 
-RPC dependency detail (`health.db.ok`, …) is separate — see [Health](health.md). App **`GET /health`** is the load-balancer / Compose probe.
+RPC dependency detail (`health.db.ok`, …) is separate — see [Health](health.md). Web **`GET /api/health`** and worker **`GET /health`** are load-balancer / Compose probes.
 
 ```bash
 docker compose -f src/infra/compose/docker-compose.yml \
@@ -101,7 +101,7 @@ Check status:
 
 ```bash
 docker compose -f src/infra/compose/docker-compose.yml --project-directory src/infra/compose ps
-curl -s http://localhost:4001/health
+curl -s http://localhost:4001/api/health
 curl -s http://localhost:4002/
 ```
 

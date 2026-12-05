@@ -8,5 +8,5 @@ check() {
   code="$(curl -sf -o /dev/null -w '%{http_code}' "$url")"
   echo "OK $name ($code) $body"
 }
-check "web" "http://127.0.0.1:4001/health"
+check "web" "http://127.0.0.1:4001/api/health"
 check "worker" "http://127.0.0.1:4002/health"

@@ -12,10 +12,12 @@
   "dependencies": {
     "@orpc/server": "catalog:",
     "@timestate/feature": "workspace:*",
+    "@timestate/feature-intl": "workspace:*",
     "@timestate/module": "workspace:*",
     "@timestate/packages": "workspace:*",
     "better-auth": "catalog:",
     "next": "catalog:",
+    "next-intl": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "zod": "catalog:"

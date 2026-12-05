@@ -1,15 +1,6 @@
-import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
-export const metadata: Metadata = {
-  title: "Timestate",
-  description: "Timestate",
-};
-
-export default function RootLayout({ children }: { children: ReactNode }) {
-  return (
-    <html lang="en-IN">
-      <body>{children}</body>
-    </html>
-  );
+/** `<html>` and next-intl providers are in `(root)/[lang]/layout.tsx`. */
+export default function RootGroupLayout({ children }: { children: ReactNode }) {
+  return children;
 }

@@ -19,7 +19,7 @@ Typed HTTP API on **Web** (`@timestate/web`), path **`/api/rpc`**, using [oRPC](
 | Modules         | [`@timestate/module/*`](../src/module/) — routers assembled from layered procedure files                                                |
 | Storage (later) | Private buckets; presigned URLs and signed download via procedures — not in initial scope                                               |
 
-Plain **`GET /health`** on the web server remains for Compose/load balancers. RPC dependency checks use **`health.<component>.ok`** and **`health.<component>.summary`** ([Health](health.md)).
+Plain **`GET /api/health`** on web ( **`GET /health`** on worker) remains for Compose/load balancers. RPC dependency checks use **`health.<component>.ok`** and **`health.<component>.summary`** ([Health](health.md)).
 
 Product AI procedures (`chat`, `embed`, …) will mount on `/api/rpc` later via **`feature/ai`** and business modules — see [AI](ai.md).
 

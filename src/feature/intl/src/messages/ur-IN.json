@@ -1,6 +1,7 @@
 {
   "Common": {
-    "appName": "Timestate"
+    "appName": "Timestate",
+    "languageSwitcher": "زبان"
   },
   "Errors": {
     "unauthorized": "جاری رکھنے کے لیے براہ کرم سائن ان کریں۔",

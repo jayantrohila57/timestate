@@ -1,6 +1,6 @@
 # Health (`module/health`)
 
-Dependency checks live in **`@timestate/module/health`** on Web **`/api/rpc`**. Plain **`GET /health`** on web/worker stays a simple load-balancer probe — see [oRPC](rpc.md).
+Dependency checks live in **`@timestate/module/health`** on Web **`/api/rpc`**. Plain probes: **`GET /api/health`** on web, **`GET /health`** on worker — see [oRPC](rpc.md).
 
 Responses use the standard [envelope](errors.md): `{ status, message, data, error }`. Client input is `{ query, params, body }` (health `body` is `{}`); HTTP headers live on RPC context only.
 

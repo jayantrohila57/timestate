@@ -1,6 +1,7 @@
 {
   "Common": {
-    "appName": "Timestate"
+    "appName": "Timestate",
+    "languageSwitcher": "Language"
   },
   "Errors": {
     "unauthorized": "Please sign in to continue.",

@@ -12,6 +12,8 @@ packages:
 allowBuilds:
   esbuild: true
   lefthook: true
+  "@swc/core": true
+  "@parcel/watcher": true
 
 catalog:
   typescript: ^7.0.2
@@ -40,6 +42,7 @@ catalog:
   pretty-bytes: ^7.2.0
   "@types/mime-types": ^3.0.1
   next: ^16.5.0
+  next-intl: ^4.16.3
   react: ^19.3.1
   react-dom: ^19.3.1
   "@types/react": ^19.2.7

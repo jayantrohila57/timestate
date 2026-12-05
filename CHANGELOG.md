@@ -4,6 +4,21 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.26.0 - 2026-12-06
+
+### Added
+
+- `@timestate/web`: **next-intl** locale routing under `app/(root)/[lang]/`, Next.js 16 **proxy**, `core/intl/`, and locale switcher — [Internationalization](docs/i18n.md).
+
+### Changed
+
+- Web load-balancer probe: **`GET /api/health`** (was `GET /health` on web). Worker **`GET /health`** unchanged — [Web app](docs/web-app.md), [Compose apps](docs/compose-apps.md).
+- `@timestate/feature-intl`: `Common.languageSwitcher` in all locale message catalogs.
+
+### Migration
+
+- Point web healthchecks and scripts at `http://<host>:4001/api/health`. Rebuild the web Compose image after pulling.
+
 ## 0.25.0 - 2026-12-06
 
 ### Changed

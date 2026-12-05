@@ -27,7 +27,7 @@ async function postRpc<TData>(
 
 async function serverReachable(): Promise<boolean> {
   try {
-    const response = await fetch(`${baseUrl}/health`, { signal: AbortSignal.timeout(2000) });
+    const response = await fetch(`${baseUrl}/api/health`, { signal: AbortSignal.timeout(2000) });
     return response.ok;
   } catch {
     return false;
