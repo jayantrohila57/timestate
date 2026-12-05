@@ -6,25 +6,20 @@ import {
   HeadObjectCommand,
   ListObjectsV2Command,
   PutObjectCommand,
-  type S3Client,
 } from "@aws-sdk/client-s3";
-
-export type CreateObjectStorageServiceOptions = {
-  client: S3Client;
-  bucket: string;
-};
-
-export type PutObjectParams = {
-  key: string;
-  body: Uint8Array | Buffer | string;
-  contentType?: string;
-};
+import type {
+  CreateObjectStorageServiceOptions,
+  ObjectStorageService,
+  PutObjectParams,
+} from "./object-storage.types.js";
 
 function httpStatus(error: unknown): number | undefined {
   return (error as { $metadata?: { httpStatusCode?: number } }).$metadata?.httpStatusCode;
 }
 
-export function createObjectStorageService(options: CreateObjectStorageServiceOptions) {
+export function createObjectStorageService(
+  options: CreateObjectStorageServiceOptions,
+): ObjectStorageService {
   const { client, bucket } = options;
 
   return {
@@ -88,5 +83,3 @@ export function createObjectStorageService(options: CreateObjectStorageServiceOp
     },
   };
 }
-
-export type ObjectStorageService = ReturnType<typeof createObjectStorageService>;

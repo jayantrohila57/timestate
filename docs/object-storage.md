@@ -31,6 +31,11 @@ Typical app variables (Zod in the app, schemas re-exported from the storage pack
 
 ## Feature library (`feature/object-storage`)
 
+| Path                           | Role                         |
+| ------------------------------ | ---------------------------- |
+| `src/object-storage.client.ts` | `createObjectStorageService` |
+| `src/object-storage.types.ts`  | Options + service types      |
+
 `createObjectStorageService({ client, bucket })` returns:
 
 - `ensureBucket()` — create bucket if missing
@@ -38,4 +43,4 @@ Typical app variables (Zod in the app, schemas re-exported from the storage pack
 
 **Worker** loads `S3_*` from [env](../src/apps/worker/src/env.ts), ensures the bucket on startup, and runs `pingS3` on `GET /health` with Postgres.
 
-Run [verification](verification.md) after client or service changes.
+Feature agents guide: [src/feature/object-storage/AGENTS.md](../src/feature/object-storage/AGENTS.md). Run [verification](verification.md) after client or feature changes.

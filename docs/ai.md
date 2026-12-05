@@ -33,7 +33,7 @@ flowchart LR
 | `ai.structured` | Planned | Structured metadata (Zod output) | JSON      |
 | `ai.chat`       | Planned | Conversation                     | Streaming |
 
-Layering matches [oRPC](rpc.md): `*.schema.ts`, `*.repository.ts`, `*.service.ts`, `*.controller.ts`, `*.route.ts`, `ai.router.ts`.
+`module/ai` uses nested `health/` layers + `ai.router.ts` ([Libraries — modules](libraries.md#srcmodule-layout)). Long term, AI **tools** belong in `feature/ai`; business modules call that feature from their services.
 
 ## Packages
 
@@ -49,4 +49,4 @@ Planned catalog deps: `ai`, `@ai-sdk/ollama` (or OpenAI-compatible provider), `@
 
 Follow [oRPC](rpc.md): **`ai.health`** is public for now; **`ai.chat`**, **`ai.embed`**, and related mutating/streaming procedures will use **`protectedProcedure`** once auth exists.
 
-Run [verification](verification.md) after router or AI dependency changes.
+Module agents guide: [src/module/ai/AGENTS.md](../src/module/ai/AGENTS.md). Run [verification](verification.md) after router or AI dependency changes.

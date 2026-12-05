@@ -1,12 +1,56 @@
 # Libraries
 
-Choose `module` for domain logic, `feature` for a feature package, or `infra` for an infrastructure library. From the repo root, run `pnpm new:package <module|feature|infra> <kebab-name>`.
+Choose `module` for business domain logic, `feature` for a single reusable capability, or `infra` for an infrastructure library. From the repo root, run `pnpm new:package <module|feature|infra> <kebab-name>`.
 
 The [scaffolder](../scripts/new-package.sh) creates a private ESM package, registers a subpath on the matching umbrella (`@timestate/module`, `@timestate/feature`, or `@timestate/infra`), and adds a matching `dependencies` entry on that umbrella (`workspace:*`) so `pnpm deploy` and Docker images include each library’s runtime deps. Consumers depend on the umbrella and import subpaths — for example `@timestate/module/billing-core` resolves to `dist/index.js` after build.
 
 The sample export in `src/index.ts` holds the import path string. For `billing-core` under `module`, the workspace build name is `@timestate/module-billing-core` and apps import `@timestate/module/billing-core`.
 
-Domain RPC modules use layered files (`*.route.ts`, `*.controller.ts`, `*.service.ts`, `*.repository.ts`, `*.schema.ts`); see [oRPC](rpc.md).
+| Layer      | Purpose                                               | Composes                |
+| ---------- | ----------------------------------------------------- | ----------------------- |
+| `packages` | Infra integrations (DB, Ollama HTTP, RPC builders, …) | —                       |
+| `feature`  | One capability (forms, AI tools, object helpers, …)   | `packages`              |
+| `module`   | Business domains (user, bank, profile, system, …)     | `features` + `packages` |
+
+Modules wire oRPC procedures and business rules; they call **features** for shared capabilities and **packages** for low-level clients. See [oRPC](rpc.md).
+
+## `src/feature/*` file names
+
+Flat `src/` only — same rules as **`src/packages/*`**: one workspace, one capability, predictable paths.
+
+Use **`<feature>.<role>.ts`**. Prefer the same role suffixes as packages where they fit:
+
+| Suffix / role                 | Purpose                                         |
+| ----------------------------- | ----------------------------------------------- |
+| `.client`                     | Factory + runtime API for the capability        |
+| `.types`                      | Shared TypeScript types (export via `index.ts`) |
+| `.env`                        | Zod for feature-specific config (when needed)   |
+| `.utils`                      | Shared helpers (only when needed)               |
+| `.test` / `.integration.test` | Vitest next to the unit under test              |
+
+Example: [feature/object-storage](../src/feature/object-storage/src/) — `object-storage.client.ts`, `object-storage.types.ts`.
+
+`index.ts` re-exports the public API only. Each workspace has **`AGENTS.md`** at the package root.
+
+## `src/module/*` layout
+
+Business modules **nest by subdomain** under `src/` (for example `health/`, `ping/`, later `accounts/` under `bank/`).
+
+Inside each folder, use the oRPC layers with **`<subdomain>.<role>.ts`**:
+
+| File in `health/`      | Role                      |
+| ---------------------- | ------------------------- |
+| `health.schema.ts`     | Zod input/output          |
+| `health.repository.ts` | External IO               |
+| `health.service.ts`    | Business rules            |
+| `health.controller.ts` | Context + input → service |
+| `health.route.ts`      | Procedures + schemas      |
+
+At the module root: **`<module>.router.ts`** (for example `system.router.ts`) and `index.ts` re-exports only.
+
+Layering details: [oRPC](rpc.md#layering-per-feature). Reference module: [module/system](../src/module/system/AGENTS.md).
+
+Each workspace has **`AGENTS.md`** at the package root.
 
 ## `src/packages/*` file names
 

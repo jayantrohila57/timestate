@@ -4,6 +4,16 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.14.4 - 2026-12-05
+
+### Added
+
+- `AGENTS.md` for `module/system`, `module/ai`, and `feature/object-storage`; [Libraries](docs/libraries.md) separates packages, flat features, and nested business modules.
+
+### Changed
+
+- `@timestate/feature/object-storage`: `object-storage.client.ts` + `object-storage.types.ts` (same public API); guides updated in [rpc](docs/rpc.md), [ai](docs/ai.md), and [object-storage](docs/object-storage.md).
+
 ## 0.14.3 - 2026-12-05
 
 ### Added

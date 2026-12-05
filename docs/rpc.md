@@ -32,7 +32,7 @@ oRPC **routes** stay thin: Zod **input** / **output** only, then delegate. No bu
 | **Repository** | `*.repository.ts` | Postgres, S3, and other external IO                                   |
 | **Schema**     | `*.schema.ts`     | Zod input/output types shared by route and tests                      |
 
-Example (`module/system`):
+Example (`module/system`, nested subdomains):
 
 ```text
 health/
@@ -41,8 +41,15 @@ health/
   health.service.ts
   health.controller.ts
   health.route.ts
+ping/
+  ping.schema.ts
+  ping.service.ts
+  ping.controller.ts
+  ping.route.ts
 system.router.ts    → rpcBase.router({ health: healthRoute, ping: pingRoute })
 ```
+
+Module layout vs flat features/packages: [Libraries](libraries.md).
 
 ## Layout
 
@@ -51,6 +58,8 @@ src/packages/rpc/     → `rpc.procedures.ts`, `rpc.types.ts` (RpcContext)
 src/module/<feature>/ → routes + controllers + services + repositories (`system`, `ai`, …)
 src/apps/web/         → RPCHandler mount, context factory
 ```
+
+Package agents guides: [module/system](../src/module/system/AGENTS.md) · [module/ai](../src/module/ai/AGENTS.md).
 
 ## Environment
 
