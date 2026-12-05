@@ -4,6 +4,22 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.18.0 - 2026-12-05
+
+### Added
+
+- `@timestate/packages-actions`: central action registry (`verb.resource`) — [Actions](docs/actions.md).
+- `@timestate/packages-permissions`: role-based authorization policy — [Permissions](docs/permissions.md).
+- `@timestate/packages-events`: domain event catalog and in-process bus — [Events](docs/events.md).
+- `@timestate/packages-audit`: auditable action log (memory + Drizzle) — [Audit](docs/audit.md).
+- `@timestate/packages-realtime`: event bus → in-process notification hub — [Realtime](docs/realtime.md).
+- Postgres `audit_log` table and migration `0001_audit_log.sql`.
+
+### Changed
+
+- [Errors](docs/errors.md): document `FORBIDDEN` via `forbiddenResponse()`.
+- [Libraries](docs/libraries.md): package layout notes for actions, permissions, events, audit, realtime.
+
 ## 0.17.1 - 2026-12-05
 
 ### Added

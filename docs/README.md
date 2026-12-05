@@ -25,6 +25,11 @@ Keep each guide focused on one topic. Capture only what someone needs to underst
 | Add or use environment variables                           | [Environment](environment.md)                                                         |
 | Use structured logging (Pino)                              | [Logger](logger.md)                                                                   |
 | Handle failures without throwing                           | [Errors](errors.md)                                                                   |
+| Action IDs and registry (`verb.resource`)                  | [Actions](actions.md)                                                                 |
+| Role-based permission checks (server-only)                 | [Permissions](permissions.md)                                                         |
+| Domain events and in-process bus (`resource.verb`)         | [Events](events.md)                                                                   |
+| Auditable action log (`audit_log`)                         | [Audit](audit.md)                                                                     |
+| In-process realtime fan-out from events                    | [Realtime](realtime.md)                                                               |
 | Postgres schema, migrations, Drizzle client                | [Database](database.md)                                                               |
 | Background jobs (pg-boss on Postgres)                      | [Queue](queue.md)                                                                     |
 | AI via oRPC + AI SDK (Ollama backend)                      | [AI](ai.md), [Ollama](ollama.md)                                                      |

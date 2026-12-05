@@ -64,6 +64,7 @@ runEnvelope(context, meta, myProcedureInput, input, (req) => {
 | **Services / controllers** | Branch on `Result`; return `TimestateResponse<T>` via `failed()` / `success()` — **no `throw`**.              |
 | **oRPC routes**            | `.input(def.clientSchema).output(timestateResponseSchema(dataSchema))` + `runEnvelope(..., def, input, ...)`. |
 | **Auth**                   | `unauthorizedResponse()` → `failed("Unauthorized", { code: "UNAUTHORIZED" })` — no `ORPCError` throw.         |
+| **Permissions**            | `forbiddenResponse()` → `failed("Forbidden", { code: "FORBIDDEN" })` — [Permissions](permissions.md).         |
 | **Worker `/health`**       | Map `Result` to HTTP status (unchanged).                                                                      |
 
 ## oRPC route template

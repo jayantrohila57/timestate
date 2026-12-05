@@ -14,15 +14,15 @@ Set `DATABASE_URL` in the app `.env` when you wire queries (see [Environment](en
 
 ## Package layout
 
-| Path                | Role                                         |
-| ------------------- | -------------------------------------------- |
-| `src/db.schema.ts`  | Drizzle table definitions                    |
-| `src/db.client.ts`  | `createDb`, `closeDb`                        |
-| `src/db.types.ts`   | `Db`, `Database`, and related types          |
-| `src/db.env.ts`     | `databaseUrlSchema` (Zod) for `DATABASE_URL` |
-| `src/db.health.ts`  | `pingDb(db)` → `SELECT 1`                    |
-| `drizzle/`          | SQL migrations (`drizzle-kit generate`)      |
-| `drizzle.config.ts` | Drizzle Kit config (postgres dialect)        |
+| Path                | Role                                                   |
+| ------------------- | ------------------------------------------------------ |
+| `src/db.schema.ts`  | Drizzle table definitions (`app_meta`, `audit_log`, …) |
+| `src/db.client.ts`  | `createDb`, `closeDb`                                  |
+| `src/db.types.ts`   | `Db`, `Database`, and related types                    |
+| `src/db.env.ts`     | `databaseUrlSchema` (Zod) for `DATABASE_URL`           |
+| `src/db.health.ts`  | `pingDb(db)` → `SELECT 1`                              |
+| `drizzle/`          | SQL migrations (`drizzle-kit generate`)                |
+| `drizzle.config.ts` | Drizzle Kit config (postgres dialect)                  |
 
 ## Scripts (from repo root)
 

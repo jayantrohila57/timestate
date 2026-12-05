@@ -75,9 +75,14 @@ Flat `src/` only (no `types/` or `constants/` folders). Use **`<package>.<role>.
 | `.utils`                      | Shared helpers (only when needed)               |
 | `.schema`                     | Drizzle table definitions (`db` package)        |
 | `.procedures`                 | oRPC procedure builders (`rpc` package)         |
+| `.registry` / module catalog  | Action definitions (`actions` package)          |
+| `.policy`                     | Role permission policy (`permissions` package)  |
+| `.bus`                        | Domain event bus (`events` package)             |
+| `.recorder` / `.memory`       | Audit log (`audit` package)                     |
+| `.hub` / `.bridge`            | Realtime fan-out (`realtime` package)           |
 | `.test` / `.integration.test` | Vitest next to the unit under test              |
 
-`index.ts` re-exports the public API only — no logic. Reference layout: [packages/ollama](../src/packages/ollama/src/). Shared failure types: [packages/errors](../src/packages/errors/) — [Errors](errors.md).
+`index.ts` re-exports the public API only — no logic. Reference layout: [packages/ollama](../src/packages/ollama/src/). Shared failure types: [packages/errors](../src/packages/errors/) — [Errors](errors.md). Action catalog: [packages/actions](../src/packages/actions/) — [Actions](actions.md). Authorization policy: [packages/permissions](../src/packages/permissions/) — [Permissions](permissions.md). Domain events: [packages/events](../src/packages/events/) — [Events](events.md). Audit log: [packages/audit](../src/packages/audit/) — [Audit](audit.md). Realtime hub: [packages/realtime](../src/packages/realtime/) — [Realtime](realtime.md).
 
 Each package under `src/packages/<name>/` has an **`AGENTS.md`** at the package root (purpose, file map, verify filter, doc links). Update it when you change package scope or layout.
 

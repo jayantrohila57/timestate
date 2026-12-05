@@ -21,7 +21,7 @@
       }
     },
     {
-      "includes": ["src/packages/config/src/*.test.ts"],
+      "includes": ["src/packages/config/src/*.test.ts", "src/apps/web/src/rpc.e2e.test.ts"],
       "linter": {
         "rules": {
           "complexity": {
