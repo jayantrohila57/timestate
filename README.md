@@ -31,9 +31,9 @@ Shared configs in `@timestate/typescript-config`:
 
 - `base.json` — standard compiler defaults
 - `strict.json` — extra strictness (`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, …)
-- `app.json` — strict app preset with import alias `@/*` → `src/*` (use `${configDir}` per package)
+- `app.json` — strict app preset (extend in apps and packages)
 
-Apps extend `app.json` in their `tsconfig.json`. Builds rewrite aliases with `tsc-alias`; `pnpm dev` uses `tsx` so `@/` resolves at runtime.
+Each app defines `paths` in its own `tsconfig.json` (paths are relative to that file, e.g. `"@/*": ["./src/*"]`). Builds rewrite aliases with `tsc-alias`; `pnpm dev` uses `tsx` so `@/` resolves at runtime.
 
 ## Biome
 

@@ -7,7 +7,7 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": ["**", "!**/dist", "!**/.next", "!**/.turbo"]
+    "includes": ["**", "!**/.vscode", "!**/dist", "!**/.next", "!**/.turbo"]
   },
   "formatter": {
     "enabled": true,

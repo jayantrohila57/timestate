@@ -1,6 +1,9 @@
 packages:
-  - "src/apps/*"
-  - "src/packages/*"
-  - "src/module/*"
-  - "src/feature/*"
-  - "src/infra/*"
+  - src/apps/*
+  - src/packages/*
+  - src/module/*
+  - src/feature/*
+  - src/infra/*
+
+onlyBuiltDependencies:
+  - esbuild
