@@ -1,4 +1,5 @@
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
+import type { Logger } from "@timestate/packages/logger";
 import type { TimestateRpcContext } from "@timestate/packages/rpc";
 import type { Env } from "@/env.js";
 import { greet } from "@/lib/greet.js";
@@ -15,14 +16,18 @@ export type NodeRpcHandler = {
 
 export type WebServerOptions = {
   env: Env;
+  logger: Logger;
   rpcHandler: NodeRpcHandler;
   createRpcContext: () => TimestateRpcContext;
 };
 
 export function createWebServer(options: WebServerOptions): Server {
-  const { rpcHandler, createRpcContext } = options;
+  const { rpcHandler, createRpcContext, logger } = options;
 
   return createServer((req, res) => {
+    const method = req.method ?? "GET";
+    const url = req.url?.split("?")[0] ?? "/";
+    logger.info({ method, url }, "request");
     void handleRequest(req, res, rpcHandler, createRpcContext);
   });
 }

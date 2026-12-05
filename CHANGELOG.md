@@ -4,6 +4,12 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.16.1 - 2026-12-05
+
+### Changed
+
+- Web and worker: consistent Pino request logging; fatal startup via bootstrap logger (no `console.*` on entrypoints). [Logger](docs/logger.md) documents app logging conventions.
+
 ## 0.16.0 - 2026-12-05
 
 ### Added

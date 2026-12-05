@@ -1,7 +1,9 @@
+import { createLogger } from "@timestate/packages/logger";
 import { main } from "./main.js";
 
+const bootstrapLogger = createLogger({ name: "worker", level: "error" });
+
 void main().catch((err: unknown) => {
-  // biome-ignore lint/suspicious/noConsole: fatal startup error on app entrypoint
-  console.error(err);
+  bootstrapLogger.fatal({ err }, "startup failed");
   process.exit(1);
 });

@@ -13,6 +13,12 @@ logger.info({ port: env.PORT }, "listening");
 
 `LOG_LEVEL` comes from each app’s Zod env (`debug` | `info` | `warn` | `error`). Pino writes structured JSON to stdout (default for Docker and local `pnpm dev`).
 
+## Apps
+
+- **Startup** — create one logger in `main` with `env.LOG_LEVEL`; log listen URL, dependency readiness, and shutdown.
+- **HTTP** — pass that logger into the app server; log each request as `logger.info({ method, url }, "request")` (see web and worker `server.ts`).
+- **Entrypoint** — if `main` can throw before env is loaded, use a small bootstrap logger (`name` + `level: "error"`) and `logger.fatal({ err }, "startup failed")`; do not use `console.*` under `src/apps/*/src`.
+
 ## Package
 
 - Source: [src/packages/logger](../src/packages/logger)

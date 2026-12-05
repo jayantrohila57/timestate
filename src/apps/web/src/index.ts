@@ -43,6 +43,7 @@ export function main(): void {
 
   createWebServer({
     env,
+    logger,
     rpcHandler: rpcHandler as import("@/server.js").NodeRpcHandler,
     createRpcContext: () => createWebRpcContext(deps),
   }).listen(env.PORT, () => {
@@ -50,4 +51,11 @@ export function main(): void {
   });
 }
 
-void main();
+const bootstrapLogger = createLogger({ name: "web", level: "error" });
+
+try {
+  main();
+} catch (err: unknown) {
+  bootstrapLogger.fatal({ err }, "startup failed");
+  process.exit(1);
+}
