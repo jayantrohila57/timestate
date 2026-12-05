@@ -8,3 +8,4 @@ Copy [`.env.example`](../src/apps/web/.env.example) to `.env` in the same direct
 - [Docker](compose-apps.md) — `src/infra/compose/services/web/`.
 - After building the dependencies, `pnpm --filter @timestate/web dev` runs the entry point with `tsx` in watch mode.
 - [Vitest config](../src/apps/web/vitest.config.ts) resolves `@/` to the app's source directory and collects `src/**/*.test.ts`.
+- **HTTP E2E** — with Compose infra up and web listening (local `pnpm --filter @timestate/web... build` + `node dist/index.js`, or `timestate-web` on `:4001`): `WEB_E2E_BASE_URL=http://localhost:4001 pnpm --filter @timestate/web test -- src/rpc.e2e.test.ts`. Skips if `/health` is unreachable.

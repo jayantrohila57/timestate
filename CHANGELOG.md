@@ -4,6 +4,16 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.17.1 - 2026-12-05
+
+### Added
+
+- Web HTTP **E2E** for health RPC envelopes (`src/apps/web/src/rpc.e2e.test.ts`) — [Web app](docs/web-app.md).
+
+### Changed
+
+- Compose **web** and **worker** Dockerfiles build `@timestate/packages-errors` before `@timestate/packages-db`.
+
 ## 0.17.0 - 2026-12-05
 
 ### Added
