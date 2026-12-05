@@ -4,6 +4,12 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.22.0 - 2026-12-06
+
+### Added
+
+- `@timestate/packages-time`: ISO parse/format, UTC clock (injectable for tests), IANA zones, compare helpers, Zod schemas — [Time](docs/time.md). Luxon encapsulated behind the package API.
+
 ## 0.21.0 - 2026-12-06
 
 ### Added

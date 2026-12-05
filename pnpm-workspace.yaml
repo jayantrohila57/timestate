@@ -32,6 +32,8 @@ catalog:
   "@orpc/client": ^1.17.3
   better-auth: ^1.2.9
   "@noble/hashes": ^2.4.0
+  luxon: ^3.7.2
+  "@types/luxon": ^3.7.6
 
 minimumReleaseAgeExclude:
   - lefthook-android-arm64@2.3.1

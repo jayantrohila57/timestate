@@ -113,6 +113,7 @@ Reference: [packages/ollama](../src/packages/ollama/src/), [packages/db](../src/
 | Errors / RPC envelope       | [Errors](errors.md), [oRPC](rpc.md)                                         |
 | Database                    | [Database](database.md)                                                     |
 | Crypto (hash, HMAC, tokens) | [Crypto](crypto.md)                                                         |
+| Date / time utilities       | [Time](time.md)                                                             |
 | Queue, Ollama, storage      | [Queue](queue.md), [Ollama](ollama.md), [Object storage](object-storage.md) |
 
 Run [verification](verification.md) after moving or adding libraries.

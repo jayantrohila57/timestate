@@ -192,6 +192,9 @@ catalogs:
     '@orpc/server':
       specifier: ^1.17.3
       version: 1.17.3
+    '@types/luxon':
+      specifier: ^3.7.6
+      version: 3.7.6
     '@types/node':
       specifier: ^26.6.11
       version: 26.6.11
@@ -210,6 +213,9 @@ catalogs:
     lefthook:
       specifier: ^2.3.1
       version: 2.3.1
+    luxon:
+      specifier: ^3.7.2
+      version: 3.7.2
     pg:
       specifier: ^8.16.3
       version: 8.23.1
@@ -581,6 +587,9 @@ importers:
       '@timestate/packages-storage':
         specifier: workspace:*
         version: link:storage
+      '@timestate/packages-time':
+        specifier: workspace:*
+        version: link:time
 
   src/packages/config:
     dependencies:
@@ -797,6 +806,31 @@ importers:
       '@timestate/packages-typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(vite@7.3.8(@types/node@26.6.11)(tsx@4.23.15))
+
+  src/packages/time:
+    dependencies:
+      luxon:
+        specifier: 'catalog:'
+        version: 3.7.2
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@timestate/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      '@types/luxon':
+        specifier: 'catalog:'
+        version: 3.7.6
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
@@ -1779,6 +1813,9 @@ packages:
 
   '@types/estree@1.0.11':
     resolution: {integrity: sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==}
+
+  '@types/luxon@3.7.6':
+    resolution: {integrity: sha512-6KSjliQAXK8ZLgFQO4B7iE4Rpf/B3rItzCFuXezBY/XIAGxOdLd7vRNK9/StRPwiS/yJsVbB7HKpW46B8tcEuQ==}
 
   '@types/node@26.6.11':
     resolution: {integrity: sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==}
@@ -3412,6 +3449,8 @@ snapshots:
   '@types/deep-eql@4.0.2': {}
 
   '@types/estree@1.0.11': {}
+
+  '@types/luxon@3.7.6': {}
 
   '@types/node@26.6.11':
     dependencies:
