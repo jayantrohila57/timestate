@@ -12,11 +12,11 @@ Use `services/<app>/.env` for app container runtime when you add Compose app fol
 
 ## One env manager (`@timestate/packages/config`)
 
-| Piece                                | Role                                                                                       |
-| ------------------------------------ | ------------------------------------------------------------------------------------------ |
-| `loadAppEnv(schema, { rootDir })`    | Low-level: read `.env`, merge `process.env`, Zod parse                                     |
-| `defineAppEnv(schema)`               | Returns `{ schema, load }` — typed `env.KEY` after `.load()`                               |
-| `src/apps/<app>.env.ts` under config | **One Zod object per application** (e.g. `timestateApiEnv` for `@timestate/timestate-api`) |
+| Piece                                | Role                                                                                                  |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| `loadAppEnv(schema, { rootDir })`    | Low-level: read `.env`, merge `process.env`, Zod parse                                                |
+| `defineAppEnv(schema)`               | Returns `{ schema, load }` — typed `env.KEY` after `.load()`                                          |
+| `src/apps/<app>.env.ts` under config | **One Zod object per application** (e.g. `timestateApiEnv`, `parseWebClientEnv` for `@timestate/web`) |
 
 Apps import their bundle and call **`timestateApiEnv.load({ rootDir: appPackageRoot })`**. No `env.ts` in the app package. Add a new app → add one file under `packages/config/src/apps/`.
 

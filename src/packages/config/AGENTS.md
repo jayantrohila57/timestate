@@ -6,14 +6,15 @@
 
 ## Layout (`src/`)
 
-| File / folder               | Role                                       |
-| --------------------------- | ------------------------------------------ |
-| `config.client.ts`          | `loadAppEnv`                               |
-| `env.manager.ts`            | `defineAppEnv`                             |
-| `apps/timestate-api.env.ts` | `timestateApiEnvSchema`, `timestateApiEnv` |
-| `apps/<app>.env.ts`         | Add one file per runnable app              |
-| `config.types.ts`           | `LoadAppEnvOptions`                        |
-| `index.ts`                  | Re-exports app env bundles + manager       |
+| File / folder               | Role                                                                     |
+| --------------------------- | ------------------------------------------------------------------------ |
+| `config.client.ts`          | `loadAppEnv`                                                             |
+| `env.manager.ts`            | `defineAppEnv`                                                           |
+| `apps/timestate-api.env.ts` | `timestateApiEnvSchema`, `timestateApiEnv`                               |
+| `apps/web.env.ts`           | `parseWebClientEnv` — import `@timestate/packages-config/web` in the SPA |
+| `apps/<app>.env.ts`         | Add one file per runnable app                                            |
+| `config.types.ts`           | `LoadAppEnvOptions`                                                      |
+| `index.ts`                  | Re-exports app env bundles + manager                                     |
 
 Naming: [Libraries — packages file names](../../../docs/libraries.md#srcpackages-file-names).
 

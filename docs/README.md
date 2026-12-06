@@ -19,6 +19,7 @@ Keep each guide focused on one topic. Capture only what someone needs to underst
 | Create an app                                                       | [Apps](apps.md), then [TypeScript](typescript.md) and [Verification](verification.md) |
 | Plan or add UI locales (`@timestate/feature/intl`, future use-intl) | [Internationalization](i18n.md)                                                       |
 | Run or change the Timestate API (`timestate-api`)                   | [Timestate API](timestate-api.md)                                                     |
+| Run or change the web SPA (`@timestate/web`)                        | [Web app](web-app.md)                                                                 |
 | Add a runnable app (worker, UI, …)                                  | [Apps](apps.md)                                                                       |
 | Create a domain module, feature, or infrastructure library          | [Libraries](libraries.md)                                                             |
 | Change aliases, TypeScript settings, or imports                     | [TypeScript](typescript.md)                                                           |

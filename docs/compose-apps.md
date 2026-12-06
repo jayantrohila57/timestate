@@ -9,6 +9,7 @@ Build context for future app images is the **repo root** (see existing Docker pa
 | Compose service      | Container name       | Image                      | Host → container port                                                       |
 | -------------------- | -------------------- | -------------------------- | --------------------------------------------------------------------------- |
 | `timestate-api`      | `timestate-api`      | `timestate-api:local`      | `4001` → `4001` (profile **`api`**; [Timestate API](timestate-api.md))      |
+| `timestate-web`      | `timestate-web`      | `timestate-web:local`      | `4000` → `80` (profile **`web`**; [Web app](web-app.md))                    |
 | `timestate-postgres` | `timestate-postgres` | `postgres:19-alpine`       | `4003` → `5432` (see [Local services](local-services.md))                   |
 | `timestate-minio`    | `timestate-minio`    | `cgr.dev/chainguard/minio` | `4004` → S3 API, `4005` → console (see [Local services](local-services.md)) |
 | `timestate-ollama`   | `timestate-ollama`   | `ollama/ollama`            | `4006` → `11434` (Compose profile `ollama`; see [Ollama](ollama.md))        |

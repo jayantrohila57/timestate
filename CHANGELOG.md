@@ -4,6 +4,14 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.33.0 - 2026-12-06
+
+### Added
+
+- `@timestate/web`: Vite SPA (React 19, TanStack Router + Query, Tailwind v4) on port **4000** — [Web app](docs/web-app.md).
+- `@timestate/packages-config`: `parseWebClientEnv` and `@timestate/packages-config/web` for browser-safe client env.
+- Compose **`timestate-web`** (profile `web`, nginx on **:4000**) and `compose-verify-timestate-web.sh` — [App containers](docs/compose-apps.md).
+
 ## 0.32.0 - 2026-12-06
 
 ### Added

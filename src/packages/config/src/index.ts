@@ -5,6 +5,11 @@ export {
   timestateApiEnv,
   timestateApiEnvSchema,
 } from "./apps/timestate-api.env.js";
+export {
+  parseWebClientEnv,
+  type WebClientEnv,
+  webClientEnvSchema,
+} from "./apps/web.env.js";
 export { loadAppEnv } from "./config.client.js";
 export type { LoadAppEnvOptions } from "./config.types.js";
 export { type AppEnv, defineAppEnv } from "./env.manager.js";
