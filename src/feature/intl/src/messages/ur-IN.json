@@ -1,7 +1,9 @@
 {
   "Common": {
     "appName": "Timestate",
-    "languageSwitcher": "زبان"
+    "languageSwitcher": "زبان",
+    "homeTagline": "use-intl اور لوکیل راستوں کے ساتھ Vite SPA۔",
+    "apiOriginLabel": "API اصل (تصدیق شدہ):"
   },
   "Errors": {
     "unauthorized": "جاری رکھنے کے لیے براہ کرم سائن ان کریں۔",

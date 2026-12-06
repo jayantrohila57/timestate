@@ -1,7 +1,9 @@
 {
   "Common": {
     "appName": "Timestate",
-    "languageSwitcher": "भाषा"
+    "languageSwitcher": "भाषा",
+    "homeTagline": "use-intl और लोकेल रूट के साथ Vite SPA।",
+    "apiOriginLabel": "API मूल (सत्यापित):"
   },
   "Errors": {
     "unauthorized": "जारी रखने के लिए कृपया साइन इन करें।",

@@ -4,6 +4,21 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.34.0 - 2026-12-06
+
+### Added
+
+- `@timestate/web`: **use-intl** and TanStack Router locale paths (`/$locale`); `/` redirects to default `en-IN` — [Internationalization](docs/i18n.md), [Web app](docs/web-app.md).
+- `@timestate/feature-intl`: `displayPreferencesSchema`, `buildIntlConfigForPreferences`, `buildUseIntlProviderProps` (use-intl bridge), HTTP `resolveDisplayPreferencesFromHeaders`, `createRequestIntl`, and `localizeErrorMessage` for API envelope copy.
+- `@timestate/packages-rpc`: `TimestateRpcContext.display` and `localizeError`; `unauthorizedResponse(context)` uses request locale when present.
+- `compose-smoke-i18n-deploy.sh` for deployed web locale + API header smoke checks.
+
+### Changed
+
+- `@timestate/feature-api-host`: `createRpcContext` wires `createRequestIntl` from request headers.
+- `@timestate/feature-permissions`: `forbiddenResponse(context)` can localize `FORBIDDEN` message.
+- [Errors](docs/errors.md), [i18n](docs/i18n.md): document `Timestate-Locale` and related display headers on API calls.
+
 ## 0.33.0 - 2026-12-06
 
 ### Added

@@ -17,6 +17,8 @@ function baseContext(overrides?: Partial<TimestateRpcContext>): TimestateRpcCont
     user: null,
     requestId: "test-id",
     headers: { "x-test": "1" },
+    display: { locale: "en-IN" },
+    localizeError: (_code, fallback) => fallback,
     ...overrides,
   };
 }
@@ -38,6 +40,38 @@ describe("authenticatedProcedure", () => {
       status: "failed",
       message: "Unauthorized",
       data: null,
+      error: { code: "UNAUTHORIZED" },
+    });
+  });
+
+  it("localizes unauthorized message from context", async () => {
+    const dataSchema = z.object({ secret: z.literal(true) });
+    const procedureInput = rpcProcedureInput({ body: z.object({}) });
+    const route = authenticatedProcedure
+      .input(procedureInput.clientSchema)
+      .output(timestateResponseSchema(dataSchema))
+      .handler(({ context, input }) =>
+        runEnvelope(context, { procedure: "test.secret" }, procedureInput, input, async () => ({
+          secret: true as const,
+        })),
+      );
+
+    const hindiUnauthorized = "जारी रखने के लिए कृपया साइन इन करें।";
+
+    await expect(
+      call(
+        route,
+        {},
+        {
+          context: baseContext({
+            localizeError: (code, fallback) =>
+              code === "UNAUTHORIZED" ? hindiUnauthorized : fallback,
+          }),
+        },
+      ),
+    ).resolves.toMatchObject({
+      status: "failed",
+      message: hindiUnauthorized,
       error: { code: "UNAUTHORIZED" },
     });
   });

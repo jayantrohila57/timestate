@@ -1,7 +1,9 @@
 {
   "Common": {
     "appName": "Timestate",
-    "languageSwitcher": "Language"
+    "languageSwitcher": "Language",
+    "homeTagline": "Vite SPA with locale routes and use-intl.",
+    "apiOriginLabel": "API origin (validated):"
   },
   "Errors": {
     "unauthorized": "Please sign in to continue.",

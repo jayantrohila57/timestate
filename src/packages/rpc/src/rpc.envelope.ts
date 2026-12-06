@@ -112,6 +112,10 @@ export async function runEnvelope<TInputDef extends RpcProcedureInputDef, TData>
   return response;
 }
 
-export function unauthorizedResponse(): TimestateResponse<never> {
-  return failed("Unauthorized", { code: "UNAUTHORIZED" });
+export function unauthorizedResponse(
+  context?: Pick<TimestateRpcContext, "localizeError">,
+): TimestateResponse<never> {
+  const fallback = "Unauthorized";
+  const message = context?.localizeError("UNAUTHORIZED", fallback) ?? fallback;
+  return failed(message, { code: "UNAUTHORIZED" });
 }

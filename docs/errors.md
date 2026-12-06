@@ -48,11 +48,11 @@ runEnvelope(context, meta, myProcedureInput, input, (req) => {
 }
 ```
 
-| `status`  | Meaning                                                             | Pino                    | UI                                |
-| --------- | ------------------------------------------------------------------- | ----------------------- | --------------------------------- |
-| `success` | Completed; use `data`                                               | `info` (`rpc response`) | Render success state              |
-| `failed`  | Expected failure (validation, auth, business rule, dependency down) | `warn` (`rpc failed`)   | Toast when `message` is non-empty |
-| `error`   | Unexpected failure (safety net in `runEnvelope`)                    | `error` (`rpc error`)   | Toast from `message`              |
+| `status`  | Meaning                                                             | Pino                    | UI                                                                           |
+| --------- | ------------------------------------------------------------------- | ----------------------- | ---------------------------------------------------------------------------- |
+| `success` | Completed; use `data`                                               | `info` (`rpc response`) | Render success state                                                         |
+| `failed`  | Expected failure (validation, auth, business rule, dependency down) | `warn` (`rpc failed`)   | Toast when `message` is non-empty (prefer localized copy from API when sent) |
+| `error`   | Unexpected failure (safety net in `runEnvelope`)                    | `error` (`rpc error`)   | Toast from `message`                                                         |
 
 **Success messages:** `success(data)` defaults `message` to `""` so reads do not spam toasts. Pass an explicit string for mutations, e.g. `success(data, "File uploaded successfully")`.
 
@@ -82,7 +82,7 @@ export const myRoute = publicProcedure
   );
 ```
 
-Client: `switch (response.status)` — bind `response.data`; toast `response.message` when non-empty.
+Client: `switch (response.status)` — bind `response.data`; toast `response.message` when non-empty. Send `Timestate-Locale` (and optional display headers) on API calls so the server can fill `message` from `Errors.*` — [Internationalization](i18n.md#api-requests-locale-aware-messages).
 
 ## Not this envelope
 

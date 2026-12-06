@@ -34,7 +34,7 @@ export const appPermissionPolicy = createPermissionPolicy({
 
 ```ts
 if (!appPermissionPolicy.can(context.user, "create.bank")) {
-  return forbiddenResponse();
+  return forbiddenResponse(context);
 }
 ```
 

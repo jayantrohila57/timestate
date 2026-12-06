@@ -12,7 +12,7 @@ const withRequestId = base.middleware(async ({ context, next }) => {
 
 const requireUser = base.middleware(async ({ context, next }, _input, done) => {
   if (context.user === null) {
-    return done({ output: unauthorizedResponse() });
+    return done({ output: unauthorizedResponse(context) });
   }
   return next();
 });

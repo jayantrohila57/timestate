@@ -1,5 +1,6 @@
 import type { IncomingHttpHeaders } from "node:http";
 import { resolveRpcUser } from "@timestate/feature-auth";
+import { createRequestIntl } from "@timestate/feature-intl";
 import type { TimestateRpcContext } from "@timestate/packages-rpc";
 import type { FastifyRequest, RawServerDefault, RouteGenericInterface } from "fastify";
 import type { ApiHostRuntime } from "./api-host.types.js";
@@ -20,6 +21,8 @@ async function buildRpcContext(
   nodeHeaders: IncomingHttpHeaders,
 ): Promise<TimestateRpcContext> {
   const user = await resolveRpcUser(runtime.auth, nodeHeaders);
+  const headers = normalizeHttpHeaders(nodeHeaders);
+  const intl = createRequestIntl(headers);
 
   return {
     env: runtime.env,
@@ -30,7 +33,9 @@ async function buildRpcContext(
     ollama: runtime.ollama,
     user,
     requestId: "",
-    headers: normalizeHttpHeaders(nodeHeaders),
+    headers,
+    display: intl.display,
+    localizeError: intl.localizeError,
   };
 }
 

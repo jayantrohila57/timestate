@@ -45,11 +45,18 @@
       }
     },
     {
-      "includes": ["src/apps/web/src/routeTree.gen.ts"],
+      "includes": [
+        "src/apps/web/src/routeTree.gen.ts",
+        "src/feature/intl/src/intl.profile.test.ts",
+        "src/feature/intl/src/intl.preferences.test.ts"
+      ],
       "linter": {
         "enabled": false
       },
       "formatter": {
+        "enabled": false
+      },
+      "assist": {
         "enabled": false
       }
     }

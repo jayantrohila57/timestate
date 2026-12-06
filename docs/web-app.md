@@ -36,6 +36,8 @@ File routes live in `src/routes/`. `vite.config.ts` uses `@tanstack/router-plugi
 
 Path alias: `@/*` → `src/*` (Vite + `tsconfig.json`).
 
+Locale paths: `/` redirects to `/en-IN` (default); supported tags in `@timestate/feature-intl`. Layout route `/$locale` mounts **use-intl** `IntlProvider` — see [Internationalization](i18n.md). When calling the API, pass `apiRequestHeaders` from `src/lib/request-intl.ts` so the host can localize envelope messages.
+
 ## Docker Compose (profile `web`)
 
 Service **`timestate-web`** in [`src/infra/compose/services/timestate-web`](../src/infra/compose/services/timestate-web/) — nginx serving the Vite `dist/` bundle. Host **`:4000`**. Set **`VITE_API_ORIGIN`** at **image build** time (default `http://localhost:4001` for browser calls to the API on the host).

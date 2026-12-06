@@ -16,6 +16,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "use-intl": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {

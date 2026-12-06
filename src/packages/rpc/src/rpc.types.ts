@@ -14,6 +14,14 @@ export type RpcObjectStorage = {
   ensureBucket(): Promise<void>;
 };
 
+/** Resolved display preferences on the HTTP request (see docs/i18n.md). */
+export type RpcRequestDisplay = {
+  locale: string;
+  currency?: string | undefined;
+  timeZone?: string | undefined;
+  hour12?: boolean | undefined;
+};
+
 /** Per-request RPC context (partial `requestId` filled by middleware). */
 export type TimestateRpcContext = {
   env: unknown;
@@ -30,4 +38,7 @@ export type TimestateRpcContext = {
   clientIp?: string;
   /** From the incoming HTTP request only — never merge client RPC input. */
   headers: Readonly<Record<string, string>>;
+  display: RpcRequestDisplay;
+  /** Map stable `error.code` values to locale-aware user copy when the API sets `message`. */
+  localizeError: (code: string, fallback: string) => string;
 };

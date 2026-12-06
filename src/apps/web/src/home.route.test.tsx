@@ -8,7 +8,7 @@ describe("home route", () => {
   it("renders the app title", async () => {
     const router = createRouter({
       routeTree,
-      history: createMemoryHistory({ initialEntries: ["/"] }),
+      history: createMemoryHistory({ initialEntries: ["/en-IN"] }),
     });
     await router.load();
 

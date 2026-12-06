@@ -13,7 +13,9 @@
   "dependencies": {
     "@tanstack/react-query": "catalog:",
     "@tanstack/react-router": "catalog:",
+    "@timestate/feature-intl": "workspace:*",
     "@timestate/packages-config": "workspace:*",
+    "use-intl": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "zod": "catalog:"

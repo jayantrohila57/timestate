@@ -51,6 +51,7 @@ catalog:
   "@tailwindcss/vite": ^4.3.5
   "@testing-library/react": ^16.3.0
   jsdom: ^26.1.0
+  use-intl: ^4.15.1
   fastify: ^5.12.8
   "@noble/hashes": ^2.4.0
   luxon: ^3.7.2

@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@timestate/feature-auth": "workspace:*",
+    "@timestate/feature-intl": "workspace:*",
     "@timestate/feature-object-storage": "workspace:*",
     "@timestate/packages-config": "workspace:*",
     "@timestate/packages-db": "workspace:*",
