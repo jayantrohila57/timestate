@@ -10,15 +10,19 @@ Guide: [Web app](../../../docs/web-app.md) · layout: [Apps § Web source](../..
 
 No `web` prefix in code — the package name is enough. Nest by area under `core/` and `shared/`; files are named by role (`env.ts`, `router.ts`, `greet.ts`).
 
-| Path                     | Exports                                                   |
-| ------------------------ | --------------------------------------------------------- |
-| `src/app/(root)/[lang]/` | Localized pages (`lang` = locale tag)                     |
-| `src/core/intl/`         | next-intl — [i18n](../../../docs/i18n.md)                 |
-| `src/proxy.ts`           | Locale routing (Next.js 16 proxy, not middleware)         |
-| `src/core/env/`          | `envSchema`, `loadEnv`                                    |
-| `src/core/runtime/`      | `getDeps`                                                 |
-| `src/core/rpc/`          | `appRouter`, `handler`, `client`, `server`, `rpc-context` |
-| `src/shared/<area>/`     | area-specific helpers                                     |
+| Path                     | Exports                                                       |
+| ------------------------ | ------------------------------------------------------------- |
+| `src/app/(root)/[lang]/` | Localized pages (`lang` = locale tag)                         |
+| `src/core/intl/`         | next-intl — [i18n](../../../docs/i18n.md)                     |
+| `src/proxy.ts`           | Locale routing (Next.js 16 proxy, not middleware)             |
+| `src/core/env/`          | `envSchema`, `loadEnv`                                        |
+| `src/core/runtime/`      | `getDeps`                                                     |
+| `src/core/rpc/`          | `appRouter`, `handler`, `client`, `server`, `rpc-context`     |
+| `src/core/auth/`         | `handler`, `client`, `server` — [Auth](../../../docs/auth.md) |
+| `src/shared/auth/`       | sign-in / sign-out UI                                         |
+| `src/core/auth/`         | `handler`, `client`, `server` — [Auth](../../../docs/auth.md) |
+| `src/shared/auth/`       | sign-in / sign-out UI                                         |
+| `src/shared/<area>/`     | area-specific helpers                                         |
 
 ## Dev
 

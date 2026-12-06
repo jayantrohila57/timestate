@@ -10,8 +10,9 @@ Identity for humans (later SSO, MCP, and service actors) lives in **`@timestate/
 | Layer          | **`feature/auth`** — not `packages` (product mechanics on top of `packages/db`)                                               |
 | Persistence    | Drizzle adapter → Postgres (`user`, `session`, `account`, `verification`)                                                     |
 | Roles          | Better Auth **Admin** plugin — `user.role` (comma-separated); default `user`; product policy in [Permissions](permissions.md) |
-| HTTP (today)   | Node `toNodeHandler` on **`/api/auth/*`** (current Web app)                                                                   |
-| HTTP (planned) | Next.js `app/api/auth/[...all]/route.ts` via `toNextJsHandler` — same `createTimestateAuth` instance                          |
+| HTTP           | Next.js `app/api/auth/[...all]/route.ts` via `toNextJsHandler` (`core/auth/handler.ts`), `runtime: nodejs`                    |
+| Browser client | `getAuthClient()` — `better-auth/react` + Admin client plugin                                                                 |
+| RSC / actions  | `getServerSession()`, `signOutOnServer()` — `auth.api.*` with `headers()`; `nextCookies()` on web bootstrap                   |
 | RPC            | `auth.api.getSession` + `fromNodeHeaders` → `TimestateRpcContext.user`                                                        |
 | Future         | SSO / MCP / AI as extra **actor strategies** inside `feature/auth` (not separate packages)                                    |
 
@@ -29,25 +30,22 @@ See [Environment](environment.md). Web [.env.example](../src/apps/web/.env.examp
 ```ts
 import { createTimestateAuth } from "@timestate/feature/auth";
 
-export const auth = createTimestateAuth({
+const auth = createTimestateAuth({
   db: database.db,
   secret: env.BETTER_AUTH_SECRET,
   baseURL: env.BETTER_AUTH_URL,
+  trustedOrigins: [env.BETTER_AUTH_URL],
+  enableNextCookies: true,
 });
 ```
 
+`enableNextCookies` is **web-only** (Server Actions / RSC cookie writes). Worker and CLI stubs leave it off.
+
 ## Mount routes
 
-**Node Web (current):** `toNodeHandler(auth)` before RPC — see [Web app](web-app.md).
+Thin Route Handler re-exports `getAuthRouteHandler()` from `src/apps/web/src/core/auth/handler.ts` (`GET` / `POST` / …).
 
-**Next.js (planned):**
-
-```ts
-import { auth } from "@/auth";
-import { toNextJsHandler } from "better-auth/next-js";
-
-export const { GET, POST } = toNextJsHandler(auth);
-```
+Sign-in UI: `app/(root)/[lang]/auth/sign-in/` using `shared/auth/sign-in-form.tsx`.
 
 ## RPC session
 

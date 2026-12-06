@@ -4,6 +4,18 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.28.0 - 2026-12-06
+
+### Added
+
+- `@timestate/web`: **Better Auth** on Next.js — `core/auth/` (handler, react client, RSC session), sign-in UI at `/[lang]/auth/sign-in`, `nextCookies` on bootstrap — [Auth](docs/auth.md).
+
+### Changed
+
+- `@timestate/packages-db`: Better Auth Drizzle schema includes **Admin** plugin fields (`role`, `banned`, `impersonatedBy`, …).
+- Repo **Node** pin: `.nvmrc` / `.node-version` → **26** (matches `engines` and Docker).
+- `src/apps/web/.env.example`: documented local `BETTER_AUTH_*` defaults.
+
 ## 0.27.0 - 2026-12-06
 
 ### Added

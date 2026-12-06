@@ -55,6 +55,8 @@ function createDeps(): AppDeps {
     db: database.db,
     secret: env.BETTER_AUTH_SECRET,
     baseURL: env.BETTER_AUTH_URL,
+    trustedOrigins: [env.BETTER_AUTH_URL],
+    enableNextCookies: true,
   });
 
   const deps: AppDeps = { env, logger, database, s3, objectStorage, ollama, auth };

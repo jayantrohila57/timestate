@@ -10,9 +10,10 @@ The [Web app](web-app.md) is **Next.js** (UI + `/api/auth`, `/api/rpc`). Under `
 
 ### Web source layout (`@timestate/web`)
 
-| Folder               | Role files                                                            |
-| -------------------- | --------------------------------------------------------------------- |
-| `src/core/env/`      | `env.ts` (`envSchema`, `loadEnv`)                                     |
-| `src/core/runtime/`  | `deps.ts` (`getDeps`)                                                 |
-| `src/core/rpc/`      | `router.ts`, `rpc-context.ts`, `handler.ts`, `client.ts`, `server.ts` |
-| `src/shared/<area>/` | `<role>.ts` (e.g. `greet/greet.ts`)                                   |
+| Folder               | Role files                                                             |
+| -------------------- | ---------------------------------------------------------------------- |
+| `src/core/env/`      | `env.ts` (`envSchema`, `loadEnv`)                                      |
+| `src/core/runtime/`  | `deps.ts` (`getDeps`)                                                  |
+| `src/core/rpc/`      | `router.ts`, `rpc-context.ts`, `handler.ts`, `client.ts`, `server.ts`  |
+| `src/core/auth/`     | `handler.ts`, `client.ts`, `server.ts` (`getAuth`, `getServerSession`) |
+| `src/shared/<area>/` | `<role>.ts` (e.g. `greet/greet.ts`)                                    |

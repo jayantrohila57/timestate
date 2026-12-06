@@ -7,6 +7,7 @@
 | `src/app/(root)/[lang]/` | Localized UI — `lang` segment ([Internationalization](i18n.md))                   |
 | `src/app/api/`           | API routes — auth, rpc, health (no locale prefix)                                 |
 | `src/core/rpc/`          | oRPC router, fetch handler, browser + RSC clients — [oRPC](rpc.md)                |
+| `src/core/auth/`         | Better Auth handler, react client, RSC session — [Auth](auth.md)                  |
 | `src/core/<area>/`       | Other server wiring — [Web source layout](apps.md#web-source-layout-timestateweb) |
 | `src/core/intl/`         | next-intl `routing`, `request`, `navigation`                                      |
 | `src/proxy.ts`           | Locale redirects (Next.js 16 **proxy**)                                           |

@@ -1,31 +1,14 @@
-import { toNextJsHandler } from "better-auth/next-js";
-import { getDeps } from "@/core/runtime/deps";
+import { getAuthRouteHandler } from "@/core/auth/handler";
 
-type AuthRouteHandler = ReturnType<typeof toNextJsHandler>;
+export const runtime = "nodejs";
 
-let authRouteHandler: AuthRouteHandler | undefined;
+const bind =
+  (method: keyof ReturnType<typeof getAuthRouteHandler>) =>
+  (request: Request): Promise<Response> =>
+    getAuthRouteHandler()[method](request);
 
-function getAuthRouteHandler(): AuthRouteHandler {
-  authRouteHandler ??= toNextJsHandler(getDeps().auth);
-  return authRouteHandler;
-}
-
-export async function GET(request: Request): Promise<Response> {
-  return getAuthRouteHandler().GET(request);
-}
-
-export async function POST(request: Request): Promise<Response> {
-  return getAuthRouteHandler().POST(request);
-}
-
-export async function PATCH(request: Request): Promise<Response> {
-  return getAuthRouteHandler().PATCH(request);
-}
-
-export async function PUT(request: Request): Promise<Response> {
-  return getAuthRouteHandler().PUT(request);
-}
-
-export async function DELETE(request: Request): Promise<Response> {
-  return getAuthRouteHandler().DELETE(request);
-}
+export const GET = bind("GET");
+export const POST = bind("POST");
+export const PATCH = bind("PATCH");
+export const PUT = bind("PUT");
+export const DELETE = bind("DELETE");
