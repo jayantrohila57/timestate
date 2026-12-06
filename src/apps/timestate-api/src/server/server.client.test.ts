@@ -21,18 +21,89 @@ function testRuntime(): ApiHostRuntime {
     s3: { destroy: vi.fn() } as never,
     objectStorage: { bucket: "test", ensureBucket: vi.fn() } as never,
     ollama: {} as never,
-    auth: {} as never,
+    auth: { api: { getSession: vi.fn().mockResolvedValue(null) } } as ApiHostRuntime["auth"],
   };
 }
 
 describe("createServer", () => {
-  it("returns 404 outside /api/rpc", async () => {
+  it("returns 404 at the root", async () => {
     const server = createServer(testRuntime());
 
     const root = await server.inject({ method: "GET", url: "/" });
     expect(root.statusCode).toBe(404);
 
     await server.close();
+  });
+
+  it("serves Scalar and a spec matching the mounted REST routes", async () => {
+    const server = createServer(testRuntime());
+
+    try {
+      const docs = await server.inject({ method: "GET", url: "/api/rest/docs" });
+      expect(docs.statusCode, docs.statusCode === 200 ? undefined : docs.body).toBe(200);
+      expect(docs.headers["content-type"]).toContain("text/html");
+      expect(docs.body).toContain("Scalar.createApiReference");
+      expect(docs.body).toContain("Test Request");
+
+      const response = await server.inject({ method: "GET", url: "/api/rest/openapi.json" });
+      expect(response.statusCode).toBe(200);
+      const spec = response.json();
+      expect(spec.openapi).toBe("3.1.0");
+      expect(spec.servers).toEqual([{ url: "/api/rest" }]);
+      expect(spec.info.description).toContain("error.code");
+      for (const path of Object.values<Record<string, { summary: string; description: string }>>(
+        spec.paths,
+      )) {
+        for (const operation of Object.values(path)) {
+          expect(operation.summary).toBeTruthy();
+          expect(operation.description).toBeTruthy();
+        }
+      }
+      expect(spec.paths["/health/db/ok"].get.description).toContain("DB_PING_FAILED");
+      expect(spec.paths["/auth/session"].get.description).toContain("data.roles");
+      expect(spec.paths["/auth/sign-in"].get).toBeUndefined();
+      const signInResponses = spec.paths["/auth/sign-in"].post.responses;
+      expect(Object.keys(signInResponses)).toEqual(["200", "400", "401", "429", "503"]);
+      expect(
+        signInResponses["401"].content["application/json"].examples.rejected.value,
+      ).toMatchObject({ status: "failed", error: { code: "AUTH_REJECTED" } });
+      expect(spec.paths["/auth/sign-up"].post.responses["201"]).toBeDefined();
+      expect(spec.paths["/health/db/ok"].get.responses["503"]).toBeDefined();
+      const healthExamples =
+        spec.paths["/health/db/summary"].get.responses["200"].content["application/json"].examples;
+      expect(healthExamples.unreachable.value).toMatchObject({
+        status: "success",
+        data: { ok: false, component: "db" },
+      });
+      expect(
+        spec.paths["/auth/sign-in"].post.requestBody.content["application/json"].schema,
+      ).toMatchObject({
+        type: "object",
+        required: ["email", "password"],
+        properties: { email: { format: "email" }, password: { type: "string" } },
+      });
+
+      const health = await server.inject({ method: "GET", url: "/api/rest/health/session/whoami" });
+      expect(health.statusCode).toBe(200);
+      expect(health.json()).toMatchObject({
+        status: "success",
+        data: { authenticated: false, userId: null, roles: [] },
+      });
+
+      const unmatched = await server.inject({ method: "GET", url: "/api/rest/auth/sign-in" });
+      expect(unmatched.statusCode).toBe(404);
+      expect(unmatched.json()).toMatchObject({ error: { code: "NOT_FOUND" } });
+
+      const unavailable = await server.inject({ method: "GET", url: "/api/rest/health/db/ok" });
+      expect(unavailable.statusCode).toBe(503);
+      expect(unavailable.json()).toMatchObject({ error: { code: "DB_PING_FAILED" } });
+
+      const summary = await server.inject({ method: "GET", url: "/api/rest/health/db/summary" });
+      expect(summary.statusCode).toBe(200);
+      expect(summary.json()).toMatchObject({ data: { ok: false, component: "db" } });
+    } finally {
+      await server.close();
+    }
   });
 });
 
@@ -106,6 +177,62 @@ describe("Better Auth over oRPC", () => {
         expect.arrayContaining([expect.objectContaining({ name: sessionToken?.name, maxAge: 0 })]),
       );
       expect((await post("auth/session", {}, cookie)).json().json.data).toBeNull();
+
+      const restSignUp = await server.inject({
+        method: "POST",
+        url: "/api/rest/auth/sign-up",
+        headers: { origin },
+        payload: { ...credentials, email: "rest-auth@example.test", name: "REST User" },
+      });
+      expect(restSignUp.statusCode).toBe(201);
+      expect(restSignUp.json()).toMatchObject({ status: "success" });
+
+      const invalidInput = await server.inject({
+        method: "POST",
+        url: "/api/rest/auth/sign-in",
+        headers: { origin },
+        payload: { ...credentials, email: "invalid-email" },
+      });
+      expect(invalidInput.statusCode).toBe(400);
+      expect(invalidInput.json()).toMatchObject({ error: { code: "VALIDATION_FAILED" } });
+
+      const rejectedSignIn = await server.inject({
+        method: "POST",
+        url: "/api/rest/auth/sign-in",
+        headers: { origin },
+        payload: { ...credentials, password: "wrong password" },
+      });
+      expect(rejectedSignIn.statusCode).toBe(401);
+      expect(rejectedSignIn.json()).toMatchObject({ error: { code: "AUTH_REJECTED" } });
+
+      const restSignIn = await server.inject({
+        method: "POST",
+        url: "/api/rest/auth/sign-in",
+        headers: { origin },
+        payload: credentials,
+      });
+      expect(restSignIn.json()).toMatchObject({ status: "success", data: null });
+      const restToken = restSignIn.cookies.find((item) => item.name.endsWith(".session_token"));
+      expect(restToken?.httpOnly).toBe(true);
+      const restCookie = `${restToken?.name}=${restToken?.value}`;
+      const restSession = await server.inject({
+        method: "GET",
+        url: "/api/rest/auth/session",
+        headers: { cookie: restCookie },
+      });
+      expect(restSession.json()).toMatchObject({ status: "success", data: user });
+      expect((await post("auth/session", {}, restCookie)).json().json.data).toEqual(user);
+
+      const restSignOut = await server.inject({
+        method: "POST",
+        url: "/api/rest/auth/sign-out",
+        headers: { origin, cookie: restCookie },
+      });
+      expect(restSignOut.json()).toMatchObject({ status: "success" });
+      expect(restSignOut.cookies).toEqual(
+        expect.arrayContaining([expect.objectContaining({ name: restToken?.name, maxAge: 0 })]),
+      );
+      expect((await post("auth/session", {}, restCookie)).json().json.data).toBeNull();
     } finally {
       await server.close();
     }

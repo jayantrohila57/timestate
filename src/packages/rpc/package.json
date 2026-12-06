@@ -16,6 +16,8 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@orpc/openapi": "catalog:",
+    "@orpc/zod": "catalog:",
     "@orpc/server": "catalog:",
     "fastify": "catalog:",
     "@timestate/packages-db": "workspace:*",

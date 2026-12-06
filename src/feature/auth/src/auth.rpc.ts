@@ -6,14 +6,31 @@ import {
   type TimestateResponse,
   timestateResponseSchema,
 } from "@timestate/packages-errors";
-import { publicProcedure, rpcBase, runEnvelope } from "@timestate/packages-rpc";
+import { publicProcedure, restRoute, rpcBase, runEnvelope } from "@timestate/packages-rpc";
 import { z } from "zod";
 import { BETTER_AUTH_ROUTE_PREFIX } from "./auth.constants.js";
 import type { TimestateAuth } from "./auth.server.js";
 
-const credentials = z.object({ email: z.email(), password: z.string().min(1) }).strict();
+const credentials = z
+  .object({
+    email: z
+      .email()
+      .meta({ description: "The account email address.", examples: ["user@example.com"] }),
+    password: z.string().min(1).meta({
+      format: "password",
+      writeOnly: true,
+      description: "The account password. Use your own credentials when testing.",
+    }),
+  })
+  .strict();
 const signUpInput = rpcProcedureInput({
-  body: credentials.extend({ name: z.string().trim().min(1) }),
+  body: credentials.extend({
+    name: z
+      .string()
+      .trim()
+      .min(1)
+      .meta({ description: "The display name for the new account.", examples: ["Example User"] }),
+  }),
 });
 const signInInput = rpcProcedureInput({ body: credentials });
 const emptyInput = rpcProcedureInput({ body: z.strictObject({}) });
@@ -93,6 +110,33 @@ export function createAuthRpcRouter(auth: TimestateAuth, baseUrl: string) {
 
   return rpcBase.router({
     signUp: publicProcedure
+      .meta(
+        restRoute("POST", "/auth/sign-up", "Auth", {
+          summary: "Create an account",
+          successStatus: 201,
+          description:
+            "Send a display name, email address, and password as JSON. Successful registration issues an HTTP-only session cookie and returns `data: null`. Use a new email address.",
+          responseExamples: {
+            unavailable: {
+              summary: "Authentication service unavailable",
+              value: error("Authentication service unavailable", { code: "AUTH_UNAVAILABLE" }),
+            },
+            success: { summary: "Account created", value: success(null) },
+            rejected: {
+              summary: "Authentication rejected",
+              value: failed("Authentication request rejected", { code: "AUTH_REJECTED" }),
+            },
+            rateLimited: {
+              summary: "Too many attempts",
+              value: failed("Too many authentication attempts", { code: "RATE_LIMITED" }),
+            },
+            validation: {
+              summary: "Request validation failed",
+              value: failed("body.email: Invalid email address", { code: "VALIDATION_FAILED" }),
+            },
+          },
+        }),
+      )
       .input(signUpInput.clientSchema)
       .output(mutationOutput)
       .handler(({ context, input }) =>
@@ -112,6 +156,32 @@ export function createAuthRpcRouter(auth: TimestateAuth, baseUrl: string) {
         ),
       ),
     signIn: publicProcedure
+      .meta(
+        restRoute("POST", "/auth/sign-in", "Auth", {
+          summary: "Sign in with email and password",
+          description:
+            "Send an existing email address and password as JSON. Success issues an HTTP-only session cookie and returns `data: null`. Rejected credentials return `AUTH_REJECTED`. Rate limits return `RATE_LIMITED`.",
+          responseExamples: {
+            unavailable: {
+              summary: "Authentication service unavailable",
+              value: error("Authentication service unavailable", { code: "AUTH_UNAVAILABLE" }),
+            },
+            success: { summary: "Signed in", value: success(null) },
+            rejected: {
+              summary: "Authentication rejected",
+              value: failed("Authentication request rejected", { code: "AUTH_REJECTED" }),
+            },
+            rateLimited: {
+              summary: "Too many attempts",
+              value: failed("Too many authentication attempts", { code: "RATE_LIMITED" }),
+            },
+            validation: {
+              summary: "Request validation failed",
+              value: failed("body.email: Invalid email address", { code: "VALIDATION_FAILED" }),
+            },
+          },
+        }),
+      )
       .input(signInInput.clientSchema)
       .output(mutationOutput)
       .handler(({ context, input }) =>
@@ -131,6 +201,20 @@ export function createAuthRpcRouter(auth: TimestateAuth, baseUrl: string) {
         ),
       ),
     session: publicProcedure
+      .meta(
+        restRoute("GET", "/auth/session", "Auth", {
+          summary: "Get the current session",
+          description:
+            "Send the session cookie issued during sign-in or sign-up. The response contains `data.id` and `data.roles` for a valid session, or `data: null` for an anonymous caller.",
+          responseExamples: {
+            authenticated: {
+              summary: "Active session",
+              value: success({ id: "example-user-id", roles: ["user"] }),
+            },
+            anonymous: { summary: "No active session", value: success(null) },
+          },
+        }),
+      )
       .input(emptyInput.clientSchema)
       .output(sessionOutput)
       .handler(({ context, input }) => {
@@ -140,6 +224,28 @@ export function createAuthRpcRouter(auth: TimestateAuth, baseUrl: string) {
         );
       }),
     signOut: publicProcedure
+      .meta(
+        restRoute("POST", "/auth/sign-out", "Auth", {
+          summary: "Sign out of the current session",
+          description:
+            "Send the current session cookie. Success revokes that session, expires its cookies in the response, and returns `data: null`.",
+          responseExamples: {
+            rateLimited: {
+              summary: "Too many attempts",
+              value: failed("Too many authentication attempts", { code: "RATE_LIMITED" }),
+            },
+            unavailable: {
+              summary: "Authentication service unavailable",
+              value: error("Authentication service unavailable", { code: "AUTH_UNAVAILABLE" }),
+            },
+            success: { summary: "Signed out", value: success(null) },
+            rejected: {
+              summary: "Authentication rejected",
+              value: failed("Authentication request rejected", { code: "AUTH_REJECTED" }),
+            },
+          },
+        }),
+      )
       .input(emptyInput.clientSchema)
       .output(mutationOutput)
       .handler(({ context, input }) =>

@@ -1,9 +1,26 @@
 import { mcp } from "@orpc/mcp";
-import { timestateResponseSchema } from "@timestate/packages-errors";
-import { publicProcedure, runEnvelope } from "@timestate/packages-rpc";
+import { success, timestateResponseSchema } from "@timestate/packages-errors";
+import { publicProcedure, restRoute, runEnvelope } from "@timestate/packages-rpc";
 import { whoamiDataSchema, whoamiProcedureInput } from "./whoami.schema.js";
 
 export const whoamiRoute = publicProcedure
+  .meta(
+    restRoute("GET", "/health/session/whoami", "Health", {
+      summary: "Check the caller’s session identity",
+      description:
+        "Useful for testing cookie forwarding. Returns the current user ID and roles when authenticated. For anonymous calls, it returns `authenticated: false`, `userId: null`, and an empty roles list.",
+      responseExamples: {
+        authenticated: {
+          summary: "Authenticated caller",
+          value: success({ authenticated: true, userId: "example-user-id", roles: ["user"] }),
+        },
+        anonymous: {
+          summary: "Anonymous caller",
+          value: success({ authenticated: false, userId: null, roles: [] }),
+        },
+      },
+    }),
+  )
   .meta(
     mcp.tool({
       name: "session_whoami",

@@ -19,6 +19,16 @@ Copy [`.env.example`](../src/apps/timestate-api/.env.example) to `.env`.
 - `pnpm --filter @timestate/timestate-api dev`
 - `pnpm --filter @timestate/timestate-api build` · `start`
 
+## REST and OpenAPI
+
+- **`/api/rest`** serves the oRPC procedures that explicitly declare a REST route. The REST transport shares request authentication, validation and response envelopes with RPC.
+- **`GET /api/rest/docs`** serves the interactive Scalar reference.
+- **`GET /api/rest/openapi.json`** serves the generated OpenAPI document for import into other tools.
+
+REST credential requests send plain JSON, such as `{"email":"user@example.com","password":"your-password"}` to `POST /api/rest/auth/sign-in`. The same-origin browser session cookie is used by `GET /api/rest/auth/session`, `POST /api/rest/auth/sign-out`, and subsequent RPC calls. The docs are public and load the Scalar UI script from its CDN.
+
+To expose another procedure, add explicit REST metadata with `restRoute`. Give each route a summary, describe its inputs and outcomes, and include named response examples in the operation metadata. In Scalar, open an operation and switch between its HTTP status tabs under **Responses**. REST account creation returns `201`, sign-in rejection returns `401`, validation returns `400`, rate limits return `429`, and unavailable dependencies return `503` on check routes. Summary routes return `200` with `data.ok: false` when a dependency is down. An unmatched REST method or path returns `404` with `error.code: NOT_FOUND`. RPC keeps its existing HTTP and envelope behavior. The mounted routes and generated spec use the same opt-in filter.
+
 ## Docker Compose (profile `api`)
 
 Service **`timestate-api`** in [`src/infra/compose/services/timestate-api`](../src/infra/compose/services/timestate-api/) — image from monorepo root (`pnpm deploy` in Dockerfile). Host **`:4001`**. Connects to **`timestate-postgres`**, **`timestate-minio`**, and **`timestate-ollama`** on the Compose network (start Ollama with `--profile ollama` for `health.ai.*`).

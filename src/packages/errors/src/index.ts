@@ -11,7 +11,7 @@ export type {
   RpcProcedureInputDef,
   RpcProcedureRequest,
 } from "./errors.request.js";
-export { rpcProcedureInput } from "./errors.request.js";
+export { getRpcInputShape, rpcProcedureInput } from "./errors.request.js";
 export type { RpcError, TimestateResponse, TimestateStatus } from "./errors.response.js";
 export {
   error,

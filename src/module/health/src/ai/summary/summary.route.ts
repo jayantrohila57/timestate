@@ -1,9 +1,26 @@
-import { timestateResponseSchema } from "@timestate/packages-errors";
-import { publicProcedure, runEnvelope } from "@timestate/packages-rpc";
+import { success, timestateResponseSchema } from "@timestate/packages-errors";
+import { publicProcedure, restRoute, runEnvelope } from "@timestate/packages-rpc";
 import { summaryController } from "./summary.controller.js";
 import { summaryOutputSchema, summaryProcedureInput } from "./summary.schema.js";
 
 export const summaryRoute = publicProcedure
+  .meta(
+    restRoute("GET", "/health/ai/summary", "Health", {
+      summary: "Summarize Ollama health",
+      description:
+        'Calls the Ollama model listing endpoint. Returns `data.component: "ai"` and a boolean `data.ok`. An unreachable dependency is reported as `data.ok: false` in a success envelope.',
+      responseExamples: {
+        reachable: {
+          summary: "Dependency reachable",
+          value: success({ ok: true, component: "ai" }),
+        },
+        unreachable: {
+          summary: "Dependency unreachable",
+          value: success({ ok: false, component: "ai" }),
+        },
+      },
+    }),
+  )
   .input(summaryProcedureInput.clientSchema)
   .output(timestateResponseSchema(summaryOutputSchema))
   .handler(({ context, input }) =>

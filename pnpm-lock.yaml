@@ -198,6 +198,9 @@ catalogs:
     '@orpc/mcp':
       specifier: 2.0.0-beta.55
       version: 2.0.0-beta.55
+    '@orpc/openapi':
+      specifier: 2.0.0-beta.55
+      version: 2.0.0-beta.55
     '@orpc/server':
       specifier: 2.0.0-beta.55
       version: 2.0.0-beta.55
@@ -961,9 +964,15 @@ importers:
 
   src/packages/rpc:
     dependencies:
+      '@orpc/openapi':
+        specifier: 'catalog:'
+        version: 2.0.0-beta.55(fastify@5.12.8)
       '@orpc/server':
         specifier: 'catalog:'
         version: 2.0.0-beta.55(fastify@5.12.8)
+      '@orpc/zod':
+        specifier: 'catalog:'
+        version: 2.0.0-beta.55(fastify@5.12.8)(zod@4.6.7)
       '@timestate/packages-db':
         specifier: workspace:*
         version: link:../db

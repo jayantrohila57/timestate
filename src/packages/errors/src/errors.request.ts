@@ -1,5 +1,12 @@
 import { z } from "zod";
 
+const rpcInputShapes = new WeakMap<object, z.ZodType>();
+
+/** Shape for API documentation. Transport validation still runs inside the response envelope. */
+export function getRpcInputShape(clientSchema: object): z.ZodType | undefined {
+  return rpcInputShapes.get(clientSchema);
+}
+
 const defaultQuerySchema = z.record(z.string(), z.unknown()).default({});
 const defaultParamsSchema = z.record(z.string(), z.unknown()).default({});
 
@@ -49,18 +56,11 @@ export function rpcProcedureInput<
 >(parts: { body: TBody; query?: TQuery; params?: TParams }) {
   const querySchema = parts.query ?? defaultQuerySchema;
   const paramsSchema = parts.params ?? defaultParamsSchema;
-  const schema = z.preprocess(
-    normalizeRpcClientInput,
-    z
-      .object({
-        query: querySchema,
-        params: paramsSchema,
-        body: parts.body,
-      })
-      .strict(),
-  );
+  const shape = z.object({ query: querySchema, params: paramsSchema, body: parts.body }).strict();
+  const schema = z.preprocess(normalizeRpcClientInput, shape);
   type Input = z.infer<typeof schema>;
   const clientSchema: z.ZodType<Input> = z.custom<Input>(() => true);
+  rpcInputShapes.set(clientSchema, shape);
 
   return {
     schema,

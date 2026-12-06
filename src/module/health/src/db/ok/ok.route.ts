@@ -1,9 +1,23 @@
-import { timestateResponseSchema } from "@timestate/packages-errors";
-import { publicProcedure, runEnvelope } from "@timestate/packages-rpc";
+import { failed, success, timestateResponseSchema } from "@timestate/packages-errors";
+import { publicProcedure, restRoute, runEnvelope } from "@timestate/packages-rpc";
 import { okController } from "./ok.controller.js";
 import { okDataSchema, okProcedureInput } from "./ok.schema.js";
 
 export const okRoute = publicProcedure
+  .meta(
+    restRoute("GET", "/health/db/ok", "Health", {
+      summary: "Check PostgreSQL connectivity",
+      description:
+        "Runs a lightweight SQL query. Returns `data.ok: true` when reachable. A failed check returns `status: failed` and `DB_PING_FAILED`.",
+      responseExamples: {
+        reachable: { summary: "Dependency reachable", value: success({ ok: true }) },
+        unreachable: {
+          summary: "Dependency unreachable",
+          value: failed("database ping failed", { code: "DB_PING_FAILED" }),
+        },
+      },
+    }),
+  )
   .input(okProcedureInput.clientSchema)
   .output(timestateResponseSchema(okDataSchema))
   .handler(({ context, input }) =>
