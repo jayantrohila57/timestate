@@ -19,6 +19,7 @@ A single vocabulary of **action IDs** (`verb.resource`) for permissions, audit, 
 | Audit         | `audit: boolean` per action                                                       |
 | Domain events | Explicit event names — **not** the same as action IDs ([Events](events.md))       |
 | Persistence   | None — registry is in-memory TypeScript data                                      |
+| MCP           | Optional `mcp: { enabled: true, name?, readOnly?, rpcPath? }` — [MCP](mcp.md)     |
 
 ## Module definitions
 

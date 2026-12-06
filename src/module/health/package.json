@@ -16,6 +16,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@orpc/mcp": "catalog:",
     "@orpc/server": "catalog:",
     "@timestate/packages-db": "workspace:*",
     "@timestate/packages-errors": "workspace:*",

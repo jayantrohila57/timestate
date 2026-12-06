@@ -19,8 +19,8 @@
     "@orpc/server": "catalog:",
     "@timestate/packages-db": "workspace:*",
     "@timestate/packages-errors": "workspace:*",
-    "@timestate/packages-ollama": "workspace:*",
     "@timestate/packages-logger": "workspace:*",
+    "@timestate/packages-ollama": "workspace:*",
     "@timestate/packages-storage": "workspace:*",
     "zod": "catalog:"
   },

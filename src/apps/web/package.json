@@ -10,8 +10,10 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@modelcontextprotocol/server": "catalog:",
     "@orpc/client": "catalog:",
     "@orpc/server": "catalog:",
+    "@timestate/packages-mcp": "workspace:*",
     "@timestate/feature": "workspace:*",
     "@timestate/feature-intl": "workspace:*",
     "@timestate/module": "workspace:*",

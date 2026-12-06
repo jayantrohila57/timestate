@@ -4,6 +4,21 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.30.0 - 2026-12-06
+
+### Added
+
+- `@timestate/packages-mcp`: oRPC → MCP registrar, procedure allowlist filter — [MCP](docs/mcp.md).
+- `@timestate/web`: **`GET/POST/DELETE /api/mcp`**, `appActionRegistry`, inbound tool exposure via action `mcp.enabled`.
+- Action registry: optional `mcp` metadata; `collectMcpAllowedProcedurePaths` / `defaultRpcPathForAction`.
+- `src/infra/scripts/compose-verify-web-mcp.sh` and web `mcp.e2e.test.ts` (Docker :4001).
+- `health.session.whoami` MCP tool meta (`session_whoami`).
+
+### Changed
+
+- **oRPC** packages → `2.0.0-beta.55` (`@orpc/mcp`, `@orpc/zod`, `@orpc/json-schema`); `authenticatedProcedure` middleware uses `done({ output })`; browser `RPCLink` uses `url` + `origin`.
+- [Actions](docs/actions.md), [oRPC](docs/rpc.md), [Web app](docs/web-app.md) — MCP cross-links.
+
 ## 0.29.0 - 2026-12-06
 
 ### Added

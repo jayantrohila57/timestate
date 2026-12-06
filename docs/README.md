@@ -40,6 +40,7 @@ Keep each guide focused on one topic. Capture only what someone needs to underst
 | File detection, MIME, names, validation (no storage)       | [Files](files.md)                                                                     |
 | S3 / MinIO client and object helpers                       | [Object storage](object-storage.md)                                                   |
 | oRPC API on Web (`/api/rpc`)                               | [oRPC](rpc.md)                                                                        |
+| MCP tools on Web (`/api/mcp`)                              | [MCP](mcp.md)                                                                         |
 | RPC dependency health (`health.db.ok`, …)                  | [Health](health.md)                                                                   |
 | Add or run a local service                                 | [Local services](local-services.md)                                                   |
 | Build or run Web or Worker in Docker                       | [App containers](compose-apps.md)                                                     |

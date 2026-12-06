@@ -8,7 +8,8 @@ describe("RPC client wiring", () => {
   it("constructs a typed browser client", () => {
     const client: RouterClient<AppRouter> = createORPCClient(
       new RPCLink({
-        url: "http://127.0.0.1:4001/api/rpc",
+        origin: "http://127.0.0.1:4001",
+        url: "/api/rpc",
       }),
     );
     expect(client.health.db.ok).toBeTypeOf("function");

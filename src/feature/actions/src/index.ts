@@ -1,5 +1,11 @@
 export { ACTION_ID_PATTERN } from "./actions.constants.js";
 export {
+  collectMcpAllowedProcedurePaths,
+  defaultRpcPathForAction,
+} from "./actions.mcp.js";
+export type { McpActionExposure } from "./actions.mcp.schema.js";
+export { mcpActionExposureSchema } from "./actions.mcp.schema.js";
+export {
   createActionRegistry,
   DuplicateActionError,
   defineModuleActions,

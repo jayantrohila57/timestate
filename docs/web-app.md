@@ -1,6 +1,6 @@
 # Web app
 
-`@timestate/web` is the **Next.js** app in [src/apps/web](../src/apps/web) (App Router). It serves the browser UI, **`GET /api/health`** for Compose/load balancers, Better Auth at **`/api/auth/*`** ([Auth](auth.md)), and oRPC at **`/api/rpc`** ([oRPC](rpc.md)) with **`health.*`** checks ([Health](health.md), [Ollama](ollama.md) via `health.ai.*`).
+`@timestate/web` is the **Next.js** app in [src/apps/web](../src/apps/web) (App Router). It serves the browser UI, **`GET /api/health`** for Compose/load balancers, Better Auth at **`/api/auth/*`** ([Auth](auth.md)), oRPC at **`/api/rpc`** ([oRPC](rpc.md)), and [MCP](mcp.md) at **`/api/mcp`** with **`health.*`** checks ([Health](health.md), [Ollama](ollama.md) via `health.ai.*`).
 
 | Folder                   | Role                                                                              |
 | ------------------------ | --------------------------------------------------------------------------------- |

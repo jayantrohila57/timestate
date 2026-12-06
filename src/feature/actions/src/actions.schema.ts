@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { mcpActionExposureSchema } from "./actions.mcp.schema.js";
 
 /** `verb.resource` — lowercase segments, at least two parts. */
 export const actionIdSchema = z
@@ -19,6 +20,7 @@ export const actionDefinitionSchema = z
     operation: segmentSchema,
     permission: z.string().min(1).optional(),
     audit: z.boolean(),
+    mcp: mcpActionExposureSchema.optional(),
   })
   .superRefine((value, ctx) => {
     const expectedId = `${value.operation}.${value.resource}`;

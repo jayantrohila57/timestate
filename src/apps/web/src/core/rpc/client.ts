@@ -10,6 +10,7 @@ export function getRpcClient(): RouterClient<AppRouter> {
   browserClient ??= createORPCClient(
     new RPCLink({
       url: "/api/rpc",
+      fetch: (request, init) => globalThis.fetch(request, { ...init, credentials: "include" }),
     }),
   );
   return browserClient;

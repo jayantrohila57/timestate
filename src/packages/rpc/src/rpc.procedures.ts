@@ -10,9 +10,9 @@ const withRequestId = base.middleware(async ({ context, next }) => {
   return next({ context: { requestId } });
 });
 
-const requireUser = base.middleware(async ({ context, next }, _input, output) => {
+const requireUser = base.middleware(async ({ context, next }, _input, done) => {
   if (context.user === null) {
-    return output(unauthorizedResponse());
+    return done({ output: unauthorizedResponse() });
   }
   return next();
 });

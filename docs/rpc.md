@@ -25,6 +25,8 @@ Plain **`GET /api/health`** on web ( **`GET /health`** on worker) remains for Co
 
 Product AI procedures (`chat`, `embed`, …) will mount on `/api/rpc` later via **`feature/ai`** and business modules — see [AI](ai.md).
 
+A subset of procedures can be exposed as [MCP](mcp.md) tools at `/api/mcp` when enabled on the [action registry](actions.md).
+
 ## Layering (per feature)
 
 oRPC **routes** stay thin: Zod **input** / **output** only, then delegate. No business logic in route files.

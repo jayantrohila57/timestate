@@ -14,7 +14,8 @@
     "@timestate/packages-ollama": "workspace:*",
     "@timestate/packages-crypto": "workspace:*",
     "@timestate/packages-time": "workspace:*",
-    "@timestate/packages-files": "workspace:*"
+    "@timestate/packages-files": "workspace:*",
+    "@timestate/packages-mcp": "workspace:*"
   },
   "exports": {
     "./errors": {
@@ -68,6 +69,10 @@
     "./files/browser": {
       "types": "./files/dist/files.stream.browser.d.ts",
       "default": "./files/dist/files.stream.browser.js"
+    },
+    "./mcp": {
+      "types": "./mcp/dist/index.d.ts",
+      "default": "./mcp/dist/index.js"
     },
     "./typescript-config/app.json": "./typescript-config/app.json",
     "./typescript-config/library.json": "./typescript-config/library.json",
