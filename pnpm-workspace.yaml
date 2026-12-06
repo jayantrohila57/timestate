@@ -45,13 +45,6 @@ catalog:
   sanitize-filename: ^1.6.5
   pretty-bytes: ^7.2.0
   "@types/mime-types": ^3.0.1
-  next: ^16.5.0
-  next-intl: ^4.16.3
-  react: ^19.3.1
-  react-dom: ^19.3.1
-  "@types/react": ^19.2.7
-  "@types/react-dom": ^19.2.3
-
 minimumReleaseAgeExclude:
   - lefthook-android-arm64@2.3.1
   - lefthook-darwin-arm64@2.3.1

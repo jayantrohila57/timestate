@@ -1,6 +1,6 @@
 # @timestate/feature/intl
 
-Shared next-intl **message catalogs** and locale constants. No `next-intl` dependency here — the Next app will call `getMessages(locale)` in its i18n request config.
+Framework-independent **message catalogs**, locale constants, time zones, and `Intl` format presets. No React dependency — a future UI will use **use-intl** with `buildIntlConfig`.
 
 **Import:** `@timestate/feature/intl` · **Filter:** `@timestate/feature-intl`
 
@@ -10,8 +10,8 @@ Shared next-intl **message catalogs** and locale constants. No `next-intl` depen
 src/messages/<locale>.json # BCP 47 filenames (en-IN, …)
 src/intl.locales.ts        # supportedLocales, defaultLocale
 src/intl.messages.ts       # getMessages, messageCatalogs
-src/intl.profile.ts        # regional profile + buildNextIntlRequestConfig
-src/intl.formats.ts        # date/number/currency presets (IN vs US)
+src/intl.profile.ts        # regional profile + buildIntlConfig
+src/intl.formats.ts        # IntlFormatPresets (IN vs US)
 src/intl.schema.ts         # supportedLocaleSchema (Zod)
 ```
 

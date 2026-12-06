@@ -1,6 +1,6 @@
 # Local services
 
-[Docker Compose](../src/infra/compose/docker-compose.yml) is the entry point. Each **service** lives under [`services/`](../src/infra/compose/services/) (`compose.yml`, and for apps also `Dockerfile` + `.env`). See [App containers](compose-apps.md) for Web and Worker.
+[Docker Compose](../src/infra/compose/docker-compose.yml) is the entry point. Each **service** lives under [`services/`](../src/infra/compose/services/) (`compose.yml`; app services also add `Dockerfile` + `.env` when you add packages under `src/apps/`). See [App containers](compose-apps.md).
 
 Postgres, MinIO, and Ollama use **named volumes**, **`healthcheck`**, **`restart: unless-stopped`**, and optional **autoheal** for unhealthy containers — see [Persistent storage](compose-apps.md#persistent-storage), [Health checks](compose-apps.md#health-checks), [Restart policies](compose-apps.md#restart-policies), and [Self-healing](compose-apps.md#self-healing).
 
@@ -10,7 +10,7 @@ Postgres, MinIO, and Ollama use **named volumes**, **`healthcheck`**, **`restart
 - Variables here drive **shared** services (`POSTGRES_*`, `MINIO_*`). Not loaded by Node apps or Zod.
 - Run Compose with project directory `src/infra/compose` so this `.env` is picked up:
 
-**Full stack** (Postgres + Web + Worker): see [App containers](compose-apps.md#run-the-full-stack).
+**Shared infra** (Postgres, MinIO, optional Ollama): see [App containers](compose-apps.md#run-shared-infra).
 
 Postgres only:
 

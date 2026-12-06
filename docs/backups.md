@@ -72,7 +72,7 @@ Cron example (weekly):
 
 ## Disaster recovery — restore
 
-**Destructive:** overwrites the current Postgres database and MinIO bucket from the backup. Stop app containers first (the restore script does this for web/worker).
+**Destructive:** overwrites the current Postgres database and MinIO bucket from the backup. Stop any writer app containers first if you run them against this stack.
 
 ```bash
 ./src/infra/scripts/compose-restore.sh --yes                  # latest backup
@@ -85,9 +85,9 @@ Without `--yes`, the script prompts after warning you to stop writers.
 
 1. **Identify backup** — `cat src/infra/data/backups/latest.txt` or pick a timestamp folder.
 2. **Verify archive** — `./src/infra/scripts/compose-verify-backup.sh <id>`.
-3. **Restore** — `./src/infra/scripts/compose-restore.sh --yes <id>` (brings Postgres/MinIO up, restores, restarts web/worker).
-4. **Verify stack** — `./src/infra/scripts/compose-verify-stack.sh` (`GET /health` on web and worker).
-5. **Verify RPC deps** — call `health.db.ok`, `health.storage.ok`, … on `/api/rpc` ([Health](health.md)) or use your usual E2E checks.
+3. **Restore** — `./src/infra/scripts/compose-restore.sh --yes <id>` (brings Postgres/MinIO up, restores).
+4. **Verify stack** — `./src/infra/scripts/compose-verify-stack.sh` (Postgres `pg_isready`, MinIO health).
+5. **Verify RPC deps** (when a host app exists) — call `health.db.ok`, `health.storage.ok`, … on `/api/rpc` ([Health](health.md)).
 6. **Ollama** (if used) — `docker compose --profile ollama up -d timestate-ollama` and re-pull models if needed.
 
 ### Manual restore (host tools)

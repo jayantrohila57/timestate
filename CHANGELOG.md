@@ -4,6 +4,18 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.31.0 - 2026-12-06
+
+### Removed
+
+- `@timestate/web` and `@timestate/worker` app packages; Compose `timestate-web` / `timestate-worker` services and web smoke scripts. Add new hosts under `src/apps/` — [Apps](docs/apps.md), [App containers](docs/compose-apps.md).
+- `@timestate/feature-auth`: Better Auth `nextCookies` plugin and `enableNextCookies` — framework-neutral HTTP only.
+
+### Changed
+
+- `@timestate/feature-intl`: `buildNextIntlRequestConfig` → `buildIntlConfig`, `NextIntlRequestPayload` → `IntlConfig`; docs target **use-intl** for React — [Internationalization](docs/i18n.md).
+- Compose stack is infra-only (Postgres, MinIO, Ollama, backup); restore/verify scripts no longer start web or worker.
+
 ## 0.30.0 - 2026-12-06
 
 ### Added

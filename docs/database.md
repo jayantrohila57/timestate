@@ -34,6 +34,6 @@ pnpm --filter @timestate/packages-db db:migrate    # apply migrations
 pnpm --filter @timestate/packages-db db:studio     # optional UI
 ```
 
-**Worker** uses `DATABASE_URL` in [env](../src/apps/worker/src/env.ts), calls `createDb` on startup, and runs `pingDb` on `GET /health` (503 if Postgres is down).
+A **host app** validates `DATABASE_URL`, calls `createDb` on startup, and can expose `pingDb` on a health route (503 if Postgres is down) — see [Apps](apps.md).
 
 Run [verification](verification.md) after schema or client changes. Add new tables in `db.schema.ts`, generate a migration, and apply it against local Postgres before relying on them in apps.

@@ -77,7 +77,7 @@ Module root: **`<module>.router.ts`** and `index.ts`. Reference: [module/health]
 1. `pnpm new:package module <kebab-name>`
 2. Document in **`AGENTS.md`** and [docs/README.md](README.md) when user-facing
 3. Add `*.actions.ts` / event catalogs when the domain needs them
-4. Mount router on Web [router.ts](../src/apps/web/src/core/rpc/router.ts)
+4. Mount the module router on the host app’s `appRouter` when you add a package under `src/apps/`
 5. `pnpm verify`
 
 ## `src/packages/*` file names
@@ -105,7 +105,7 @@ Reference: [packages/ollama](../src/packages/ollama/src/), [packages/db](../src/
 | Realtime               | [Realtime](realtime.md)             | [feature/realtime](../src/feature/realtime/)             |
 | Object storage helpers | [Object storage](object-storage.md) | [feature/object-storage](../src/feature/object-storage/) |
 | Auth (Better Auth)     | [Auth](auth.md)                     | [feature/auth](../src/feature/auth/)                     |
-| UI locales (next-intl) | [Internationalization](i18n.md)     | [feature/intl](../src/feature/intl/)                     |
+| UI locales             | [Internationalization](i18n.md)     | [feature/intl](../src/feature/intl/)                     |
 
 ## Package guides (integrations)
 

@@ -41,6 +41,6 @@ Typical app variables (Zod in the app, schemas re-exported from the storage pack
 - `ensureBucket()` — create bucket if missing
 - `putObject`, `getObjectBody`, `deleteObject`, `objectExists`, `listObjectKeys`
 
-**Worker** loads `S3_*` from [env](../src/apps/worker/src/env.ts), ensures the bucket on startup, and runs `pingS3` on `GET /health` with Postgres.
+A **host app** loads `S3_*` from its env schema, may call `ensureBucket` on startup, and can include `pingS3` on a health route — see [Apps](apps.md).
 
 Feature agents guide: [src/feature/object-storage/AGENTS.md](../src/feature/object-storage/AGENTS.md). Run [verification](verification.md) after client or feature changes.

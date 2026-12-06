@@ -54,7 +54,7 @@ docker compose -f src/infra/compose/docker-compose.yml \
 | Web on host          | `http://localhost:4006`         |
 | Web in Compose stack | `http://timestate-ollama:11434` |
 
-Set in [web `.env.example`](../src/apps/web/.env.example). Validated with `ollamaBaseUrlSchema` from [`@timestate/packages/ollama`](../src/packages/ollama).
+Set in the host app’s `.env` / Zod schema. Validated with `ollamaBaseUrlSchema` from [`@timestate/packages/ollama`](../src/packages/ollama).
 
 ## Client package
 

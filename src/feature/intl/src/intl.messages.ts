@@ -14,7 +14,7 @@ const catalogs: Record<SupportedLocale, MessageCatalog> = {
 
 export const messageCatalogs = catalogs;
 
-/** Resolve messages for next-intl `messages` config (falls back to default locale). */
+/** Resolve message catalog for a locale (falls back to default locale). */
 export function getMessages(locale: string): MessageCatalog {
   if (isSupportedLocale(locale)) {
     return catalogs[locale];

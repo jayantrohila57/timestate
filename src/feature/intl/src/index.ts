@@ -13,9 +13,9 @@ export {
 } from "./intl.locales.js";
 export { getMessages, messageCatalogs } from "./intl.messages.js";
 export {
-  buildNextIntlRequestConfig,
+  buildIntlConfig,
   getRegionalLocaleProfile,
-  type NextIntlRequestPayload,
+  type IntlConfig,
   type RegionalLocaleProfile,
 } from "./intl.profile.js";
 export { supportedLocaleSchema } from "./intl.schema.js";

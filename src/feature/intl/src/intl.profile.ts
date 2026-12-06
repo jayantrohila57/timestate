@@ -48,17 +48,17 @@ export function getRegionalLocaleProfile(locale: string): RegionalLocaleProfile 
 }
 
 /**
- * Options to spread into next-intl `getRequestConfig` (messages + regional formatting).
+ * Locale bundle for UI runtimes (messages + regional formatting).
  * Storage/API values stay UTC — format only in the UI ([Time](../../packages/time)).
  */
-export type NextIntlRequestPayload = {
+export type IntlConfig = {
   locale: SupportedLocale;
   messages: MessageCatalog;
   timeZone: string;
   formats: IntlFormatPresets;
 };
 
-export function buildNextIntlRequestConfig(locale: string): NextIntlRequestPayload {
+export function buildIntlConfig(locale: string): IntlConfig {
   const profile = getRegionalLocaleProfile(locale);
   return {
     locale: profile.locale,

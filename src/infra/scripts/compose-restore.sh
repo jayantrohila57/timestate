@@ -23,7 +23,7 @@ done
 
 if [[ "$CONFIRM" != "yes" ]]; then
   echo "This overwrites the live Postgres database and MinIO bucket contents." >&2
-  echo "Stop writers first: compose stop timestate-web timestate-worker" >&2
+  echo "Stop any writer app containers first if you add them later." >&2
   read -r -p "Type yes to restore from ${BACKUP_ID}: " answer
   if [[ "$answer" != "yes" ]]; then
     echo "aborted" >&2
@@ -31,11 +31,9 @@ if [[ "$CONFIRM" != "yes" ]]; then
   fi
 fi
 
-compose stop timestate-web timestate-worker 2>/dev/null || true
 compose up -d timestate-postgres timestate-minio
 compose exec -T timestate-postgres pg_isready -U timestate -d timestate
 
 RESTORE_CONFIRM=yes compose --profile backup run --build --rm timestate-backup restore "$BACKUP_ID"
 
-compose up -d timestate-web timestate-worker
 echo "restore finished; run src/infra/scripts/compose-verify-stack.sh and compose-verify-backup.sh latest"

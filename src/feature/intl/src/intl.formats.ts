@@ -1,10 +1,10 @@
-/** Subset of [next-intl `Formats`](https://next-intl.dev/docs/usage/configuration#formats) for regional date/number/currency. */
+/** Named `Intl` format option groups for regional date/number/currency display. */
 export type IntlFormatPresets = {
   dateTime?: Record<string, Intl.DateTimeFormatOptions>;
   number?: Record<string, Intl.NumberFormatOptions>;
 };
 
-/** Shared preset names — use with `useFormatter().dateTime('short')` etc. in the Next app. */
+/** Shared preset keys — pass into UI formatters (e.g. [use-intl](https://github.com/amannn/use-intl) later in React). */
 export const formatPresetNames = {
   dateShort: "dateShort",
   dateMedium: "dateMedium",

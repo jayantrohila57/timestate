@@ -10,9 +10,9 @@ Identity for humans (later SSO, MCP, and service actors) lives in **`@timestate/
 | Layer          | **`feature/auth`** — not `packages` (product mechanics on top of `packages/db`)                                               |
 | Persistence    | Drizzle adapter → Postgres (`user`, `session`, `account`, `verification`)                                                     |
 | Roles          | Better Auth **Admin** plugin — `user.role` (comma-separated); default `user`; product policy in [Permissions](permissions.md) |
-| HTTP           | Next.js `app/api/auth/[...all]/route.ts` via `toNextJsHandler` (`core/auth/handler.ts`), `runtime: nodejs`                    |
-| Browser client | `getAuthClient()` — `better-auth/react` + Admin client plugin                                                                 |
-| RSC / actions  | `getServerSession()`, `signOutOnServer()` — `auth.api.*` with `headers()`; `nextCookies()` on web bootstrap                   |
+| HTTP           | `createAuthNodeHandler` from `feature/auth` — mount `/api/auth/*` in the host app’s HTTP server                               |
+| Browser client | Deferred with UI — use Better Auth HTTP API (`/api/auth/*`) or a future front-end                                             |
+| Server session | `auth.api.getSession` with request headers (RPC/MCP)                                                                          |
 | RPC            | `auth.api.getSession` + `fromNodeHeaders` → `TimestateRpcContext.user`                                                        |
 | Future         | SSO / MCP / AI as extra **actor strategies** inside `feature/auth` (not separate packages)                                    |
 
@@ -23,7 +23,7 @@ Identity for humans (later SSO, MCP, and service actors) lives in **`@timestate/
 | `BETTER_AUTH_SECRET` | Encryption secret (32+ characters)                        |
 | `BETTER_AUTH_URL`    | Public base URL of the app (e.g. `http://localhost:4001`) |
 
-See [Environment](environment.md). Web [.env.example](../src/apps/web/.env.example) includes placeholders.
+See [Environment](environment.md). The host app’s `.env.example` should document `BETTER_AUTH_*` when you add an app.
 
 ## Create the auth instance (app bootstrap)
 
@@ -35,25 +35,16 @@ const auth = createTimestateAuth({
   secret: env.BETTER_AUTH_SECRET,
   baseURL: env.BETTER_AUTH_URL,
   trustedOrigins: [env.BETTER_AUTH_URL],
-  enableNextCookies: true,
 });
 ```
 
-`enableNextCookies` is **web-only** (Server Actions / RSC cookie writes). Worker and CLI stubs leave it off.
-
 ## Mount routes
 
-Thin Route Handler re-exports `getAuthRouteHandler()` from `src/apps/web/src/core/auth/handler.ts` (`GET` / `POST` / …).
+Wire Better Auth on the host app (e.g. delegate `/api/auth/*` to `createAuthNodeHandler(auth)`). No runnable app ships in the repo yet — see [Apps](apps.md).
 
-Sign-up / sign-in UI: `app/(root)/[lang]/auth/sign-up/`, `…/sign-in/` (`shared/auth/sign-up-form.tsx`, `sign-in-form.tsx`).
+### First login
 
-### First login (Docker — preferred)
-
-There is **no seeded app user**. Postgres `timestate` / `localdev` is **database** access only, not the app login.
-
-1. Build and start web on Compose — [App containers](compose-apps.md) (`timestate-web` on **4001**). Copy `services/web/.env` from `.env.example`; keep **`BETTER_AUTH_URL=http://localhost:4001`** when you open the app on the host.
-2. Browser: **`http://localhost:4001/en-IN/auth/sign-up`** → name, email, password (≥8 chars). Or run `./src/infra/scripts/compose-verify-web-auth.sh` after the container is up.
-3. Sign in at **`/en-IN/auth/sign-in`** with the same email and password.
+There is **no seeded app user**. Postgres `timestate` / `localdev` is **database** access only, not the app login. After you add a host app, sign up via **`POST /api/auth/sign-up/email`** (Better Auth) with Postgres and migrations in place — [Database](database.md).
 
 ## RPC session
 
@@ -65,7 +56,7 @@ const user = await resolveRpcUser(auth, request.headers);
 
 `user` includes **`id`** and **`roles`** parsed from Better Auth. Use directly with `appPermissionPolicy.can(context.user, …)` — same shape as `PermissionSubject`.
 
-**Smoke:** `POST /api/rpc/health/session/whoami` with oRPC body `{"json":{"query":{},"params":{},"body":{}}}` returns `data.authenticated` and `data.userId` from the session cookie (same resolution as RPC handlers). Covered by `./src/infra/scripts/compose-verify-web-auth.sh`.
+**Smoke (when a host app exists):** `POST /api/rpc/health/session/whoami` with oRPC body `{"json":{"query":{},"params":{},"body":{}}}` and a session cookie should return `data.authenticated` and `data.userId`.
 
 ## Regenerate schema
 

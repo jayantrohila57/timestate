@@ -1,6 +1,6 @@
 import { isValidTimeZone } from "@timestate/packages-time";
 import { describe, expect, it } from "vitest";
-import { buildNextIntlRequestConfig, getRegionalLocaleProfile } from "./intl.profile.js";
+import { buildIntlConfig, getRegionalLocaleProfile } from "./intl.profile.js";
 
 describe("getRegionalLocaleProfile", () => {
   it("maps India locales to INR and Asia/Kolkata", () => {
@@ -27,9 +27,9 @@ describe("getRegionalLocaleProfile", () => {
   });
 });
 
-describe("buildNextIntlRequestConfig", () => {
-  it("returns messages and formatting for next-intl", () => {
-    const config = buildNextIntlRequestConfig("hi-IN");
+describe("buildIntlConfig", () => {
+  it("returns messages and formatting for a locale", () => {
+    const config = buildIntlConfig("hi-IN");
     expect(config.locale).toBe("hi-IN");
     expect(config.messages.Auth.signIn).toBe("साइन इन");
     expect(config.timeZone).toBe("Asia/Kolkata");
