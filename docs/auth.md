@@ -45,7 +45,15 @@ const auth = createTimestateAuth({
 
 Thin Route Handler re-exports `getAuthRouteHandler()` from `src/apps/web/src/core/auth/handler.ts` (`GET` / `POST` / …).
 
-Sign-in UI: `app/(root)/[lang]/auth/sign-in/` using `shared/auth/sign-in-form.tsx`.
+Sign-up / sign-in UI: `app/(root)/[lang]/auth/sign-up/`, `…/sign-in/` (`shared/auth/sign-up-form.tsx`, `sign-in-form.tsx`).
+
+### First login (Docker — preferred)
+
+There is **no seeded app user**. Postgres `timestate` / `localdev` is **database** access only, not the app login.
+
+1. Build and start web on Compose — [App containers](compose-apps.md) (`timestate-web` on **4001**). Copy `services/web/.env` from `.env.example`; keep **`BETTER_AUTH_URL=http://localhost:4001`** when you open the app on the host.
+2. Browser: **`http://localhost:4001/en-IN/auth/sign-up`** → name, email, password (≥8 chars). Or run `./src/infra/scripts/compose-verify-web-auth.sh` after the container is up.
+3. Sign in at **`/en-IN/auth/sign-in`** with the same email and password.
 
 ## RPC session
 
@@ -56,6 +64,8 @@ const user = await resolveRpcUser(auth, request.headers);
 ```
 
 `user` includes **`id`** and **`roles`** parsed from Better Auth. Use directly with `appPermissionPolicy.can(context.user, …)` — same shape as `PermissionSubject`.
+
+**Smoke:** `POST /api/rpc/health/session/whoami` with oRPC body `{"json":{"query":{},"params":{},"body":{}}}` returns `data.authenticated` and `data.userId` from the session cookie (same resolution as RPC handlers). Covered by `./src/infra/scripts/compose-verify-web-auth.sh`.
 
 ## Regenerate schema
 

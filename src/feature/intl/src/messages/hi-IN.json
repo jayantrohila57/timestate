@@ -9,6 +9,12 @@
   },
   "Auth": {
     "signIn": "साइन इन",
-    "signOut": "साइन आउट"
+    "signUp": "खाता बनाएँ",
+    "signOut": "साइन आउट",
+    "name": "नाम",
+    "email": "ईमेल",
+    "password": "पासवर्ड",
+    "noAccount": "खाता नहीं है?",
+    "hasAccount": "पहले से खाता है?"
   }
 }

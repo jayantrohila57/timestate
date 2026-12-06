@@ -9,6 +9,12 @@
   },
   "Auth": {
     "signIn": "Sign in",
-    "signOut": "Sign out"
+    "signUp": "Create account",
+    "signOut": "Sign out",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "noAccount": "No account?",
+    "hasAccount": "Already have an account?"
   }
 }

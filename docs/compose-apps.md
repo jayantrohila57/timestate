@@ -105,6 +105,8 @@ curl -s http://localhost:4001/api/health
 curl -s http://localhost:4002/
 ```
 
+**Auth (Better Auth)** — after `timestate-web` is healthy, API smoke: `./src/infra/scripts/compose-verify-web-auth.sh`. UI: `http://localhost:4001/en-IN/auth/sign-up` then `/en-IN/auth/sign-in` — [Auth](auth.md).
+
 Stop everything:
 
 ```bash

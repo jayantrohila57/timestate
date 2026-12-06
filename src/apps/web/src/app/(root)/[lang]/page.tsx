@@ -19,7 +19,11 @@ export default async function HomePage() {
             <SignOutButton />
           </>
         ) : (
-          <Link href="/auth/sign-in">{tAuth("signIn")}</Link>
+          <>
+            <Link href="/auth/sign-up">{tAuth("signUp")}</Link>
+            {" · "}
+            <Link href="/auth/sign-in">{tAuth("signIn")}</Link>
+          </>
         )}
       </p>
       <LocaleSwitcher />

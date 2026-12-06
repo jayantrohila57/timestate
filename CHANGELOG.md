@@ -4,6 +4,21 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.29.0 - 2026-12-06
+
+### Added
+
+- `@timestate/web`: sign-up UI at `/[lang]/auth/sign-up`, home links, i18n auth copy — [Auth](docs/auth.md).
+- `health.session.whoami` RPC smoke for `resolveRpcUser` / session cookies.
+- `src/infra/scripts/compose-verify-web-auth.sh` — Docker Better Auth + session flow (get-session, RSC home, whoami, sign-out).
+- `@timestate/feature-auth`: `resolveRpcUser` unit tests.
+
+### Changed
+
+- Web Compose: `HOSTNAME=0.0.0.0` so Next standalone healthchecks and published port work in-container.
+- `services/web/.env.example`: documented local `BETTER_AUTH_*` defaults for host browser testing.
+- [Compose apps](docs/compose-apps.md) — auth verify script and sign-up URLs.
+
 ## 0.28.0 - 2026-12-06
 
 ### Added

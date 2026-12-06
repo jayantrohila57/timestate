@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { type FormEvent, useState } from "react";
 import { getAuthClient } from "@/core/auth/client";
-import { useRouter } from "@/core/intl/navigation";
+import { Link, useRouter } from "@/core/intl/navigation";
 
 export function SignInForm() {
   const t = useTranslations("Auth");
@@ -34,7 +34,7 @@ export function SignInForm() {
   return (
     <form onSubmit={onSubmit}>
       <label>
-        Email
+        {t("email")}
         <input
           type="email"
           name="email"
@@ -45,7 +45,7 @@ export function SignInForm() {
         />
       </label>
       <label>
-        Password
+        {t("password")}
         <input
           type="password"
           name="password"
@@ -59,6 +59,9 @@ export function SignInForm() {
       <button type="submit" disabled={pending}>
         {t("signIn")}
       </button>
+      <p>
+        {t("noAccount")} <Link href="/auth/sign-up">{t("signUp")}</Link>
+      </p>
     </form>
   );
 }
