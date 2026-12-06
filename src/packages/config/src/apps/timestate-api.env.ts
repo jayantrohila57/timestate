@@ -13,24 +13,31 @@ export const betterAuthSecretSchema = z
 /** Shared with `@timestate/feature/auth` (Better Auth env). */
 export const betterAuthUrlSchema = z.url();
 
+const developmentAuthSecret = "timestate-local-dev-auth-secret-0001";
+
 /** `@timestate/timestate-api` — one schema, one loader (`timestateApiEnv.load`). */
-export const timestateApiEnvSchema = z.object({
-  NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
-  LOG_LEVEL: logLevelSchema.default("info"),
-  PORT: z.coerce.number().int().positive().default(4001),
-  HOSTNAME: z.string().default("0.0.0.0"),
-  DATABASE_URL: databaseUrlSchema.default(
-    "postgresql://timestate:localdev@localhost:4003/timestate",
-  ),
-  S3_ENDPOINT: s3ClientConfigSchema.shape.endpoint.default("http://localhost:4004"),
-  S3_ACCESS_KEY_ID: s3ClientConfigSchema.shape.accessKeyId.default("timestate"),
-  S3_SECRET_ACCESS_KEY: s3ClientConfigSchema.shape.secretAccessKey.default("localdev"),
-  S3_REGION: s3ClientConfigSchema.shape.region.default("us-east-1"),
-  S3_BUCKET: s3BucketSchema.default("timestate"),
-  OLLAMA_BASE_URL: ollamaBaseUrlSchema.default("http://localhost:4006"),
-  BETTER_AUTH_SECRET: betterAuthSecretSchema.default("timestate-local-dev-auth-secret-0001"),
-  BETTER_AUTH_URL: betterAuthUrlSchema.default("http://localhost:4001"),
-});
+export const timestateApiEnvSchema = z
+  .object({
+    NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+    LOG_LEVEL: logLevelSchema.default("info"),
+    PORT: z.coerce.number().int().positive().default(4001),
+    HOSTNAME: z.string().default("0.0.0.0"),
+    DATABASE_URL: databaseUrlSchema.default(
+      "postgresql://timestate:localdev@localhost:4003/timestate",
+    ),
+    S3_ENDPOINT: s3ClientConfigSchema.shape.endpoint.default("http://localhost:4004"),
+    S3_ACCESS_KEY_ID: s3ClientConfigSchema.shape.accessKeyId.default("timestate"),
+    S3_SECRET_ACCESS_KEY: s3ClientConfigSchema.shape.secretAccessKey.default("localdev"),
+    S3_REGION: s3ClientConfigSchema.shape.region.default("us-east-1"),
+    S3_BUCKET: s3BucketSchema.default("timestate"),
+    OLLAMA_BASE_URL: ollamaBaseUrlSchema.default("http://localhost:4006"),
+    BETTER_AUTH_SECRET: betterAuthSecretSchema.default(developmentAuthSecret),
+    BETTER_AUTH_URL: betterAuthUrlSchema.default("http://localhost:4001"),
+  })
+  .refine(
+    (env) => env.NODE_ENV !== "production" || env.BETTER_AUTH_SECRET !== developmentAuthSecret,
+    { path: ["BETTER_AUTH_SECRET"], message: "Set an explicit BETTER_AUTH_SECRET in production" },
+  );
 
 export type TimestateApiEnv = z.infer<typeof timestateApiEnvSchema>;
 

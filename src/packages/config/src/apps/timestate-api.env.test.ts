@@ -23,6 +23,16 @@ const expectedDefaults = {
 };
 
 describe("timestateApiEnvSchema", () => {
+  it("requires a non-default auth secret in production", () => {
+    expect(timestateApiEnvSchema.safeParse({ NODE_ENV: "production" }).success).toBe(false);
+    expect(
+      timestateApiEnvSchema.safeParse({
+        NODE_ENV: "production",
+        BETTER_AUTH_SECRET: "a".repeat(32),
+      }).success,
+    ).toBe(true);
+  });
+
   it("supplies defaults", () => {
     expect(timestateApiEnvSchema.parse({})).toEqual(expectedDefaults);
   });

@@ -40,5 +40,6 @@ export async function createRpcContext(
   runtime: ApiHostRuntime,
   request: HttpRequest,
 ): Promise<TimestateRpcContext> {
-  return buildRpcContext(runtime, request.headers);
+  const context = await buildRpcContext(runtime, request.headers);
+  return { ...context, clientIp: request.ip };
 }

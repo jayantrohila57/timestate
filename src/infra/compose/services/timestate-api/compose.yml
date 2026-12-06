@@ -24,7 +24,7 @@ services:
       S3_REGION: us-east-1
       S3_BUCKET: ${S3_BUCKET:-timestate}
       OLLAMA_BASE_URL: http://timestate-ollama:11434
-      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-timestate-local-dev-auth-secret-0001}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-}
       BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:4001}
     labels:
       com.timestate.service: timestate-api

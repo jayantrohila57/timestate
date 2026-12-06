@@ -10,8 +10,8 @@ Identity for humans (later SSO, MCP, and service actors) lives in **`@timestate/
 | Layer          | **`feature/auth`** — not `packages` (product mechanics on top of `packages/db`)                                               |
 | Persistence    | Drizzle adapter → Postgres (`user`, `session`, `account`, `verification`)                                                     |
 | Roles          | Better Auth **Admin** plugin — `user.role` (comma-separated); default `user`; product policy in [Permissions](permissions.md) |
-| HTTP           | `createAuthNodeHandler` from `feature/auth` — mount `/api/auth/*` in the host app’s HTTP server                               |
-| Browser client | Deferred with UI — use Better Auth HTTP API (`/api/auth/*`) or a future front-end                                             |
+| HTTP           | `createAuthNodeHandler` from `feature/auth` — Node adapter available for hosts that mount native Better Auth routes           |
+| Browser client | Deferred with UI — use the typed oRPC auth procedures in the API                                                              |
 | Server session | `auth.api.getSession` with request headers (RPC/MCP)                                                                          |
 | RPC            | `auth.api.getSession` + `fromNodeHeaders` → `TimestateRpcContext.user`                                                        |
 | Future         | SSO / MCP / AI as extra **actor strategies** inside `feature/auth` (not separate packages)                                    |
@@ -38,13 +38,20 @@ const auth = createTimestateAuth({
 });
 ```
 
-## Mount routes
+## Email and password through oRPC
 
-Wire Better Auth on the host app (e.g. delegate `/api/auth/*` to `createAuthNodeHandler(auth)`). No runnable app ships in the repo yet — see [Apps](apps.md).
+The Fastify API exposes `auth.signUp`, `auth.signIn`, `auth.session`, and `auth.signOut` under `/api/rpc`. Send POST requests using the existing oRPC input envelope. The `body` fields are:
 
-### First login
+| Procedure      | Body                        | Result                                    |
+| -------------- | --------------------------- | ----------------------------------------- |
+| `auth.signUp`  | `name`, `email`, `password` | Account created and session cookie issued |
+| `auth.signIn`  | `email`, `password`         | Session cookie issued                     |
+| `auth.session` | Empty                       | Current user ID and roles, or null        |
+| `auth.signOut` | Empty                       | Session revoked and cookies cleared       |
 
-There is **no seeded app user**. Postgres `timestate` / `localdev` is **database** access only, not the app login. After you add a host app, sign up via **`POST /api/auth/sign-up/email`** (Better Auth) with Postgres and migrations in place — [Database](database.md).
+The auth feature delegates credential operations to Better Auth's HTTP handler so its validation, origin checks and cookie handling run. oRPC forwards each `Set-Cookie` header separately. Session tokens stay in HTTP cookies. Clients must send the cookies on subsequent RPC calls. These procedures are intended for same-origin clients. Postgres must have the existing auth migrations applied, and there is no seeded application user.
+
+Supply an explicit `BETTER_AUTH_SECRET` in production, including when starting the Compose API profile. The built-in secret is for local development and tests.
 
 ## RPC session
 
@@ -56,7 +63,7 @@ const user = await resolveRpcUser(auth, request.headers);
 
 `user` includes **`id`** and **`roles`** parsed from Better Auth. Use directly with `appPermissionPolicy.can(context.user, …)` — same shape as `PermissionSubject`.
 
-**Smoke (when a host app exists):** `POST /api/rpc/health/session/whoami` with oRPC body `{"json":{"query":{},"params":{},"body":{}}}` and a session cookie should return `data.authenticated` and `data.userId`.
+**Smoke:** `POST /api/rpc/health/session/whoami` with oRPC body `{"json":{"query":{},"params":{},"body":{}}}` and a session cookie should return `data.authenticated` and `data.userId`.
 
 ## Regenerate schema
 

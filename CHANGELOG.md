@@ -6,6 +6,7 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ### Added
 
+- `@timestate/feature-auth`: `auth.signUp` / `signIn` / `session` / `signOut` oRPC router (Better Auth cookies via `ResponseHeadersHandlerPlugin`) — [Auth](docs/auth.md).
 - Compose **`timestate-api`** (profile `api`, `:4001`, Dockerfile + health RPC probe) — [Timestate API](docs/timestate-api.md), [App containers](docs/compose-apps.md).
 - `@timestate/packages-config`: `defineAppEnv`, `timestateApiEnv` — one Zod schema + typed loader per app under `src/apps/`.
 - `@timestate/packages-fastify`: `createFastifyServer`, `listenFastify` — [Fastify](docs/fastify.md).
@@ -15,6 +16,7 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ### Changed
 
+- `@timestate/timestate-api`: `createAppRouter` mounts `auth` + `health`; production requires explicit `BETTER_AUTH_SECRET` — [Auth](docs/auth.md).
 - `@timestate/timestate-api`: drops in-app `runtime/`, `rpc.context`, and `rpc.plugin`; composes `feature/api-host` + `packages/fastify` + `packages/rpc`.
 
 ## 0.31.0 - 2026-12-06

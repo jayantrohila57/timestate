@@ -2,13 +2,13 @@ import { type ApiHostRuntime, createRpcContext } from "@timestate/feature/api-ho
 import type { FastifyInstance } from "@timestate/packages/fastify";
 import { createFastifyServer } from "@timestate/packages/fastify";
 import { registerRpcOnFastify } from "@timestate/packages/rpc";
-import { appRouter } from "@/rpc/rpc.router";
+import { createAppRouter } from "@/rpc/rpc.router";
 
 export function createServer(runtime: ApiHostRuntime): FastifyInstance {
   const server = createFastifyServer({ logger: runtime.logger });
 
   registerRpcOnFastify(server, {
-    router: appRouter,
+    router: createAppRouter(runtime),
     createContext: (request) => createRpcContext(runtime, request),
     onError: (error) => {
       runtime.logger.error({ err: error }, "rpc handler error");

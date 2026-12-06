@@ -1,13 +1,13 @@
 # Timestate API (`@timestate/timestate-api`)
 
-Public HTTP host in [src/apps/timestate-api](../src/apps/timestate-api): [**Fastify**](https://fastify.dev/) + [**oRPC**](https://orpc.dev/) at **`/api/rpc`** (`@orpc/server/fastify`). Domain procedures live in [module](../src/module) and [feature](../src/feature); the app assembles `appRouter` and builds `TimestateRpcContext` only.
+Public HTTP host in [src/apps/timestate-api](../src/apps/timestate-api): [**Fastify**](https://fastify.dev/) + [**oRPC**](https://orpc.dev/) at **`/api/rpc`** (`@orpc/server/fastify`). Domain procedures live in [module](../src/module) and [feature](../src/feature); the app assembles `appRouter` and builds `TimestateRpcContext`. The router includes [Better Auth session procedures](auth.md#email-and-password-through-orpc).
 
 ## App layout
 
 | Path                    | Role                                                          |
 | ----------------------- | ------------------------------------------------------------- |
 | `src/main.ts`           | `getApiHostRuntime` → `startServer`                           |
-| `src/rpc/rpc.router.ts` | `appRouter` (e.g. `health` → `@timestate/module/health`)      |
+| `src/rpc/rpc.router.ts` | `createAppRouter` (`auth`, `health` from feature/module)      |
 | `src/server/`           | `createServer` (Fastify + oRPC mount), `startServer` (listen) |
 
 Runtime wiring and per-request RPC context: [`@timestate/feature/api-host`](../src/feature/api-host). Fastify baseline + listen: [`@timestate/packages/fastify`](../src/packages/fastify). oRPC on Fastify: `registerRpcOnFastify` in [`@timestate/packages/rpc`](../src/packages/rpc).
@@ -32,7 +32,7 @@ docker compose -f src/infra/compose/docker-compose.yml \
 ./src/infra/scripts/compose-verify-timestate-api.sh
 ```
 
-Optional overrides: [`services/timestate-api/.env.example`](../src/infra/compose/services/timestate-api/.env.example). Set **`BETTER_AUTH_URL`** to the URL clients use (default `http://localhost:4001`).
+Set `BETTER_AUTH_SECRET` in the shell or the Compose project’s `.env` before starting the API. Optional overrides: [`services/timestate-api/.env.example`](../src/infra/compose/services/timestate-api/.env.example). Set **`BETTER_AUTH_URL`** to the URL clients use (default `http://localhost:4001`).
 
 ## Related
 

@@ -309,6 +309,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
+      better-auth:
+        specifier: 'catalog:'
+        version: 1.7.29(@opentelemetry/api@1.10.0)(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1))(pg@8.23.1)(vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(vite@7.3.8(@types/node@26.6.11)(tsx@4.23.15)))
       tsc-alias:
         specifier: 'catalog:'
         version: 1.9.12
@@ -453,6 +456,9 @@ importers:
       '@timestate/packages-db':
         specifier: workspace:*
         version: link:../../packages/db
+      '@timestate/packages-errors':
+        specifier: workspace:*
+        version: link:../../packages/errors
       '@timestate/packages-rpc':
         specifier: workspace:*
         version: link:../../packages/rpc

@@ -1,5 +1,6 @@
 import { onError } from "@orpc/server";
 import { RPCHandler } from "@orpc/server/fastify";
+import { ResponseHeadersHandlerPlugin } from "@orpc/server/plugins";
 import type {
   FastifyInstance,
   FastifyRequest,
@@ -39,6 +40,7 @@ export function registerRpcOnFastify(
 
   const rpcHandler = new RPCHandler(options.router as RpcHandlerRouter, {
     interceptors,
+    plugins: [new ResponseHeadersHandlerPlugin()],
   });
 
   const delegate = async (

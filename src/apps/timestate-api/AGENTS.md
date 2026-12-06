@@ -1,6 +1,6 @@
 # @timestate/timestate-api
 
-Public HTTP API: `/api/health`, `/api/auth`, `/api/rpc`, `/api/mcp`.
+Public HTTP API: `/api/rpc` (health and Better Auth session procedures).
 
 **Filter:** `@timestate/timestate-api`
 

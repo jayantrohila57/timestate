@@ -4,19 +4,19 @@ Typed HTTP API using [oRPC](https://orpc.dev/) and **Zod 4**. Modules live in [`
 
 ## Decisions
 
-| Topic           | Choice                                                                                                                                  |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Public API host | `@timestate/timestate-api` — Fastify + `@orpc/server/fastify` at `/api/rpc` ([Timestate API](timestate-api.md))                         |
-| Worker          | Separate **internal** oRPC later (incl. WebSocket) — not in initial scope                                                               |
-| Endpoint        | `/api/rpc` (`RPCHandler` prefix `/api/rpc`)                                                                                             |
-| Access          | **Authenticated** app API by default; **`health.*`** checks are public                                                                  |
-| Request shape   | Client `{ query, params, body }` via `rpcProcedureInput` + `.input(clientSchema)`; HTTP `headers` on context only ([Errors](errors.md)) |
-| Response shape  | Fixed `{ status, message, data, error }` on every procedure — no thrown oRPC errors for control flow                                    |
-| Context         | `env`, `logger`, `database`, `s3`, `objectStorage`, `ollama`, `user`, `requestId`, `headers` (from HTTP)                                |
-| Streaming / WS  | Separate typed contracts — not the request–response envelope ([Errors](errors.md))                                                      |
-| Shared setup    | [`@timestate/packages/rpc`](../src/packages/rpc) — builder, context types, middleware                                                   |
-| Modules         | [`@timestate/module/*`](../src/module/) — routers assembled from layered procedure files                                                |
-| Storage (later) | Private buckets; presigned URLs and signed download via procedures — not in initial scope                                               |
+| Topic           | Choice                                                                                                                                                       |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Public API host | `@timestate/timestate-api` — Fastify + `@orpc/server/fastify` at `/api/rpc` ([Timestate API](timestate-api.md))                                              |
+| Worker          | Separate **internal** oRPC later (incl. WebSocket) — not in initial scope                                                                                    |
+| Endpoint        | `/api/rpc` (`RPCHandler` prefix `/api/rpc`)                                                                                                                  |
+| Access          | **Authenticated** app API by default; **`health.*`** checks are public                                                                                       |
+| Request shape   | Client `{ query, params, body }` via `rpcProcedureInput` + `.input(clientSchema)`; HTTP `headers` on context only ([Errors](errors.md))                      |
+| Response shape  | Fixed `{ status, message, data, error }` on every procedure — no thrown oRPC errors for control flow                                                         |
+| Context         | `env`, `logger`, `database`, `s3`, `objectStorage`, `ollama`, `user`, `requestId`, `headers` (from HTTP), optional `resHeaders` (adapter), `clientIp` (host) |
+| Streaming / WS  | Separate typed contracts — not the request–response envelope ([Errors](errors.md))                                                                           |
+| Shared setup    | [`@timestate/packages/rpc`](../src/packages/rpc) — builder, context types, middleware                                                                        |
+| Modules         | [`@timestate/module/*`](../src/module/) — routers assembled from layered procedure files                                                                     |
+| Storage (later) | Private buckets; presigned URLs and signed download via procedures — not in initial scope                                                                    |
 
 Load-balancer **`GET /api/health`** (or similar) is defined on the host app. RPC dependency checks use **`health.<component>.ok`** and **`health.<component>.summary`** ([Health](health.md)).
 
