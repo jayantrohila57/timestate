@@ -6,12 +6,12 @@ The [scaffolder](../scripts/repo-new-package.sh) registers each workspace on the
 
 ## Layer model
 
-| Layer          | Purpose                                                                                | Examples                                                                          |
-| -------------- | -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| **`packages`** | **Install, configure, init** external systems — clients, env, migrations, health pings | `db`, `storage`, `queue`, `ollama`, `logger`, `config`                            |
-| **`feature`**  | **Not business**, reusable anywhere — logic built on packages                          | `auth`, `actions`, `permissions`, `events`, `audit`, `realtime`, `object-storage` |
-| **`module`**   | **Business** domains — routes, services, repositories, module-specific catalogs        | `health`, future `bank`                                                           |
-| **`apps`**     | Screens and entrypoints — compose **modules** (thin glue)                              | `web`, `worker`                                                                   |
+| Layer          | Purpose                                                                                | Examples                                                                                                                  |
+| -------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| **`packages`** | **Install, configure, init** external systems — clients, env, migrations, health pings | `db`, `storage`, `queue`, `ollama`, `logger`, **`config`** (`defineAppEnv`, per-app env in `config/src/apps/`), `fastify` |
+| **`feature`**  | **Not business**, reusable anywhere — logic built on packages                          | `auth`, `api-host`, `actions`, `permissions`, `events`, `audit`, `realtime`, `object-storage`                             |
+| **`module`**   | **Business** domains — routes, services, repositories, module-specific catalogs        | `health`, future `bank`                                                                                                   |
+| **`apps`**     | Screens and entrypoints — compose **modules** (thin glue)                              | `web`, `worker`                                                                                                           |
 
 Also in **`packages`**: **`errors`** and **`rpc`** — RPC/envelope contracts and ORPC wiring used by integrations and modules (no separate “install”, but they sit below features in the dependency graph).
 
@@ -92,7 +92,7 @@ Only **integrations** and shared RPC/error tooling. Flat `src/` with **`<package
 | `.schema`     | Drizzle tables (`db`)         |
 | `.procedures` | oRPC builders (`rpc`)         |
 
-Reference: [packages/ollama](../src/packages/ollama/src/), [packages/db](../src/packages/db/).
+Reference: [packages/ollama](../src/packages/ollama/src/), [packages/db](../src/packages/db/), [packages/fastify](../src/packages/fastify/src/).
 
 ## Feature guides (non-business)
 
@@ -117,5 +117,6 @@ Reference: [packages/ollama](../src/packages/ollama/src/), [packages/db](../src/
 | Date / time utilities       | [Time](time.md)                                                             |
 | File utilities (no storage) | [Files](files.md)                                                           |
 | Queue, Ollama, storage      | [Queue](queue.md), [Ollama](ollama.md), [Object storage](object-storage.md) |
+| Fastify HTTP host           | [Fastify](fastify.md)                                                       |
 
 Run [verification](verification.md) after moving or adding libraries.

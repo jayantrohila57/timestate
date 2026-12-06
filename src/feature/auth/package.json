@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@timestate/feature-permissions": "workspace:*",
+    "@timestate/packages-config": "workspace:*",
     "@timestate/packages-db": "workspace:*",
     "@timestate/packages-rpc": "workspace:*",
     "better-auth": "catalog:",

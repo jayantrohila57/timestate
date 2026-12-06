@@ -1,0 +1,37 @@
+import { databaseUrlSchema } from "@timestate/packages-db";
+import { logLevelSchema } from "@timestate/packages-logger";
+import { ollamaBaseUrlSchema } from "@timestate/packages-ollama";
+import { s3BucketSchema, s3ClientConfigSchema } from "@timestate/packages-storage";
+import { z } from "zod";
+import { defineAppEnv } from "../env.manager.js";
+
+/** Shared with `@timestate/feature/auth` (Better Auth env). */
+export const betterAuthSecretSchema = z
+  .string()
+  .min(32, "BETTER_AUTH_SECRET must be at least 32 characters");
+
+/** Shared with `@timestate/feature/auth` (Better Auth env). */
+export const betterAuthUrlSchema = z.url();
+
+/** `@timestate/timestate-api` — one schema, one loader (`timestateApiEnv.load`). */
+export const timestateApiEnvSchema = z.object({
+  NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+  LOG_LEVEL: logLevelSchema.default("info"),
+  PORT: z.coerce.number().int().positive().default(4001),
+  HOSTNAME: z.string().default("0.0.0.0"),
+  DATABASE_URL: databaseUrlSchema.default(
+    "postgresql://timestate:localdev@localhost:4003/timestate",
+  ),
+  S3_ENDPOINT: s3ClientConfigSchema.shape.endpoint.default("http://localhost:4004"),
+  S3_ACCESS_KEY_ID: s3ClientConfigSchema.shape.accessKeyId.default("timestate"),
+  S3_SECRET_ACCESS_KEY: s3ClientConfigSchema.shape.secretAccessKey.default("localdev"),
+  S3_REGION: s3ClientConfigSchema.shape.region.default("us-east-1"),
+  S3_BUCKET: s3BucketSchema.default("timestate"),
+  OLLAMA_BASE_URL: ollamaBaseUrlSchema.default("http://localhost:4006"),
+  BETTER_AUTH_SECRET: betterAuthSecretSchema.default("timestate-local-dev-auth-secret-0001"),
+  BETTER_AUTH_URL: betterAuthUrlSchema.default("http://localhost:4001"),
+});
+
+export type TimestateApiEnv = z.infer<typeof timestateApiEnvSchema>;
+
+export const timestateApiEnv = defineAppEnv(timestateApiEnvSchema);

@@ -1,12 +1,12 @@
 # oRPC API
 
-Typed HTTP API using [oRPC](https://orpc.dev/) and **Zod 4**. Modules live in [`@timestate/module/*`](../src/module/); a **host app** under `src/apps/` will mount the router (conventionally at **`/api/rpc`**) — none ships in the repo today.
+Typed HTTP API using [oRPC](https://orpc.dev/) and **Zod 4**. Modules live in [`@timestate/module/*`](../src/module/); [`@timestate/timestate-api`](../src/apps/timestate-api) mounts `appRouter` at **`/api/rpc`**.
 
 ## Decisions
 
 | Topic           | Choice                                                                                                                                  |
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Public API host | Future app — Node HTTP + `@orpc/server/fetch` adapter (or framework equivalent)                                                         |
+| Public API host | `@timestate/timestate-api` — Fastify + `@orpc/server/fastify` at `/api/rpc` ([Timestate API](timestate-api.md))                         |
 | Worker          | Separate **internal** oRPC later (incl. WebSocket) — not in initial scope                                                               |
 | Endpoint        | `/api/rpc` (`RPCHandler` prefix `/api/rpc`)                                                                                             |
 | Access          | **Authenticated** app API by default; **`health.*`** checks are public                                                                  |
@@ -56,9 +56,10 @@ Module layout vs flat features/packages: [Libraries](libraries.md).
 ## Layout
 
 ```text
-src/packages/rpc/     → `rpc.procedures.ts`, `rpc.types.ts` (RpcContext)
-src/module/*          → business / platform routers (`health`, future `user`, …)
-src/apps/<host>/      → (future) `appRouter`, `handleRpcRequest`, env/bootstrap
+src/packages/rpc/       → procedures, `TimestateRpcContext`, `registerRpcOnFastify`
+src/feature/api-host/   → `getApiHostRuntime`, `createRpcContext` (auth + wired deps)
+src/module/*            → business / platform routers (`health`, future `user`, …)
+src/apps/timestate-api/ → `rpc.router.ts`, thin `server/*` ([Timestate API](timestate-api.md))
 ```
 
 Module agents guide: [module/health](../src/module/health/AGENTS.md).

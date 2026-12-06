@@ -4,6 +4,11 @@ export {
   runEnvelope,
   unauthorizedResponse,
 } from "./rpc.envelope.js";
+export {
+  type RegisterRpcOnFastifyOptions,
+  RPC_PREFIX,
+  registerRpcOnFastify,
+} from "./rpc.fastify.js";
 export { readRpcRequestHeaders } from "./rpc.headers.js";
 export {
   authenticatedProcedure,

@@ -18,12 +18,14 @@ Keep each guide focused on one topic. Capture only what someone needs to underst
 | Choose where code belongs or add a dependency                       | [Workspace](workspace.md)                                                             |
 | Create an app                                                       | [Apps](apps.md), then [TypeScript](typescript.md) and [Verification](verification.md) |
 | Plan or add UI locales (`@timestate/feature/intl`, future use-intl) | [Internationalization](i18n.md)                                                       |
-| Add a runnable app (API, worker, UI)                                | [Apps](apps.md)                                                                       |
+| Run or change the Timestate API (`timestate-api`)                   | [Timestate API](timestate-api.md)                                                     |
+| Add a runnable app (worker, UI, …)                                  | [Apps](apps.md)                                                                       |
 | Create a domain module, feature, or infrastructure library          | [Libraries](libraries.md)                                                             |
 | Change aliases, TypeScript settings, or imports                     | [TypeScript](typescript.md)                                                           |
 | Set up VS Code, format on save, or locate editor schemas            | [Editor](editor.md)                                                                   |
 | Add or use environment variables                                    | [Environment](environment.md)                                                         |
 | Use structured logging (Pino)                                       | [Logger](logger.md)                                                                   |
+| Fastify HTTP server (`createFastifyServer`, listen env)             | [Fastify](fastify.md)                                                                 |
 | Handle failures without throwing                                    | [Errors](errors.md)                                                                   |
 | Action IDs and registry (`verb.resource`)                           | [Actions](actions.md)                                                                 |
 | Authentication (Better Auth)                                        | [Auth](auth.md)                                                                       |

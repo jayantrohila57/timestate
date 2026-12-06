@@ -4,6 +4,19 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+### Added
+
+- Compose **`timestate-api`** (profile `api`, `:4001`, Dockerfile + health RPC probe) — [Timestate API](docs/timestate-api.md), [App containers](docs/compose-apps.md).
+- `@timestate/packages-config`: `defineAppEnv`, `timestateApiEnv` — one Zod schema + typed loader per app under `src/apps/`.
+- `@timestate/packages-fastify`: `createFastifyServer`, `listenFastify` — [Fastify](docs/fastify.md).
+- `@timestate/packages-rpc`: `registerRpcOnFastify` — mount any `appRouter` on Fastify at `/api/rpc`.
+- `@timestate/feature-api-host`: `getApiHostRuntime`, `createRpcContext` — wired Timestate API deps and auth-aware RPC context.
+- `@timestate/timestate-api`: thin Fastify host (`appRouter` → `module/health`) — [Timestate API](docs/timestate-api.md).
+
+### Changed
+
+- `@timestate/timestate-api`: drops in-app `runtime/`, `rpc.context`, and `rpc.plugin`; composes `feature/api-host` + `packages/fastify` + `packages/rpc`.
+
 ## 0.31.0 - 2026-12-06
 
 ### Removed

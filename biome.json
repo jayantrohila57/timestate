@@ -23,7 +23,8 @@
     {
       "includes": [
         "src/packages/config/src/*.test.ts",
-        "src/feature/intl/src/intl.profile.test.ts"
+        "src/feature/intl/src/intl.profile.test.ts",
+        "src/apps/timestate-api/src/core/rpc/rpc.e2e.test.ts"
       ],
       "linter": {
         "rules": {

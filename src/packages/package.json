@@ -15,7 +15,8 @@
     "@timestate/packages-crypto": "workspace:*",
     "@timestate/packages-time": "workspace:*",
     "@timestate/packages-files": "workspace:*",
-    "@timestate/packages-mcp": "workspace:*"
+    "@timestate/packages-mcp": "workspace:*",
+    "@timestate/packages-fastify": "workspace:*"
   },
   "exports": {
     "./errors": {
@@ -73,6 +74,10 @@
     "./mcp": {
       "types": "./mcp/dist/index.d.ts",
       "default": "./mcp/dist/index.js"
+    },
+    "./fastify": {
+      "types": "./fastify/dist/index.d.ts",
+      "default": "./fastify/dist/index.js"
     },
     "./typescript-config/app.json": "./typescript-config/app.json",
     "./typescript-config/library.json": "./typescript-config/library.json",

@@ -16,6 +16,10 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@timestate/packages-db": "workspace:*",
+    "@timestate/packages-logger": "workspace:*",
+    "@timestate/packages-ollama": "workspace:*",
+    "@timestate/packages-storage": "workspace:*",
     "zod": "catalog:"
   },
   "devDependencies": {

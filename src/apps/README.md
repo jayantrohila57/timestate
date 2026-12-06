@@ -1,3 +1,7 @@
 # Apps
 
-No runnable app packages here yet. Add `@timestate/<name>` under this folder per [Apps](../../../docs/apps.md).
+| Package                    | Folder           | Guide                                        |
+| -------------------------- | ---------------- | -------------------------------------------- |
+| `@timestate/timestate-api` | `timestate-api/` | [Timestate API](../../docs/timestate-api.md) |
+
+Add more apps per [Apps](../../docs/apps.md).

@@ -2,19 +2,25 @@
 
 ## Two separate places
 
-| Location                                | Purpose                                                                                                                 |
-| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `src/infra/compose/.env`                | **Shared infra Compose** — e.g. `POSTGRES_*`, `MINIO_*`. Copy from [`.env.example`](../src/infra/compose/.env.example). |
-| `src/infra/compose/services/<app>/.env` | **That app's container** — copy from `services/<app>/.env.example`. See [App containers](compose-apps.md).              |
-| `src/apps/<app>/.env`                   | **That app on the host** — Zod in the app package. Copy from the app's `.env.example`.                                  |
+| Location                                | Purpose                                                                                                                             |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `src/infra/compose/.env`                | **Shared infra Compose** — e.g. `POSTGRES_*`, `MINIO_*`. Copy from [`.env.example`](../src/infra/compose/.env.example).             |
+| `src/infra/compose/services/<app>/.env` | **That app's container** — copy from `services/<app>/.env.example`. See [App containers](compose-apps.md).                          |
+| `src/apps/<app>/.env`                   | **That app on the host** — validated by [`@timestate/packages/config`](../src/packages/config). Copy from the app's `.env.example`. |
 
 Use `services/<app>/.env` for app container runtime when you add Compose app folders; use `src/infra/compose/.env` for shared infrastructure (`POSTGRES_*`, `MINIO_*`, etc.). Connect apps via `DATABASE_URL` in the app `.env` (e.g. `postgresql://timestate:localdev@localhost:4003/timestate` — see [Local services](local-services.md) and [Database](database.md)). For object storage, set `S3_*` (see [Object storage](object-storage.md)). For Ollama, set `OLLAMA_BASE_URL` on the host app (see [Ollama](ollama.md)).
 
-## Apps (Zod + `@timestate/packages/config`)
+## One env manager (`@timestate/packages/config`)
 
-1. Define a schema in the app, e.g. `src/apps/<name>/src/core/env/env.ts`.
-2. Call [`loadAppEnv()`](../src/packages/config/src/config.client.ts) from `@timestate/packages/config` with the app package root so it reads `src/apps/<app>/.env`.
-3. Add `zod` to the app; keep shared parsing logic in `@timestate/packages/config`, not shared variable names.
+| Piece                                | Role                                                                                       |
+| ------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `loadAppEnv(schema, { rootDir })`    | Low-level: read `.env`, merge `process.env`, Zod parse                                     |
+| `defineAppEnv(schema)`               | Returns `{ schema, load }` — typed `env.KEY` after `.load()`                               |
+| `src/apps/<app>.env.ts` under config | **One Zod object per application** (e.g. `timestateApiEnv` for `@timestate/timestate-api`) |
+
+Apps import their bundle and call **`timestateApiEnv.load({ rootDir: appPackageRoot })`**. No `env.ts` in the app package. Add a new app → add one file under `packages/config/src/apps/`.
+
+Integration packages (`db`, `storage`, …) may export **field** validators (e.g. `databaseUrlSchema`) for reuse inside app env files — not separate host env schemas.
 
 List variables that affect Turbo caching in [turbo.json](../turbo.json) `globalEnv` when needed.
 

@@ -11,7 +11,8 @@
     "@timestate/feature-object-storage": "workspace:*",
     "@timestate/feature-permissions": "workspace:*",
     "@timestate/feature-realtime": "workspace:*",
-    "@timestate/feature-intl": "workspace:*"
+    "@timestate/feature-intl": "workspace:*",
+    "@timestate/feature-api-host": "workspace:*"
   },
   "exports": {
     "./auth": {
@@ -45,6 +46,10 @@
     "./intl": {
       "types": "./intl/dist/index.d.ts",
       "default": "./intl/dist/index.js"
+    },
+    "./api-host": {
+      "types": "./api-host/dist/index.d.ts",
+      "default": "./api-host/dist/index.js"
     }
   }
 }

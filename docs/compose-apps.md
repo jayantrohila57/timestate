@@ -1,6 +1,6 @@
 # App containers (Compose)
 
-Compose project **`timestate`**. **Runnable app images** (API gateway, worker, and similar) will live under `src/infra/compose/services/<app>/` when packages exist in `src/apps/`. Today the compose file includes **shared infra only** — see [Local services](local-services.md).
+Compose project **`timestate`**. Runnable app images live under `src/infra/compose/services/<app>/`. **Shared infra** is always included; **`timestate-api`** (profile **`api`**) is the HTTP host — see [Timestate API](timestate-api.md) and [Local services](local-services.md).
 
 Build context for future app images is the **repo root** (see existing Docker patterns in git history or [Apps](apps.md)).
 
@@ -8,11 +8,12 @@ Build context for future app images is the **repo root** (see existing Docker pa
 
 | Compose service      | Container name       | Image                      | Host → container port                                                       |
 | -------------------- | -------------------- | -------------------------- | --------------------------------------------------------------------------- |
+| `timestate-api`      | `timestate-api`      | `timestate-api:local`      | `4001` → `4001` (profile **`api`**; [Timestate API](timestate-api.md))      |
 | `timestate-postgres` | `timestate-postgres` | `postgres:19-alpine`       | `4003` → `5432` (see [Local services](local-services.md))                   |
 | `timestate-minio`    | `timestate-minio`    | `cgr.dev/chainguard/minio` | `4004` → S3 API, `4005` → console (see [Local services](local-services.md)) |
 | `timestate-ollama`   | `timestate-ollama`   | `ollama/ollama`            | `4006` → `11434` (Compose profile `ollama`; see [Ollama](ollama.md))        |
 
-Reserve **`4001`–`4002`** for the next **web** and **worker** (or equivalent) app services, and **`4007+`** for more infra in the same project.
+Reserve **`4002`** for a future second app host, and **`4007+`** for more infra in the same project.
 
 Labels on each service: `com.timestate.service`, `com.timestate.port`, `com.timestate.autoheal` (for optional [autoheal](#optional-autoheal)).
 
@@ -25,8 +26,9 @@ Compose **`healthcheck`** marks a container **healthy** or **unhealthy** (visibl
 | `timestate-postgres` | `pg_isready`         | [postgres/compose.yml](../src/infra/compose/services/postgres/compose.yml) |
 | `timestate-minio`    | TCP `127.0.0.1:9000` | API port inside the container                                              |
 | `timestate-ollama`   | `ollama list`        | Profile `ollama` only                                                      |
+| `timestate-api`      | oRPC `health.db.ok`  | Profile `api`; `POST /api/rpc/health/db/ok` on container `:4001`           |
 
-RPC dependency detail (`health.db.ok`, …) is for a future HTTP host — see [Health](health.md).
+RPC dependency checks: `health.*` on **`/api/rpc`** — see [Health](health.md).
 
 ```bash
 docker compose -f src/infra/compose/docker-compose.yml \
@@ -82,11 +84,28 @@ docker compose -f src/infra/compose/docker-compose.yml \
   --project-directory src/infra/compose --profile ollama up -d
 ```
 
+**Timestate API** (build image, requires Postgres + MinIO healthy; run [migrations](database.md) on the host DB first):
+
+```bash
+pnpm --filter @timestate/packages-db db:migrate   # DATABASE_URL → localhost:4003
+
+docker compose -f src/infra/compose/docker-compose.yml \
+  --project-directory src/infra/compose --profile api up -d --build timestate-api
+```
+
+Full stack (infra + API + Ollama):
+
+```bash
+docker compose -f src/infra/compose/docker-compose.yml \
+  --project-directory src/infra/compose --profile api --profile ollama up -d --build
+```
+
 Check status:
 
 ```bash
 docker compose -f src/infra/compose/docker-compose.yml --project-directory src/infra/compose ps
 ./src/infra/scripts/compose-verify-stack.sh
+./src/infra/scripts/compose-verify-timestate-api.sh   # when profile api is up
 ```
 
 Stop everything:
@@ -120,7 +139,8 @@ src/infra/compose/
   services/
     postgres/ → timestate-postgres :4003
     minio/    → timestate-minio :4004 (API), :4005 (console)
-    ollama/   → timestate-ollama :4006 (profile ollama)
-    backup/   → timestate-backup (profile backup)
-    autoheal/ → profile autoheal
+    ollama/        → timestate-ollama :4006 (profile ollama)
+    timestate-api/ → timestate-api :4001 (profile api)
+    backup/        → timestate-backup (profile backup)
+    autoheal/      → profile autoheal
 ```

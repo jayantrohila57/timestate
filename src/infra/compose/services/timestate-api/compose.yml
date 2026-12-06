@@ -1,0 +1,50 @@
+services:
+  timestate-api:
+    container_name: timestate-api
+    profiles:
+      - api
+    image: timestate-api:local
+    build:
+      context: ../../../../..
+      dockerfile: src/infra/compose/services/timestate-api/Dockerfile
+    ports:
+      - "${TIMESTATE_API_PORT:-4001}:4001"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NODE_ENV: production
+      PORT: "4001"
+      HOSTNAME: 0.0.0.0
+      LOG_LEVEL: ${TIMESTATE_API_LOG_LEVEL:-info}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-timestate}:${POSTGRES_PASSWORD:-localdev}@timestate-postgres:5432/${POSTGRES_DB:-timestate}
+      S3_ENDPOINT: http://timestate-minio:9000
+      S3_ACCESS_KEY_ID: ${MINIO_ROOT_USER:-timestate}
+      S3_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:-localdev}
+      S3_REGION: us-east-1
+      S3_BUCKET: ${S3_BUCKET:-timestate}
+      OLLAMA_BASE_URL: http://timestate-ollama:11434
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-timestate-local-dev-auth-secret-0001}
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:4001}
+    labels:
+      com.timestate.service: timestate-api
+      com.timestate.port: "${TIMESTATE_API_PORT:-4001}"
+      com.timestate.autoheal: "true"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:4001/api/rpc/health/db/ok',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({json:{query:{},params:{},body:{}}})}).then((r)=>r.json()).then((j)=>process.exit(j?.json?.data?.ok===true?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+    depends_on:
+      timestate-postgres:
+        condition: service_healthy
+      timestate-minio:
+        condition: service_healthy

@@ -1,0 +1,73 @@
+import { createTimestateAuth } from "@timestate/feature-auth";
+import { createObjectStorageService } from "@timestate/feature-object-storage";
+import { timestateApiEnv } from "@timestate/packages-config";
+import { closeDb, createDb } from "@timestate/packages-db";
+import { createLogger } from "@timestate/packages-logger";
+import { createOllamaClient } from "@timestate/packages-ollama";
+import { createS3Client } from "@timestate/packages-storage";
+import type { ApiHostRuntime } from "./api-host.types.js";
+
+export type CreateApiHostRuntimeOptions = {
+  rootDir: string;
+};
+
+type ApiHostGlobal = typeof globalThis & {
+  __timestateApiHostRuntime?: ApiHostRuntime;
+  __timestateApiHostShutdownRegistered?: boolean;
+};
+
+function registerShutdown(runtime: ApiHostRuntime): void {
+  const g = globalThis as ApiHostGlobal;
+  if (g.__timestateApiHostShutdownRegistered === true) {
+    return;
+  }
+  g.__timestateApiHostShutdownRegistered = true;
+
+  const shutdown = (): void => {
+    runtime.s3.destroy();
+    void closeDb(runtime.database).finally(() => {
+      runtime.logger.info("database pool closed");
+    });
+  };
+  process.once("SIGINT", shutdown);
+  process.once("SIGTERM", shutdown);
+}
+
+export function createApiHostRuntime(options: CreateApiHostRuntimeOptions): ApiHostRuntime {
+  const env = timestateApiEnv.load({ rootDir: options.rootDir });
+  const logger = createLogger({ name: "timestate-api", level: env.LOG_LEVEL });
+  const database = createDb({ connectionString: env.DATABASE_URL });
+  const s3 = createS3Client({
+    endpoint: env.S3_ENDPOINT,
+    region: env.S3_REGION,
+    accessKeyId: env.S3_ACCESS_KEY_ID,
+    secretAccessKey: env.S3_SECRET_ACCESS_KEY,
+    forcePathStyle: true,
+  });
+  const objectStorage = createObjectStorageService({ client: s3, bucket: env.S3_BUCKET });
+  const ollama = createOllamaClient({ baseUrl: env.OLLAMA_BASE_URL });
+
+  void objectStorage.ensureBucket().then(
+    () => logger.info({ bucket: env.S3_BUCKET }, "object storage bucket ready"),
+    (err: unknown) =>
+      logger.warn({ err, bucket: env.S3_BUCKET }, "object storage bucket ensure failed"),
+  );
+
+  const auth = createTimestateAuth({
+    db: database.db,
+    secret: env.BETTER_AUTH_SECRET,
+    baseURL: env.BETTER_AUTH_URL,
+    trustedOrigins: [env.BETTER_AUTH_URL],
+  });
+
+  const runtime: ApiHostRuntime = { env, logger, database, s3, objectStorage, ollama, auth };
+  registerShutdown(runtime);
+  return runtime;
+}
+
+/** Singleton runtime for the API host (survives dev reload). */
+export function getApiHostRuntime(options: CreateApiHostRuntimeOptions): ApiHostRuntime {
+  const g = globalThis as ApiHostGlobal;
+  g.__timestateApiHostRuntime ??= createApiHostRuntime(options);
+  return g.__timestateApiHostRuntime;
+}

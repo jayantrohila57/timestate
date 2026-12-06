@@ -1,16 +1,19 @@
 # @timestate/packages/config
 
-App-local `.env` loading + Zod validation (`loadAppEnv`). Not shared env variable names — those live in each app’s `env.ts`.
+**One env manager** for apps: Zod + `.env` loading, typed `env.KEY` via `defineAppEnv`.
 
 **Import:** `@timestate/packages/config` · **Filter:** `@timestate/packages-config`
 
 ## Layout (`src/`)
 
-| File               | Role                |
-| ------------------ | ------------------- |
-| `config.client.ts` | `loadAppEnv`        |
-| `config.types.ts`  | `LoadAppEnvOptions` |
-| `index.ts`         | Re-exports only     |
+| File / folder               | Role                                       |
+| --------------------------- | ------------------------------------------ |
+| `config.client.ts`          | `loadAppEnv`                               |
+| `env.manager.ts`            | `defineAppEnv`                             |
+| `apps/timestate-api.env.ts` | `timestateApiEnvSchema`, `timestateApiEnv` |
+| `apps/<app>.env.ts`         | Add one file per runnable app              |
+| `config.types.ts`           | `LoadAppEnvOptions`                        |
+| `index.ts`                  | Re-exports app env bundles + manager       |
 
 Naming: [Libraries — packages file names](../../../docs/libraries.md#srcpackages-file-names).
 

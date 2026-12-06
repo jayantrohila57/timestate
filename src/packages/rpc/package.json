@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@orpc/server": "catalog:",
+    "fastify": "catalog:",
     "@timestate/packages-db": "workspace:*",
     "@timestate/packages-errors": "workspace:*",
     "@timestate/packages-logger": "workspace:*",
