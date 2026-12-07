@@ -4,6 +4,29 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.35.0 - 2026-12-07
+
+### Added
+
+- `@timestate/module-bank`: create/list RPC, actions, events, Postgres schema — [Bank domain](docs/bank.md).
+- `@timestate/timestate-api`: production `appRouter` with bank, action catalog, audit, events, MCP on `/api/mcp` — [Integration](docs/integration.md), [Timestate API](docs/timestate-api.md).
+- `@timestate/web`: Better Auth routes, bank list/create via `timestateRpcCall`, optional dev bank fixture — [Web app](docs/web-app.md).
+- `@timestate/worker` and Compose **timestate-worker** profile — [Worker app](docs/worker.md), [Compose apps](docs/compose-apps.md).
+- `@timestate/feature-queue-jobs`: pg-boss probe job and integration tests — [Queue](docs/queue.md).
+- `@timestate/module-private-files`, `@timestate/module-mcp/fixture`, `@timestate/module-wiring-fixture` (harnesses; production deferred where noted in integration doc).
+- `@timestate/packages-utils`, `ERROR_CODES`, domain-split Drizzle files, migration `0003_dear_black_cat.sql` (bank, audit, app_meta, queue probe).
+- `@timestate/packages-fastify` browser CORS; `@timestate/packages-mcp` `registerMcpOnFastify`.
+- Cursor agent guardrails (`.cursor/rules/timestate-*.mdc`) and expanded docs index — [Libraries](docs/libraries.md).
+
+### Changed
+
+- `src/feature/*`: role subfolders (`api/`, `core/`, `schema/`, `types/`, …); intl messages under `feature/intl/src/core/messages/`.
+- API env: `TIMESTATE_WEB_ORIGIN` for CORS and Better Auth trusted origins — [Environment](docs/environment.md).
+
+### Migration
+
+- Apply Postgres: `pnpm --filter @timestate/packages-db db:migrate` before running API/worker against an existing database volume.
+
 ## 0.34.0 - 2026-12-06
 
 ### Added
