@@ -11,7 +11,7 @@ Identity for humans (later SSO, MCP, and service actors) lives in **`@timestate/
 | Persistence    | Drizzle adapter → Postgres (`user`, `session`, `account`, `verification`)                                                     |
 | Roles          | Better Auth **Admin** plugin — `user.role` (comma-separated); default `user`; product policy in [Permissions](permissions.md) |
 | HTTP           | `createAuthNodeHandler` from `feature/auth` — Node adapter available for hosts that mount native Better Auth routes           |
-| Browser client | Deferred with UI — use the typed oRPC auth procedures in the API                                                              |
+| Browser client | `@timestate/web` → `timestateRpcCall` + `auth-api.ts` on `auth.*` oRPC procedures                                             |
 | Server session | `auth.api.getSession` with request headers (RPC/MCP)                                                                          |
 | RPC            | `auth.api.getSession` + `fromNodeHeaders` → `TimestateRpcContext.user`                                                        |
 | Future         | SSO / MCP / AI as extra **actor strategies** inside `feature/auth` (not separate packages)                                    |
@@ -49,7 +49,20 @@ The Fastify API exposes `auth.signUp`, `auth.signIn`, `auth.session`, and `auth.
 | `auth.session` | Empty                       | Current user ID and roles, or null        |
 | `auth.signOut` | Empty                       | Session revoked and cookies cleared       |
 
-The auth feature delegates credential operations to Better Auth's HTTP handler so its validation, origin checks and cookie handling run. oRPC forwards each `Set-Cookie` header separately. Session tokens stay in HTTP cookies. Clients must send the cookies on subsequent RPC calls. These procedures are intended for same-origin clients. Postgres must have the existing auth migrations applied, and there is no seeded application user.
+The auth feature delegates credential operations to Better Auth's HTTP handler so its validation, origin checks and cookie handling run. oRPC forwards each `Set-Cookie` header separately. Session tokens stay in HTTP cookies. Clients must send the cookies on subsequent RPC calls. Postgres must have the existing auth migrations applied, and there is no seeded application user.
+
+### Browser SPA (cross-origin)
+
+`@timestate/web` runs on **port 4000** and calls the API on **4001**. Configure:
+
+| Variable (API host)    | Role                                                                 |
+| ---------------------- | -------------------------------------------------------------------- |
+| `BETTER_AUTH_URL`      | Public API base (e.g. `http://localhost:4001`)                       |
+| `TIMESTATE_WEB_ORIGIN` | SPA origin for CORS + Better Auth `trustedOrigins` (default `:4000`) |
+
+The API reflects `TIMESTATE_WEB_ORIGIN` in CORS (`registerTimestateBrowserCors`) and passes it to `createAuthRpcRouter` `clientOrigins`. Auth mutations reject `Origin` values outside `{ BETTER_AUTH_URL origin, TIMESTATE_WEB_ORIGIN }`.
+
+The browser client uses **`fetch(..., { credentials: "include" })`** so session cookies set by the API are stored for the API origin and sent on subsequent `/api/rpc` calls. See [Web app](web-app.md#browser-verification-auth).
 
 Supply an explicit `BETTER_AUTH_SECRET` in production, including when starting the Compose API profile. The built-in secret is for local development and tests.
 

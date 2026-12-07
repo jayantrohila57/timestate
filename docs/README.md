@@ -19,9 +19,11 @@ Keep each guide focused on one topic. Capture only what someone needs to underst
 | Choose where code belongs or add a dependency                       | [Workspace](workspace.md)                                                             |
 | Create an app                                                       | [Apps](apps.md), then [TypeScript](typescript.md) and [Verification](verification.md) |
 | Plan or add UI locales (`@timestate/feature/intl`, future use-intl) | [Internationalization](i18n.md)                                                       |
+| Bank create/list contract (API + web)                               | [Bank domain](bank.md)                                                                |
+| End-to-end app integration status                                   | [Integration](integration.md)                                                         |
 | Run or change the Timestate API (`timestate-api`)                   | [Timestate API](timestate-api.md)                                                     |
 | Run or change the web SPA (`@timestate/web`)                        | [Web app](web-app.md)                                                                 |
-| Add a runnable app (worker, UI, …)                                  | [Apps](apps.md)                                                                       |
+| Add a runnable app (worker, UI, …)                                  | [Apps](apps.md), [Worker app](worker.md)                                              |
 | Create a domain module, feature, or infrastructure library          | [Libraries](libraries.md)                                                             |
 | Change aliases, TypeScript settings, or imports                     | [TypeScript](typescript.md)                                                           |
 | Set up VS Code, format on save, or locate editor schemas            | [Editor](editor.md)                                                                   |
@@ -45,6 +47,7 @@ Keep each guide focused on one topic. Capture only what someone needs to underst
 | oRPC API (host app `/api/rpc`)                                      | [oRPC](rpc.md)                                                                        |
 | MCP tools (host app `/api/mcp`)                                     | [MCP](mcp.md)                                                                         |
 | Explore the proposed API, MCP, and AI data flows                    | [Proposed data flows](data-flows.md)                                                  |
+| First domain module (`bank`) — create/list contract                 | [Bank domain](bank.md)                                                                |
 | RPC dependency health (`health.db.ok`, …)                           | [Health](health.md)                                                                   |
 | Add or run a local service                                          | [Local services](local-services.md)                                                   |
 | Build or run Web or Worker in Docker                                | [App containers](compose-apps.md)                                                     |

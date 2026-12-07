@@ -18,6 +18,21 @@ Call `await startPgBoss(boss)` on startup; pg-boss applies its schema migrations
 
 The package re-exports `PgBoss` and common types from `pg-boss` so apps do not need a direct dependency.
 
+## First job (`timestate.probe`)
+
+Typed probe jobs for wiring verification live in [`@timestate/feature/queue-jobs`](../src/feature/queue-jobs):
+
+| Piece                                            | Role                                           |
+| ------------------------------------------------ | ---------------------------------------------- |
+| `probeJobPayloadSchema` / `probeJobResultSchema` | Zod payload and persisted result               |
+| `enqueueProbeJob(boss, payload)`                 | Independent producer (API, tests, scripts)     |
+| `registerProbeWorker(boss, { db })`              | Worker-side queue + handler registration       |
+| `queue_probe_result`                             | Drizzle table for idempotent persisted results |
+
+Queue name: **`timestate.probe`**. Default retry: `retryLimit` 5, `retryDelay` 1s (see `probeQueueOptions` in the feature). Handlers treat `failUntilAttempt` on the payload as a transient failure until `job.retryCount` reaches that value. Re-delivery with an existing `runId` row does not insert a duplicate result.
+
+The worker app registers this handler on startup ([Worker app](worker.md)). Domain code in later phases should add new job modules beside `probe` in `feature/queue-jobs` or future domain features.
+
 ## Typical usage (worker or web)
 
 ```ts
@@ -41,6 +56,7 @@ await stopPgBoss(boss);
 
 - **Unit tests** — `pnpm --filter @timestate/packages-queue test`
 - **Postgres integration** — the same command runs `queue.integration.test.ts` when Postgres is reachable (default URL `postgresql://timestate:localdev@localhost:4003/timestate`, or set `QUEUE_INTEGRATION_URL` / `DATABASE_URL`). The suite skips automatically if the database is down (CI without Postgres).
-- **Host app** — with local Postgres, start pg-boss via `@timestate/packages/queue` in your worker process; integration tests live in `packages/queue` ([Verification](verification.md)).
+- **Probe job** — `pnpm --filter @timestate/feature-queue-jobs test` runs `queue-jobs.probe.integration.test.ts` when Postgres is up and migrations include `queue_probe_result`.
+- **Worker app** — `pnpm --filter @timestate/worker test`
 
 Run [verification](verification.md) after changing the queue package or wiring it in an app.

@@ -4,13 +4,26 @@ Public HTTP host in [src/apps/timestate-api](../src/apps/timestate-api): [**Fast
 
 ## App layout
 
-| Path                    | Role                                                          |
-| ----------------------- | ------------------------------------------------------------- |
-| `src/main.ts`           | `getApiHostRuntime` → `startServer`                           |
-| `src/rpc/rpc.router.ts` | `createAppRouter` (`auth`, `health` from feature/module)      |
-| `src/server/`           | `createServer` (Fastify + oRPC mount), `startServer` (listen) |
+| Path                     | Role                                                                    |
+| ------------------------ | ----------------------------------------------------------------------- |
+| `src/main.ts`            | `getTimestateApiRuntime` → `startServer`                                |
+| `src/actions/`           | App action catalog + role policy (`createActionRegistry`, `defineRole`) |
+| `src/runtime/`           | Policy + events attachment; `getTimestateApiRuntime` singleton          |
+| `src/events/`            | Fixture event catalog, bus/hub composition ([Events](events.md))        |
+| `src/rpc/rpc.router.ts`  | `createAppRouter` (`auth`, `health`, `bank` — real module routers)      |
+| `src/rpc/rpc.context.ts` | Merge policy services into `TimestateRpcContext` per request            |
+| `src/server/`            | `createServer` (Fastify + oRPC mount), `startServer` (listen)           |
+| `src/wiring/`            | Phase-local fixture routers and Postgres integration tests only         |
 
-Runtime wiring and per-request RPC context: [`@timestate/feature/api-host`](../src/feature/api-host). Fastify baseline + listen: [`@timestate/packages/fastify`](../src/packages/fastify). oRPC on Fastify: `registerRpcOnFastify` in [`@timestate/packages/rpc`](../src/packages/rpc).
+Base env/DB/auth wiring: [`@timestate/feature/api-host`](../src/feature/api-host) (`createApiHostRuntime`). The app merges module action catalogs in `src/actions/actions.catalog.ts` via `createActionRegistry` ([Actions](actions.md), [Permissions](permissions.md), [Audit](audit.md)). At startup, `attachAppPolicyServices` builds `createDrizzleAuditStore` + `createAuditRecorder` against `DATABASE_URL`. Handlers read `context.actionRegistry`, `context.permissionPolicy`, and `context.auditRecorder` ([oRPC](rpc.md)).
+
+Production `appRouter` mounts **`bank`** via `createBankRouter` with the merged app `permissionPolicy`, injects `actionRegistry`, `permissionPolicy`, `auditRecorder`, and `eventBus` on every RPC/REST/MCP context, and publishes `bank.created` after successful creates. **`src/wiring/*`** stays harness-only (phase 1 invoke fixture).
+
+**MCP:** `createServer` registers **`/api/mcp`** with `collectMcpAllowedProcedurePaths(appActionRegistry)` (bank list + health session whoami when opted in).
+
+Local/Compose: set **`TIMESTATE_WEB_ORIGIN`** on the API (default `http://localhost:4000`) for CORS and Better Auth `trustedOrigins` — see [Auth](auth.md#browser-spa-cross-origin) and [`timestate-api/.env.example`](../src/apps/timestate-api/.env.example).
+
+Fastify baseline + listen: [`@timestate/packages/fastify`](../src/packages/fastify). oRPC on Fastify: `registerRpcOnFastify` in [`@timestate/packages/rpc`](../src/packages/rpc).
 
 No bespoke product routes in the app — use **`health.*`** and future module routers on `/api/rpc` ([Health](health.md), [oRPC](rpc.md)). Optional plain **`GET /api/health`** for load balancers can be added on the host later without duplicating domain logic.
 
@@ -46,4 +59,4 @@ Set `BETTER_AUTH_SECRET` in the shell or the Compose project’s `.env` before s
 
 ## Related
 
-- [Apps](apps.md) · [Verification](verification.md) · [Auth](auth.md) · [MCP](mcp.md) (future mount)
+- [Apps](apps.md) · [Verification](verification.md) · [Auth](auth.md) · [MCP](mcp.md) · [Bank domain](bank.md)

@@ -10,6 +10,7 @@ Build context for future app images is the **repo root** (see existing Docker pa
 | -------------------- | -------------------- | -------------------------- | --------------------------------------------------------------------------- |
 | `timestate-api`      | `timestate-api`      | `timestate-api:local`      | `4001` → `4001` (profile **`api`**; [Timestate API](timestate-api.md))      |
 | `timestate-web`      | `timestate-web`      | `timestate-web:local`      | `4000` → `80` (profile **`web`**; [Web app](web-app.md))                    |
+| `timestate-worker`   | `timestate-worker`   | `timestate-worker:local`   | `4002` → `4002` (profile **`worker`**; [Worker app](worker.md))             |
 | `timestate-postgres` | `timestate-postgres` | `postgres:19-alpine`       | `4003` → `5432` (see [Local services](local-services.md))                   |
 | `timestate-minio`    | `timestate-minio`    | `cgr.dev/chainguard/minio` | `4004` → S3 API, `4005` → console (see [Local services](local-services.md)) |
 | `timestate-ollama`   | `timestate-ollama`   | `ollama/ollama`            | `4006` → `11434` (Compose profile `ollama`; see [Ollama](ollama.md))        |
@@ -28,6 +29,7 @@ Compose **`healthcheck`** marks a container **healthy** or **unhealthy** (visibl
 | `timestate-minio`    | TCP `127.0.0.1:9000` | API port inside the container                                              |
 | `timestate-ollama`   | `ollama list`        | Profile `ollama` only                                                      |
 | `timestate-api`      | oRPC `health.db.ok`  | Profile `api`; `POST /api/rpc/health/db/ok` on container `:4001`           |
+| `timestate-worker`   | `GET /health`        | Profile `worker`; DB, MinIO, and queue pings on container `:4002`          |
 
 RPC dependency checks: `health.*` on **`/api/rpc`** — see [Health](health.md).
 
@@ -94,6 +96,15 @@ docker compose -f src/infra/compose/docker-compose.yml \
   --project-directory src/infra/compose --profile api up -d --build timestate-api
 ```
 
+**Worker** (build image; run [migrations](database.md) on Postgres first):
+
+```bash
+pnpm --filter @timestate/packages-db db:migrate   # DATABASE_URL → localhost:4003
+
+docker compose -f src/infra/compose/docker-compose.yml \
+  --project-directory src/infra/compose --profile worker up -d --build timestate-worker
+```
+
 Full stack (infra + API + Ollama):
 
 ```bash
@@ -141,7 +152,9 @@ src/infra/compose/
     postgres/ → timestate-postgres :4003
     minio/    → timestate-minio :4004 (API), :4005 (console)
     ollama/        → timestate-ollama :4006 (profile ollama)
-    timestate-api/ → timestate-api :4001 (profile api)
-    backup/        → timestate-backup (profile backup)
+    timestate-api/    → timestate-api :4001 (profile api)
+    timestate-web/    → timestate-web :4000 (profile web)
+    timestate-worker/ → timestate-worker :4002 (profile worker)
+    backup/           → timestate-backup (profile backup)
     autoheal/      → profile autoheal
 ```

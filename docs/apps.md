@@ -6,6 +6,7 @@ Runnable packages live under `src/apps/`.
 | -------------------------- | ---------------------------------------------------------------------- |
 | `@timestate/timestate-api` | Public HTTP API (auth, oRPC, REST) — [Timestate API](timestate-api.md) |
 | `@timestate/web`           | Browser SPA (Vite, TanStack Router) — [Web app](web-app.md)            |
+| `@timestate/worker`        | Background jobs (pg-boss) — [Worker app](worker.md)                    |
 
 To add another app:
 
@@ -19,11 +20,14 @@ To add another app:
 
 Thin **Fastify host**. Domain code stays in `@timestate/module`, `@timestate/feature`, and `@timestate/packages`; the app creates the server and registers plugins/routes. Name files by **role** (`main.ts`, …). Do not prefix symbols with `timestate` or `api` in code — the package name is enough.
 
-| File / folder | Role                                                                  |
-| ------------- | --------------------------------------------------------------------- |
-| `src/main.ts` | `getApiHostRuntime` → `startServer` — runtime from `feature/api-host` |
-| `src/server/` | `createServer` + `listenFastify` — mount oRPC, no domain logic        |
-| `src/rpc/`    | `appRouter` only — procedures live in `module/*`                      |
+| File / folder  | Role                                                                          |
+| -------------- | ----------------------------------------------------------------------------- |
+| `src/main.ts`  | `getTimestateApiRuntime` → `startServer` — policy + audit from `src/runtime/` |
+| `src/actions/` | Merges `@timestate/module/*` action catalogs into the app registry            |
+| `src/runtime/` | Drizzle audit recorder, optional fixture events stack, API singleton          |
+| `src/server/`  | `createServer` + `listenFastify` — mount oRPC, no domain logic                |
+| `src/rpc/`     | `appRouter`, `createTimestateRpcContext` — procedures live in `module/*`      |
+| `src/wiring/`  | Phase-local harness routers/tests only (not on production `appRouter`)        |
 
 App **root**: short role names (`main.ts`, `index.ts`). **Nested folders**: **`<area>.<role>.ts`** ([Libraries](libraries.md#srcpackages-file-names)) — e.g. `rpc.router.ts`, `server.client.ts`.
 

@@ -14,15 +14,15 @@ Set `DATABASE_URL` in the app `.env` when you wire queries (see [Environment](en
 
 ## Package layout
 
-| Path                                     | Role                                                              |
-| ---------------------------------------- | ----------------------------------------------------------------- |
-| `src/db.schema.ts` / `db.auth.schema.ts` | App tables + Better Auth (`user`, `session`, …) — [Auth](auth.md) |
-| `src/db.client.ts`                       | `createDb`, `closeDb`                                             |
-| `src/db.types.ts`                        | `Db`, `Database`, and related types                               |
-| `src/db.env.ts`                          | `databaseUrlSchema` (Zod) for `DATABASE_URL`                      |
-| `src/db.health.ts`                       | `pingDb(db)` → `SELECT 1`                                         |
-| `drizzle/`                               | SQL migrations (`drizzle-kit generate`)                           |
-| `drizzle.config.ts`                      | Drizzle Kit config (postgres dialect)                             |
+| Path                 | Role                                                                                                           |
+| -------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `src/db.*.schema.ts` | One file per table group — see [AGENTS.md](../src/packages/db/AGENTS.md); barrel `db.schema.ts` re-exports all |
+| `src/db.client.ts`   | `createDb`, `closeDb`                                                                                          |
+| `src/db.types.ts`    | `Db`, `Database`, and related types                                                                            |
+| `src/db.env.ts`      | `databaseUrlSchema` (Zod) for `DATABASE_URL`                                                                   |
+| `src/db.health.ts`   | `pingDb(db)` → `SELECT 1`                                                                                      |
+| `drizzle/`           | SQL migrations (`drizzle-kit generate`)                                                                        |
+| `drizzle.config.ts`  | Drizzle Kit config (postgres dialect)                                                                          |
 
 ## Scripts (from repo root)
 
@@ -36,4 +36,4 @@ pnpm --filter @timestate/packages-db db:studio     # optional UI
 
 A **host app** validates `DATABASE_URL`, calls `createDb` on startup, and can expose `pingDb` on a health route (503 if Postgres is down) — see [Apps](apps.md).
 
-Run [verification](verification.md) after schema or client changes. Add new tables in `db.schema.ts`, generate a migration, and apply it against local Postgres before relying on them in apps.
+Run [verification](verification.md) after schema or client changes. Add new tables in a dedicated `db.<domain>.schema.ts` (or extend `db.auth.schema.ts` for auth tables), list the file in `drizzle.config.ts`, generate a migration, and apply it against local Postgres before relying on them in apps.

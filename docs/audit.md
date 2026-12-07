@@ -15,6 +15,18 @@ Durable **who did which action when** records for operations marked `audit: true
 | Stores  | `createMemoryAuditStore` (tests); `createDrizzleAuditStore` (Postgres) |
 | Events  | Separate — audit is storage; [Events](events.md) are bus messages      |
 
+`@timestate/timestate-api` constructs `createDrizzleAuditStore` + `createAuditRecorder` at startup and passes `auditRecorder` on `TimestateRpcContext` ([Timestate API](timestate-api.md)). Phase-local permission checks use `src/wiring/`; domain mutations such as `bank.create` record audit in the module service after the Postgres write commits.
+
+## Audit failure after commit
+
+Domain mutations **do not roll back** when audit append fails after the database transaction commits. The default policy is:
+
+1. Log a **warning** on the API logger with `actionId`, target id, and the error.
+2. Return the successful mutation envelope to the caller (the row or side effect already persisted).
+3. Do not publish compensating domain events solely because audit failed (event publish failures are also logged and non-fatal).
+
+Operators should alert on repeated audit warnings and repair `audit_log` from application logs if needed. Integration coverage: `wiring.phase9.integration.test.ts` (“audit append fails after commit”).
+
 ## Record an action
 
 ```ts
