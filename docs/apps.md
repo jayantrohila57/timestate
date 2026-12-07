@@ -2,11 +2,12 @@
 
 Runnable packages live under `src/apps/`.
 
-| Package                       | Role                                                                   |
-| ----------------------------- | ---------------------------------------------------------------------- |
-| `@timestate/timestate-api`    | Public HTTP API (auth, oRPC, REST) — [Timestate API](timestate-api.md) |
-| `@timestate/timestate-web`    | Browser SPA (Vite, TanStack Router) — [Web app](web-app.md)            |
-| `@timestate/timestate-worker` | Background jobs (pg-boss) — [Worker app](worker.md)                    |
+| Package                        | Role                                                                       |
+| ------------------------------ | -------------------------------------------------------------------------- |
+| `@timestate/timestate-api`     | Public HTTP API (auth, oRPC, REST) — [Timestate API](timestate-api.md)     |
+| `@timestate/timestate-web`     | Browser SPA (Vite, TanStack Router) — [Web app](web-app.md)                |
+| `@timestate/timestate-console` | Operator admin SPA (Vite, TanStack Router) — [Console app](console-app.md) |
+| `@timestate/timestate-worker`  | Background jobs (pg-boss) — [Worker app](worker.md)                        |
 
 To add another app:
 
@@ -45,3 +46,16 @@ Thin **Vite SPA** — UI only; domain logic and HTTP APIs stay in modules/featur
 | `src/env.ts`     | Validated `import.meta.env` (config package) |
 
 See [Web app](web-app.md).
+
+### Console (`@timestate/timestate-console`)
+
+Thin **Vite SPA** for operators — admin sign-in, role-gated shell, future management screens. Same API and Better Auth cookies as the product web app.
+
+| File / folder    | Role                                        |
+| ---------------- | ------------------------------------------- |
+| `src/main.tsx`   | React root, `QueryClient`, `RouterProvider` |
+| `src/router.tsx` | `createRouter` + route tree                 |
+| `src/routes/`    | File routes (`sign-in`, `dashboard`, …)     |
+| `src/env.ts`     | Validated `import.meta.env`                 |
+
+See [Console app](console-app.md).

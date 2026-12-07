@@ -64,6 +64,8 @@ The API reflects `TIMESTATE_WEB_ORIGIN` in CORS (`registerTimestateBrowserCors`)
 
 The browser client uses **`fetch(..., { credentials: "include" })`** so session cookies set by the API are stored for the API origin and sent on subsequent `/api/rpc` calls. See [Web app](web-app.md#browser-verification-auth).
 
+**Admin console** (`@timestate/timestate-console`, port **4007**): set **`TIMESTATE_CONSOLE_ORIGIN`** on the API (default `http://localhost:4007`) with the same CORS and `trustedOrigins` rules. See [Console app](console-app.md).
+
 Supply an explicit `BETTER_AUTH_SECRET` in production, including when starting the Compose API profile. The built-in secret is for local development and tests.
 
 ## RPC session

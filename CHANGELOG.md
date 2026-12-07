@@ -4,6 +4,13 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.36.0 - 2026-12-07
+
+### Added
+
+- `@timestate/timestate-console`: operator admin SPA (Vite, port **4007**) — sign-in, admin-gated dashboard shell — [Console app](docs/console-app.md).
+- `@timestate/packages-config`: `TIMESTATE_CONSOLE_ORIGIN`, `parseConsoleClientEnv`, `timestateApiBrowserOrigins` for multi-SPA CORS and Better Auth.
+
 ### Changed
 
 - Rename app package `@timestate/web` → `@timestate/timestate-web` and folder `src/apps/web` → `src/apps/timestate-web`; config export `@timestate/packages-config/timestate-web` — [Web app](docs/web-app.md).

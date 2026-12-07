@@ -21,7 +21,7 @@ Production `appRouter` mounts **`bank`** via `createBankRouter` with the merged 
 
 **MCP:** `createServer` registers **`/api/mcp`** with `collectMcpAllowedProcedurePaths(appActionRegistry)` (bank list + health session whoami when opted in).
 
-Local/Compose: set **`TIMESTATE_WEB_ORIGIN`** on the API (default `http://localhost:4000`) for CORS and Better Auth `trustedOrigins` — see [Auth](auth.md#browser-spa-cross-origin) and [`timestate-api/.env.example`](../src/apps/timestate-api/.env.example).
+Local/Compose: set **`TIMESTATE_WEB_ORIGIN`** (default `http://localhost:4000`) and **`TIMESTATE_CONSOLE_ORIGIN`** (default `http://localhost:4007`) on the API for CORS and Better Auth `trustedOrigins` — see [Auth](auth.md#browser-spa-cross-origin) and [`timestate-api/.env.example`](../src/apps/timestate-api/.env.example).
 
 Fastify baseline + listen: [`@timestate/packages/fastify`](../src/packages/fastify). oRPC on Fastify: `registerRpcOnFastify` in [`@timestate/packages/rpc`](../src/packages/rpc).
 

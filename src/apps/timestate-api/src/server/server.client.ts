@@ -1,5 +1,6 @@
 import type { ServerContext } from "@modelcontextprotocol/server";
 import { collectMcpAllowedProcedurePaths } from "@timestate/feature/actions";
+import { timestateApiBrowserOrigins } from "@timestate/packages/config";
 import type { FastifyInstance } from "@timestate/packages/fastify";
 import { createFastifyServer, registerTimestateBrowserCors } from "@timestate/packages/fastify";
 import { MCP_PREFIX, registerMcpOnFastify } from "@timestate/packages/mcp";
@@ -28,7 +29,7 @@ function headersFromMcpRequest(
 export function createServer(runtime: TimestateApiRuntime): FastifyInstance {
   const server = createFastifyServer({ logger: runtime.logger });
   registerTimestateBrowserCors(server, {
-    allowedOrigins: [runtime.env.TIMESTATE_WEB_ORIGIN],
+    allowedOrigins: timestateApiBrowserOrigins(runtime.env),
   });
 
   const router = createAppRouter(runtime);

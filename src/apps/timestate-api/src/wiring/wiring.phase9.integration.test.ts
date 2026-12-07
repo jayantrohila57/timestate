@@ -43,6 +43,7 @@ function createIntegrationRuntime(database: ReturnType<typeof createDb>): Timest
       BETTER_AUTH_URL: "http://localhost:4001",
       BETTER_AUTH_SECRET: "phase9-test-secret-phase9-test-secret",
       TIMESTATE_WEB_ORIGIN: "http://localhost:4000",
+      TIMESTATE_CONSOLE_ORIGIN: "http://localhost:4007",
     } as TimestateApiRuntime["env"],
     logger,
     database,

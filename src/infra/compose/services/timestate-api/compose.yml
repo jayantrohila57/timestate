@@ -28,6 +28,7 @@ services:
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-timestate-compose-local-auth-secret-prod-01}
       BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:4001}
       TIMESTATE_WEB_ORIGIN: ${TIMESTATE_WEB_ORIGIN:-http://localhost:4000}
+      TIMESTATE_CONSOLE_ORIGIN: ${TIMESTATE_CONSOLE_ORIGIN:-http://localhost:4007}
     labels:
       com.timestate.service: timestate-api
       com.timestate.port: "${TIMESTATE_API_PORT:-4001}"

@@ -23,6 +23,7 @@ Keep each guide focused on one topic. Capture only what someone needs to underst
 | End-to-end app integration status                                   | [Integration](integration.md)                                                         |
 | Run or change the Timestate API (`timestate-api`)                   | [Timestate API](timestate-api.md)                                                     |
 | Run or change the web SPA (`@timestate/timestate-web`)              | [Web app](web-app.md)                                                                 |
+| Run or change the admin console (`@timestate/timestate-console`)    | [Console app](console-app.md)                                                         |
 | Add a runnable app (worker, UI, …)                                  | [Apps](apps.md), [Worker app](worker.md)                                              |
 | Create a domain module, feature, or infrastructure library          | [Libraries](libraries.md)                                                             |
 | Change aliases, TypeScript settings, or imports                     | [TypeScript](typescript.md)                                                           |

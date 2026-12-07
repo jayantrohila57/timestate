@@ -35,6 +35,8 @@ export const timestateApiEnvSchema = z
     BETTER_AUTH_URL: betterAuthUrlSchema.default("http://localhost:4001"),
     /** Browser SPA origin (`@timestate/timestate-web`) — CORS and Better Auth trustedOrigins. */
     TIMESTATE_WEB_ORIGIN: z.url().default("http://localhost:4000"),
+    /** Admin console origin (`@timestate/timestate-console`). */
+    TIMESTATE_CONSOLE_ORIGIN: z.url().default("http://localhost:4007"),
   })
   .refine(
     (env) => env.NODE_ENV !== "production" || env.BETTER_AUTH_SECRET !== developmentAuthSecret,
@@ -44,3 +46,10 @@ export const timestateApiEnvSchema = z
 export type TimestateApiEnv = z.infer<typeof timestateApiEnvSchema>;
 
 export const timestateApiEnv = defineAppEnv(timestateApiEnvSchema);
+
+/** Product SPA origins for CORS and Better Auth (not the API base URL). */
+export function timestateApiBrowserOrigins(
+  env: Pick<TimestateApiEnv, "TIMESTATE_WEB_ORIGIN" | "TIMESTATE_CONSOLE_ORIGIN">,
+): readonly string[] {
+  return [env.TIMESTATE_WEB_ORIGIN, env.TIMESTATE_CONSOLE_ORIGIN];
+}

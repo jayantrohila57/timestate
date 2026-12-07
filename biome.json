@@ -47,6 +47,7 @@
     {
       "includes": [
         "src/apps/timestate-web/src/routeTree.gen.ts",
+        "src/apps/timestate-console/src/routeTree.gen.ts",
         "src/feature/intl/src/core/intl.profile.test.ts",
         "src/feature/intl/src/core/intl.preferences.test.ts"
       ],

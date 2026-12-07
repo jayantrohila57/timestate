@@ -2,9 +2,15 @@ export {
   betterAuthSecretSchema,
   betterAuthUrlSchema,
   type TimestateApiEnv,
+  timestateApiBrowserOrigins,
   timestateApiEnv,
   timestateApiEnvSchema,
 } from "./apps/timestate-api.env.js";
+export {
+  type ConsoleClientEnv,
+  consoleClientEnvSchema,
+  parseConsoleClientEnv,
+} from "./apps/timestate-console.env.js";
 export {
   parseWebClientEnv,
   type WebClientEnv,

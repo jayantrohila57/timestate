@@ -1,6 +1,6 @@
 import { createTimestateAuth } from "@timestate/feature-auth";
 import { createObjectStorageService } from "@timestate/feature-object-storage";
-import { timestateApiEnv } from "@timestate/packages-config";
+import { timestateApiBrowserOrigins, timestateApiEnv } from "@timestate/packages-config";
 import { closeDb, createDb } from "@timestate/packages-db";
 import { createLogger } from "@timestate/packages-logger";
 import { createOllamaClient } from "@timestate/packages-ollama";
@@ -60,7 +60,7 @@ export function createApiHostRuntime(options: CreateApiHostRuntimeOptions): ApiH
     db: database.db,
     secret: env.BETTER_AUTH_SECRET,
     baseURL: env.BETTER_AUTH_URL,
-    trustedOrigins: [env.BETTER_AUTH_URL, env.TIMESTATE_WEB_ORIGIN],
+    trustedOrigins: [env.BETTER_AUTH_URL, ...timestateApiBrowserOrigins(env)],
   });
 
   const shutdownHooks: Array<() => void> = [];
