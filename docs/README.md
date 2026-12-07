@@ -8,6 +8,7 @@ This directory is the source of truth for project conventions, decisions, and ho
 2. Check the code or configuration linked from those guides. If the docs are missing or disagree with the implementation, resolve the gap before proceeding. Ask the user when a necessary decision cannot be determined from the request or repository.
 3. Before adding an app, library, feature, environment variable, or infrastructure service, or changing behavior or conventions, record the intended change in the relevant guide. Create and index a short page if the topic has no home. Typos, formatting fixes, and test-only changes that preserve behavior can skip this step.
 4. After implementation, check that the relevant guides match the result.
+5. Agent sessions should follow `.cursor/rules/timestate-*.mdc` (layering, envelope codes, MCP, auth roles, release) so docs and code stay aligned.
 
 Keep each guide focused on one topic. Capture only what someone needs to understand, change, or verify it. Link to related guides and implementation instead of duplicating instructions.
 

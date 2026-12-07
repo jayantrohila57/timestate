@@ -2,7 +2,7 @@
 
 Operational failures are **values**, not thrown exceptions. **Request–response** oRPC uses a fixed client input shell, server-provided headers, and a fixed output envelope. **Streaming** and **realtime subscriptions** use separate typed contracts (not this envelope).
 
-**Library:** [`@timestate/packages/errors`](../src/packages/errors/)  
+**Library:** [`@timestate/packages/errors`](../src/packages/errors/) — stable `error.code` strings are **`ERROR_CODES`** in `errors.codes.ts`.  
 **RPC:** [`runEnvelope`](../src/packages/rpc/src/rpc.envelope.ts) in `@timestate/packages/rpc`
 
 ## Fixed client input
@@ -83,6 +83,20 @@ export const myRoute = publicProcedure
 ```
 
 Client: `switch (response.status)` — bind `response.data`; toast `response.message` when non-empty. Send `Timestate-Locale` (and optional display headers) on API calls so the server can fill `message` from `Errors.*` — [Internationalization](i18n.md#api-requests-locale-aware-messages).
+
+**Web (`@timestate/web`):** `timestateRpcCall` posts the fixed input shell to `/api/rpc/*` and parses `{ json: envelope }` from oRPC. Use `envelopeFeedbackMessage(preferences, envelope)` when `message` is empty — it maps `error.code` through the same `Errors.*` catalog as the API (`localizeErrorMessage`). Bank fixture HTTP uses `parseEnvelopeResponse` for direct JSON envelopes (no oRPC wrapper).
+
+## Stable `error.code` values
+
+Define and import from `ERROR_CODES` in `@timestate/packages/errors` — do not invent parallel strings in apps or docs.
+
+| Code                | Typical source                                         |
+| ------------------- | ------------------------------------------------------ |
+| `VALIDATION_FAILED` | `runEnvelope` / `validationFailedFromZod` on RPC input |
+| `UNAUTHORIZED`      | `unauthorizedResponse()` — no session                  |
+| `FORBIDDEN`         | `forbiddenResponse()` — session present, policy denies |
+
+`VALIDATION_ERROR` exists in `ERROR_CODES` for non-RPC or legacy callers only; **oRPC validation uses `VALIDATION_FAILED`.**
 
 ## Not this envelope
 

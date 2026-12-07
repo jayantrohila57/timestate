@@ -30,6 +30,12 @@ export const appPermissionPolicy = createPermissionPolicy({
 });
 ```
 
+`@timestate/timestate-api` composes module actions and `bankRoles` in `src/actions/actions.catalog.ts` ([Timestate API](timestate-api.md)).
+
+### Better Auth default role
+
+New accounts get Better Auth role **`user`** ([Auth](auth.md)). That string is **not** a permission role until you add it to `appPermissionPolicy`. Domain roles such as `admin` / `viewer` must be assigned on `user.role` (comma-separated) or mapped explicitly — otherwise signed-in users hit `FORBIDDEN` on domain procedures.
+
 ## Check in handlers
 
 ```ts
