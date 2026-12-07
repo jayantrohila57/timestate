@@ -1,0 +1,82 @@
+import type { IncomingHttpHeaders } from "node:http";
+import { resolveRpcUser } from "@timestate/feature-auth";
+import { createRequestIntl } from "@timestate/feature-intl";
+import type {
+  RpcActionRegistry,
+  RpcAuditRecorder,
+  RpcPermissionPolicy,
+  TimestateRpcContext,
+} from "@timestate/packages-rpc";
+import type { FastifyRequest, RawServerDefault, RouteGenericInterface } from "fastify";
+import type { ApiHostRuntime } from "../types/api-host.types.js";
+
+const unwiredActionRegistry: RpcActionRegistry = {
+  has: () => false,
+  require(actionId) {
+    throw new Error(`Action registry not wired on this host (${actionId})`);
+  },
+};
+
+const unwiredPermissionPolicy: RpcPermissionPolicy = {
+  can: () => false,
+};
+
+const unwiredAuditRecorder: RpcAuditRecorder = {
+  record: async () => false,
+};
+
+const unwiredEventBus = {
+  publish() {
+    throw new Error("Event bus not wired on this host");
+  },
+};
+
+function normalizeHttpHeaders(raw: IncomingHttpHeaders): Readonly<Record<string, string>> {
+  const headers: Record<string, string> = {};
+  for (const [key, value] of Object.entries(raw)) {
+    if (value === undefined) {
+      continue;
+    }
+    headers[key.toLowerCase()] = Array.isArray(value) ? value.join(", ") : value;
+  }
+  return headers;
+}
+
+/** Build oRPC context from Node HTTP headers (RPC, REST, or MCP). */
+export async function createRpcContextFromHttpHeaders(
+  runtime: ApiHostRuntime,
+  nodeHeaders: IncomingHttpHeaders,
+  options?: { clientIp?: string },
+): Promise<TimestateRpcContext> {
+  const user = await resolveRpcUser(runtime.auth, nodeHeaders);
+  const headers = normalizeHttpHeaders(nodeHeaders);
+  const intl = createRequestIntl(headers);
+
+  return {
+    env: runtime.env,
+    logger: runtime.logger,
+    database: runtime.database,
+    s3: runtime.s3,
+    objectStorage: runtime.objectStorage,
+    ollama: runtime.ollama,
+    user,
+    requestId: "",
+    headers,
+    display: intl.display,
+    localizeError: intl.localizeError,
+    actionRegistry: unwiredActionRegistry,
+    permissionPolicy: unwiredPermissionPolicy,
+    auditRecorder: unwiredAuditRecorder,
+    eventBus: unwiredEventBus,
+    ...(options?.clientIp === undefined ? {} : { clientIp: options.clientIp }),
+  };
+}
+
+type HttpRequest = FastifyRequest<RouteGenericInterface, RawServerDefault>;
+
+export async function createRpcContext(
+  runtime: ApiHostRuntime,
+  request: HttpRequest,
+): Promise<TimestateRpcContext> {
+  return createRpcContextFromHttpHeaders(runtime, request.headers, { clientIp: request.ip });
+}

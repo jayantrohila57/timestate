@@ -16,6 +16,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@timestate/packages-utils": "workspace:*",
     "zod": "catalog:"
   },
   "devDependencies": {

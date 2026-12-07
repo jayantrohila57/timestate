@@ -1,10 +1,18 @@
 # @timestate/feature/permissions
 
-Server-only **role → action permission** policy.
+Role-based **permission policy** (`createPermissionPolicy`, `defineRole`).
 
 **Import:** `@timestate/feature/permissions` · **Filter:** `@timestate/feature-permissions`
 
-Guide: [Permissions](../../../docs/permissions.md) · [Libraries](../../../docs/libraries.md)
+## Layout (`src/`)
+
+| Folder    | Role                                |
+| --------- | ----------------------------------- |
+| `core/`   | policy, errors, constants, response |
+| `schema/` | role Zod                            |
+| `types/`  | shared types                        |
+
+Guide: [Permissions](../../../docs/permissions.md)
 
 ## After changes
 

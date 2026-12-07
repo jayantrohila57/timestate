@@ -4,7 +4,15 @@ Central **action ID** registry (`verb.resource`) — definitions only; safe for 
 
 **Import:** `@timestate/feature/actions` · **Filter:** `@timestate/feature-actions`
 
-Guide: [Actions](../../../docs/actions.md) · Layer rules: [Libraries](../../../docs/libraries.md)
+## Layout (`src/`)
+
+| Folder    | Role                              |
+| --------- | --------------------------------- |
+| `core/`   | registry, constants, types, utils |
+| `api/`    | MCP path helpers (`actions.mcp*`) |
+| `schema/` | Zod (`actions.schema.ts`)         |
+
+Guide: [Actions](../../../docs/actions.md) · [Libraries](../../../docs/libraries.md)
 
 ## After changes
 

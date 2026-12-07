@@ -4,6 +4,15 @@
 
 **Import:** `@timestate/feature/auth` · **Filter:** `@timestate/feature-auth`
 
+## Layout (`src/`)
+
+| Folder    | Role                                  |
+| --------- | ------------------------------------- |
+| `api/`    | oRPC (`auth.rpc.ts`)                  |
+| `core/`   | server, session, roles, node handlers |
+| `schema/` | env Zod, constants                    |
+| `types/`  | shared types                          |
+
 Guide: [Auth](../../../docs/auth.md)
 
 ## After changes

@@ -1,5 +1,10 @@
-export { createDrizzleAuditStore } from "./audit.drizzle.js";
-export { createMemoryAuditStore } from "./audit.memory.js";
-export { createAuditRecorder } from "./audit.recorder.js";
-export { auditRecordInputSchema } from "./audit.schema.js";
-export type { AuditRecord, AuditRecorder, AuditRecordInput, AuditStore } from "./audit.types.js";
+export { createDrizzleAuditStore } from "./adapters/audit.drizzle.js";
+export { createMemoryAuditStore } from "./adapters/audit.memory.js";
+export { createAuditRecorder } from "./core/audit.recorder.js";
+export { auditRecordInputSchema } from "./schema/audit.schema.js";
+export type {
+  AuditRecord,
+  AuditRecorder,
+  AuditRecordInput,
+  AuditStore,
+} from "./types/audit.types.js";

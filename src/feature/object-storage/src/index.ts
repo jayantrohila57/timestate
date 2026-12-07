@@ -1,6 +1,6 @@
-export { createObjectStorageService } from "./object-storage.client.js";
+export { createObjectStorageService } from "./core/object-storage.client.js";
 export type {
   CreateObjectStorageServiceOptions,
   ObjectStorageService,
   PutObjectParams,
-} from "./object-storage.types.js";
+} from "./types/object-storage.types.js";

@@ -1,17 +1,16 @@
-export { ACTION_ID_PATTERN } from "./actions.constants.js";
 export {
   collectMcpAllowedProcedurePaths,
   defaultRpcPathForAction,
-} from "./actions.mcp.js";
-export type { McpActionExposure } from "./actions.mcp.schema.js";
-export { mcpActionExposureSchema } from "./actions.mcp.schema.js";
+} from "./api/actions.mcp.js";
+export type { McpActionExposure } from "./api/actions.mcp.schema.js";
+export { mcpActionExposureSchema } from "./api/actions.mcp.schema.js";
+export { ACTION_ID_PATTERN } from "./core/actions.constants.js";
 export {
   createActionRegistry,
   DuplicateActionError,
   defineModuleActions,
   UnknownActionError,
-} from "./actions.registry.js";
-export { actionDefinitionSchema, actionIdSchema } from "./actions.schema.js";
+} from "./core/actions.registry.js";
 export type {
   ActionDefinition,
   ActionDefinitionInput,
@@ -19,5 +18,6 @@ export type {
   ActionModuleDefinition,
   ActionRegistry,
   RegisteredAction,
-} from "./actions.types.js";
-export { findDuplicateId, parseActionId } from "./actions.utils.js";
+} from "./core/actions.types.js";
+export { findDuplicateId, parseActionId } from "./core/actions.utils.js";
+export { actionDefinitionSchema, actionIdSchema } from "./schema/actions.schema.js";

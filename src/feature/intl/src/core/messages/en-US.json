@@ -1,0 +1,57 @@
+{
+  "Common": {
+    "appName": "Timestate",
+    "languageSwitcher": "Language",
+    "homeTagline": "Vite SPA with locale routes and use-intl.",
+    "apiOriginLabel": "API origin (validated):",
+    "banksNav": "Banks"
+  },
+  "Errors": {
+    "unauthorized": "Please sign in to continue.",
+    "forbidden": "You don't have permission to do that.",
+    "authRejected": "Sign-in failed. Check your email and password.",
+    "rateLimited": "Too many attempts. Wait a moment and try again.",
+    "validationFailed": "Check the form and try again.",
+    "authUnavailable": "Sign-in is temporarily unavailable.",
+    "unexpected": "Something went wrong. Try again."
+  },
+  "Bank": {
+    "title": "Banks",
+    "createLink": "New bank",
+    "loading": "Loading banks…",
+    "empty": "No banks yet.",
+    "emptyCta": "Create your first bank",
+    "loadError": "Could not load banks.",
+    "retry": "Try again",
+    "fieldName": "Bank name",
+    "submitCreate": "Create bank",
+    "creating": "Creating…",
+    "cancel": "Cancel",
+    "createError": "Could not create the bank.",
+    "backToList": "Back to list",
+    "fixtureRoleLabel": "Fixture role (dev only)",
+    "fixtureRole": {
+      "admin": "Admin",
+      "viewer": "Viewer",
+      "anonymous": "Anonymous"
+    },
+    "validation": {
+      "bankNameRequired": "Enter a bank name."
+    }
+  },
+  "Auth": {
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "signOut": "Sign out",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "noAccount": "No account?",
+    "hasAccount": "Already have an account?",
+    "accountTitle": "Your account",
+    "signedInAs": "Signed in as {userId}",
+    "submitSignIn": "Sign in",
+    "submitSignUp": "Create account",
+    "protectedRedirect": "Sign in to view this page."
+  }
+}

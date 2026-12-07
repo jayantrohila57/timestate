@@ -1,8 +1,8 @@
-export { BETTER_AUTH_ROUTE_PREFIX } from "./auth.constants.js";
-export { betterAuthSecretSchema, betterAuthUrlSchema } from "./auth.env.js";
-export { createAuthNodeHandler } from "./auth.node.js";
-export { BETTER_AUTH_DEFAULT_ROLE, parseBetterAuthRoles } from "./auth.roles.js";
-export { createAuthRpcRouter } from "./auth.rpc.js";
-export { createTimestateAuth, type TimestateAuth } from "./auth.server.js";
-export { resolveRpcUser, toPermissionSubject } from "./auth.session.js";
-export type { CreateTimestateAuthOptions } from "./auth.types.js";
+export { createAuthRpcRouter } from "./api/auth.rpc.js";
+export { createAuthNodeHandler } from "./core/auth.node.js";
+export { BETTER_AUTH_DEFAULT_ROLE, parseBetterAuthRoles } from "./core/auth.roles.js";
+export { createTimestateAuth, type TimestateAuth } from "./core/auth.server.js";
+export { resolveRpcUser, toPermissionSubject } from "./core/auth.session.js";
+export { BETTER_AUTH_ROUTE_PREFIX } from "./schema/auth.constants.js";
+export { betterAuthSecretSchema, betterAuthUrlSchema } from "./schema/auth.env.js";
+export type { CreateTimestateAuthOptions } from "./types/auth.types.js";

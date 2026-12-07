@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@timestate/feature-actions": "workspace:*",
+    "@timestate/packages-utils": "workspace:*",
     "zod": "catalog:"
   },
   "devDependencies": {

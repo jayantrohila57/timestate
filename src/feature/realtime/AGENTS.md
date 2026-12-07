@@ -1,10 +1,17 @@
 # @timestate/feature/realtime
 
-In-process **notification hub** wired to the [event bus](../events/).
+In-process realtime fan-out from domain events (`RealtimeHub`, event bridge).
 
 **Import:** `@timestate/feature/realtime` · **Filter:** `@timestate/feature-realtime`
 
-Guide: [Realtime](../../../docs/realtime.md) · [Libraries](../../../docs/libraries.md)
+## Layout (`src/`)
+
+| Folder   | Role           |
+| -------- | -------------- |
+| `core/`  | hub, bridge    |
+| `types/` | listener types |
+
+Guide: [Realtime](../../../docs/realtime.md)
 
 ## After changes
 

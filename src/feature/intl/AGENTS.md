@@ -4,27 +4,21 @@ Framework-independent **message catalogs**, locale constants, time zones, and `I
 
 **Import:** `@timestate/feature/intl` · **Filter:** `@timestate/feature-intl`
 
-## Layout
+## Layout (`src/`)
 
-```text
-src/messages/<locale>.json # BCP 47 filenames (en-IN, …)
-src/intl.locales.ts        # supportedLocales, defaultLocale
-src/intl.messages.ts       # getMessages, messageCatalogs
-src/intl.profile.ts        # regional profile + buildIntlConfig
-src/intl.preferences.ts    # displayPreferencesSchema, buildIntlConfigForPreferences
-src/intl.use-intl.ts       # buildUseIntlProviderProps
-src/intl.headers.ts        # resolveDisplayPreferencesFromHeaders, buildTimestateRequestHeaders
-src/intl.localize.ts       # localizeErrorMessage (API envelope copy)
-src/intl.request.ts        # createRequestIntl (api-host)
-src/intl.formats.ts        # IntlFormatPresets (IN vs US)
-src/intl.schema.ts         # supportedLocaleSchema (Zod)
-```
+| Folder           | Role                                             |
+| ---------------- | ------------------------------------------------ |
+| `core/`          | catalogs, profile, preferences, formats, request |
+| `core/messages/` | locale JSON catalogs                             |
+| `api/`           | HTTP header helpers                              |
+| `schema/`        | `supportedLocaleSchema`                          |
+| `types/`         | `MessageCatalog`                                 |
 
 Namespaces in JSON: `Common`, `Errors`, `Auth` — add module namespaces (e.g. `Bank`) when domains ship.
 
 ## Guides
 
-[Internationalization](../../../docs/i18n.md)
+[Internationalization](../../../docs/i18n.md) · [Libraries](../../../docs/libraries.md#srcfeature-layout)
 
 ## After changes
 

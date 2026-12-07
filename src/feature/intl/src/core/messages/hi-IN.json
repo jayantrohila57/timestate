@@ -1,0 +1,57 @@
+{
+  "Common": {
+    "appName": "Timestate",
+    "languageSwitcher": "भाषा",
+    "homeTagline": "use-intl और लोकेल रूट के साथ Vite SPA।",
+    "apiOriginLabel": "API मूल (सत्यापित):",
+    "banksNav": "बैंक"
+  },
+  "Bank": {
+    "title": "बैंक",
+    "createLink": "नया बैंक",
+    "loading": "बैंक लोड हो रहे हैं…",
+    "empty": "अभी कोई बैंक नहीं।",
+    "emptyCta": "पहला बैंक बनाएँ",
+    "loadError": "बैंक लोड नहीं हो सके।",
+    "retry": "फिर कोशिश करें",
+    "fieldName": "बैंक का नाम",
+    "submitCreate": "बैंक बनाएँ",
+    "creating": "बन रहा है…",
+    "cancel": "रद्द करें",
+    "createError": "बैंक नहीं बन सका।",
+    "backToList": "सूची पर वापस",
+    "fixtureRoleLabel": "फ़िक्स्चर भूमिका (केवल विकास)",
+    "fixtureRole": {
+      "admin": "व्यवस्थापक",
+      "viewer": "दर्शक",
+      "anonymous": "अनाम"
+    },
+    "validation": {
+      "bankNameRequired": "बैंक का नाम दर्ज करें।"
+    }
+  },
+  "Errors": {
+    "unauthorized": "जारी रखने के लिए कृपया साइन इन करें।",
+    "forbidden": "आपके पास यह करने की अनुमति नहीं है।",
+    "authRejected": "साइन-इन असफल। ईमेल और पासवर्ड जाँचें।",
+    "rateLimited": "बहुत अधिक प्रयास। थोड़ी देर बाद फिर कोशिश करें।",
+    "validationFailed": "फ़ॉर्म जाँचें और फिर कोशिश करें।",
+    "authUnavailable": "साइन-इन अस्थायी रूप से उपलब्ध नहीं है।",
+    "unexpected": "कुछ गलत हो गया। फिर कोशिश करें।"
+  },
+  "Auth": {
+    "signIn": "साइन इन",
+    "signUp": "खाता बनाएँ",
+    "signOut": "साइन आउट",
+    "name": "नाम",
+    "email": "ईमेल",
+    "password": "पासवर्ड",
+    "noAccount": "खाता नहीं है?",
+    "hasAccount": "पहले से खाता है?",
+    "accountTitle": "आपका खाता",
+    "signedInAs": "इस रूप में साइन इन: {userId}",
+    "submitSignIn": "साइन इन",
+    "submitSignUp": "खाता बनाएँ",
+    "protectedRedirect": "यह पेज देखने के लिए साइन इन करें।"
+  }
+}

@@ -1,10 +1,19 @@
 # @timestate/feature/audit
 
-**Action audit** recorder and stores (`audit_log` schema lives in `@timestate/packages/db`).
+Auditable action log recorder + stores (Drizzle + in-memory).
 
 **Import:** `@timestate/feature/audit` · **Filter:** `@timestate/feature-audit`
 
-Guide: [Audit](../../../docs/audit.md) · [Libraries](../../../docs/libraries.md)
+## Layout (`src/`)
+
+| Folder      | Role                    |
+| ----------- | ----------------------- |
+| `adapters/` | Drizzle + memory stores |
+| `core/`     | `createAuditRecorder`   |
+| `schema/`   | Zod input               |
+| `types/`    | shared types            |
+
+Guide: [Audit](../../../docs/audit.md)
 
 ## After changes
 

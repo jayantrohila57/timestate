@@ -1,0 +1,57 @@
+{
+  "Common": {
+    "appName": "Timestate",
+    "languageSwitcher": "زبان",
+    "homeTagline": "use-intl اور لوکیل راستوں کے ساتھ Vite SPA۔",
+    "apiOriginLabel": "API اصل (تصدیق شدہ):",
+    "banksNav": "بینک"
+  },
+  "Bank": {
+    "title": "بینک",
+    "createLink": "نیا بینک",
+    "loading": "بینک لوڈ ہو رہے ہیں…",
+    "empty": "ابھی کوئی بینک نہیں۔",
+    "emptyCta": "پہلا بینک بنائیں",
+    "loadError": "بینک لوڈ نہیں ہو سکے۔",
+    "retry": "دوبارہ کوشش کریں",
+    "fieldName": "بینک کا نام",
+    "submitCreate": "بینک بنائیں",
+    "creating": "بن رہا ہے…",
+    "cancel": "منسوخ",
+    "createError": "بینک نہیں بن سکا۔",
+    "backToList": "فہرست پر واپس",
+    "fixtureRoleLabel": "فکسچر کردار (صرف ترقی)",
+    "fixtureRole": {
+      "admin": "منتظم",
+      "viewer": "ناظر",
+      "anonymous": "گمنام"
+    },
+    "validation": {
+      "bankNameRequired": "بینک کا نام درج کریں۔"
+    }
+  },
+  "Errors": {
+    "unauthorized": "جاری رکھنے کے لیے براہ کرم سائن ان کریں۔",
+    "forbidden": "آپ کو یہ کرنے کی اجازت نہیں ہے۔",
+    "authRejected": "سائن ان ناکام۔ ای میل اور پاس ورڈ چیک کریں۔",
+    "rateLimited": "بہت زیادہ کوششیں۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔",
+    "validationFailed": "فارم چیک کریں اور دوبارہ کوشش کریں۔",
+    "authUnavailable": "سائن ان عارضی طور پر دستیاب نہیں۔",
+    "unexpected": "کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔"
+  },
+  "Auth": {
+    "signIn": "سائن ان",
+    "signUp": "اکاؤنٹ بنائیں",
+    "signOut": "سائن آؤٹ",
+    "name": "نام",
+    "email": "ای میل",
+    "password": "پاس ورڈ",
+    "noAccount": "اکاؤنٹ نہیں ہے؟",
+    "hasAccount": "پہلے سے اکاؤنٹ ہے؟",
+    "accountTitle": "آپ کا اکاؤنٹ",
+    "signedInAs": "سائن ان بطور {userId}",
+    "submitSignIn": "سائن ان",
+    "submitSignUp": "اکاؤنٹ بنائیں",
+    "protectedRedirect": "یہ صفحہ دیکھنے کے لیے سائن ان کریں۔"
+  }
+}
