@@ -22,6 +22,7 @@
     "@orpc/server": "catalog:",
     "@orpc/zod": "catalog:",
     "@timestate/packages-errors": "workspace:*",
+    "fastify": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {

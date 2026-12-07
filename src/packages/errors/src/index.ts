@@ -1,4 +1,5 @@
 export { tryAsync } from "./errors.catch.js";
+export { ERROR_CODES, type TimestateErrorCode } from "./errors.codes.js";
 export {
   fromUnknown,
   okOrProblemSchema,

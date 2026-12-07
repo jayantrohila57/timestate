@@ -9,5 +9,7 @@ export {
   authSession,
   authUser,
   authVerification,
+  bank,
+  queueProbeResult,
 } from "./db.schema.js";
 export type { CreateDbOptions, Database, DatabaseUrl, Db } from "./db.types.js";

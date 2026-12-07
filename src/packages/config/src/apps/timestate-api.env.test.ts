@@ -20,6 +20,7 @@ const expectedDefaults = {
   OLLAMA_BASE_URL: "http://localhost:4006",
   BETTER_AUTH_SECRET: "timestate-local-dev-auth-secret-0001",
   BETTER_AUTH_URL: "http://localhost:4001",
+  TIMESTATE_WEB_ORIGIN: "http://localhost:4000",
 };
 
 describe("timestateApiEnvSchema", () => {

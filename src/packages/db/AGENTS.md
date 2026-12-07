@@ -6,16 +6,17 @@ Postgres via Drizzle + `pg` (`createDb`, `pingDb`, `schema`). Domain tables belo
 
 ## Layout (`src/`)
 
-| File           | Role                               |
-| -------------- | ---------------------------------- |
-| `db.client.ts` | `createDb`, `closeDb`              |
-| `db.schema.ts` | Drizzle tables                     |
-| `db.types.ts`  | `Database`, `Db`, `DatabaseUrl`, … |
-| `db.env.ts`    | `databaseUrlSchema`                |
-| `db.health.ts` | `pingDb`                           |
-| `index.ts`     | Re-exports only                    |
+| File                    | Role                                    |
+| ----------------------- | --------------------------------------- |
+| `db.client.ts`          | `createDb`, `closeDb`                   |
+| `db.<domain>.schema.ts` | One Drizzle file per table group        |
+| `db.schema.ts`          | Barrel re-export (imports + public API) |
+| `db.types.ts`           | `Database`, `Db`, `DatabaseUrl`, …      |
+| `db.env.ts`             | `databaseUrlSchema`                     |
+| `db.health.ts`          | `pingDb`                                |
+| `index.ts`              | Re-exports only                         |
 
-`drizzle.config.ts` points at `src/db.schema.ts`. Migrations under `drizzle/`.
+`drizzle.config.ts` lists every `src/db.*.schema.ts`. Migrations under `drizzle/`.
 
 Naming: [Libraries — packages file names](../../../docs/libraries.md#srcpackages-file-names).
 

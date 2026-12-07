@@ -6,6 +6,16 @@ import { runEnvelope } from "./rpc.envelope.js";
 import { authenticatedProcedure, publicProcedure } from "./rpc.procedures.js";
 import type { TimestateRpcContext } from "./rpc.types.js";
 
+const policyStubs = {
+  actionRegistry: {
+    has: () => true,
+    require: () => ({ id: "test.action", audit: false }),
+  },
+  permissionPolicy: { can: () => true },
+  auditRecorder: { record: vi.fn().mockResolvedValue(false) },
+  eventBus: { publish: vi.fn() },
+};
+
 function baseContext(overrides?: Partial<TimestateRpcContext>): TimestateRpcContext {
   return {
     env: {},
@@ -19,6 +29,7 @@ function baseContext(overrides?: Partial<TimestateRpcContext>): TimestateRpcCont
     headers: { "x-test": "1" },
     display: { locale: "en-IN" },
     localizeError: (_code, fallback) => fallback,
+    ...policyStubs,
     ...overrides,
   };
 }

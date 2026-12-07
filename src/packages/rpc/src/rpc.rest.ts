@@ -11,6 +11,7 @@ import { onError, type Router } from "@orpc/server";
 import { ResponseHeadersHandlerPlugin } from "@orpc/server/plugins";
 import { ZodToJsonSchemaConverter } from "@orpc/zod";
 import {
+  ERROR_CODES,
   failed,
   getRpcInputShape,
   isTimestateResponse,
@@ -40,20 +41,20 @@ function restStatus<T extends number>(
 ): T | keyof typeof statusDescriptions {
   if (response.status === "success") return successStatus;
   switch (response.error?.code) {
-    case "AUTH_REJECTED":
+    case ERROR_CODES.AUTH_REJECTED:
       return path === "/auth/sign-in" ? 401 : 400;
-    case "UNAUTHORIZED":
+    case ERROR_CODES.UNAUTHORIZED:
       return 401;
-    case "FORBIDDEN":
+    case ERROR_CODES.FORBIDDEN:
       return 403;
-    case "NOT_FOUND":
+    case ERROR_CODES.NOT_FOUND:
       return 404;
-    case "RATE_LIMITED":
+    case ERROR_CODES.RATE_LIMITED:
       return 429;
-    case "AUTH_UNAVAILABLE":
-    case "DB_PING_FAILED":
-    case "STORAGE_PING_FAILED":
-    case "OLLAMA_PING_FAILED":
+    case ERROR_CODES.AUTH_UNAVAILABLE:
+    case ERROR_CODES.DB_PING_FAILED:
+    case ERROR_CODES.STORAGE_PING_FAILED:
+    case ERROR_CODES.OLLAMA_PING_FAILED:
       return 503;
     default:
       return response.status === "failed" ? 400 : 500;
@@ -213,7 +214,7 @@ export function registerRestOnFastify(server: FastifyInstance, options: RestOpti
     });
 
     if (!matched) {
-      return reply.code(404).send(failed("REST route not found", { code: "NOT_FOUND" }));
+      return reply.code(404).send(failed("REST route not found", { code: ERROR_CODES.NOT_FOUND }));
     }
   });
 }

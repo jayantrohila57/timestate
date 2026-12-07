@@ -15,6 +15,7 @@
     "@timestate/packages-crypto": "workspace:*",
     "@timestate/packages-time": "workspace:*",
     "@timestate/packages-files": "workspace:*",
+    "@timestate/packages-utils": "workspace:*",
     "@timestate/packages-mcp": "workspace:*",
     "@timestate/packages-fastify": "workspace:*"
   },
@@ -70,6 +71,10 @@
     "./files/browser": {
       "types": "./files/dist/files.stream.browser.d.ts",
       "default": "./files/dist/files.stream.browser.js"
+    },
+    "./utils": {
+      "types": "./utils/dist/index.d.ts",
+      "default": "./utils/dist/index.js"
     },
     "./mcp": {
       "types": "./mcp/dist/index.d.ts",

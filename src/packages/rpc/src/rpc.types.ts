@@ -22,6 +22,37 @@ export type RpcRequestDisplay = {
   hour12?: boolean | undefined;
 };
 
+/** Minimal registry surface on RPC context (full type in feature/actions). */
+export type RpcActionRegistry = {
+  has(id: string): boolean;
+  require(id: string): { readonly id: string; readonly audit: boolean };
+};
+
+/** Minimal permission policy surface (full type in feature/permissions). */
+export type RpcPermissionPolicy = {
+  can(subject: RpcUser | null | undefined, permission: string): boolean;
+};
+
+export type RpcAuditRecordInput = {
+  readonly actionId: string;
+  readonly actorId?: string;
+  readonly executionId?: string;
+  readonly targetType?: string;
+  readonly targetId?: string;
+  readonly metadata?: Record<string, unknown>;
+  readonly occurredAt?: Date;
+};
+
+/** Minimal audit recorder surface (full type in feature/audit). */
+export type RpcAuditRecorder = {
+  record(input: RpcAuditRecordInput): Promise<boolean>;
+};
+
+/** Minimal domain event bus surface (full type in feature/events). */
+export type RpcEventBus = {
+  publish(id: string, payload: Record<string, unknown>, meta?: Record<string, unknown>): unknown;
+};
+
 /** Per-request RPC context (partial `requestId` filled by middleware). */
 export type TimestateRpcContext = {
   env: unknown;
@@ -41,4 +72,8 @@ export type TimestateRpcContext = {
   display: RpcRequestDisplay;
   /** Map stable `error.code` values to locale-aware user copy when the API sets `message`. */
   localizeError: (code: string, fallback: string) => string;
+  actionRegistry: RpcActionRegistry;
+  permissionPolicy: RpcPermissionPolicy;
+  auditRecorder: RpcAuditRecorder;
+  eventBus: RpcEventBus;
 };

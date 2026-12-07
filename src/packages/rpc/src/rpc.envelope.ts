@@ -1,4 +1,5 @@
 import {
+  ERROR_CODES,
   error,
   failed,
   fromUnknown,
@@ -117,5 +118,5 @@ export function unauthorizedResponse(
 ): TimestateResponse<never> {
   const fallback = "Unauthorized";
   const message = context?.localizeError("UNAUTHORIZED", fallback) ?? fallback;
-  return failed(message, { code: "UNAUTHORIZED" });
+  return failed(message, { code: ERROR_CODES.UNAUTHORIZED });
 }

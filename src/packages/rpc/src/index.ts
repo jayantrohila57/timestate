@@ -18,7 +18,11 @@ export {
 } from "./rpc.procedures.js";
 export { REST_PREFIX, registerRestOnFastify, restRoute } from "./rpc.rest.js";
 export type {
+  RpcActionRegistry,
+  RpcAuditRecorder,
+  RpcAuditRecordInput,
   RpcObjectStorage,
+  RpcPermissionPolicy,
   RpcRequestDisplay,
   RpcUser,
   TimestateRpcContext,

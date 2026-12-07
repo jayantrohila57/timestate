@@ -1,4 +1,5 @@
 import type { z } from "zod";
+import { ERROR_CODES } from "./errors.codes.js";
 import type { TimestateResponse } from "./errors.response.js";
 import { failed } from "./errors.response.js";
 import { fail, ok } from "./errors.result.js";
@@ -16,7 +17,7 @@ export function parseInput<T>(schema: z.ZodType<T>, input: unknown): Result<T> {
   });
 
   return fail({
-    code: "VALIDATION_FAILED",
+    code: ERROR_CODES.VALIDATION_FAILED,
     message: messages[0] ?? "Validation failed",
   });
 }
@@ -28,7 +29,7 @@ export function validationFailedFromZod(zodError: z.ZodError): TimestateResponse
   });
   const message = parts[0] ?? "Validation failed";
   return failed(message, {
-    code: "VALIDATION_FAILED",
+    code: ERROR_CODES.VALIDATION_FAILED,
     details: { issues: zodError.issues, messages: parts },
   });
 }

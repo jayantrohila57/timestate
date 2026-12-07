@@ -7,7 +7,13 @@ if (!connectionString) {
 
 export default defineConfig({
   dialect: "postgresql",
-  schema: ["./src/db.schema.ts", "./src/db.auth.schema.ts"],
+  schema: [
+    "./src/db.app-meta.schema.ts",
+    "./src/db.audit.schema.ts",
+    "./src/db.auth.schema.ts",
+    "./src/db.bank.schema.ts",
+    "./src/db.queue-probe.schema.ts",
+  ],
   out: "./drizzle",
   dbCredentials: {
     url: connectionString,

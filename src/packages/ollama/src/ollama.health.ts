@@ -1,4 +1,4 @@
-import { type Result, toProblem, tryAsync } from "@timestate/packages-errors";
+import { ERROR_CODES, type Result, toProblem, tryAsync } from "@timestate/packages-errors";
 import type { OllamaClient } from "./ollama.types.js";
 
 export async function pingOllama(client: OllamaClient): Promise<Result<void>> {
@@ -9,6 +9,6 @@ export async function pingOllama(client: OllamaClient): Promise<Result<void>> {
         throw new Error(`Ollama /api/tags returned ${response.status}`);
       }
     },
-    (err) => toProblem("OLLAMA_PING_FAILED", "ollama ping failed", err),
+    (err) => toProblem(ERROR_CODES.OLLAMA_PING_FAILED, "ollama ping failed", err),
   );
 }
