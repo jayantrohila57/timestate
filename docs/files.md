@@ -35,16 +35,20 @@ import { readBlobChunks } from "@timestate/packages/files/browser";
 
 Filter: `@timestate/packages-files`.
 
-## Validation flow (upload features later)
+## Validation flow (private uploads)
+
+Used by `createPrivateFileService` in [`@timestate/module/private-files`](../src/module/private-files) before any object is written to MinIO:
 
 1. `toUint8Array` / first chunk from stream
 2. `detectFileType` + declared MIME from client
 3. `hasMimeMismatch` → reject if spoofed
-4. `validateUploadedFile` — size + allowlist
+4. `validateUploadedFile` — size + allowlist (`defaultPrivateFileUploadPolicy` until product tightens types per domain)
+
+On success the feature layer sanitizes the filename, hashes bytes with SHA-256, and stores under an owner-scoped key — see [Object storage — private owned files](object-storage.md#private-owned-files-product-flow).
 
 Checksums: use [@timestate/packages/crypto](crypto.md).
 
 ## Related
 
-- [Object storage](object-storage.md) — upload/download integration (separate)
+- [Object storage](object-storage.md) — private upload/download wiring and phase-6 harness
 - [Libraries](libraries.md)
