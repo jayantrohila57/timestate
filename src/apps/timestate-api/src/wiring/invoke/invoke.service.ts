@@ -1,0 +1,30 @@
+import { forbiddenResponse } from "@timestate/feature/permissions";
+import { success, type TimestateResponse } from "@timestate/packages/errors";
+import type { TimestateRpcContext } from "@timestate/packages/rpc";
+import type { InvokeBody, InvokeData } from "./invoke.schema.js";
+
+export async function invokeFixtureAction(
+  context: TimestateRpcContext,
+  body: InvokeBody,
+): Promise<TimestateResponse<InvokeData>> {
+  const { actionId, executionId, targetId, subject } = body;
+
+  if (!context.permissionPolicy.can(subject, actionId)) {
+    return forbiddenResponse(context);
+  }
+
+  const audited = await context.auditRecorder.record({
+    actionId,
+    actorId: subject.id,
+    executionId,
+    targetType: "bank",
+    targetId,
+  });
+
+  return success({
+    actionId,
+    executionId,
+    targetId,
+    audited,
+  });
+}

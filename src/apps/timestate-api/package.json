@@ -11,10 +11,15 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@modelcontextprotocol/server": "catalog:",
+    "@orpc/mcp": "catalog:",
     "@orpc/server": "catalog:",
     "@timestate/feature": "workspace:*",
     "@timestate/module": "workspace:*",
-    "@timestate/packages": "workspace:*"
+    "@timestate/packages": "workspace:*",
+    "drizzle-orm": "catalog:",
+    "fastify": "catalog:",
+    "zod": "catalog:"
   },
   "devDependencies": {
     "@timestate/packages-typescript-config": "workspace:*",

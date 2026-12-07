@@ -1,18 +1,17 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createMemoryHistory, createRouter, RouterProvider } from "@tanstack/react-router";
+import { createMemoryHistory, RouterProvider } from "@tanstack/react-router";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { routeTree } from "@/routeTree.gen";
+import { createAppRouter } from "@/router";
 
 describe("home route", () => {
   it("renders the app title", async () => {
-    const router = createRouter({
-      routeTree,
+    const queryClient = new QueryClient();
+    const router = createAppRouter({ queryClient });
+    router.update({
       history: createMemoryHistory({ initialEntries: ["/en-IN"] }),
     });
     await router.load();
-
-    const queryClient = new QueryClient();
 
     render(
       <QueryClientProvider client={queryClient}>

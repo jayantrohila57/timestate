@@ -1,6 +1,6 @@
 # @timestate/web
 
-Client SPA (Vite, React 19, TanStack Router + Query, Tailwind v4, **use-intl**). Locale routes `/$locale` use `@timestate/feature-intl`. Talks to `@timestate/timestate-api` later; keep this package thin.
+Client SPA (Vite, React 19, TanStack Router + Query, Tailwind v4, **use-intl**). Locale routes `/$locale` use `@timestate/feature-intl`. Calls `@timestate/timestate-api` via `timestateRpcCall` (`VITE_API_ORIGIN`, credentialed cookies). Auth UI on `/$locale/sign-in|sign-up|account`.
 
 **Filter:** `@timestate/web`
 

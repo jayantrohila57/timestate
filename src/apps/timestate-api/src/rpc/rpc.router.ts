@@ -1,12 +1,16 @@
-import type { ApiHostRuntime } from "@timestate/feature/api-host";
 import { createAuthRpcRouter } from "@timestate/feature/auth";
+import { createBankRouter } from "@timestate/module/bank";
 import { healthRouter } from "@timestate/module/health";
 import { rpcBase } from "@timestate/packages/rpc";
+import type { TimestateApiRuntime } from "@/runtime/runtime.types.js";
 
-export function createAppRouter(runtime: Pick<ApiHostRuntime, "auth" | "env">) {
+export function createAppRouter(runtime: TimestateApiRuntime) {
   return rpcBase.router({
-    auth: createAuthRpcRouter(runtime.auth, runtime.env.BETTER_AUTH_URL),
+    auth: createAuthRpcRouter(runtime.auth, runtime.env.BETTER_AUTH_URL, {
+      clientOrigins: [runtime.env.TIMESTATE_WEB_ORIGIN],
+    }),
     health: healthRouter,
+    bank: createBankRouter({ policy: runtime.permissionPolicy }),
   });
 }
 

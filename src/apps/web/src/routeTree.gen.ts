@@ -12,6 +12,12 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LocaleRouteRouteImport } from './routes/$locale/route'
 import { Route as LocaleIndexRouteImport } from './routes/$locale/index'
+import { Route as LocaleAccountRouteImport } from './routes/$locale/account'
+import { Route as LocaleBanksRouteRouteImport } from './routes/$locale/banks/route'
+import { Route as LocaleSignInRouteImport } from './routes/$locale/sign-in'
+import { Route as LocaleSignUpRouteImport } from './routes/$locale/sign-up'
+import { Route as LocaleBanksIndexRouteImport } from './routes/$locale/banks/index'
+import { Route as LocaleBanksNewRouteImport } from './routes/$locale/banks/new'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,28 +34,101 @@ const LocaleIndexRoute = LocaleIndexRouteImport.update({
   path: '/',
   getParentRoute: () => LocaleRouteRoute,
 } as any)
+const LocaleAccountRoute = LocaleAccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => LocaleRouteRoute,
+} as any)
+const LocaleBanksRouteRoute = LocaleBanksRouteRouteImport.update({
+  id: '/banks',
+  path: '/banks',
+  getParentRoute: () => LocaleRouteRoute,
+} as any)
+const LocaleSignInRoute = LocaleSignInRouteImport.update({
+  id: '/sign-in',
+  path: '/sign-in',
+  getParentRoute: () => LocaleRouteRoute,
+} as any)
+const LocaleSignUpRoute = LocaleSignUpRouteImport.update({
+  id: '/sign-up',
+  path: '/sign-up',
+  getParentRoute: () => LocaleRouteRoute,
+} as any)
+const LocaleBanksIndexRoute = LocaleBanksIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LocaleBanksRouteRoute,
+} as any)
+const LocaleBanksNewRoute = LocaleBanksNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => LocaleBanksRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$locale': typeof LocaleRouteRouteWithChildren
+  '/$locale/banks': typeof LocaleBanksRouteRouteWithChildren
+  '/$locale/account': typeof LocaleAccountRoute
+  '/$locale/sign-in': typeof LocaleSignInRoute
+  '/$locale/sign-up': typeof LocaleSignUpRoute
   '/$locale/': typeof LocaleIndexRoute
+  '/$locale/banks/new': typeof LocaleBanksNewRoute
+  '/$locale/banks/': typeof LocaleBanksIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$locale/account': typeof LocaleAccountRoute
+  '/$locale/sign-in': typeof LocaleSignInRoute
+  '/$locale/sign-up': typeof LocaleSignUpRoute
   '/$locale': typeof LocaleIndexRoute
+  '/$locale/banks/new': typeof LocaleBanksNewRoute
+  '/$locale/banks': typeof LocaleBanksIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$locale': typeof LocaleRouteRouteWithChildren
+  '/$locale/banks': typeof LocaleBanksRouteRouteWithChildren
+  '/$locale/account': typeof LocaleAccountRoute
+  '/$locale/sign-in': typeof LocaleSignInRoute
+  '/$locale/sign-up': typeof LocaleSignUpRoute
   '/$locale/': typeof LocaleIndexRoute
+  '/$locale/banks/new': typeof LocaleBanksNewRoute
+  '/$locale/banks/': typeof LocaleBanksIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$locale' | '/$locale/'
+  fullPaths:
+    | '/'
+    | '/$locale'
+    | '/$locale/banks'
+    | '/$locale/account'
+    | '/$locale/sign-in'
+    | '/$locale/sign-up'
+    | '/$locale/'
+    | '/$locale/banks/new'
+    | '/$locale/banks/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$locale'
-  id: '__root__' | '/' | '/$locale' | '/$locale/'
+  to:
+    | '/'
+    | '/$locale/account'
+    | '/$locale/sign-in'
+    | '/$locale/sign-up'
+    | '/$locale'
+    | '/$locale/banks/new'
+    | '/$locale/banks'
+  id:
+    | '__root__'
+    | '/'
+    | '/$locale'
+    | '/$locale/banks'
+    | '/$locale/account'
+    | '/$locale/sign-in'
+    | '/$locale/sign-up'
+    | '/$locale/'
+    | '/$locale/banks/new'
+    | '/$locale/banks/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -80,14 +159,77 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleIndexRouteImport
       parentRoute: typeof LocaleRouteRoute
     }
+    '/$locale/account': {
+      id: '/$locale/account'
+      path: '/account'
+      fullPath: '/$locale/account'
+      preLoaderRoute: typeof LocaleAccountRouteImport
+      parentRoute: typeof LocaleRouteRoute
+    }
+    '/$locale/banks': {
+      id: '/$locale/banks'
+      path: '/banks'
+      fullPath: '/$locale/banks'
+      preLoaderRoute: typeof LocaleBanksRouteRouteImport
+      parentRoute: typeof LocaleRouteRoute
+    }
+    '/$locale/sign-in': {
+      id: '/$locale/sign-in'
+      path: '/sign-in'
+      fullPath: '/$locale/sign-in'
+      preLoaderRoute: typeof LocaleSignInRouteImport
+      parentRoute: typeof LocaleRouteRoute
+    }
+    '/$locale/sign-up': {
+      id: '/$locale/sign-up'
+      path: '/sign-up'
+      fullPath: '/$locale/sign-up'
+      preLoaderRoute: typeof LocaleSignUpRouteImport
+      parentRoute: typeof LocaleRouteRoute
+    }
+    '/$locale/banks/': {
+      id: '/$locale/banks/'
+      path: '/'
+      fullPath: '/$locale/banks/'
+      preLoaderRoute: typeof LocaleBanksIndexRouteImport
+      parentRoute: typeof LocaleBanksRouteRoute
+    }
+    '/$locale/banks/new': {
+      id: '/$locale/banks/new'
+      path: '/new'
+      fullPath: '/$locale/banks/new'
+      preLoaderRoute: typeof LocaleBanksNewRouteImport
+      parentRoute: typeof LocaleBanksRouteRoute
+    }
   }
 }
 
+interface LocaleBanksRouteRouteChildren {
+  LocaleBanksNewRoute: typeof LocaleBanksNewRoute
+  LocaleBanksIndexRoute: typeof LocaleBanksIndexRoute
+}
+
+const LocaleBanksRouteRouteChildren: LocaleBanksRouteRouteChildren = {
+  LocaleBanksNewRoute: LocaleBanksNewRoute,
+  LocaleBanksIndexRoute: LocaleBanksIndexRoute,
+}
+
+const LocaleBanksRouteRouteWithChildren =
+  LocaleBanksRouteRoute._addFileChildren(LocaleBanksRouteRouteChildren)
+
 interface LocaleRouteRouteChildren {
+  LocaleBanksRouteRoute: typeof LocaleBanksRouteRouteWithChildren
+  LocaleAccountRoute: typeof LocaleAccountRoute
+  LocaleSignInRoute: typeof LocaleSignInRoute
+  LocaleSignUpRoute: typeof LocaleSignUpRoute
   LocaleIndexRoute: typeof LocaleIndexRoute
 }
 
 const LocaleRouteRouteChildren: LocaleRouteRouteChildren = {
+  LocaleBanksRouteRoute: LocaleBanksRouteRouteWithChildren,
+  LocaleAccountRoute: LocaleAccountRoute,
+  LocaleSignInRoute: LocaleSignInRoute,
+  LocaleSignUpRoute: LocaleSignUpRoute,
   LocaleIndexRoute: LocaleIndexRoute,
 }
 

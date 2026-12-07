@@ -9,6 +9,7 @@ export const Route = createFileRoute("/$locale/")({
 
 function HomePage() {
   const t = useTranslations("Common");
+  const tAuth = useTranslations("Auth");
   const { locale } = Route.useParams();
 
   return (
@@ -19,6 +20,31 @@ function HomePage() {
         {t("apiOriginLabel")}{" "}
         <code className="rounded bg-neutral-100 px-1">{env.VITE_API_ORIGIN}</code>
       </p>
+      <p>
+        <Link
+          to="/$locale/banks"
+          params={{ locale }}
+          className="text-sm font-medium text-neutral-900 underline"
+        >
+          {t("banksNav")}
+        </Link>
+      </p>
+      <nav className="flex flex-wrap gap-3 text-sm">
+        <Link
+          to="/$locale/sign-in"
+          params={{ locale }}
+          search={{ redirect: undefined }}
+          className="underline"
+        >
+          {tAuth("signIn")}
+        </Link>
+        <Link to="/$locale/sign-up" params={{ locale }} className="underline">
+          {tAuth("signUp")}
+        </Link>
+        <Link to="/$locale/account" params={{ locale }} className="underline">
+          {tAuth("accountTitle")}
+        </Link>
+      </nav>
       <nav className="flex flex-wrap gap-2 text-sm" aria-label={t("languageSwitcher")}>
         {supportedLocales.map((tag) => (
           <Link

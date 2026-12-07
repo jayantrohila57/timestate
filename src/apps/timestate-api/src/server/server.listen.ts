@@ -1,8 +1,8 @@
-import type { ApiHostRuntime } from "@timestate/feature/api-host";
 import { listenFastify } from "@timestate/packages/fastify";
+import type { TimestateApiRuntime } from "@/runtime/runtime.types";
 import { createServer } from "@/server/server.client";
 
-export function startServer(runtime: ApiHostRuntime): void {
+export function startServer(runtime: TimestateApiRuntime): void {
   const server = createServer(runtime);
 
   void listenFastify(server, {

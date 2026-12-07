@@ -7,14 +7,17 @@ import { betterAuth } from "better-auth";
 import { memoryAdapter } from "better-auth/adapters/memory";
 import { admin } from "better-auth/plugins";
 import { describe, expect, it, vi } from "vitest";
+import { attachAppEventsServices } from "@/runtime/runtime.events";
+import { attachAppPolicyServices } from "@/runtime/runtime.policy";
+import type { TimestateApiRuntime } from "@/runtime/runtime.types";
 import { createServer } from "@/server/server.client";
 
 const appRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
-function testRuntime(): ApiHostRuntime {
+function testRuntime(): TimestateApiRuntime {
   const env = timestateApiEnv.load({ rootDir: appRoot }, { NODE_ENV: "test", LOG_LEVEL: "warn" });
   const logger = createLogger({ name: "timestate-api-test", level: "warn" });
-  return {
+  const base: ApiHostRuntime = {
     env,
     logger,
     database: {} as never,
@@ -22,7 +25,10 @@ function testRuntime(): ApiHostRuntime {
     objectStorage: { bucket: "test", ensureBucket: vi.fn() } as never,
     ollama: {} as never,
     auth: { api: { getSession: vi.fn().mockResolvedValue(null) } } as ApiHostRuntime["auth"],
+    addShutdownHook: vi.fn(),
   };
+
+  return attachAppEventsServices(attachAppPolicyServices(base));
 }
 
 describe("createServer", () => {
@@ -68,6 +74,8 @@ describe("createServer", () => {
         signInResponses["401"].content["application/json"].examples.rejected.value,
       ).toMatchObject({ status: "failed", error: { code: "AUTH_REJECTED" } });
       expect(spec.paths["/auth/sign-up"].post.responses["201"]).toBeDefined();
+      expect(spec.paths["/banks"].get).toBeDefined();
+      expect(spec.paths["/banks"].post).toBeDefined();
       expect(spec.paths["/health/db/ok"].get.responses["503"]).toBeDefined();
       const healthExamples =
         spec.paths["/health/db/summary"].get.responses["200"].content["application/json"].examples;
@@ -111,6 +119,7 @@ describe("Better Auth over oRPC", () => {
   it("issues a cookie, resolves the same session in RPC, and revokes it on sign-out", async () => {
     const runtime = testRuntime();
     const origin = "http://localhost:4001";
+    const webOrigin = "http://localhost:4000";
     const auth = betterAuth({
       baseURL: origin,
       secret: runtime.env.BETTER_AUTH_SECRET,
@@ -120,7 +129,7 @@ describe("Better Auth over oRPC", () => {
     });
     const server = createServer({
       ...runtime,
-      env: { ...runtime.env, BETTER_AUTH_URL: origin },
+      env: { ...runtime.env, BETTER_AUTH_URL: origin, TIMESTATE_WEB_ORIGIN: webOrigin },
       auth,
     });
 
@@ -143,6 +152,14 @@ describe("Better Auth over oRPC", () => {
       );
       expect(rejected.json().json.error?.code).toBe("AUTH_REJECTED");
       expect(rejected.headers["set-cookie"]).toBeUndefined();
+
+      const fromWeb = await post(
+        "auth/signUp",
+        { ...credentials, email: "web-auth@example.test", name: "Web User" },
+        undefined,
+        webOrigin,
+      );
+      expect(fromWeb.json().json.status).toBe("success");
 
       const signup = await post("auth/signUp", { ...credentials, name: "RPC User" });
       expect(signup.statusCode).toBe(200);

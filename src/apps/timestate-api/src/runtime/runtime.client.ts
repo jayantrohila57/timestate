@@ -1,0 +1,20 @@
+import {
+  type CreateApiHostRuntimeOptions,
+  createApiHostRuntime,
+} from "@timestate/feature/api-host";
+import { attachAppEventsServices } from "./runtime.events.js";
+import { attachAppPolicyServices } from "./runtime.policy.js";
+import type { TimestateApiRuntime } from "./runtime.types.js";
+
+type TimestateApiGlobal = typeof globalThis & {
+  __timestateApiRuntime?: TimestateApiRuntime;
+};
+
+/** Singleton runtime including action catalog, permission policy, and Drizzle audit recorder. */
+export function getTimestateApiRuntime(options: CreateApiHostRuntimeOptions): TimestateApiRuntime {
+  const g = globalThis as TimestateApiGlobal;
+  g.__timestateApiRuntime ??= attachAppEventsServices(
+    attachAppPolicyServices(createApiHostRuntime(options)),
+  );
+  return g.__timestateApiRuntime;
+}
