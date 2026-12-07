@@ -2,11 +2,11 @@
 
 Runnable packages live under `src/apps/`.
 
-| Package                    | Role                                                                   |
-| -------------------------- | ---------------------------------------------------------------------- |
-| `@timestate/timestate-api` | Public HTTP API (auth, oRPC, REST) — [Timestate API](timestate-api.md) |
-| `@timestate/timestate-web` | Browser SPA (Vite, TanStack Router) — [Web app](web-app.md)            |
-| `@timestate/worker`        | Background jobs (pg-boss) — [Worker app](worker.md)                    |
+| Package                       | Role                                                                   |
+| ----------------------------- | ---------------------------------------------------------------------- |
+| `@timestate/timestate-api`    | Public HTTP API (auth, oRPC, REST) — [Timestate API](timestate-api.md) |
+| `@timestate/timestate-web`    | Browser SPA (Vite, TanStack Router) — [Web app](web-app.md)            |
+| `@timestate/timestate-worker` | Background jobs (pg-boss) — [Worker app](worker.md)                    |
 
 To add another app:
 

@@ -7,6 +7,7 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 ### Changed
 
 - Rename app package `@timestate/web` → `@timestate/timestate-web` and folder `src/apps/web` → `src/apps/timestate-web`; config export `@timestate/packages-config/timestate-web` — [Web app](docs/web-app.md).
+- Rename app package `@timestate/worker` → `@timestate/timestate-worker` and folder `src/apps/worker` → `src/apps/timestate-worker`; config export `@timestate/packages-config/timestate-worker` — [Worker app](docs/worker.md).
 - Compose **timestate-api**: default `BETTER_AUTH_SECRET` and `TIMESTATE_WEB_ORIGIN` for local profile `api` — [Compose apps](docs/compose-apps.md).
 
 ## 0.35.0 - 2026-12-07

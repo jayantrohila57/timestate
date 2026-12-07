@@ -4,7 +4,7 @@ import { s3BucketSchema, s3ClientConfigSchema } from "@timestate/packages-storag
 import { z } from "zod";
 import { defineAppEnv } from "../env.manager.js";
 
-/** `@timestate/worker` — one schema, one loader (`workerEnv.load`). */
+/** `@timestate/timestate-worker` — one schema, one loader (`workerEnv.load`). */
 export const workerEnvSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   LOG_LEVEL: logLevelSchema.default("info"),

@@ -57,6 +57,6 @@ await stopPgBoss(boss);
 - **Unit tests** — `pnpm --filter @timestate/packages-queue test`
 - **Postgres integration** — the same command runs `queue.integration.test.ts` when Postgres is reachable (default URL `postgresql://timestate:localdev@localhost:4003/timestate`, or set `QUEUE_INTEGRATION_URL` / `DATABASE_URL`). The suite skips automatically if the database is down (CI without Postgres).
 - **Probe job** — `pnpm --filter @timestate/feature-queue-jobs test` runs `queue-jobs.probe.integration.test.ts` when Postgres is up and migrations include `queue_probe_result`.
-- **Worker app** — `pnpm --filter @timestate/worker test`
+- **Worker app** — `pnpm --filter @timestate/timestate-worker test`
 
 Run [verification](verification.md) after changing the queue package or wiring it in an app.

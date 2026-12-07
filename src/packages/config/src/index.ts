@@ -10,7 +10,7 @@ export {
   type WebClientEnv,
   webClientEnvSchema,
 } from "./apps/timestate-web.env.js";
-export { type WorkerEnv, workerEnv, workerEnvSchema } from "./apps/worker.env.js";
+export { type WorkerEnv, workerEnv, workerEnvSchema } from "./apps/timestate-worker.env.js";
 export { loadAppEnv } from "./config.client.js";
 export type { LoadAppEnvOptions } from "./config.types.js";
 export { type AppEnv, defineAppEnv } from "./env.manager.js";

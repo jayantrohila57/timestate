@@ -1,14 +1,14 @@
 # Worker app
 
-`@timestate/worker` is the background job host in [src/apps/worker](../src/apps/worker). It loads [worker env](../src/packages/config/src/apps/worker.env.ts) (`DATABASE_URL`, `S3_*`), connects to Postgres via [`@timestate/packages/db`](database.md), starts [pg-boss](queue.md) via [`@timestate/packages/queue`](queue.md), registers queue workers from [`@timestate/feature/queue-jobs`](../src/feature/queue-jobs), optionally ensures the MinIO bucket via [`@timestate/feature/object-storage`](object-storage.md), and serves HTTP on `PORT` (default **4002**) with `GET /` and `GET /health` (DB, object storage, and queue pings). Startup and shutdown use [Pino](logger.md).
+`@timestate/timestate-worker` is the background job host in [src/apps/timestate-worker](../src/apps/timestate-worker). It loads [worker env](../src/packages/config/src/apps/timestate-worker.env.ts) (`DATABASE_URL`, `S3_*`), connects to Postgres via [`@timestate/packages/db`](database.md), starts [pg-boss](queue.md) via [`@timestate/packages/queue`](queue.md), registers queue workers from [`@timestate/feature/queue-jobs`](../src/feature/queue-jobs), optionally ensures the MinIO bucket via [`@timestate/feature/object-storage`](object-storage.md), and serves HTTP on `PORT` (default **4002**) with `GET /` and `GET /health` (DB, object storage, and queue pings). Startup and shutdown use [Pino](logger.md).
 
-Copy [`.env.example`](../src/apps/worker/.env.example) to `.env` in the app directory for host overrides.
+Copy [`.env.example`](../src/apps/timestate-worker/.env.example) to `.env` in the app directory for host overrides.
 
-| Command                                                           | Purpose                                                                            |
-| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `pnpm --filter @timestate/worker dev`                             | `tsx` watch                                                                        |
-| `pnpm --filter @timestate/worker build` then `node dist/index.js` | Compiled entry                                                                     |
-| Compose profile **`worker`**                                      | [App containers](compose-apps.md) — `src/infra/compose/services/timestate-worker/` |
+| Command                                                                     | Purpose                                                                            |
+| --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `pnpm --filter @timestate/timestate-worker dev`                             | `tsx` watch                                                                        |
+| `pnpm --filter @timestate/timestate-worker build` then `node dist/index.js` | Compiled entry                                                                     |
+| Compose profile **`worker`**                                                | [App containers](compose-apps.md) — `src/infra/compose/services/timestate-worker/` |
 
 ## First job (`timestate.probe`)
 
