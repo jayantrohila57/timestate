@@ -1,0 +1,26 @@
+---
+
+description: Action registry and MCP tool exposure
+globs: src/**/_actions_.ts,src/**/mcp/**/*.{ts,tsx},docs/mcp.md
+alwaysApply: false
+---
+
+# Actions and MCP tools
+
+Read `docs/actions.md` and `docs/mcp.md`.
+
+## Registry
+
+- Opt-in MCP: `mcp: { enabled: true, … }` on module `*.actions.ts`.
+- Host merges module actions into **`appActionRegistry`**; allowlist via `collectMcpAllowedProcedurePaths(appActionRegistry)`.
+
+## Tool names clients see
+
+- oRPC MCP registrar exposes tools from **procedure paths** (default `module/operation` → tool id like `bank_list`). Custom paths need explicit `mcp.rpcPath` (e.g. `health/session/whoami` → `session_whoami`).
+- **`mcp.name` in the action catalog is not the wire tool id** unless you verify registration behavior. Source of truth for shipped tools: **`mcp.production.test.ts`** (or equivalent) asserting the list returned by `tools/list`.
+
+## When adding a tool
+
+1. Module action + procedure on `appRouter`.
+2. Entry in host `appActionRegistry`.
+3. Update `docs/mcp.md` and extend production MCP tests with the **actual** tool name.

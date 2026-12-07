@@ -10,4 +10,5 @@ Follow `AGENTS.md`. Start with `docs/README.md` and follow its workflow for docu
 
 - Apps and shared tooling live in `src/apps/*` and `src/packages/*`.
 - Domain modules, features, and infrastructure live in `src/module/*`, `src/feature/*`, and `src/infra/*`.
+- Follow `.cursor/rules/timestate-*.mdc` for layering, envelope codes, MCP, auth roles, and release docs.
 - Run `pnpm verify` before finishing.

@@ -1,0 +1,26 @@
+---
+
+description: Where business logic, harnesses, and app glue belong
+alwaysApply: true
+---
+
+# Layering and harnesses
+
+Read `docs/libraries.md` (dependency direction) and `docs/integration.md` (what is production vs deferred).
+
+## Hard boundaries
+
+- **Business** (actions, events, policy role maps, repositories, domain routes): `src/module/*` only.
+- **Apps** (`src/apps/*`): bootstrap — merge module catalogs in one place (e.g. `actions.catalog.ts`), mount routers, env, tests. No `defineModuleActions` / domain event catalogs in apps.
+- **Wiring / phase harnesses** (fixture invoke, `fixture.mutated`, isolated test hosts): `src/module/wiring-fixture` and module `*.test-host.ts`. Do **not** add new harness procedures to production `createAppRouter`.
+- **Features / packages**: no imports from modules; no domain rules.
+
+## Permission policy
+
+- Module exports **actions + role definitions** (`bankRoles`, …).
+- Host app builds **`appPermissionPolicy`** from the merged registry (production path). Do not maintain a second conflicting policy for the same domain.
+
+## Repo hygiene
+
+- Do not add root-level architecture checklists (e.g. duplicate of `docs/`). Put decisions in `docs/` and index them from `docs/README.md`.
+- One-off migration scripts belong in `scripts/` only with a line in the relevant doc, or delete them after use.

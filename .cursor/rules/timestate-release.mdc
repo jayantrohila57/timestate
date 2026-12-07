@@ -1,0 +1,27 @@
+---
+
+description: Changelog, version, and audit docs stay in sync
+globs: CHANGELOG.md,package.json,docs/audits/**/*,docs/integration.md
+alwaysApply: false
+---
+
+# Release and audit docs
+
+Read `docs/versioning.md` and `AGENTS.md` (commit flow).
+
+## Before a versioned commit (when the user asks)
+
+- Summarize user-visible and integration changes under **`CHANGELOG.md` → Unreleased**.
+- Bump root `package.json` version per semver; `pnpm verify` must pass (`repo-check-version` matches changelog).
+
+## Integration status
+
+- **Current shipped behavior**: `docs/integration.md` (+ linked guides). Prefer updating these over new stale snapshots.
+
+## Audits (`docs/audits/`)
+
+- Must cite **commit or date** and scope. If superseded by later work, add a short banner at the top pointing to `docs/integration.md` — do not leave contradictory claims unmarked.
+
+## Deferred work
+
+- Production gaps (private files ownership, queue enqueue, browser realtime) stay listed in `docs/integration.md` until implemented — do not imply they are shipped in app routers or Compose smoke scripts.

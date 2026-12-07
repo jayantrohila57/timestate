@@ -1,0 +1,26 @@
+---
+
+description: Better Auth roles vs product permission roles
+globs: src/module/**/*.{ts,tsx},src/apps/**/actions/**/*,src/feature/auth/**/_,src/feature/permissions/**/_,src/apps/web/src/routes/**/*.{ts,tsx},docs/{auth,permissions,bank}.md
+alwaysApply: false
+---
+
+# Auth roles and permissions
+
+Read `docs/auth.md`, `docs/permissions.md`, and domain guides (e.g. `docs/bank.md`).
+
+## Two layers
+
+- **Better Auth** stores `user.role` (comma-separated). Default is **`user`** (`BETTER_AUTH_DEFAULT_ROLE`).
+- **Product policy** (`createPermissionPolicy`) only grants permissions to **roles you define** (e.g. `admin`, `viewer`). Unmapped roles get **no** module permissions → `FORBIDDEN`, not `UNAUTHORIZED`.
+
+## Do not ship a broken default path
+
+When a feature requires `admin` / `viewer`:
+
+- Either **map** `user` (or another default) to the minimum safe permissions in `appPermissionPolicy`, or
+- Document and implement **how** operators assign roles (DB, admin UI, seed), and cover it in tests.
+
+## UI
+
+- Gate screens on **roles that exist in policy**, not on “signed in” alone, when the API would reject the call anyway.
