@@ -1,0 +1,15 @@
+{
+  "name": "@timestate/module-mcp",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@timestate/module-mcp-fixture": "workspace:*"
+  },
+  "exports": {
+    "./fixture": {
+      "types": "./fixture/dist/index.d.ts",
+      "default": "./fixture/dist/index.js"
+    }
+  }
+}

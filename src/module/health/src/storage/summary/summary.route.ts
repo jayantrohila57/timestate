@@ -1,5 +1,6 @@
 import { success, timestateResponseSchema } from "@timestate/packages-errors";
 import { publicProcedure, restRoute, runEnvelope } from "@timestate/packages-rpc";
+import { HEALTH_COMPONENTS, HEALTH_PROCEDURES } from "../../health.constants.js";
 import { summaryController } from "./summary.controller.js";
 import { summaryOutputSchema, summaryProcedureInput } from "./summary.schema.js";
 
@@ -12,11 +13,11 @@ export const summaryRoute = publicProcedure
       responseExamples: {
         reachable: {
           summary: "Dependency reachable",
-          value: success({ ok: true, component: "storage" }),
+          value: success({ ok: true, component: HEALTH_COMPONENTS.storage }),
         },
         unreachable: {
           summary: "Dependency unreachable",
-          value: success({ ok: false, component: "storage" }),
+          value: success({ ok: false, component: HEALTH_COMPONENTS.storage }),
         },
       },
     }),
@@ -26,7 +27,7 @@ export const summaryRoute = publicProcedure
   .handler(({ context, input }) =>
     runEnvelope(
       context,
-      { procedure: "health.storage.summary" },
+      { procedure: HEALTH_PROCEDURES.storage.summary },
       summaryProcedureInput,
       input,
       (req) => summaryController.check(context, req.body),

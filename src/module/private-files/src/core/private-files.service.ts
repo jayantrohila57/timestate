@@ -1,0 +1,89 @@
+import { randomUUID } from "node:crypto";
+import { sha256Hex } from "@timestate/packages-crypto";
+import { fail, ok, type Result, toProblem } from "@timestate/packages-errors";
+import { sanitizeFileName, validateUploadedFile } from "@timestate/packages-files";
+import type {
+  CreatePrivateFileServiceOptions,
+  PrivateFileRecord,
+} from "../types/private-files.types.js";
+
+export function buildPrivateObjectKey(ownerId: string, fileId: string, fileName: string): string {
+  return `users/${ownerId}/files/${fileId}/${fileName}`;
+}
+
+export function createPrivateFileService(options: CreatePrivateFileServiceOptions) {
+  const { objectStorage, store, policy } = options;
+
+  return {
+    async upload(input: {
+      ownerId: string;
+      fileName: string;
+      declaredMimeType: string;
+      body: Uint8Array;
+    }): Promise<Result<PrivateFileRecord>> {
+      const validation = await validateUploadedFile({
+        fileName: input.fileName,
+        sizeBytes: input.body.byteLength,
+        declaredMimeType: input.declaredMimeType,
+        data: input.body,
+        policy,
+      });
+      if (!validation.valid) {
+        return fail({
+          code: "FILE_VALIDATION_FAILED",
+          message: validation.issues.map((issue) => issue.message).join("; "),
+        });
+      }
+
+      const fileId = randomUUID();
+      const safeName = sanitizeFileName(input.fileName);
+      const objectKey = buildPrivateObjectKey(input.ownerId, fileId, safeName);
+
+      try {
+        await objectStorage.putObject({
+          key: objectKey,
+          body: input.body,
+          contentType: input.declaredMimeType,
+        });
+      } catch (err: unknown) {
+        return fail(toProblem("FILE_STORAGE_FAILED", "Failed to store file", err));
+      }
+
+      const record: PrivateFileRecord = {
+        id: fileId,
+        ownerId: input.ownerId,
+        objectKey,
+        fileName: safeName,
+        mimeType: input.declaredMimeType,
+        sizeBytes: input.body.byteLength,
+        sha256Hex: sha256Hex(input.body),
+        createdAt: new Date(),
+      };
+      store.save(record);
+      return ok(record);
+    },
+
+    async read(input: {
+      requesterId: string;
+      fileId: string;
+    }): Promise<Result<{ record: PrivateFileRecord; body: Uint8Array }>> {
+      const record = store.findById(input.fileId);
+      if (record === undefined) {
+        return fail({ code: "FILE_NOT_FOUND", message: "File not found" });
+      }
+      if (record.ownerId !== input.requesterId) {
+        return fail({
+          code: "FILE_ACCESS_DENIED",
+          message: "You do not have access to this file",
+        });
+      }
+
+      try {
+        const body = await objectStorage.getObjectBody(record.objectKey);
+        return ok({ record, body });
+      } catch (err: unknown) {
+        return fail(toProblem("FILE_STORAGE_FAILED", "Failed to read file", err));
+      }
+    },
+  };
+}

@@ -4,6 +4,7 @@ packages:
   - src/packages/*
   - src/module
   - src/module/*
+  - src/module/mcp/*
   - src/feature
   - src/feature/*
   - src/infra

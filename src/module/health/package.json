@@ -18,6 +18,7 @@
   "dependencies": {
     "@orpc/mcp": "catalog:",
     "@orpc/server": "catalog:",
+    "@timestate/feature-actions": "workspace:*",
     "@timestate/packages-db": "workspace:*",
     "@timestate/packages-errors": "workspace:*",
     "@timestate/packages-ollama": "workspace:*",

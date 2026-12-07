@@ -4,12 +4,36 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@timestate/module-health": "workspace:*"
+    "@timestate/module-health": "workspace:*",
+    "@timestate/module-bank": "workspace:*",
+    "@timestate/module-mcp": "workspace:*",
+    "@timestate/module-private-files": "workspace:*",
+    "@timestate/module-wiring-fixture": "workspace:*"
   },
   "exports": {
     "./health": {
       "types": "./health/dist/index.d.ts",
       "default": "./health/dist/index.js"
+    },
+    "./bank": {
+      "types": "./bank/dist/index.d.ts",
+      "default": "./bank/dist/index.js"
+    },
+    "./mcp/fixture": {
+      "types": "./mcp/fixture/dist/index.d.ts",
+      "default": "./mcp/fixture/dist/index.js"
+    },
+    "./private-files": {
+      "types": "./private-files/dist/index.d.ts",
+      "default": "./private-files/dist/index.js"
+    },
+    "./private-files/wiring": {
+      "types": "./private-files/dist/wiring.d.ts",
+      "default": "./private-files/dist/wiring.js"
+    },
+    "./wiring-fixture": {
+      "types": "./wiring-fixture/dist/index.d.ts",
+      "default": "./wiring-fixture/dist/index.js"
     }
   }
 }

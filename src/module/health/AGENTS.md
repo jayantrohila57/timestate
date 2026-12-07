@@ -25,7 +25,7 @@ db/
   ok/          → ok.schema.ts … ok.route.ts (`okRoute`, `okController`, `okService`)
   summary/     → summary.schema.ts … summary.route.ts (`summaryService` → `*.repository.ts`)
 storage/, ai/  → same pattern (`storage.*` / `ai.*` at root; `ok.*` / `summary.*` in subfolders)
-health.router.ts, index.ts
+health.constants.ts, health.utils.ts, health.router.ts, index.ts
 ```
 
 Prefix matches the folder: **`db.*` at component root**, **`ok.*` in `ok/`**, **`summary.*` in `summary/`**.
