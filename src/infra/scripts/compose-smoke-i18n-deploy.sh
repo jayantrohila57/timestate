@@ -72,4 +72,4 @@ echo "SKIP live probe — only health + auth.* are mounted; UNAUTHORIZED localiz
 
 echo ""
 echo "ALL DEPLOY I18N SMOKE CHECKS PASSED"
-echo "(Run repo tests: pnpm --filter @timestate/feature-intl test && pnpm --filter @timestate/web test && pnpm --filter @timestate/packages-rpc test)"
+echo "(Run repo tests: pnpm --filter @timestate/feature-intl test && pnpm --filter @timestate/timestate-web test && pnpm --filter @timestate/packages-rpc test)"

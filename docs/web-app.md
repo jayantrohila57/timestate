@@ -1,11 +1,11 @@
-# Web app (`@timestate/web`)
+# Web app (`@timestate/timestate-web`)
 
-Browser **SPA** under `src/apps/web`: React 19, Vite, TanStack Router (file routes), TanStack Query, Tailwind CSS v4. **No SSR** — API stays on [`@timestate/timestate-api`](timestate-api.md).
+Browser **SPA** under `src/apps/timestate-web`: React 19, Vite, TanStack Router (file routes), TanStack Query, Tailwind CSS v4. **No SSR** — API stays on [`@timestate/timestate-api`](timestate-api.md).
 
 ## Architecture
 
 ```text
-Browser → @timestate/web (port 4000)
+Browser → @timestate/timestate-web (port 4000)
               fetch(credentials) → @timestate/timestate-api (port 4001) /api/rpc
 ```
 
@@ -39,10 +39,10 @@ TanStack Query invalidates `["auth", "session", locale]` after sign-in, sign-up,
 ## Local dev
 
 ```bash
-cp src/apps/web/.env.example src/apps/web/.env   # optional
+cp src/apps/timestate-web/.env.example src/apps/timestate-web/.env   # optional
 cp src/apps/timestate-api/.env.example src/apps/timestate-api/.env
 pnpm --filter @timestate/timestate-api dev   # 4001 — Postgres auth migrations required
-pnpm --filter @timestate/web dev             # 4000
+pnpm --filter @timestate/timestate-web dev             # 4000
 ```
 
 Open `http://localhost:4000`. Ensure API `.env` includes `TIMESTATE_WEB_ORIGIN=http://localhost:4000` (default).
@@ -77,7 +77,7 @@ See [Bank domain](bank.md).
 4. User without `admin` sees forbidden on create; anonymous users redirect to sign-in on `/banks/new`.
 5. Locale switch (`/hi-IN/banks`) keeps `Timestate-Locale` on RPC calls.
 
-**Automated:** `pnpm --filter @timestate/web test` (`banks.route.test.tsx`, fixture handler tests when fixture enabled).
+**Automated:** `pnpm --filter @timestate/timestate-web test` (`banks.route.test.tsx`, fixture handler tests when fixture enabled).
 
 ## Scripts
 

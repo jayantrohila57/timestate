@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-/** Vite client env for `@timestate/web` — validated from `import.meta.env` at startup. */
+/** Vite client env for `@timestate/timestate-web` — validated from `import.meta.env` at startup. */
 export const webClientEnvSchema = z.object({
   MODE: z.enum(["development", "production", "test"]),
   VITE_API_ORIGIN: z.url().default("http://localhost:4001"),

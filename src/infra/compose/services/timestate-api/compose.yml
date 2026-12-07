@@ -24,8 +24,10 @@ services:
       S3_REGION: us-east-1
       S3_BUCKET: ${S3_BUCKET:-timestate}
       OLLAMA_BASE_URL: http://timestate-ollama:11434
-      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-}
+      # Default is for local Compose only (≥32 chars, not the dev-app default blocked in production).
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-timestate-compose-local-auth-secret-prod-01}
       BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:4001}
+      TIMESTATE_WEB_ORIGIN: ${TIMESTATE_WEB_ORIGIN:-http://localhost:4000}
     labels:
       com.timestate.service: timestate-api
       com.timestate.port: "${TIMESTATE_API_PORT:-4001}"

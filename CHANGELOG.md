@@ -4,13 +4,18 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+### Changed
+
+- Rename app package `@timestate/web` → `@timestate/timestate-web` and folder `src/apps/web` → `src/apps/timestate-web`; config export `@timestate/packages-config/timestate-web` — [Web app](docs/web-app.md).
+- Compose **timestate-api**: default `BETTER_AUTH_SECRET` and `TIMESTATE_WEB_ORIGIN` for local profile `api` — [Compose apps](docs/compose-apps.md).
+
 ## 0.35.0 - 2026-12-07
 
 ### Added
 
 - `@timestate/module-bank`: create/list RPC, actions, events, Postgres schema — [Bank domain](docs/bank.md).
 - `@timestate/timestate-api`: production `appRouter` with bank, action catalog, audit, events, MCP on `/api/mcp` — [Integration](docs/integration.md), [Timestate API](docs/timestate-api.md).
-- `@timestate/web`: Better Auth routes, bank list/create via `timestateRpcCall`, optional dev bank fixture — [Web app](docs/web-app.md).
+- `@timestate/timestate-web`: Better Auth routes, bank list/create via `timestateRpcCall`, optional dev bank fixture — [Web app](docs/web-app.md).
 - `@timestate/worker` and Compose **timestate-worker** profile — [Worker app](docs/worker.md), [Compose apps](docs/compose-apps.md).
 - `@timestate/feature-queue-jobs`: pg-boss probe job and integration tests — [Queue](docs/queue.md).
 - `@timestate/module-private-files`, `@timestate/module-mcp/fixture`, `@timestate/module-wiring-fixture` (harnesses; production deferred where noted in integration doc).
@@ -31,7 +36,7 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ### Added
 
-- `@timestate/web`: **use-intl** and TanStack Router locale paths (`/$locale`); `/` redirects to default `en-IN` — [Internationalization](docs/i18n.md), [Web app](docs/web-app.md).
+- `@timestate/timestate-web`: **use-intl** and TanStack Router locale paths (`/$locale`); `/` redirects to default `en-IN` — [Internationalization](docs/i18n.md), [Web app](docs/web-app.md).
 - `@timestate/feature-intl`: `displayPreferencesSchema`, `buildIntlConfigForPreferences`, `buildUseIntlProviderProps` (use-intl bridge), HTTP `resolveDisplayPreferencesFromHeaders`, `createRequestIntl`, and `localizeErrorMessage` for API envelope copy.
 - `@timestate/packages-rpc`: `TimestateRpcContext.display` and `localizeError`; `unauthorizedResponse(context)` uses request locale when present.
 - `compose-smoke-i18n-deploy.sh` for deployed web locale + API header smoke checks.
@@ -46,8 +51,8 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ### Added
 
-- `@timestate/web`: Vite SPA (React 19, TanStack Router + Query, Tailwind v4) on port **4000** — [Web app](docs/web-app.md).
-- `@timestate/packages-config`: `parseWebClientEnv` and `@timestate/packages-config/web` for browser-safe client env.
+- `@timestate/timestate-web`: Vite SPA (React 19, TanStack Router + Query, Tailwind v4) on port **4000** — [Web app](docs/web-app.md).
+- `@timestate/packages-config`: `parseWebClientEnv` and `@timestate/packages-config/timestate-web` for browser-safe client env.
 - Compose **`timestate-web`** (profile `web`, nginx on **:4000**) and `compose-verify-timestate-web.sh` — [App containers](docs/compose-apps.md).
 
 ## 0.32.0 - 2026-12-06
@@ -75,7 +80,7 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ### Removed
 
-- `@timestate/web` and `@timestate/worker` app packages; Compose `timestate-web` / `timestate-worker` services and web smoke scripts. Add new hosts under `src/apps/` — [Apps](docs/apps.md), [App containers](docs/compose-apps.md).
+- `@timestate/timestate-web` and `@timestate/worker` app packages; Compose `timestate-web` / `timestate-worker` services and web smoke scripts. Add new hosts under `src/apps/` — [Apps](docs/apps.md), [App containers](docs/compose-apps.md).
 - `@timestate/feature-auth`: Better Auth `nextCookies` plugin and `enableNextCookies` — framework-neutral HTTP only.
 
 ### Changed
@@ -88,7 +93,7 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 ### Added
 
 - `@timestate/packages-mcp`: oRPC → MCP registrar, procedure allowlist filter — [MCP](docs/mcp.md).
-- `@timestate/web`: **`GET/POST/DELETE /api/mcp`**, `appActionRegistry`, inbound tool exposure via action `mcp.enabled`.
+- `@timestate/timestate-web`: **`GET/POST/DELETE /api/mcp`**, `appActionRegistry`, inbound tool exposure via action `mcp.enabled`.
 - Action registry: optional `mcp` metadata; `collectMcpAllowedProcedurePaths` / `defaultRpcPathForAction`.
 - `src/infra/scripts/compose-verify-web-mcp.sh` and web `mcp.e2e.test.ts` (Docker :4001).
 - `health.session.whoami` MCP tool meta (`session_whoami`).
@@ -102,7 +107,7 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ### Added
 
-- `@timestate/web`: sign-up UI at `/[lang]/auth/sign-up`, home links, i18n auth copy — [Auth](docs/auth.md).
+- `@timestate/timestate-web`: sign-up UI at `/[lang]/auth/sign-up`, home links, i18n auth copy — [Auth](docs/auth.md).
 - `health.session.whoami` RPC smoke for `resolveRpcUser` / session cookies.
 - `src/infra/scripts/compose-verify-web-auth.sh` — Docker Better Auth + session flow (get-session, RSC home, whoami, sign-out).
 - `@timestate/feature-auth`: `resolveRpcUser` unit tests.
@@ -117,19 +122,19 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ### Added
 
-- `@timestate/web`: **Better Auth** on Next.js — `core/auth/` (handler, react client, RSC session), sign-in UI at `/[lang]/auth/sign-in`, `nextCookies` on bootstrap — [Auth](docs/auth.md).
+- `@timestate/timestate-web`: **Better Auth** on Next.js — `core/auth/` (handler, react client, RSC session), sign-in UI at `/[lang]/auth/sign-in`, `nextCookies` on bootstrap — [Auth](docs/auth.md).
 
 ### Changed
 
 - `@timestate/packages-db`: Better Auth Drizzle schema includes **Admin** plugin fields (`role`, `banned`, `impersonatedBy`, …).
 - Repo **Node** pin: `.nvmrc` / `.node-version` → **26** (matches `engines` and Docker).
-- `src/apps/web/.env.example`: documented local `BETTER_AUTH_*` defaults.
+- `src/apps/timestate-web/.env.example`: documented local `BETTER_AUTH_*` defaults.
 
 ## 0.27.0 - 2026-12-06
 
 ### Added
 
-- `@timestate/web`: oRPC **handler**, typed **browser** (`getRpcClient`) and **RSC** (`getServerRpcClient`) clients, `@orpc/client` — [oRPC](docs/rpc.md).
+- `@timestate/timestate-web`: oRPC **handler**, typed **browser** (`getRpcClient`) and **RSC** (`getServerRpcClient`) clients, `@orpc/client` — [oRPC](docs/rpc.md).
 
 ### Changed
 
@@ -139,7 +144,7 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ### Added
 
-- `@timestate/web`: **next-intl** locale routing under `app/(root)/[lang]/`, Next.js 16 **proxy**, `core/intl/`, and locale switcher — [Internationalization](docs/i18n.md).
+- `@timestate/timestate-web`: **next-intl** locale routing under `app/(root)/[lang]/`, Next.js 16 **proxy**, `core/intl/`, and locale switcher — [Internationalization](docs/i18n.md).
 
 ### Changed
 
@@ -154,13 +159,13 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ### Changed
 
-- `@timestate/web`: **Next.js 16** App Router replaces the standalone Node `http` server. One process serves the UI, `GET /health`, `/api/auth/*`, and `/api/rpc`. Docker image runs Next standalone (`node src/apps/web/server.js`) — [Web app](docs/web-app.md).
+- `@timestate/timestate-web`: **Next.js 16** App Router replaces the standalone Node `http` server. One process serves the UI, `GET /health`, `/api/auth/*`, and `/api/rpc`. Docker image runs Next standalone (`node src/apps/timestate-web/server.js`) — [Web app](docs/web-app.md).
 - Web source layout: `src/core/` (env, runtime deps, oRPC), `src/shared/` (app-local helpers), thin `src/app/` routes.
 
 ### Migration
 
-- Local dev: `pnpm --filter @timestate/web dev` (default port **4001**). Do not use `node src/apps/web/dist/index.js`.
-- Remove any stale `src/apps/web/dist/` from old `tsc` builds.
+- Local dev: `pnpm --filter @timestate/timestate-web dev` (default port **4001**). Do not use `node src/apps/timestate-web/dist/index.js`.
+- Remove any stale `src/apps/timestate-web/dist/` from old `tsc` builds.
 
 ## 0.24.0 - 2026-12-06
 
@@ -198,12 +203,12 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 ### Changed
 
 - `RpcUser` includes `roles` (aligned with [Permissions](docs/permissions.md) `PermissionSubject`).
-- Web Compose `Dockerfile`: `pnpm --filter @timestate/web... build` so auth and dependency features compile in the image.
+- Web Compose `Dockerfile`: `pnpm --filter @timestate/timestate-web... build` so auth and dependency features compile in the image.
 - [Libraries](docs/libraries.md), [oRPC](docs/rpc.md), [Web app](docs/web-app.md): auth integration docs.
 
 ### Migration
 
-- Add `BETTER_AUTH_SECRET` (32+ chars) and `BETTER_AUTH_URL` to Web env (see `src/apps/web/.env.example`).
+- Add `BETTER_AUTH_SECRET` (32+ chars) and `BETTER_AUTH_URL` to Web env (see `src/apps/timestate-web/.env.example`).
 - `pnpm --filter @timestate/packages-db db:migrate` after upgrading (replaces removed `0001_audit_log.sql` if you never applied it; fresh DBs apply `0000`–`0002`).
 
 ## 0.19.0 - 2026-12-05
@@ -238,7 +243,7 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ### Added
 
-- Web HTTP **E2E** for health RPC envelopes (`src/apps/web/src/rpc.e2e.test.ts`) — [Web app](docs/web-app.md).
+- Web HTTP **E2E** for health RPC envelopes (`src/apps/timestate-web/src/rpc.e2e.test.ts`) — [Web app](docs/web-app.md).
 
 ### Changed
 
@@ -475,13 +480,13 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 ### Changed
 
 - Split environment configuration: Compose uses `src/infra/compose/.env` only (no Zod); each app uses its own `.env` and Zod schema.
-- Moved `@timestate/config` to `src/packages/config` as `loadAppEnv()` helper; app schemas live in app packages (Web: `src/apps/web/src/env.ts`).
+- Moved `@timestate/config` to `src/packages/config` as `loadAppEnv()` helper; app schemas live in app packages (Web: `src/apps/timestate-web/src/env.ts`).
 - Infra folder is Compose-only; updated docs and Cursor rules.
 
 ### Migration
 
 - Replace `loadEnv()` from `@timestate/config` with per-app `env.ts` calling `loadAppEnv(schema, { rootDir })`.
-- Copy `src/apps/web/.env.example` to `src/apps/web/.env` for local overrides; use `src/infra/compose/.env` for Docker separately.
+- Copy `src/apps/timestate-web/.env.example` to `src/apps/timestate-web/.env` for local overrides; use `src/infra/compose/.env` for Docker separately.
 
 ## 0.1.0 - 2026-12-05
 

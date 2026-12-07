@@ -13,7 +13,7 @@ Canonical list: `src/packages/errors/src/errors.codes.ts` (`ERROR_CODES`). Docum
 
 - `runEnvelope` → Zod failures use **`VALIDATION_FAILED`** (`validationFailedFromZod`). Do not document or branch on `VALIDATION_ERROR` for production RPC unless that code is added to `ERROR_CODES` and emitted by the server.
 
-## Clients (`@timestate/web`, tests)
+## Clients (`@timestate/timestate-web`, tests)
 
 - When handling field-level validation from the API, treat **`VALIDATION_FAILED`** (and inspect `error.details`) the same as any client-side check.
 - Fixture-only HTTP may use other codes; keep fixture and production contracts separate in docs.

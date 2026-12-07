@@ -1,7 +1,7 @@
 ---
 
 description: Better Auth roles vs product permission roles
-globs: src/module/**/*.{ts,tsx},src/apps/**/actions/**/*,src/feature/auth/**/_,src/feature/permissions/**/_,src/apps/web/src/routes/**/*.{ts,tsx},docs/{auth,permissions,bank}.md
+globs: src/module/**/*.{ts,tsx},src/apps/**/actions/**/*,src/feature/auth/**/_,src/feature/permissions/**/_,src/apps/timestate-web/src/routes/**/*.{ts,tsx},docs/{auth,permissions,bank}.md
 alwaysApply: false
 ---
 

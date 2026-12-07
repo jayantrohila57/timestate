@@ -8,9 +8,9 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
-    "./web": {
-      "types": "./dist/apps/web.env.d.ts",
-      "default": "./dist/apps/web.env.js"
+    "./timestate-web": {
+      "types": "./dist/apps/timestate-web.env.d.ts",
+      "default": "./dist/apps/timestate-web.env.js"
     },
     "./package.json": "./package.json"
   },

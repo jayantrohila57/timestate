@@ -9,7 +9,7 @@ export {
   parseWebClientEnv,
   type WebClientEnv,
   webClientEnvSchema,
-} from "./apps/web.env.js";
+} from "./apps/timestate-web.env.js";
 export { type WorkerEnv, workerEnv, workerEnvSchema } from "./apps/worker.env.js";
 export { loadAppEnv } from "./config.client.js";
 export type { LoadAppEnvOptions } from "./config.types.js";

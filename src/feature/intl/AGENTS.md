@@ -1,6 +1,6 @@
 # @timestate/feature/intl
 
-Framework-independent **message catalogs**, locale constants, time zones, and `Intl` format presets. No React dependency — **`@timestate/web`** wraps **use-intl** via `buildUseIntlProviderProps` / `buildIntlConfigForPreferences`.
+Framework-independent **message catalogs**, locale constants, time zones, and `Intl` format presets. No React dependency — **`@timestate/timestate-web`** wraps **use-intl** via `buildUseIntlProviderProps` / `buildIntlConfigForPreferences`.
 
 **Import:** `@timestate/feature/intl` · **Filter:** `@timestate/feature-intl`
 

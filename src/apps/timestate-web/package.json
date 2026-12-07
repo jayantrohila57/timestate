@@ -1,5 +1,5 @@
 {
-  "name": "@timestate/web",
+  "name": "@timestate/timestate-web",
   "version": "0.0.0",
   "private": true,
   "type": "module",

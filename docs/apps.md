@@ -5,7 +5,7 @@ Runnable packages live under `src/apps/`.
 | Package                    | Role                                                                   |
 | -------------------------- | ---------------------------------------------------------------------- |
 | `@timestate/timestate-api` | Public HTTP API (auth, oRPC, REST) — [Timestate API](timestate-api.md) |
-| `@timestate/web`           | Browser SPA (Vite, TanStack Router) — [Web app](web-app.md)            |
+| `@timestate/timestate-web` | Browser SPA (Vite, TanStack Router) — [Web app](web-app.md)            |
 | `@timestate/worker`        | Background jobs (pg-boss) — [Worker app](worker.md)                    |
 
 To add another app:
@@ -33,7 +33,7 @@ App **root**: short role names (`main.ts`, `index.ts`). **Nested folders**: **`<
 
 See [Timestate API](timestate-api.md).
 
-### Web (`@timestate/web`)
+### Web (`@timestate/timestate-web`)
 
 Thin **Vite SPA** — UI only; domain logic and HTTP APIs stay in modules/features and `timestate-api`. File-based routes under `src/routes/`; TanStack Query at the root in `main.tsx`.
 

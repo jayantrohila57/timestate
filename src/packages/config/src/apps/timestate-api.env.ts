@@ -33,7 +33,7 @@ export const timestateApiEnvSchema = z
     OLLAMA_BASE_URL: ollamaBaseUrlSchema.default("http://localhost:4006"),
     BETTER_AUTH_SECRET: betterAuthSecretSchema.default(developmentAuthSecret),
     BETTER_AUTH_URL: betterAuthUrlSchema.default("http://localhost:4001"),
-    /** Browser SPA origin (`@timestate/web`) — CORS and Better Auth trustedOrigins. */
+    /** Browser SPA origin (`@timestate/timestate-web`) — CORS and Better Auth trustedOrigins. */
     TIMESTATE_WEB_ORIGIN: z.url().default("http://localhost:4000"),
   })
   .refine(

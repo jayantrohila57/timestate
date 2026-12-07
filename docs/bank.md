@@ -1,6 +1,6 @@
 # Bank domain (planning contract)
 
-First business domain module. **Phase 2** implements create/list over Postgres in a test host; **Phase 4** optional fixture HTTP in `@timestate/web`; **production** mounts `bank.*` on `timestate-api` and the web SPA calls `bank/list` and `bank/create` via `timestateRpcCall`.
+First business domain module. **Phase 2** implements create/list over Postgres in a test host; **Phase 4** optional fixture HTTP in `@timestate/timestate-web`; **production** mounts `bank.*` on `timestate-api` and the web SPA calls `bank/list` and `bank/create` via `timestateRpcCall`.
 
 ## Record shape
 
@@ -42,7 +42,7 @@ Invalid input returns `failed` with `error.code: VALIDATION_FAILED` and optional
 
 | Piece      | Location                                                                                     |
 | ---------- | -------------------------------------------------------------------------------------------- |
-| RPC client | `src/apps/web/src/lib/bank-api.ts` → `bank/list`, `bank/create`                              |
+| RPC client | `src/apps/timestate-web/src/lib/bank-api.ts` → `bank/list`, `bank/create`                    |
 | Auth       | Session cookie on `VITE_API_ORIGIN`; create requires Better Auth `admin` role on `user.role` |
 | Query keys | `bankQueryKey(locale, sessionUserId)` invalidates with auth session                          |
 
@@ -68,7 +68,7 @@ Fixture identity (not production auth) uses the **same header names** as the Pha
 
 Send [locale headers](i18n.md#api-requests-locale-aware-messages) on requests so copy matches the active route. The browser role switcher on bank screens sets these headers through session storage.
 
-Implementation: `src/apps/web/src/fixture/bank-fixture-handler.ts` · Zod types and schemas from `@timestate/module-bank/schemas` (re-exports `create.schema.ts`, `list.schema.ts`).
+Implementation: `src/apps/timestate-web/src/fixture/bank-fixture-handler.ts` · Zod types and schemas from `@timestate/module-bank/schemas` (re-exports `create.schema.ts`, `list.schema.ts`).
 
 ## Events and audit (Phase 2+)
 

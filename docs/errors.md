@@ -84,7 +84,7 @@ export const myRoute = publicProcedure
 
 Client: `switch (response.status)` — bind `response.data`; toast `response.message` when non-empty. Send `Timestate-Locale` (and optional display headers) on API calls so the server can fill `message` from `Errors.*` — [Internationalization](i18n.md#api-requests-locale-aware-messages).
 
-**Web (`@timestate/web`):** `timestateRpcCall` posts the fixed input shell to `/api/rpc/*` and parses `{ json: envelope }` from oRPC. Use `envelopeFeedbackMessage(preferences, envelope)` when `message` is empty — it maps `error.code` through the same `Errors.*` catalog as the API (`localizeErrorMessage`). Bank fixture HTTP uses `parseEnvelopeResponse` for direct JSON envelopes (no oRPC wrapper).
+**Web (`@timestate/timestate-web`):** `timestateRpcCall` posts the fixed input shell to `/api/rpc/*` and parses `{ json: envelope }` from oRPC. Use `envelopeFeedbackMessage(preferences, envelope)` when `message` is empty — it maps `error.code` through the same `Errors.*` catalog as the API (`localizeErrorMessage`). Bank fixture HTTP uses `parseEnvelopeResponse` for direct JSON envelopes (no oRPC wrapper).
 
 ## Stable `error.code` values
 
