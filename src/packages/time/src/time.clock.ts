@@ -1,5 +1,6 @@
-import { DateTime } from "luxon";
 import type { DateTime as DateTimeType } from "./time.types.js";
+
+import { DateTime } from "luxon";
 
 export type Clock = {
   nowUtc(): DateTimeType;

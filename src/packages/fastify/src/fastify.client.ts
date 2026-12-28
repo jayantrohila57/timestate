@@ -1,5 +1,6 @@
-import Fastify, { type FastifyInstance } from "fastify";
 import type { CreateFastifyServerOptions } from "./fastify.types.js";
+
+import Fastify, { type FastifyInstance } from "fastify";
 
 function pathnameFromUrl(url: string): string {
   return url.split("?")[0] ?? "/";

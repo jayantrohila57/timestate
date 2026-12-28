@@ -1,4 +1,3 @@
-import { actionDefinitionSchema } from "../schema/actions.schema.js";
 import type {
   ActionDefinition,
   ActionDefinitionInput,
@@ -6,6 +5,8 @@ import type {
   ActionRegistry,
   RegisteredAction,
 } from "./actions.types.js";
+
+import { actionDefinitionSchema } from "../schema/actions.schema.js";
 import { findDuplicateId } from "./actions.utils.js";
 
 export class DuplicateActionError extends Error {

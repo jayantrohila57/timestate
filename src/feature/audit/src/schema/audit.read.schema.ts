@@ -1,4 +1,5 @@
 import { z } from "zod";
+
 import { safeAdminSnapshot } from "./audit.safe-admin.schema.js";
 
 const outcome = z.enum(["success", "failed", "error"]);
@@ -11,12 +12,12 @@ const baseFilter = z.strictObject({
   to: z.iso.datetime().optional(),
 });
 export const activityFilter = baseFilter.refine(
-  (v) => !v.from || !v.to || v.from <= v.to,
+  (v) => !(v.from && v.to) || v.from <= v.to,
   "Invalid time range",
 );
 export const auditFilter = baseFilter
   .extend({ actorId: z.string().min(1).max(200).optional() })
-  .refine((v) => !v.from || !v.to || v.from <= v.to, "Invalid time range");
+  .refine((v) => !(v.from && v.to) || v.from <= v.to, "Invalid time range");
 export const recordParams = z.strictObject({ id: z.string().min(1).max(200) });
 export const activityRecord = z.object({
   id: z.string(),

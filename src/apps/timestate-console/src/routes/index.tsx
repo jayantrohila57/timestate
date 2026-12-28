@@ -1,7 +1,9 @@
+import type { RouterContext } from "@/router-context";
+
 import { createFileRoute, redirect } from "@tanstack/react-router";
+
 import { authSessionQueryOptions } from "@/lib/auth-query";
 import { sessionHasAdminRole } from "@/lib/session-roles";
-import type { RouterContext } from "@/router-context";
 
 export const Route = createFileRoute("/")({
   beforeLoad: async ({ context }) => {

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { betterAuthSecretSchema, betterAuthUrlSchema } from "./auth.env.js";
 
 describe("betterAuthSecretSchema", () => {

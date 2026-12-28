@@ -1,3 +1,6 @@
+import type { TimestateRpcContext } from "@timestate/packages-rpc";
+import type { UsersFilter } from "../schema/user.schema.js";
+
 import {
   adminAuthorized,
   adminMutation,
@@ -5,9 +8,8 @@ import {
 } from "@timestate/feature-auth/management";
 import { forbiddenResponse } from "@timestate/feature-permissions";
 import { failed, success } from "@timestate/packages-errors";
-import type { TimestateRpcContext } from "@timestate/packages-rpc";
+
 import { userRepository } from "../repositories/user.repository.js";
-import type { UsersFilter } from "../schema/user.schema.js";
 
 const missing = () => failed("User not found", { code: "NOT_FOUND" });
 const blocked = (reason: string) => failed(reason, { code: "VALIDATION_FAILED" });

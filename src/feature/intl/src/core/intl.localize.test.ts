@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { localizeErrorMessage } from "./intl.localize.js";
 
 describe("localizeErrorMessage", () => {

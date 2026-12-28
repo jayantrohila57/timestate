@@ -1,12 +1,15 @@
 import type { ServerContext } from "@modelcontextprotocol/server";
+import type { FastifyInstance } from "@timestate/packages/fastify";
+import type { TimestateApiRuntime } from "@/runtime/runtime.types";
+
 import { collectMcpAllowedProcedurePaths } from "@timestate/feature/actions";
 import { mcpAuthChallenge, mcpResource, protectMcpBearer } from "@timestate/feature/auth";
 import { registerNotificationsStream } from "@timestate/module/notifications";
 import { timestateApiBrowserOrigins } from "@timestate/packages/config";
-import type { FastifyInstance } from "@timestate/packages/fastify";
 import { createFastifyServer, registerTimestateBrowserCors } from "@timestate/packages/fastify";
 import { MCP_PREFIX, registerMcpOnFastify } from "@timestate/packages/mcp";
 import { registerRestOnFastify, registerRpcOnFastify } from "@timestate/packages/rpc";
+
 import { appActionRegistry } from "@/actions/actions.catalog.js";
 import { registerMcpOAuthRoutes } from "@/mcp/mcp.oauth-routes.js";
 import {
@@ -14,7 +17,6 @@ import {
   createTimestateRpcContextFromHttpHeaders,
 } from "@/rpc/rpc.context";
 import { createAppRouter } from "@/rpc/rpc.router";
-import type { TimestateApiRuntime } from "@/runtime/runtime.types";
 
 function headersFromMcpRequest(
   request: Request | undefined,

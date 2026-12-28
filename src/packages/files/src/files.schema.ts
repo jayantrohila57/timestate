@@ -1,4 +1,5 @@
 import { z } from "zod";
+
 import { DEFAULT_CHUNK_SIZE_BYTES } from "./files.constants.js";
 
 export const fileNameSchema = z
@@ -6,7 +7,7 @@ export const fileNameSchema = z
   .trim()
   .min(1)
   .max(255)
-  .refine((name) => !name.includes("/") && !name.includes("\\"), {
+  .refine((name) => !(name.includes("/") || name.includes("\\")), {
     message: "File name must not contain path separators",
   });
 

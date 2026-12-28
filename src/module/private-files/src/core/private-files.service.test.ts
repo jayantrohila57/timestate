@@ -1,5 +1,7 @@
-import { createObjectStorageService } from "@timestate/feature-object-storage";
 import { describe, expect, it, vi } from "vitest";
+
+import { createObjectStorageService } from "@timestate/feature-object-storage";
+
 import { TEST_PNG_BYTES } from "./private-files.fixtures.js";
 import { createMemoryPrivateFileStore } from "./private-files.memory.js";
 import { defaultPrivateFileUploadPolicy } from "./private-files.policy.js";

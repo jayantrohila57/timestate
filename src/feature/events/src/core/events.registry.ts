@@ -1,5 +1,3 @@
-import { findDuplicateId } from "@timestate/packages-utils";
-import { eventDefinitionSchema } from "../schema/events.schema.js";
 import type {
   EventDefinition,
   EventDefinitionInput,
@@ -7,6 +5,10 @@ import type {
   EventRegistry,
   RegisteredEvent,
 } from "../types/events.types.js";
+
+import { findDuplicateId } from "@timestate/packages-utils";
+
+import { eventDefinitionSchema } from "../schema/events.schema.js";
 import { DuplicateEventError, UnknownEventError } from "./events.errors.js";
 
 function validateUniqueInModule(module: string, events: readonly EventDefinition[]): void {

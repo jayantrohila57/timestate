@@ -1,5 +1,6 @@
-import { isoDateTimeStringSchema } from "@timestate/packages-time";
 import { z } from "zod";
+
+import { isoDateTimeStringSchema } from "@timestate/packages-time";
 
 export const PROBE_QUEUE_NAME = "timestate.probe" as const;
 

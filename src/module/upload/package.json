@@ -16,6 +16,10 @@
     "./client": {
       "types": "./dist/client.d.ts",
       "default": "./dist/client.js"
+    },
+    "./components": {
+      "types": "./dist/components/index.d.ts",
+      "default": "./dist/components/index.js"
     }
   },
   "scripts": {
@@ -35,11 +39,14 @@
     "@timestate/feature-object-storage": "workspace:*",
     "@timestate/packages-crypto": "workspace:*",
     "@timestate/module-notifications": "workspace:*",
-    "@timestate/feature-query-kit": "workspace:*"
+    "@timestate/feature-query-kit": "workspace:*",
+    "react": "catalog:",
+    "@tanstack/react-query": "catalog:"
   },
   "devDependencies": {
     "@timestate/packages-typescript-config": "workspace:*",
     "@types/node": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "@types/react": "catalog:"
   }
 }

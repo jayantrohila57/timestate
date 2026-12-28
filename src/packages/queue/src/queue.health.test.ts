@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+
 import { pingQueue } from "./queue.health.js";
 
 describe("pingQueue", () => {

@@ -24,11 +24,14 @@
     "@timestate/packages-errors": "workspace:*",
     "@timestate/packages-rpc": "workspace:*",
     "zod": "catalog:",
-    "@timestate/feature-query-kit": "workspace:*"
+    "@timestate/feature-query-kit": "workspace:*",
+    "react": "catalog:",
+    "@tanstack/react-query": "catalog:"
   },
   "devDependencies": {
     "@timestate/packages-typescript-config": "workspace:*",
     "@types/node": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "@types/react": "catalog:"
   }
 }

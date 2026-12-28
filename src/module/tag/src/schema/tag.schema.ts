@@ -1,6 +1,7 @@
+import { z } from "zod";
+
 import { params } from "@timestate/module-private-files/schemas";
 import { rpcProcedureInput } from "@timestate/packages-errors";
-import { z } from "zod";
 
 const tagName = z.string().trim().min(1).max(80);
 export const tagRecord = z.object({

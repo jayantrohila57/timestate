@@ -1,5 +1,7 @@
 import { type QueryScope, useKitMutation } from "@timestate/feature-query-kit";
-import { uploadCancel, uploadComplete, uploadInitiate, uploadStage } from "../client-contracts.js";
+
+import { uploadCancel, uploadComplete, uploadInitiate, uploadStage } from "./contracts.js";
+
 export const useUploadInitiateMutation = (scope: QueryScope) =>
   useKitMutation(scope, uploadInitiate, [
     "upload",
@@ -40,3 +42,18 @@ export const useUploadCancelMutation = (scope: QueryScope) =>
     "activity",
     "stats",
   ]);
+
+export * from "./contracts.js";
+export * from "./upload-file.js";
+
+export const callUploadInitiate = uploadInitiate.callEnvelope;
+export const useUploadInitiate = useUploadInitiateMutation;
+
+export const callUploadStage = uploadStage.callEnvelope;
+export const useUploadStage = useUploadStageMutation;
+
+export const callUploadComplete = uploadComplete.callEnvelope;
+export const useUploadComplete = useUploadCompleteMutation;
+
+export const callUploadCancel = uploadCancel.callEnvelope;
+export const useUploadCancel = useUploadCancelMutation;

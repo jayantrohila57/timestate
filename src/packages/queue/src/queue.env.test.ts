@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { createPgBossConfigSchema, queueConnectionSchema } from "./queue.env.js";
 
 describe("queueConnectionSchema", () => {

@@ -1,5 +1,6 @@
-import { ERROR_CODES, fail, ok, type Result } from "@timestate/packages-errors";
 import type { PgBoss } from "./queue.types.js";
+
+import { ERROR_CODES, fail, ok, type Result } from "@timestate/packages-errors";
 
 export async function pingQueue(boss: PgBoss): Promise<Result<void>> {
   const installed = await boss.isInstalled();

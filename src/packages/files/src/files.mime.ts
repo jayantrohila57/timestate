@@ -1,4 +1,5 @@
 import mime from "mime-types";
+
 import { normalizeExtension } from "./files.extension.js";
 
 /** Lowercase primary type and preserve parameters (e.g. charset). */

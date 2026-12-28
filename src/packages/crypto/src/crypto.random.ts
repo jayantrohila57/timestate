@@ -1,4 +1,5 @@
 import { randomBytes } from "node:crypto";
+
 import { bytesToHex } from "./crypto.bytes.js";
 
 const DEFAULT_TOKEN_BYTES = 32;

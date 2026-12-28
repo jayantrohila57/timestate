@@ -1,5 +1,7 @@
-import { randomUUID } from "node:crypto";
 import type { EventBus } from "@timestate/feature/events";
+
+import { randomUUID } from "node:crypto";
+
 import { appMeta, type Database } from "@timestate/packages/db";
 
 export type FixtureMutationInput = {

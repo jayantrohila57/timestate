@@ -1,8 +1,10 @@
+import type { TimestateRpcContext } from "@timestate/packages-rpc";
+import type { Grain, StatsDomain, StatsFilter } from "../schema/stats.schema.js";
+
 import { forbiddenResponse } from "@timestate/feature-permissions";
 import { failed, success } from "@timestate/packages-errors";
-import type { TimestateRpcContext } from "@timestate/packages-rpc";
+
 import { readStats } from "../repositories/stats.repository.js";
-import type { Grain, StatsDomain, StatsFilter } from "../schema/stats.schema.js";
 
 function floor(date: Date, bucket: Grain): Date {
   const d = new Date(date);
@@ -21,11 +23,11 @@ function next(date: Date, bucket: Grain): Date {
   return d;
 }
 export async function getStats(ctx: TimestateRpcContext, domain: StatsDomain, input: StatsFilter) {
-  if (!ctx.user || !ctx.permissionPolicy.can(ctx.user, `stats.${domain}`))
+  if (!(ctx.user && ctx.permissionPolicy.can(ctx.user, `stats.${domain}`)))
     return forbiddenResponse(ctx);
   const to = new Date(input.to ?? new Date().toISOString());
   const from = new Date(input.from ?? new Date(to.getTime() - 7 * 24 * 3600 * 1000).toISOString());
-  if (!Number.isFinite(from.getTime()) || !Number.isFinite(to.getTime()) || from >= to)
+  if (!(Number.isFinite(from.getTime()) && Number.isFinite(to.getTime())) || from >= to)
     return failed("Invalid UTC date range", { code: "VALIDATION_FAILED" });
   const keys: string[] = [];
   for (let date = floor(from, input.bucket); date < to; date = next(date, input.bucket)) {

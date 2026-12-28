@@ -1,5 +1,6 @@
-import { PgBoss } from "pg-boss";
 import type { CreatePgBossOptions, PgBossStartOptions } from "./queue.types.js";
+
+import { PgBoss } from "pg-boss";
 
 export function createPgBoss(connectionString: string): PgBoss;
 export function createPgBoss(options: CreatePgBossOptions): PgBoss;

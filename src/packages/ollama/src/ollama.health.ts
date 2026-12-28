@@ -1,5 +1,6 @@
-import { ERROR_CODES, type Result, toProblem, tryAsync } from "@timestate/packages-errors";
 import type { OllamaClient } from "./ollama.types.js";
+
+import { ERROR_CODES, type Result, toProblem, tryAsync } from "@timestate/packages-errors";
 
 export async function pingOllama(client: OllamaClient): Promise<Result<void>> {
   return tryAsync(

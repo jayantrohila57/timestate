@@ -1,5 +1,6 @@
 import { getTableName } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
+
 import { appMeta, auditLog, authUser } from "./db.schema.js";
 
 describe("schema", () => {

@@ -1,3 +1,5 @@
+export type { MessageCatalog } from "./types/intl.types.js";
+
 export {
   buildTimestateRequestHeaders,
   pickLocaleFromAcceptLanguage,
@@ -39,4 +41,3 @@ export {
 } from "./core/intl.request.js";
 export { buildUseIntlProviderProps, type UseIntlProviderProps } from "./core/intl.use-intl.js";
 export { supportedLocaleSchema } from "./schema/intl.schema.js";
-export type { MessageCatalog } from "./types/intl.types.js";

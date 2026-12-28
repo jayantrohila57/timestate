@@ -1,9 +1,10 @@
+import type { ByteSource, FileMetadata } from "./files.types.js";
+
 import { toUint8Array } from "./files.convert.js";
 import { detectFileType } from "./files.detect.js";
 import { extractExtension } from "./files.extension.js";
 import { mimeFromExtension } from "./files.mime.js";
 import { sanitizeFileName } from "./files.name.js";
-import type { ByteSource, FileMetadata } from "./files.types.js";
 
 export type BuildFileMetadataInput = {
   readonly name: string;

@@ -1,4 +1,5 @@
 import type { McpProcedurePath } from "./mcp.types.js";
+
 import { formatMcpProcedurePath } from "./mcp.types.js";
 
 export function createMcpProcedureFilter(allowedPaths: ReadonlySet<string>) {

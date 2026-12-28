@@ -1,10 +1,12 @@
 import type { IncomingHttpHeaders } from "node:http";
 import type { PermissionSubject } from "@timestate/feature-permissions";
 import type { RpcUser } from "@timestate/packages-rpc";
-import { fromNodeHeaders } from "better-auth/node";
 import type { UserWithRole } from "better-auth/plugins/admin";
-import { parseBetterAuthRoles } from "./auth.roles.js";
 import type { TimestateAuth } from "./auth.server.js";
+
+import { fromNodeHeaders } from "better-auth/node";
+
+import { parseBetterAuthRoles } from "./auth.roles.js";
 
 export async function resolveRpcUser(
   auth: TimestateAuth,

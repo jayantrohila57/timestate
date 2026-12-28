@@ -1,9 +1,10 @@
 import type { IncomingHttpHeaders } from "node:http";
 import type { ServerContext } from "@modelcontextprotocol/server";
+import type { FastifyInstance } from "@timestate/packages/fastify";
+
 import { collectMcpAllowedProcedurePaths } from "@timestate/feature/actions";
 import { type ApiHostRuntime, createRpcContextFromHttpHeaders } from "@timestate/feature/api-host";
 import { createMcpFixtureRouter, mcpFixtureActionRegistry } from "@timestate/module/mcp/fixture";
-import type { FastifyInstance } from "@timestate/packages/fastify";
 import { createFastifyServer } from "@timestate/packages/fastify";
 import { MCP_PREFIX, registerMcpOnFastify } from "@timestate/packages/mcp";
 

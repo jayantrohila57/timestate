@@ -1,4 +1,6 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
+import { IntlProvider } from "use-intl";
+
 import {
   buildIntlConfigForPreferences,
   buildUseIntlProviderProps,
@@ -6,7 +8,6 @@ import {
   isSupportedLocale,
   type SupportedLocale,
 } from "@timestate/feature-intl";
-import { IntlProvider } from "use-intl";
 
 export const Route = createFileRoute("/$locale")({
   beforeLoad: ({ params }) => {

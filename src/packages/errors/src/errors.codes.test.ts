@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { ERROR_CODES } from "./errors.codes.js";
 
 describe("ERROR_CODES", () => {

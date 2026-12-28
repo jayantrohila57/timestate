@@ -1,3 +1,5 @@
+import type { ApiHostRuntime } from "../types/api-host.types.js";
+
 import { createTimestateAuth } from "@timestate/feature-auth";
 import { createObjectStorageService } from "@timestate/feature-object-storage";
 import { timestateApiBrowserOrigins, timestateApiEnv } from "@timestate/packages-config";
@@ -5,7 +7,6 @@ import { closeDb, createDb } from "@timestate/packages-db";
 import { createLogger } from "@timestate/packages-logger";
 import { createOllamaClient } from "@timestate/packages-ollama";
 import { createS3Client } from "@timestate/packages-storage";
-import type { ApiHostRuntime } from "../types/api-host.types.js";
 
 export type CreateApiHostRuntimeOptions = {
   rootDir: string;

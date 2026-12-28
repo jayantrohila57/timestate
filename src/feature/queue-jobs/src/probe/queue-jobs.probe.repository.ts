@@ -1,7 +1,9 @@
 import type { Db } from "@timestate/packages-db";
-import { queueProbeResult } from "@timestate/packages-db";
-import { eq } from "drizzle-orm";
 import type { ProbeJobResult } from "./queue-jobs.probe.schema.js";
+
+import { eq } from "drizzle-orm";
+
+import { queueProbeResult } from "@timestate/packages-db";
 
 export type ProbeResultRow = {
   runId: string;

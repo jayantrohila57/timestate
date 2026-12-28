@@ -1,5 +1,6 @@
-import { defineModuleEvents } from "@timestate/feature-events";
 import { z } from "zod";
+
+import { defineModuleEvents } from "@timestate/feature-events";
 export const fileEvents = defineModuleEvents("file", [
   {
     id: "file.uploaded",

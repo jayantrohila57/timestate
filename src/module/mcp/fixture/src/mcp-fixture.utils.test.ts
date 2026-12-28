@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { MCP_FIXTURE_ROLES } from "./mcp-fixture.constants.js";
 import { mcpFixtureCallerIsAdmin, mcpFixtureWhoamiData } from "./mcp-fixture.utils.js";
 

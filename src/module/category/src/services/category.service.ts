@@ -1,6 +1,8 @@
+import type { TimestateRpcContext } from "@timestate/packages-rpc";
+
 import { privateFilesRepository as files } from "@timestate/module-private-files";
 import { failed, success } from "@timestate/packages-errors";
-import type { TimestateRpcContext } from "@timestate/packages-rpc";
+
 import { taxonomyRepository as repo } from "../repositories/category.repository.js";
 import { type Category, categories, categorySchema } from "../schema/category.schema.js";
 

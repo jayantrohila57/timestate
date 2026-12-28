@@ -1,33 +1,27 @@
-import type { TimestateResponse } from "@timestate/packages-errors";
-import { consoleApiPreferences } from "@/lib/console-intl";
-import { timestateRpcCall } from "@/lib/timestate-client";
+import {
+  type AuthCredentials,
+  type SessionUser,
+  session,
+  signIn as signInProcedure,
+  signOut as signOutProcedure,
+} from "@timestate/module-auth/client";
 
-export type SessionUser = {
-  readonly id: string;
-  readonly roles: readonly string[];
-};
+import { authScope } from "@/lib/auth-scope";
 
-export type AuthCredentials = {
-  readonly email: string;
-  readonly password: string;
-};
+export type { AuthCredentials, SessionUser } from "@timestate/module-auth/client";
 
-export async function fetchAuthSession(): Promise<SessionUser | null> {
-  const envelope = await timestateRpcCall<SessionUser | null>(
-    "auth/session",
-    { body: {} },
-    consoleApiPreferences,
-  );
-  if (envelope.status !== "success") {
+export async function fetchAuthSession(signal?: AbortSignal): Promise<SessionUser | null> {
+  try {
+    return await session.call(authScope(), { query: {}, params: {}, body: {} }, signal);
+  } catch (error) {
+    if (signal?.aborted) throw error;
     return null;
   }
-  return envelope.data;
 }
 
-export async function signIn(input: AuthCredentials): Promise<TimestateResponse<null>> {
-  return timestateRpcCall<null>("auth/signIn", { body: input }, consoleApiPreferences);
+export function signIn(input: AuthCredentials) {
+  return signInProcedure.callEnvelope(authScope(), { query: {}, params: {}, body: input });
 }
-
-export async function signOut(): Promise<TimestateResponse<null>> {
-  return timestateRpcCall<null>("auth/signOut", { body: {} }, consoleApiPreferences);
+export function signOut() {
+  return signOutProcedure.callEnvelope(authScope(), { query: {}, params: {}, body: {} });
 }

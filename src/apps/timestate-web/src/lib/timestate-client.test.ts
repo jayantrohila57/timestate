@@ -1,5 +1,7 @@
-import { defaultDisplayPreferences } from "@timestate/feature-intl";
 import { describe, expect, it, vi } from "vitest";
+
+import { defaultDisplayPreferences } from "@timestate/feature-intl";
+
 import { parseTimestateEnvelope, timestateRpcCall } from "@/lib/timestate-client";
 
 describe("parseTimestateEnvelope", () => {

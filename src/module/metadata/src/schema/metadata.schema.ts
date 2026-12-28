@@ -1,10 +1,11 @@
+import { z } from "zod";
+
 import {
   knownInspectionStatuses,
   knownKinds,
   params,
 } from "@timestate/module-private-files/schemas";
 import { rpcProcedureInput } from "@timestate/packages-errors";
-import { z } from "zod";
 
 export const metadataStatus = z.enum(knownInspectionStatuses);
 export const metadataKind = z.enum(knownKinds);

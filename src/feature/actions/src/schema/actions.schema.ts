@@ -1,4 +1,5 @@
 import { z } from "zod";
+
 import { mcpActionExposureSchema } from "../api/actions.mcp.schema.js";
 
 /** `verb.resource` — lowercase segments, at least two parts. */

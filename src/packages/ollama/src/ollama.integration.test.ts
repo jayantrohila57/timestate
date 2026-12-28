@@ -1,5 +1,7 @@
-import { isOk } from "@timestate/packages-errors";
 import { beforeAll, describe, expect, it } from "vitest";
+
+import { isOk } from "@timestate/packages-errors";
+
 import { createOllamaClient } from "./ollama.client.js";
 import { OLLAMA_TEST_CHAT_MODEL, OLLAMA_TEST_EMBED_MODEL } from "./ollama.constants.js";
 import { pingOllama } from "./ollama.health.js";

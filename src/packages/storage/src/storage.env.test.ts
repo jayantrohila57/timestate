@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { s3ClientConfigSchema } from "./storage.env.js";
 
 describe("s3ClientConfigSchema", () => {

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { extractExtension } from "./files.extension.js";
 import { sanitizeFileName } from "./files.name.js";
 

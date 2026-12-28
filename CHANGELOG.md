@@ -4,6 +4,18 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.38.0 - 2026-12-28
+
+### Added
+
+- Named typed React Query hooks and imperative callers for all 67 documented infrastructure API operations, plus resumable notification stream subscription and the staged upload workflow.
+- Shared Query Kit cache scoping, mutation feedback, domain invalidation, safe optimistic updates with rollback, and reusable browser components for existing workspace and authentication routes.
+
+### Changed
+
+- Domain query and mutation contracts live in separate folders; server query/mutation procedure declarations are separate from composition-only routers, with existing wire contracts preserved.
+- Configure Biome import groups, spacing, and readability warnings for nested ternaries, nested callbacks, cognitive complexity and simplified logic. No new UI library or business module.
+
 ## 0.37.0 - 2026-12-28
 
 ### Added

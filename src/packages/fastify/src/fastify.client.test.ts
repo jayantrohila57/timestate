@@ -1,5 +1,7 @@
-import { createLogger } from "@timestate/packages-logger";
 import { describe, expect, it } from "vitest";
+
+import { createLogger } from "@timestate/packages-logger";
+
 import { createFastifyServer } from "./fastify.client.js";
 
 describe("createFastifyServer", () => {

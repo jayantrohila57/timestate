@@ -1,6 +1,8 @@
-import { describe, expect, it, vi } from "vitest";
-import { BETTER_AUTH_DEFAULT_ROLE } from "./auth.roles.js";
 import type { TimestateAuth } from "./auth.server.js";
+
+import { describe, expect, it, vi } from "vitest";
+
+import { BETTER_AUTH_DEFAULT_ROLE } from "./auth.roles.js";
 import { resolveRpcUser } from "./auth.session.js";
 
 function authWithSession(session: Awaited<ReturnType<TimestateAuth["api"]["getSession"]>>) {

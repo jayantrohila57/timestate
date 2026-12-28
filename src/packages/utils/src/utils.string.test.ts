@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { splitFirstDot } from "./utils.string.js";
 
 describe("splitFirstDot", () => {

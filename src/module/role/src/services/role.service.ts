@@ -1,3 +1,5 @@
+import type { TimestateRpcContext } from "@timestate/packages-rpc";
+
 import {
   adminAuthorized,
   adminMutation,
@@ -8,7 +10,7 @@ import {
 } from "@timestate/feature-auth/management";
 import { forbiddenResponse, type PermissionPolicy } from "@timestate/feature-permissions";
 import { failed, success } from "@timestate/packages-errors";
-import type { TimestateRpcContext } from "@timestate/packages-rpc";
+
 import { roleRepository } from "../repositories/role.repository.js";
 import { adminRoleRecord } from "../schema/role.schema.js";
 

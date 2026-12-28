@@ -1,8 +1,10 @@
+import { z } from "zod";
+
 import { databaseUrlSchema } from "@timestate/packages-db";
 import { logLevelSchema } from "@timestate/packages-logger";
 import { ollamaBaseUrlSchema } from "@timestate/packages-ollama";
 import { s3BucketSchema, s3ClientConfigSchema } from "@timestate/packages-storage";
-import { z } from "zod";
+
 import { defineAppEnv } from "../env.manager.js";
 
 /** Shared with `@timestate/feature/auth` (Better Auth env). */

@@ -58,7 +58,7 @@ export function rpcProcedureInput<
   const paramsSchema = parts.params ?? defaultParamsSchema;
   const shape = z.object({ query: querySchema, params: paramsSchema, body: parts.body }).strict();
   const schema = z.preprocess(normalizeRpcClientInput, shape);
-  type Input = z.infer<typeof schema>;
+  type Input = RpcClientInput<z.output<TQuery>, z.output<TParams>, z.output<TBody>>;
   const clientSchema: z.ZodType<Input> = z.custom<Input>(() => true);
   rpcInputShapes.set(clientSchema, shape);
 

@@ -74,7 +74,7 @@ export const fileFilter = filter
     createdTo: z.iso.datetime().optional(),
   })
   .refine(
-    (value) => !value.createdFrom || !value.createdTo || value.createdFrom <= value.createdTo,
+    (value) => !(value.createdFrom && value.createdTo) || value.createdFrom <= value.createdTo,
     "Invalid date range",
   );
 export const folderBody = z.strictObject({ name, parentId: id.nullable().optional() });

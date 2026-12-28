@@ -1,7 +1,9 @@
+import type { TimestateApiRuntime } from "@/runtime/runtime.types";
+
 import { describe, expect, it } from "vitest";
+
 import { appPermissionPolicy } from "@/actions/actions.catalog.js";
 import { createAppRouter } from "@/rpc/rpc.router";
-import type { TimestateApiRuntime } from "@/runtime/runtime.types";
 
 function testRouterRuntime(): TimestateApiRuntime {
   const permissionPolicy = appPermissionPolicy;

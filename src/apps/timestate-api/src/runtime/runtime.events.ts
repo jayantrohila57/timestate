@@ -1,6 +1,7 @@
 import type { ApiHostRuntime } from "@timestate/feature/api-host";
-import { type AppEventsRuntime, createProductionAppEventsRuntime } from "@/events/events.wiring.js";
 import type { AppEventsServices } from "./runtime.types.js";
+
+import { type AppEventsRuntime, createProductionAppEventsRuntime } from "@/events/events.wiring.js";
 
 type TimestateApiGlobal = typeof globalThis & {
   __timestateAppEvents?: AppEventsRuntime;

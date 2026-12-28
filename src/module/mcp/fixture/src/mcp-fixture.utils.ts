@@ -1,6 +1,7 @@
 import type { TimestateRpcContext } from "@timestate/packages-rpc";
-import { MCP_FIXTURE_ROLES } from "./mcp-fixture.constants.js";
 import type { WhoamiData } from "./session/whoami/whoami.schema.js";
+
+import { MCP_FIXTURE_ROLES } from "./mcp-fixture.constants.js";
 
 export function mcpFixtureWhoamiData(context: TimestateRpcContext): WhoamiData {
   const user = context.user;

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source "../../../../module/auth/src/components";
 
 body {
   margin: 0;

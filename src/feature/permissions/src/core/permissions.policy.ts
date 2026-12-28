@@ -1,10 +1,11 @@
 import type { ActionRegistry } from "@timestate/feature-actions";
-import { roleDefinitionSchema } from "../schema/permissions.schema.js";
 import type {
   PermissionPolicy,
   PermissionSubject,
   RoleDefinition,
 } from "../types/permissions.types.js";
+
+import { roleDefinitionSchema } from "../schema/permissions.schema.js";
 import {
   DuplicateRoleError,
   PermissionDeniedError,

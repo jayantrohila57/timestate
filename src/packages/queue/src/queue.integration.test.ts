@@ -1,5 +1,7 @@
-import { isOk } from "@timestate/packages-errors";
 import { beforeAll, describe, expect, it } from "vitest";
+
+import { isOk } from "@timestate/packages-errors";
+
 import { createPgBoss, startPgBoss, stopPgBoss } from "./queue.client.js";
 import { pingQueue } from "./queue.health.js";
 

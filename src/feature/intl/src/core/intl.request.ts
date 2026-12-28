@@ -1,9 +1,10 @@
+import type { DisplayPreferences } from "./intl.preferences.js";
+
 import {
   buildTimestateRequestHeaders,
   resolveDisplayPreferencesFromHeaders,
 } from "../api/intl.headers.js";
 import { localizeErrorMessage } from "./intl.localize.js";
-import type { DisplayPreferences } from "./intl.preferences.js";
 
 export type RequestIntl = {
   display: DisplayPreferences;

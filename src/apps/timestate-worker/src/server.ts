@@ -1,7 +1,9 @@
-import { createServer, type Server } from "node:http";
 import type { WorkerEnv } from "@timestate/packages/config";
-import { isOk, type Result } from "@timestate/packages/errors";
 import type { Logger } from "@timestate/packages/logger";
+
+import { createServer, type Server } from "node:http";
+
+import { isOk, type Result } from "@timestate/packages/errors";
 
 export type WorkerServerOptions = {
   pingDatabase?: () => Promise<Result<void>>;

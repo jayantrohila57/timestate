@@ -1,5 +1,7 @@
-import { createActionRegistry, defineModuleActions } from "@timestate/feature-actions";
 import { describe, expect, it } from "vitest";
+
+import { createActionRegistry, defineModuleActions } from "@timestate/feature-actions";
+
 import { createMemoryAuditStore } from "../adapters/audit.memory.js";
 import { createAuditRecorder } from "./audit.recorder.js";
 

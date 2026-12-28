@@ -1,10 +1,13 @@
 import { execSync } from "node:child_process";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { appMeta, closeDb, createDb, pingDb } from "@timestate/packages/db";
-import { isOk } from "@timestate/packages/errors";
+
 import { eq } from "drizzle-orm";
 import { beforeAll, describe, expect, it } from "vitest";
+
+import { appMeta, closeDb, createDb, pingDb } from "@timestate/packages/db";
+import { isOk } from "@timestate/packages/errors";
+
 import { runFixtureMutation } from "./events.mutation.js";
 import { createWiringFixtureEventsRuntime } from "./events.wiring.js";
 

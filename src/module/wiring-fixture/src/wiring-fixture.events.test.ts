@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { WIRING_FIXTURE_EVENTS } from "./wiring-fixture.constants.js";
 import { wiringFixtureEvents } from "./wiring-fixture.events.js";
 

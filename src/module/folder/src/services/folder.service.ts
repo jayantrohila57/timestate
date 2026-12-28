@@ -1,12 +1,15 @@
+import type { FolderBody, ListFilter, UpdateFolder } from "@timestate/module-private-files/schemas";
+import type { TimestateRpcContext } from "@timestate/packages-rpc";
+
 import { randomUUID } from "node:crypto";
+
 import {
   type PrivateFilesExecutor,
   privateFilesRepository as repo,
   toFolderRecord,
 } from "@timestate/module-private-files";
-import type { FolderBody, ListFilter, UpdateFolder } from "@timestate/module-private-files/schemas";
 import { failed, success } from "@timestate/packages-errors";
-import type { TimestateRpcContext } from "@timestate/packages-rpc";
+
 import { folderRepository } from "../repositories/folder.repository.js";
 
 const notFound = () => failed("Record not found", { code: "NOT_FOUND" });

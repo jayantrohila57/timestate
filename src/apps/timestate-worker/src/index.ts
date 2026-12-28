@@ -1,4 +1,5 @@
 import { createLogger } from "@timestate/packages/logger";
+
 import { main } from "./main.js";
 
 const bootstrapLogger = createLogger({ name: "worker", level: "error" });

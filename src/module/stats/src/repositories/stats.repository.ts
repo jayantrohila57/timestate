@@ -1,6 +1,7 @@
 import type { Db } from "@timestate/packages-db";
-import { type SQL, sql } from "drizzle-orm";
 import type { Grain, StatsDomain } from "../schema/stats.schema.js";
+
+import { type SQL, sql } from "drizzle-orm";
 
 function source(domain: StatsDomain, ownerId: string): SQL {
   switch (domain) {

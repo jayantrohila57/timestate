@@ -1,7 +1,9 @@
-import { createMcpHandler, McpServer, type ServerContext } from "@modelcontextprotocol/server";
 import type { AnyRouter, Context } from "@orpc/server";
-import { onError } from "@orpc/server";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
+
+import { createMcpHandler, McpServer, type ServerContext } from "@modelcontextprotocol/server";
+import { onError } from "@orpc/server";
+
 import {
   fastifyRequestToWebRequest,
   isTrustedLocalMcpRequest,

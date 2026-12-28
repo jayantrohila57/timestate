@@ -1,5 +1,7 @@
-import { listenFastify } from "@timestate/packages/fastify";
 import type { TimestateApiRuntime } from "@/runtime/runtime.types";
+
+import { listenFastify } from "@timestate/packages/fastify";
+
 import { createServer } from "@/server/server.client";
 
 export function startServer(runtime: TimestateApiRuntime): void {

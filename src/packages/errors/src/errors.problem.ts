@@ -1,5 +1,6 @@
-import { z } from "zod";
 import type { TimestateProblem } from "./errors.types.js";
+
+import { z } from "zod";
 
 export const timestateProblemSchema = z.object({
   code: z.string(),

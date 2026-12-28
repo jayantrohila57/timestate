@@ -1,4 +1,5 @@
 import type { MessageCatalog } from "../types/intl.types.js";
+
 import { formatPresetsForLocale, type IntlFormatPresets } from "./intl.formats.js";
 import { defaultLocale, isSupportedLocale, type SupportedLocale } from "./intl.locales.js";
 import { getMessages } from "./intl.messages.js";

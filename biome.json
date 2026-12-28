@@ -75,7 +75,20 @@
         "organizeImports": {
           "level": "on",
           "options": {
-            "groups": [":NODE:", ":PACKAGE:", ["@/**", "@timestate/**"], ":PATH:"]
+            "groups": [
+              {
+                "type": true
+              },
+              ":BLANK_LINE:",
+              ":NODE:",
+              ":BLANK_LINE:",
+              [":PACKAGE:", "!@timestate/**"],
+              ":BLANK_LINE:",
+              "@timestate/**",
+              ":BLANK_LINE:",
+              ["@/**", ":ALIAS:", ":PATH:"],
+              ":BLANK_LINE:"
+            ]
           }
         }
       }
@@ -90,7 +103,20 @@
     "rules": {
       "preset": "recommended",
       "complexity": {
-        "noBannedTypes": "error"
+        "noBannedTypes": "error",
+        "noExcessiveCognitiveComplexity": {
+          "level": "warn",
+          "options": {
+            "maxAllowedComplexity": 20
+          }
+        },
+        "noExcessiveNestedCallbacks": {
+          "level": "warn",
+          "options": {
+            "max": 4
+          }
+        },
+        "useSimplifiedLogicExpression": "warn"
       },
       "correctness": {
         "noUnusedImports": "error",
@@ -100,14 +126,22 @@
         "noNonNullAssertion": "error",
         "useConsistentArrayType": {
           "level": "error",
-          "options": { "syntax": "shorthand" }
+          "options": {
+            "syntax": "shorthand"
+          }
         },
-        "useImportType": "error"
+        "useImportType": "error",
+        "noNestedTernary": "warn"
       },
       "suspicious": {
         "noExplicitAny": "error",
         "noConfusingVoidType": "error"
       }
+    }
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
     }
   },
   "javascript": {

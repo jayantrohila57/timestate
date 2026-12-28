@@ -1,15 +1,19 @@
+import type { ApiHostRuntime } from "@timestate/feature/api-host";
+import type { TimestateApiRuntime } from "@/runtime/runtime.types";
+
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { ApiHostRuntime } from "@timestate/feature/api-host";
-import { timestateApiEnv } from "@timestate/packages/config";
-import { createLogger } from "@timestate/packages/logger";
+
 import { betterAuth } from "better-auth";
 import { memoryAdapter } from "better-auth/adapters/memory";
 import { admin } from "better-auth/plugins";
 import { describe, expect, it, vi } from "vitest";
+
+import { timestateApiEnv } from "@timestate/packages/config";
+import { createLogger } from "@timestate/packages/logger";
+
 import { attachAppEventsServices } from "@/runtime/runtime.events";
 import { attachAppPolicyServices } from "@/runtime/runtime.policy";
-import type { TimestateApiRuntime } from "@/runtime/runtime.types";
 import { createServer } from "@/server/server.client";
 
 const appRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");

@@ -1,11 +1,13 @@
+import type { UsersFilter } from "../schema/user.schema.js";
+
+import { and, count, desc, eq, ilike, or, sql } from "drizzle-orm";
+
 import {
   type AdminExecutor,
   authUserHasRole as hasRole,
   toManagedUser as output,
 } from "@timestate/feature-auth/management";
 import { authSession, authUser } from "@timestate/packages-db";
-import { and, count, desc, eq, ilike, or, sql } from "drizzle-orm";
-import type { UsersFilter } from "../schema/user.schema.js";
 
 const safeLike = (name: string) => `%${name.replace(/[\\%_]/gu, (match) => `\\${match}`)}%`;
 export const userRepository = {

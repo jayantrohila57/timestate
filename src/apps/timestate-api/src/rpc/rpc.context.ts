@@ -1,11 +1,12 @@
 import type { IncomingHttpHeaders } from "node:http";
+import type { TimestateRpcContext } from "@timestate/packages/rpc";
+import type { FastifyRequest } from "fastify";
+import type { TimestateApiRuntime } from "@/runtime/runtime.types.js";
+
 import {
   createRpcContext as createBaseRpcContext,
   createRpcContextFromHttpHeaders,
 } from "@timestate/feature/api-host";
-import type { TimestateRpcContext } from "@timestate/packages/rpc";
-import type { FastifyRequest } from "fastify";
-import type { TimestateApiRuntime } from "@/runtime/runtime.types.js";
 
 function attachAppRpcServices(
   runtime: TimestateApiRuntime,

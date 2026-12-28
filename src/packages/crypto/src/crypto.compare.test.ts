@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { secureCompare, secureCompareStrings } from "./crypto.compare.js";
 
 describe("secureCompare", () => {

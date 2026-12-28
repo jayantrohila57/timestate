@@ -1,4 +1,5 @@
 import type { DomainEvent, EventBus, EventHandler, EventRegistry } from "../types/events.types.js";
+
 import { EventPayloadError } from "./events.errors.js";
 
 async function invokeHandler(handler: EventHandler, event: DomainEvent): Promise<void> {

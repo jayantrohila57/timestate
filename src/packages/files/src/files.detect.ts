@@ -1,6 +1,8 @@
-import { fileTypeFromBuffer } from "file-type";
-import { toUint8Array } from "./files.convert.js";
 import type { ByteSource, DetectedFileType } from "./files.types.js";
+
+import { fileTypeFromBuffer } from "file-type";
+
+import { toUint8Array } from "./files.convert.js";
 
 /**
  * Detect type from magic bytes. Needs the first ~4–12+ bytes; pass a full buffer or prefix.

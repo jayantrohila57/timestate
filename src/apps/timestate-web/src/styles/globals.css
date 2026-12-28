@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source "../../../../module/auth/src/components";
 
 body {
   margin: 0;
@@ -188,7 +189,7 @@ body {
   grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
   gap: 0.5rem;
 }
-.workspace-folder-list a {
+.workspace-folder-list :is(a, button) {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -197,10 +198,15 @@ body {
   padding: 0.65rem;
   overflow: hidden;
 }
-.workspace-folder-list a:hover {
+.workspace-folder-list button {
+  width: 100%;
+  text-align: left;
+  color: inherit;
+}
+.workspace-folder-list :is(a, button):hover {
   background: var(--ws-hover);
 }
-.workspace-folder-list a span:last-child {
+.workspace-folder-list :is(a, button) span:last-child {
   margin-left: auto;
 }
 .workspace-table-wrap {

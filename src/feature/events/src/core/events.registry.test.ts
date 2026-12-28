@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
+
 import { createEventBus } from "./events.bus.js";
 import { DuplicateEventError, EventPayloadError } from "./events.errors.js";
 import { createEventRegistry, defineModuleEvents } from "./events.registry.js";

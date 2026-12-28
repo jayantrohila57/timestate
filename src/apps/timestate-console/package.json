@@ -19,7 +19,8 @@
     "react": "catalog:",
     "react-dom": "catalog:",
     "zod": "catalog:",
-    "@timestate/feature-query-kit": "workspace:*"
+    "@timestate/feature-query-kit": "workspace:*",
+    "@timestate/module-auth": "workspace:*"
   },
   "devDependencies": {
     "@tailwindcss/vite": "catalog:",

@@ -1,5 +1,6 @@
-import { IANAZone } from "luxon";
 import type { DateTime as DateTimeType } from "./time.types.js";
+
+import { IANAZone } from "luxon";
 
 export const UTC = "utc" as const;
 

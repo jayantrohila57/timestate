@@ -1,5 +1,6 @@
-import { S3Client } from "@aws-sdk/client-s3";
 import type { S3ClientConfig } from "./storage.types.js";
+
+import { S3Client } from "@aws-sdk/client-s3";
 
 export function createS3Client(config: S3ClientConfig): S3Client {
   return new S3Client({

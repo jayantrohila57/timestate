@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { detectFileType } from "./files.detect.js";
 
 /** 1×1 PNG (valid file-type sniff). */

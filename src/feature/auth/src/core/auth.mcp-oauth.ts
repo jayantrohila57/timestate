@@ -1,8 +1,13 @@
+import type { RpcUser } from "@timestate/packages-rpc";
+import type { TimestateAuth } from "./auth.server.js";
+
 import { requireMcpAuth } from "@better-auth/mcp";
 import {
   oauthProviderAuthServerMetadata,
   verifyOAuthQueryParams,
 } from "@better-auth/oauth-provider";
+import { and, eq, gt } from "drizzle-orm";
+
 import {
   authSession,
   authUser,
@@ -12,10 +17,8 @@ import {
   oauthConsent,
   oauthResource,
 } from "@timestate/packages-db";
-import type { RpcUser } from "@timestate/packages-rpc";
-import { and, eq, gt } from "drizzle-orm";
+
 import { parseBetterAuthRoles } from "./auth.roles.js";
-import type { TimestateAuth } from "./auth.server.js";
 
 export const mcpScopes = ["mcp:read", "mcp:write", "mcp:admin"] as const;
 export function mcpResource(baseUrl: string) {

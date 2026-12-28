@@ -1,7 +1,9 @@
 import type { Job } from "@timestate/packages-queue";
-import { beforeEach, describe, expect, it, vi } from "vitest";
-import { handleProbeJob, TransientProbeJobError } from "./queue-jobs.probe.handler.js";
 import type { ProbeJobPayload } from "./queue-jobs.probe.schema.js";
+
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import { handleProbeJob, TransientProbeJobError } from "./queue-jobs.probe.handler.js";
 
 vi.mock("./queue-jobs.probe.repository.js", () => ({
   findProbeResultByRunId: vi.fn(),

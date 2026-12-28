@@ -1,3 +1,12 @@
+export type {
+  ByteSource,
+  DetectedFileType,
+  FileMetadata,
+  FileValidationIssue,
+  FileValidationResult,
+  UploadedFilePolicy,
+} from "./files.types.js";
+
 export { DEFAULT_CHUNK_SIZE_BYTES, FILE_VALIDATION_CODE } from "./files.constants.js";
 export { blobToUint8Array, toArrayBuffer, toBuffer, toUint8Array } from "./files.convert.js";
 export { detectFileType } from "./files.detect.js";
@@ -21,14 +30,6 @@ export {
   uploadedFilePolicySchema,
 } from "./files.schema.js";
 export { formatFileSize } from "./files.size.js";
-export type {
-  ByteSource,
-  DetectedFileType,
-  FileMetadata,
-  FileValidationIssue,
-  FileValidationResult,
-  UploadedFilePolicy,
-} from "./files.types.js";
 export {
   hasMimeMismatch,
   type ValidateUploadedFileInput,

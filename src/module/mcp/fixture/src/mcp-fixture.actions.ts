@@ -1,4 +1,5 @@
 import { defineModuleActions } from "@timestate/feature-actions";
+
 import { MCP_FIXTURE_TOOL_NAMES } from "./mcp-fixture.constants.js";
 
 /** Module key matches oRPC router segment `fixture/*` (see `createMcpFixtureRouter`). */

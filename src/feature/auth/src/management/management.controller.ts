@@ -1,12 +1,14 @@
+import type { TimestateRpcContext } from "@timestate/packages-rpc";
+import type { AdminUserRecord } from "./management.schemas.js";
+
 import { forbiddenResponse } from "@timestate/feature-permissions";
 import { failed, type TimestateResponse } from "@timestate/packages-errors";
-import type { TimestateRpcContext } from "@timestate/packages-rpc";
+
 import {
   type AdminExecutor,
   managementRepository as repo,
   snapshot,
 } from "./management.repository.js";
-import type { AdminUserRecord } from "./management.schemas.js";
 
 type MutationResult<T> = { response: TimestateResponse<T>; event?: string; revoked?: number };
 export async function adminAuthorized(ctx: TimestateRpcContext, actionId: string) {
@@ -40,7 +42,7 @@ export async function adminMutation<T>(
   targetId: string,
   execute: (tx: AdminExecutor, before: AdminUserRecord) => Promise<MutationResult<T>>,
 ): Promise<TimestateResponse<T>> {
-  if (!ctx.user || !ctx.permissionPolicy.can(ctx.user, actionId)) {
+  if (!(ctx.user && ctx.permissionPolicy.can(ctx.user, actionId))) {
     await recordDenied(ctx, actionId, targetId);
     return forbiddenResponse(ctx);
   }

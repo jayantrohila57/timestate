@@ -1,4 +1,5 @@
 import type { Readable } from "node:stream";
+
 import { DEFAULT_CHUNK_SIZE_BYTES } from "./files.constants.js";
 
 /** Read a Node stream in fixed-size chunks (memory-safe). */

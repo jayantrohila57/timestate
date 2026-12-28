@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { HEALTH_COMPONENTS } from "./health.constants.js";
 import { healthSummaryData } from "./health.utils.js";
 

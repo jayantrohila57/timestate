@@ -3,6 +3,7 @@ import {
   extractExtension,
   type FileValidationResult,
 } from "@timestate/packages-files";
+
 import { maxInlineBytes } from "../schema/private-files.schema.js";
 
 const mimeByExtension = {
@@ -75,7 +76,7 @@ export async function validateStatementFormat(input: {
     ? (mimeByExtension[extension as Extension] as readonly string[])
     : undefined;
   const kind = fileKind(input.fileName);
-  if (!allowed || !kind || !allowed.includes(mime))
+  if (!(allowed && kind && allowed.includes(mime)))
     return reject("File extension and declared MIME are not a supported match");
   const bytes = input.body;
   if (bytes.length === 0 || bytes.length > maxInlineBytes)

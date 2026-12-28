@@ -1,7 +1,10 @@
+import type { PrivateFileStore } from "@timestate/module-private-files";
+import type { TimestateRpcContext } from "@timestate/packages-rpc";
+
 import { randomUUID } from "node:crypto";
+
 import { createObjectStorageService } from "@timestate/feature-object-storage";
 import { recordNotification } from "@timestate/module-notifications";
-import type { PrivateFileStore } from "@timestate/module-private-files";
 import {
   createPrivateFileService,
   defaultPrivateFileUploadPolicy,
@@ -13,7 +16,7 @@ import {
 import { maxInlineBytes } from "@timestate/module-private-files/schemas";
 import { sha256Hex } from "@timestate/packages-crypto";
 import { failed, success } from "@timestate/packages-errors";
-import type { TimestateRpcContext } from "@timestate/packages-rpc";
+
 import { uploadRepository as repo, toUpload } from "../repositories/upload.repository.js";
 import {
   type ChunkBody,

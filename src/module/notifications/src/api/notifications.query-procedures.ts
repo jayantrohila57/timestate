@@ -1,0 +1,56 @@
+import { timestateResponseSchema } from "@timestate/packages-errors";
+import { authenticatedProcedure, restRoute, runEnvelope } from "@timestate/packages-rpc";
+
+import {
+  countData,
+  notificationFilter,
+  notificationInputs,
+  notificationList,
+} from "../schema/notifications.schema.js";
+import { notificationsService } from "../services/notifications.service.js";
+import { docs, sample } from "./notifications.route-support.js";
+
+export function notificationsQueryProcedures() {
+  return {
+    list: authenticatedProcedure
+      .meta(
+        restRoute(
+          "GET",
+          "/notifications",
+          "Notifications",
+          docs("list", { items: [sample], total: 1, limit: 25, offset: 0 }),
+        ),
+      )
+      .input(notificationInputs.list.clientSchema)
+      .output(timestateResponseSchema(notificationList))
+      .handler(({ context, input }) =>
+        runEnvelope(
+          context,
+          { procedure: "notifications.list" },
+          notificationInputs.list,
+          input,
+          (req) => notificationsService.list(context, notificationFilter.parse(req.query)),
+        ),
+      ),
+    unreadCount: authenticatedProcedure
+      .meta(
+        restRoute(
+          "GET",
+          "/notifications/unread-count",
+          "Notifications",
+          docs("unreadCount", { count: 1 }),
+        ),
+      )
+      .input(notificationInputs.unreadCount.clientSchema)
+      .output(timestateResponseSchema(countData))
+      .handler(({ context, input }) =>
+        runEnvelope(
+          context,
+          { procedure: "notifications.unreadCount" },
+          notificationInputs.unreadCount,
+          input,
+          () => notificationsService.count(context),
+        ),
+      ),
+  };
+}

@@ -1,4 +1,5 @@
 import { timingSafeEqual } from "node:crypto";
+
 import { type ByteInput, hexToBytes, toBytes } from "./crypto.bytes.js";
 
 /** Constant-time compare for equal-length byte buffers. */

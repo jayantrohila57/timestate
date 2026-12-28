@@ -1,12 +1,15 @@
 import { randomUUID } from "node:crypto";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createDb } from "@timestate/packages-db";
-import { isOk } from "@timestate/packages-errors";
-import { createPgBoss, pingQueue, startPgBoss, stopPgBoss } from "@timestate/packages-queue";
+
 import { sql } from "drizzle-orm";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { beforeAll, describe, expect, it } from "vitest";
+
+import { createDb } from "@timestate/packages-db";
+import { isOk } from "@timestate/packages-errors";
+import { createPgBoss, pingQueue, startPgBoss, stopPgBoss } from "@timestate/packages-queue";
+
 import { enqueueProbeJob } from "./queue-jobs.probe.producer.js";
 import { findProbeResultByRunId } from "./queue-jobs.probe.repository.js";
 import { registerProbeWorker } from "./queue-jobs.probe.worker.js";
@@ -77,7 +80,7 @@ async function waitForProbeResult(
 
 describe("probe job integration", () => {
   it("enqueue → worker → persisted result", async ({ skip }) => {
-    if (!integrationEnabled || !(await ensureAppSchema(integrationUrl))) {
+    if (!(integrationEnabled && (await ensureAppSchema(integrationUrl)))) {
       skip();
     }
 
@@ -111,7 +114,7 @@ describe("probe job integration", () => {
   }, 60_000);
 
   it("retries after transient failure without duplicating the result", async ({ skip }) => {
-    if (!integrationEnabled || !(await ensureAppSchema(integrationUrl))) {
+    if (!(integrationEnabled && (await ensureAppSchema(integrationUrl)))) {
       skip();
     }
 

@@ -1,6 +1,7 @@
+import type { SessionUser } from "@/lib/auth-api";
+
 import { Link } from "@tanstack/react-router";
 import { type ReactNode, useState } from "react";
-import type { SessionUser } from "@/lib/auth-api";
 
 export function WorkspaceShell({
   locale,

@@ -20,9 +20,11 @@
     "react": "catalog:",
     "react-dom": "catalog:",
     "zod": "catalog:",
-    "@timestate/module-private-files": "workspace:*",
     "@timestate/module-upload": "workspace:*",
-    "@timestate/feature-query-kit": "workspace:*"
+    "@timestate/feature-query-kit": "workspace:*",
+    "@timestate/module-auth": "workspace:*",
+    "@timestate/module-file": "workspace:*",
+    "@timestate/module-folder": "workspace:*"
   },
   "devDependencies": {
     "@tailwindcss/vite": "catalog:",

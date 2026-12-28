@@ -1,5 +1,11 @@
-export { routeDocs } from "./api/private-files.docs.js";
 export type { RegisterPrivateFilesWiringHarnessOptions } from "./api/private-files.harness.js";
+export type {
+  CreatePrivateFileServiceOptions,
+  PrivateFileRecord,
+  PrivateFileStore,
+} from "./types/private-files.types.js";
+
+export { routeDocs } from "./api/private-files.docs.js";
 export {
   privateFilesWiringBasePath,
   registerPrivateFilesWiringHarness,
@@ -23,8 +29,3 @@ export {
   toFileRecord,
   toFolderRecord,
 } from "./repositories/private-files.repository.js";
-export type {
-  CreatePrivateFileServiceOptions,
-  PrivateFileRecord,
-  PrivateFileStore,
-} from "./types/private-files.types.js";

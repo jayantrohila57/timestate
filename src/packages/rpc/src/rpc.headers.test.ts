@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { readRpcRequestHeaders } from "./rpc.headers.js";
 
 describe("readRpcRequestHeaders", () => {

@@ -40,3 +40,7 @@ Notifications are persisted with idempotent owner/event keys in the upload sessi
 Local synthetic checks exercised 67 REST operations and 338 responses; 341 generated OpenAPI examples were validated. MCP exercised all 62 eligible tools and 75 input/output schema checks. The OAuth PKCE flow passed 27/27 synthetic assertions, including consent, scope filtering, wrong verifier/resource, invalid signature, signed wrong-audience/expired JWT and immediate rejection after session revocation. See [MCP](mcp.md) for the authentication contract. These counts concern tested infrastructure surfaces, not a production deployment or a percentage of a future application.
 
 See [Integration](integration.md), [API](timestate-api.md), [Admin](admin.md), [Files](files.md), [Object storage](object-storage.md), and [Verification](verification.md).
+
+## Client integration
+
+Typed read contracts live in each domain’s `queries/` folder and mutation contracts in its `mutations/` folder, through the shared browser-only Query Kit. Read cache keys are scoped by API origin, actor, domain and display preferences; mutations deliver server messages, invalidate affected domains and optimistically update only safe cached record names with rollback. Route pages orchestrate calls and pass state/callbacks to reusable domain components. No new component library.

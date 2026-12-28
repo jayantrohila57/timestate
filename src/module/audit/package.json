@@ -27,7 +27,8 @@
     "drizzle-orm": "catalog:",
     "zod": "catalog:",
     "@timestate/feature-audit": "workspace:*",
-    "@timestate/feature-query-kit": "workspace:*"
+    "@timestate/feature-query-kit": "workspace:*",
+    "@tanstack/react-query": "catalog:"
   },
   "devDependencies": {
     "@timestate/packages-typescript-config": "workspace:*",

@@ -1,8 +1,10 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { RouterProvider } from "@tanstack/react-router";
-import { MutationFeedbackProvider } from "@timestate/feature-query-kit";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+
+import { MutationFeedbackProvider } from "@timestate/feature-query-kit";
+
 import { createAppRouter } from "@/router";
 import "@/styles/globals.css";
 

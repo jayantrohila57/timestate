@@ -1,6 +1,8 @@
+import { describe, expect, it } from "vitest";
+
 import { defaultDisplayPreferences } from "@timestate/feature-intl";
 import { failed } from "@timestate/packages-errors";
-import { describe, expect, it } from "vitest";
+
 import { envelopeFeedbackMessage } from "@/lib/envelope-feedback";
 
 describe("envelopeFeedbackMessage", () => {

@@ -1,6 +1,4 @@
 import type { IncomingHttpHeaders } from "node:http";
-import { resolveRpcUser } from "@timestate/feature-auth";
-import { createRequestIntl } from "@timestate/feature-intl";
 import type {
   RpcActionRegistry,
   RpcAuditRecorder,
@@ -9,6 +7,9 @@ import type {
 } from "@timestate/packages-rpc";
 import type { FastifyRequest, RawServerDefault, RouteGenericInterface } from "fastify";
 import type { ApiHostRuntime } from "../types/api-host.types.js";
+
+import { resolveRpcUser } from "@timestate/feature-auth";
+import { createRequestIntl } from "@timestate/feature-intl";
 
 const unwiredActionRegistry: RpcActionRegistry = {
   has: () => false,

@@ -1,6 +1,8 @@
-import { parentPort, workerData } from "node:worker_threads";
-import { isOle, validText } from "@timestate/module-private-files";
 import type { MetadataResult } from "../schema/metadata.schema.js";
+
+import { parentPort, workerData } from "node:worker_threads";
+
+import { isOle, validText } from "@timestate/module-private-files";
 
 type Work = { kind: string; body: Uint8Array };
 const work = workerData as Work;

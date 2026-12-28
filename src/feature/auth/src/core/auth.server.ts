@@ -1,4 +1,10 @@
+import type { CreateTimestateAuthOptions } from "../types/auth.types.js";
+
 import { mcp } from "@better-auth/mcp";
+import { betterAuth } from "better-auth";
+import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import { admin, jwt } from "better-auth/plugins";
+
 import {
   authAccount,
   authSession,
@@ -14,10 +20,7 @@ import {
   oauthRefreshToken,
   oauthResource,
 } from "@timestate/packages-db";
-import { betterAuth } from "better-auth";
-import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { admin, jwt } from "better-auth/plugins";
-import type { CreateTimestateAuthOptions } from "../types/auth.types.js";
+
 import { BETTER_AUTH_DEFAULT_ROLE } from "./auth.roles.js";
 
 export type CreateTimestateAuthParams = CreateTimestateAuthOptions & {

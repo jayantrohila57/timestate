@@ -9,6 +9,7 @@ import {
   timestamp,
   uniqueIndex,
 } from "drizzle-orm/pg-core";
+
 import { authSession, authUser } from "./db.auth.schema.js";
 export const jwks = pgTable("jwks", {
   id: text("id").primaryKey(),

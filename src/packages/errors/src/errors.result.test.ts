@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { tryAsync } from "./errors.catch.js";
 import { fail, isFail, isOk, ok } from "./errors.result.js";
 

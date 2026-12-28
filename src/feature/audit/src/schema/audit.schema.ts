@@ -1,5 +1,6 @@
-import { actionIdSchema } from "@timestate/feature-actions";
 import { z } from "zod";
+
+import { actionIdSchema } from "@timestate/feature-actions";
 
 export const auditRecordInputSchema = z.object({
   actionId: actionIdSchema,

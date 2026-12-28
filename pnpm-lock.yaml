@@ -399,6 +399,9 @@ importers:
       '@timestate/feature-query-kit':
         specifier: workspace:*
         version: link:../../feature/query-kit
+      '@timestate/module-auth':
+        specifier: workspace:*
+        version: link:../../module/auth
       '@timestate/packages-config':
         specifier: workspace:*
         version: link:../../packages/config
@@ -466,9 +469,15 @@ importers:
       '@timestate/feature-query-kit':
         specifier: workspace:*
         version: link:../../feature/query-kit
-      '@timestate/module-private-files':
+      '@timestate/module-auth':
         specifier: workspace:*
-        version: link:../../module/private-files
+        version: link:../../module/auth
+      '@timestate/module-file':
+        specifier: workspace:*
+        version: link:../../module/file
+      '@timestate/module-folder':
+        specifier: workspace:*
+        version: link:../../module/folder
       '@timestate/module-upload':
         specifier: workspace:*
         version: link:../../module/upload
@@ -591,6 +600,9 @@ importers:
       '@timestate/feature-permissions':
         specifier: workspace:*
         version: link:permissions
+      '@timestate/feature-query-kit':
+        specifier: workspace:*
+        version: link:query-kit
       '@timestate/feature-queue-jobs':
         specifier: workspace:*
         version: link:queue-jobs
@@ -1015,6 +1027,9 @@ importers:
 
   src/module/activity:
     dependencies:
+      '@tanstack/react-query':
+        specifier: 'catalog:'
+        version: 5.108.4(@types/react@19.3.3)(react@19.3.1)
       '@timestate/feature-actions':
         specifier: workspace:*
         version: link:../../feature/actions
@@ -1083,6 +1098,9 @@ importers:
 
   src/module/audit:
     dependencies:
+      '@tanstack/react-query':
+        specifier: 'catalog:'
+        version: 5.108.4(@types/react@19.3.3)(react@19.3.1)
       '@timestate/feature-actions':
         specifier: workspace:*
         version: link:../../feature/actions
@@ -1123,6 +1141,9 @@ importers:
 
   src/module/auth:
     dependencies:
+      '@tanstack/react-query':
+        specifier: 'catalog:'
+        version: 5.108.4(@types/react@19.3.3)(react@19.3.1)
       '@timestate/feature-actions':
         specifier: workspace:*
         version: link:../../feature/actions
@@ -1138,6 +1159,9 @@ importers:
       '@timestate/packages-rpc':
         specifier: workspace:*
         version: link:../../packages/rpc
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
       zod:
         specifier: 'catalog:'
         version: 4.6.7
@@ -1148,12 +1172,18 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
 
   src/module/category:
     dependencies:
+      '@tanstack/react-query':
+        specifier: 'catalog:'
+        version: 5.108.4(@types/react@19.3.3)(react@19.3.1)
       '@timestate/feature-actions':
         specifier: workspace:*
         version: link:../../feature/actions
@@ -1181,6 +1211,9 @@ importers:
       drizzle-orm:
         specifier: 'catalog:'
         version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
       zod:
         specifier: 'catalog:'
         version: 4.6.7
@@ -1191,12 +1224,18 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
 
   src/module/file:
     dependencies:
+      '@tanstack/react-query':
+        specifier: 'catalog:'
+        version: 5.108.4(@types/react@19.3.3)(react@19.3.1)
       '@timestate/feature-actions':
         specifier: workspace:*
         version: link:../../feature/actions
@@ -1212,9 +1251,21 @@ importers:
       '@timestate/feature-query-kit':
         specifier: workspace:*
         version: link:../../feature/query-kit
+      '@timestate/module-category':
+        specifier: workspace:*
+        version: link:../category
+      '@timestate/module-folder':
+        specifier: workspace:*
+        version: link:../folder
+      '@timestate/module-metadata':
+        specifier: workspace:*
+        version: link:../metadata
       '@timestate/module-private-files':
         specifier: workspace:*
         version: link:../private-files
+      '@timestate/module-upload':
+        specifier: workspace:*
+        version: link:../upload
       '@timestate/packages-crypto':
         specifier: workspace:*
         version: link:../../packages/crypto
@@ -1230,6 +1281,9 @@ importers:
       drizzle-orm:
         specifier: 'catalog:'
         version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
       zod:
         specifier: 'catalog:'
         version: 4.6.7
@@ -1240,12 +1294,18 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
 
   src/module/folder:
     dependencies:
+      '@tanstack/react-query':
+        specifier: 'catalog:'
+        version: 5.108.4(@types/react@19.3.3)(react@19.3.1)
       '@timestate/feature-actions':
         specifier: workspace:*
         version: link:../../feature/actions
@@ -1273,6 +1333,9 @@ importers:
       drizzle-orm:
         specifier: 'catalog:'
         version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
       zod:
         specifier: 'catalog:'
         version: 4.6.7
@@ -1283,6 +1346,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
@@ -1295,6 +1361,9 @@ importers:
       '@orpc/server':
         specifier: 'catalog:'
         version: 2.0.0-beta.55(fastify@5.12.8)
+      '@tanstack/react-query':
+        specifier: 'catalog:'
+        version: 5.108.4(@types/react@19.3.3)(react@19.3.1)
       '@timestate/feature-actions':
         specifier: workspace:*
         version: link:../../feature/actions
@@ -1378,6 +1447,9 @@ importers:
 
   src/module/metadata:
     dependencies:
+      '@tanstack/react-query':
+        specifier: 'catalog:'
+        version: 5.108.4(@types/react@19.3.3)(react@19.3.1)
       '@timestate/feature-actions':
         specifier: workspace:*
         version: link:../../feature/actions
@@ -1414,6 +1486,9 @@ importers:
       pdfjs-dist:
         specifier: 5.4.149
         version: 5.4.149
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
       zod:
         specifier: 'catalog:'
         version: 4.6.7
@@ -1424,12 +1499,18 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
 
   src/module/notifications:
     dependencies:
+      '@tanstack/react-query':
+        specifier: 'catalog:'
+        version: 5.108.4(@types/react@19.3.3)(react@19.3.1)
       '@timestate/feature-actions':
         specifier: workspace:*
         version: link:../../feature/actions
@@ -1457,6 +1538,9 @@ importers:
       fastify:
         specifier: 'catalog:'
         version: 5.12.8
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
       zod:
         specifier: 'catalog:'
         version: 4.6.7
@@ -1467,6 +1551,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
@@ -1525,6 +1612,9 @@ importers:
 
   src/module/role:
     dependencies:
+      '@tanstack/react-query':
+        specifier: 'catalog:'
+        version: 5.108.4(@types/react@19.3.3)(react@19.3.1)
       '@timestate/feature-actions':
         specifier: workspace:*
         version: link:../../feature/actions
@@ -1568,6 +1658,9 @@ importers:
 
   src/module/session:
     dependencies:
+      '@tanstack/react-query':
+        specifier: 'catalog:'
+        version: 5.108.4(@types/react@19.3.3)(react@19.3.1)
       '@timestate/feature-actions':
         specifier: workspace:*
         version: link:../../feature/actions
@@ -1611,6 +1704,9 @@ importers:
 
   src/module/stats:
     dependencies:
+      '@tanstack/react-query':
+        specifier: 'catalog:'
+        version: 5.108.4(@types/react@19.3.3)(react@19.3.1)
       '@timestate/feature-actions':
         specifier: workspace:*
         version: link:../../feature/actions
@@ -1648,6 +1744,9 @@ importers:
 
   src/module/tag:
     dependencies:
+      '@tanstack/react-query':
+        specifier: 'catalog:'
+        version: 5.108.4(@types/react@19.3.3)(react@19.3.1)
       '@timestate/feature-actions':
         specifier: workspace:*
         version: link:../../feature/actions
@@ -1691,6 +1790,9 @@ importers:
 
   src/module/upload:
     dependencies:
+      '@tanstack/react-query':
+        specifier: 'catalog:'
+        version: 5.108.4(@types/react@19.3.3)(react@19.3.1)
       '@timestate/feature-actions':
         specifier: workspace:*
         version: link:../../feature/actions
@@ -1727,6 +1829,9 @@ importers:
       drizzle-orm:
         specifier: 'catalog:'
         version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
       zod:
         specifier: 'catalog:'
         version: 4.6.7
@@ -1737,12 +1842,18 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
 
   src/module/user:
     dependencies:
+      '@tanstack/react-query':
+        specifier: 'catalog:'
+        version: 5.108.4(@types/react@19.3.3)(react@19.3.1)
       '@timestate/feature-actions':
         specifier: workspace:*
         version: link:../../feature/actions

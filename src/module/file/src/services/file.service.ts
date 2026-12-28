@@ -1,5 +1,7 @@
-import { createObjectStorageService } from "@timestate/feature-object-storage";
 import type { PrivateFileStore } from "@timestate/module-private-files";
+import type { TimestateRpcContext } from "@timestate/packages-rpc";
+
+import { createObjectStorageService } from "@timestate/feature-object-storage";
 import {
   createPrivateFileService,
   defaultPrivateFileUploadPolicy,
@@ -17,7 +19,7 @@ import {
   type UploadBody,
 } from "@timestate/module-private-files/schemas";
 import { failed, success } from "@timestate/packages-errors";
-import type { TimestateRpcContext } from "@timestate/packages-rpc";
+
 import { fileRepository } from "../repositories/file.repository.js";
 
 const notFound = () => failed("Record not found", { code: "NOT_FOUND" });
@@ -93,7 +95,7 @@ export const privateFilesService = {
     const ownerId = owner(ctx);
     return repo.transaction(ctx.database, ownerId, async (tx) => {
       const current = await repo.findFile(tx, ownerId, id);
-      if (!current || !(await folderValid(tx, ownerId, body.folderId))) return notFound();
+      if (!(current && (await folderValid(tx, ownerId, body.folderId)))) return notFound();
       if (body.fileName !== undefined && fileKind(body.fileName) !== fileKind(current.fileName))
         return invalid("Renaming cannot change the file kind");
       const row = await fileRepository.updateFile(tx, ownerId, id, {

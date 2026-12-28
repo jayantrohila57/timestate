@@ -1,5 +1,6 @@
-import { databaseUrlSchema } from "@timestate/packages-db";
 import { z } from "zod";
+
+import { databaseUrlSchema } from "@timestate/packages-db";
 
 /** Same rules as `DATABASE_URL` — pg-boss shares Postgres with Drizzle. */
 export const queueConnectionSchema = databaseUrlSchema;

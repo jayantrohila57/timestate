@@ -1,5 +1,7 @@
-import { rpcProcedureInput } from "@timestate/packages-errors";
 import { z } from "zod";
+
+import { rpcProcedureInput } from "@timestate/packages-errors";
+
 import { MCP_FIXTURE_ADMIN_READ_SECRET } from "../../mcp-fixture.constants.js";
 
 export const readInputSchema = z.object({});

@@ -1,5 +1,7 @@
-import { defineModuleEvents } from "@timestate/feature-events";
 import { z } from "zod";
+
+import { defineModuleEvents } from "@timestate/feature-events";
+
 import { WIRING_FIXTURE_EVENTS, WIRING_FIXTURE_MODULE_KEY } from "./wiring-fixture.constants.js";
 
 /** Phase 5 API wiring harness — not mounted as production domain logic. */

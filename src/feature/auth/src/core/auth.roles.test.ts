@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { BETTER_AUTH_DEFAULT_ROLE, parseBetterAuthRoles } from "./auth.roles.js";
 
 describe("parseBetterAuthRoles", () => {

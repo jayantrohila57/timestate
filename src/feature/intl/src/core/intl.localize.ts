@@ -1,6 +1,8 @@
-import { ERROR_CODES } from "@timestate/packages-errors";
-import { getMessages } from "./intl.messages.js";
 import type { DisplayPreferences } from "./intl.preferences.js";
+
+import { ERROR_CODES } from "@timestate/packages-errors";
+
+import { getMessages } from "./intl.messages.js";
 
 const errorCodeToMessageKey: Record<string, keyof MessageCatalogErrors> = {
   [ERROR_CODES.UNAUTHORIZED]: "unauthorized",

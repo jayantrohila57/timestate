@@ -1,10 +1,12 @@
+import type { TimestateApiRuntime } from "./runtime.types.js";
+
 import {
   type CreateApiHostRuntimeOptions,
   createApiHostRuntime,
 } from "@timestate/feature/api-host";
+
 import { attachAppEventsServices } from "./runtime.events.js";
 import { attachAppPolicyServices } from "./runtime.policy.js";
-import type { TimestateApiRuntime } from "./runtime.types.js";
 
 type TimestateApiGlobal = typeof globalThis & {
   __timestateApiRuntime?: TimestateApiRuntime;

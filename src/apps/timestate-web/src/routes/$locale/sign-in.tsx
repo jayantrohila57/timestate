@@ -1,18 +1,27 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import type { SupportedLocale } from "@timestate/feature-intl";
+import type { RouterContext } from "@/router-context";
+
+import { useQueryClient } from "@tanstack/react-query";
 import {
   createFileRoute,
   Link,
   redirect as routeRedirect,
   useNavigate,
 } from "@tanstack/react-router";
-import type { SupportedLocale } from "@timestate/feature-intl";
 import { useState } from "react";
 import { useTranslations } from "use-intl";
 import { z } from "zod";
-import { signIn } from "@/lib/auth-api";
-import { authSessionQueryKey, authSessionQueryOptions } from "@/lib/auth-query";
+
+import { ApiFailure } from "@timestate/feature-query-kit";
+import {
+  type AuthCredentials,
+  localAuthRedirect,
+  useAuthSignIn,
+  WebAuthForm,
+} from "@timestate/module-auth/client";
+
+import { authScope, authSessionQueryOptions, clearAuthCache } from "@/lib/auth-query";
 import { envelopeFeedbackMessage } from "@/lib/envelope-feedback";
-import type { RouterContext } from "@/router-context";
 
 const signInSearchSchema = z.object({
   redirect: z.string().optional(),
@@ -40,87 +49,57 @@ function SignInPage() {
   const { redirect } = Route.useSearch();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
   const [feedback, setFeedback] = useState<string | null>(null);
-  const supportedLocale = locale as SupportedLocale;
+  const [transitioning, setTransitioning] = useState(false);
+  const scope = authScope(locale as SupportedLocale);
+  const mutation = useAuthSignIn(scope);
 
-  const mutation = useMutation({
-    mutationFn: () =>
-      signIn(supportedLocale, {
-        email: email.trim(),
-        password,
-      }),
-    onSuccess: async (envelope) => {
-      if (envelope.status !== "success") {
-        setFeedback(envelopeFeedbackMessage({ locale: supportedLocale }, envelope));
-        return;
-      }
-      await queryClient.invalidateQueries({ queryKey: authSessionQueryKey(supportedLocale) });
-      if (
-        redirect?.startsWith(`/${locale}/`) &&
-        !redirect.startsWith("//") &&
-        !redirect.includes("\\")
-      ) {
-        window.location.assign(redirect);
+  async function submit(input: AuthCredentials) {
+    setFeedback(null);
+    setTransitioning(true);
+    try {
+      await mutation.mutateAsync({ query: {}, params: {}, body: input });
+      await clearAuthCache(queryClient, scope);
+      const destination = localAuthRedirect(redirect, window.location.origin, `/${locale}/`);
+      if (destination) {
+        window.location.assign(destination);
         return;
       }
       await navigate({ to: "/$locale/workspace", params: { locale }, search: {} });
-    },
-  });
+    } catch (error) {
+      setFeedback(
+        error instanceof ApiFailure
+          ? envelopeFeedbackMessage(scope.preferences, {
+              status: error.status,
+              data: null,
+              message: error.message,
+              error: { code: error.code },
+            })
+          : error instanceof Error
+            ? error.message
+            : null,
+      );
+    } finally {
+      setTransitioning(false);
+    }
+  }
 
   return (
-    <div className="mx-auto max-w-md space-y-4">
-      <h1 className="text-2xl font-semibold">{t("signIn")}</h1>
-      <form
-        className="space-y-3"
-        onSubmit={(event) => {
-          event.preventDefault();
-          setFeedback(null);
-          mutation.mutate();
-        }}
-      >
-        <label className="block space-y-1 text-sm">
-          <span>{t("email")}</span>
-          <input
-            className="w-full rounded border border-neutral-300 px-3 py-2"
-            type="email"
-            autoComplete="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            required
-          />
-        </label>
-        <label className="block space-y-1 text-sm">
-          <span>{t("password")}</span>
-          <input
-            className="w-full rounded border border-neutral-300 px-3 py-2"
-            type="password"
-            autoComplete="current-password"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            required
-          />
-        </label>
-        {feedback !== null ? (
-          <p className="text-sm text-red-700" role="alert">
-            {feedback}
-          </p>
-        ) : null}
-        <button
-          type="submit"
-          className="rounded bg-neutral-900 px-3 py-2 text-sm text-white disabled:opacity-50"
-          disabled={mutation.isPending}
-        >
-          {t("submitSignIn")}
-        </button>
-      </form>
-      <p className="text-sm text-neutral-600">
-        {t("noAccount")}{" "}
-        <Link to="/$locale/sign-up" params={{ locale }} className="underline">
+    <WebAuthForm
+      mode="sign-in"
+      title={t("signIn")}
+      emailLabel={t("email")}
+      passwordLabel={t("password")}
+      submitLabel={t("submitSignIn")}
+      footerLabel={t("noAccount")}
+      pending={mutation.isPending || transitioning}
+      feedback={feedback}
+      onSubmit={submit}
+      renderFooterLink={(className) => (
+        <Link to="/$locale/sign-up" params={{ locale }} className={className}>
           {t("signUp")}
         </Link>
-      </p>
-    </div>
+      )}
+    />
   );
 }

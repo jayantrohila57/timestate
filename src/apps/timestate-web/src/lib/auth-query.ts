@@ -1,14 +1,25 @@
-import { queryOptions } from "@tanstack/react-query";
 import type { SupportedLocale } from "@timestate/feature-intl";
-import { fetchAuthSession, type SessionUser } from "@/lib/auth-api";
 
+import { queryOptions } from "@tanstack/react-query";
+
+import { session } from "@timestate/module-auth/client";
+
+import { fetchAuthSession } from "@/lib/auth-api";
+import { authScope } from "@/lib/auth-scope";
+
+export { clearAuthCache } from "@timestate/module-auth/client";
+
+export { authScope } from "@/lib/auth-scope";
+
+const input = { query: {}, params: {}, body: {} };
 export const authSessionQueryKey = (locale: SupportedLocale) =>
-  ["auth", "session", locale] as const;
+  session.key(authScope(locale), input);
 
 export function authSessionQueryOptions(locale: SupportedLocale) {
   return queryOptions({
     queryKey: authSessionQueryKey(locale),
-    queryFn: (): Promise<SessionUser | null> => fetchAuthSession(locale),
+    queryFn: ({ signal }) => fetchAuthSession(locale, signal),
     staleTime: 30_000,
+    retry: false,
   });
 }

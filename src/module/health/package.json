@@ -29,7 +29,8 @@
     "@timestate/packages-rpc": "workspace:*",
     "@timestate/packages-storage": "workspace:*",
     "zod": "catalog:",
-    "@timestate/feature-query-kit": "workspace:*"
+    "@timestate/feature-query-kit": "workspace:*",
+    "@tanstack/react-query": "catalog:"
   },
   "devDependencies": {
     "@timestate/packages-typescript-config": "workspace:*",

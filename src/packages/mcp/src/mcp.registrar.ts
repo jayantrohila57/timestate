@@ -1,8 +1,11 @@
+import type { AnyRouter, Context } from "@orpc/server";
+
 import { SmartCoercionHandlerPlugin } from "@orpc/json-schema";
 import { McpRegistrar, type McpRegistrarOptions } from "@orpc/mcp";
-import type { AnyRouter, Context } from "@orpc/server";
 import { ZodToJsonSchemaConverter } from "@orpc/zod";
+
 import { getRpcInputShape } from "@timestate/packages-errors";
+
 import { createMcpProcedureFilter } from "./mcp.filter.js";
 
 const schemaConverter = new ZodToJsonSchemaConverter();

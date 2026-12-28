@@ -1,4 +1,5 @@
 import type { ZodType } from "zod";
+
 import { z } from "zod";
 
 /** `resource.verb` — lowercase segments, at least two parts. */

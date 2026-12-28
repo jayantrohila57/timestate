@@ -1,3 +1,5 @@
+import type { TimestateApiRuntime } from "@/runtime/runtime.types.js";
+
 import { activityRoutes } from "@timestate/module/activity";
 import { createAdminRouter } from "@timestate/module/admin";
 import { auditRoutes } from "@timestate/module/audit";
@@ -13,7 +15,6 @@ import { tagRoutes } from "@timestate/module/tag";
 import { uploadRoutes } from "@timestate/module/upload";
 import { timestateApiBrowserOrigins } from "@timestate/packages/config";
 import { rpcBase } from "@timestate/packages/rpc";
-import type { TimestateApiRuntime } from "@/runtime/runtime.types.js";
 
 export function createAppRouter(runtime: TimestateApiRuntime) {
   return rpcBase.router({

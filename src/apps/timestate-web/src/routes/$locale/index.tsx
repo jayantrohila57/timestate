@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { supportedLocales } from "@timestate/feature-intl";
 import { useTranslations } from "use-intl";
+
+import { supportedLocales } from "@timestate/feature-intl";
+
 import { env } from "@/env";
 
 export const Route = createFileRoute("/$locale/")({

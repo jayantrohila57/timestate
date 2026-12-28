@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { createMcpProcedureFilter, mcpPathSetFromList } from "./mcp.filter.js";
 
 describe("createMcpProcedureFilter", () => {

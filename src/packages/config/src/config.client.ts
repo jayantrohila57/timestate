@@ -1,7 +1,8 @@
-import { existsSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import type { z } from "zod";
 import type { LoadAppEnvOptions } from "./config.types.js";
+
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
 
 function parseDotEnvFile(path: string): Record<string, string> {
   if (!existsSync(path)) {

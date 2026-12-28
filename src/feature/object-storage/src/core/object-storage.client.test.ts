@@ -1,5 +1,6 @@
 import { CreateBucketCommand, HeadBucketCommand, PutObjectCommand } from "@aws-sdk/client-s3";
 import { describe, expect, it, vi } from "vitest";
+
 import { createObjectStorageService } from "./object-storage.client.js";
 
 describe("createObjectStorageService", () => {

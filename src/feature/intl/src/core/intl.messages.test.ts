@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { defaultLocale, supportedLocales } from "./intl.locales.js";
 import { getMessages, messageCatalogs } from "./intl.messages.js";
 

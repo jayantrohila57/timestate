@@ -1,3 +1,5 @@
+export type { CreateTimestateAuthOptions } from "./types/auth.types.js";
+
 export {
   mcpAuthChallenge,
   mcpResource,
@@ -12,4 +14,3 @@ export { createTimestateAuth, type TimestateAuth } from "./core/auth.server.js";
 export { resolveRpcUser, toPermissionSubject } from "./core/auth.session.js";
 export { BETTER_AUTH_ROUTE_PREFIX } from "./schema/auth.constants.js";
 export { betterAuthSecretSchema, betterAuthUrlSchema } from "./schema/auth.env.js";
-export type { CreateTimestateAuthOptions } from "./types/auth.types.js";

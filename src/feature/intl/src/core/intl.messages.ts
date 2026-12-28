@@ -1,4 +1,5 @@
 import type { MessageCatalog } from "../types/intl.types.js";
+
 import { defaultLocale, isSupportedLocale, type SupportedLocale } from "./intl.locales.js";
 import enIN from "./messages/en-IN.json" with { type: "json" };
 import enUS from "./messages/en-US.json" with { type: "json" };

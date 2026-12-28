@@ -1,6 +1,8 @@
-import { failed } from "@timestate/packages-errors";
 import type { TimestateRpcContext } from "@timestate/packages-rpc";
 import type { FastifyInstance, FastifyRequest } from "fastify";
+
+import { failed } from "@timestate/packages-errors";
+
 import { notificationsRepository as repo } from "../repositories/notifications.repository.js";
 
 const maxStreams = 16;
@@ -83,7 +85,7 @@ export function registerNotificationsStream(
             return;
           }
         }
-        if (!rows.length && !reply.raw.write(": heartbeat\n\n")) {
+        if (!(rows.length || reply.raw.write(": heartbeat\n\n"))) {
           stop();
           return;
         }

@@ -1,9 +1,10 @@
+import type { ByteSource, FileValidationResult, UploadedFilePolicy } from "./files.types.js";
+
 import { FILE_VALIDATION_CODE } from "./files.constants.js";
 import { toUint8Array } from "./files.convert.js";
 import { detectFileType } from "./files.detect.js";
 import { extractExtension, isAllowedExtension } from "./files.extension.js";
 import { isAllowedMimeType, normalizeMimeType } from "./files.mime.js";
-import type { ByteSource, FileValidationResult, UploadedFilePolicy } from "./files.types.js";
 
 export function hasMimeMismatch(
   declaredMime: string | null | undefined,

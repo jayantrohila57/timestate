@@ -1,5 +1,7 @@
 import type { Server } from "node:http";
+
 import { describe, expect, it, vi } from "vitest";
+
 import { startWorker } from "./main.js";
 import * as server from "./server.js";
 

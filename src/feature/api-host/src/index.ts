@@ -1,3 +1,5 @@
+export type { ApiHostRuntime } from "./types/api-host.types.js";
+
 export {
   createRpcContext,
   createRpcContextFromHttpHeaders,
@@ -7,4 +9,3 @@ export {
   createApiHostRuntime,
   getApiHostRuntime,
 } from "./core/api-host.runtime.js";
-export type { ApiHostRuntime } from "./types/api-host.types.js";

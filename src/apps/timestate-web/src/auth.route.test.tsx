@@ -1,8 +1,10 @@
+import type { SessionUser } from "@/lib/auth-api";
+
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createMemoryHistory, RouterProvider } from "@tanstack/react-router";
 import { render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import type { SessionUser } from "@/lib/auth-api";
+
 import { createAppRouter } from "@/router";
 
 vi.mock("@/lib/auth-api", () => ({

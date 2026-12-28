@@ -1,26 +1,27 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import type { QueryScope } from "@timestate/feature-query-kit";
+import type { SessionUser } from "@/lib/auth-api";
+import type { RouterContext } from "@/router-context";
+
+import { useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
-import { defaultDisplayPreferences, type SupportedLocale } from "@timestate/feature-intl";
 import { useState } from "react";
 import { z } from "zod";
-import { FileWorkspace } from "@/components/workspace/file-workspace";
+
+import { defaultDisplayPreferences, type SupportedLocale } from "@timestate/feature-intl";
+import { useAuthSignOut } from "@timestate/module-auth/client";
+import { useFileDownloadMutation, useFileList } from "@timestate/module-file/client";
+import { FileWorkspace } from "@timestate/module-file/components";
+import { useFolderCreate, useFolderGet, useFolderList } from "@timestate/module-folder/client";
+import { type Upload, useUploadCancel, useUploadFile } from "@timestate/module-upload/client";
+
 import { WorkspaceShell } from "@/components/workspace/workspace-shell";
-import { type SessionUser, signOut } from "@/lib/auth-api";
-import { authSessionQueryKey, authSessionQueryOptions } from "@/lib/auth-query";
-import { envelopeFeedbackMessage } from "@/lib/envelope-feedback";
+import { env } from "@/env";
 import {
-  cancelUpload,
-  createFolder,
-  downloadFile,
-  fetchFiles,
-  fetchFolder,
-  fetchFolders,
-  filesQueryKey,
-  foldersQueryKey,
-  type Upload,
-  uploadFile,
-} from "@/lib/private-files-api";
-import type { RouterContext } from "@/router-context";
+  authScope,
+  authSessionQueryKey,
+  authSessionQueryOptions,
+  clearAuthCache,
+} from "@/lib/auth-query";
 
 const searchSchema = z.object({
   folderId: z.uuid().optional(),
@@ -49,95 +50,83 @@ function WorkspacePage() {
   const { folderId, fileOffset = 0, folderOffset = 0 } = Route.useSearch();
   const { session } = Route.useRouteContext() as { session: SessionUser };
   const supportedLocale = locale as SupportedLocale;
-  const preferences = defaultDisplayPreferences(supportedLocale);
+  const scope: QueryScope = {
+    actorId: session.id,
+    preferences: defaultDisplayPreferences(supportedLocale),
+    config: { apiOrigin: env.VITE_API_ORIGIN },
+  };
   const queryClient = useQueryClient(),
     navigate = useNavigate();
   const [feedback, setFeedback] = useState<string | undefined>();
   const [upload, setUpload] = useState<Upload | undefined>();
-
-  const files = useQuery({
-    queryKey: filesQueryKey(supportedLocale, session.id, folderId, fileOffset),
-    queryFn: () => fetchFiles(preferences, folderId, fileOffset),
+  const filter = folderId ? { folderId } : { root: "true" as const };
+  const files = useFileList(scope, {
+    params: {},
+    body: {},
+    query: { ...filter, offset: fileOffset, limit: 25, tagMode: "all" },
   });
-  const folders = useQuery({
-    queryKey: foldersQueryKey(supportedLocale, session.id, folderId, folderOffset),
-    queryFn: () => fetchFolders(preferences, folderId, folderOffset),
+  const folders = useFolderList(scope, {
+    params: {},
+    body: {},
+    query: { ...filter, offset: folderOffset, limit: 25 },
   });
-  const currentFolder = useQuery({
-    queryKey: ["privateFiles", locale, session.id, "folder", folderId],
-    queryFn: () => fetchFolder(preferences, folderId ?? ""),
-    enabled: folderId !== undefined,
-  });
-  const refresh = () =>
-    queryClient.invalidateQueries({ queryKey: ["privateFiles", locale, session.id] });
+  const currentFolder = useFolderGet(
+    scope,
+    { params: { id: folderId ?? "" }, body: {}, query: {} },
+    { enabled: folderId !== undefined },
+  );
+  const creating = useFolderCreate(scope),
+    uploading = useUploadFile(scope),
+    cancelling = useUploadCancel(scope),
+    downloading = useFileDownloadMutation(scope),
+    signingOut = useAuthSignOut(scope);
   const showError = (error: Error) => setFeedback(error.message);
-  const creating = useMutation({
-    mutationFn: (name: string) => createFolder(preferences, name, folderId),
-    onSuccess: async () => {
-      setFeedback("Folder created");
-      await refresh();
-    },
-    onError: showError,
-  });
-  const uploading = useMutation({
-    mutationFn: ({ file, targetFolder }: { file: File; targetFolder: string | undefined }) =>
-      uploadFile(preferences, file, targetFolder, setUpload),
-    onSuccess: async () => {
-      setFeedback("File uploaded and verified");
-      await refresh();
-    },
-    onError: showError,
-  });
-  const cancelling = useMutation({
-    mutationFn: (id: string) => cancelUpload(preferences, id),
-    onSuccess: (record) => {
-      setUpload(record);
-      setFeedback("Upload canceled");
-    },
-    onError: showError,
-  });
-  const downloading = useMutation({
-    mutationFn: (id: string) => downloadFile(preferences, id),
-    onSuccess: ({ file, contentBase64 }) => {
-      const binary = atob(contentBase64);
-      const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
-      const url = URL.createObjectURL(new Blob([bytes], { type: file.mimeType }));
-      const anchor = document.createElement("a");
-      anchor.href = url;
-      anchor.download = file.fileName;
-      anchor.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    },
-    onError: showError,
-  });
-  const signingOut = useMutation({
-    mutationFn: () => signOut(supportedLocale),
-    onSuccess: async (envelope) => {
-      if (envelope.status !== "success") {
-        setFeedback(envelopeFeedbackMessage(preferences, envelope));
-        return;
-      }
-      queryClient.removeQueries({ queryKey: ["privateFiles"] });
-      queryClient.removeQueries({ queryKey: ["auth", "session"] });
-      queryClient.setQueryData(authSessionQueryKey(supportedLocale), null);
-      await navigate({
-        to: "/$locale/sign-in",
-        params: { locale },
-        search: { redirect: undefined },
-      });
-    },
-  });
+  const openFolder = (id?: string) =>
+    void navigate({
+      to: "/$locale/workspace",
+      params: { locale },
+      search: id ? { folderId: id } : {},
+    });
+  const saveDownload = ({
+    file,
+    contentBase64,
+  }: Awaited<ReturnType<typeof import("@timestate/module-file/client").fileDownload.call>>) => {
+    const bytes = Uint8Array.from(atob(contentBase64), (char) => char.charCodeAt(0));
+    const url = URL.createObjectURL(new Blob([bytes], { type: file.mimeType }));
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = file.fileName;
+    anchor.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
   const error = files.error ?? folders.error ?? currentFolder.error;
   return (
     <WorkspaceShell
       locale={locale}
       session={session}
       signingOut={signingOut.isPending}
-      onSignOut={() => signingOut.mutate()}
+      onSignOut={() =>
+        signingOut.mutate(
+          { query: {}, params: {}, body: {} },
+          {
+            onSuccess: async () => {
+              await clearAuthCache(queryClient, authScope(supportedLocale));
+              queryClient.setQueryData(authSessionQueryKey(supportedLocale), null);
+              await navigate({
+                to: "/$locale/sign-in",
+                params: { locale },
+                search: { redirect: undefined },
+              });
+            },
+            onError: showError,
+          },
+        )
+      }
     >
       <FileWorkspace
-        locale={locale}
         folderId={folderId}
+        onOpenFolder={openFolder}
+        onBack={() => openFolder(currentFolder.data?.parentId ?? undefined)}
         currentFolder={currentFolder.data}
         fileList={files.data}
         folderList={folders.data}
@@ -158,16 +147,37 @@ function WorkspacePage() {
         }}
         onFolder={(name) => {
           setFeedback(undefined);
-          creating.mutate(name);
+          creating.mutate(
+            { query: {}, params: {}, body: { name, parentId: folderId ?? null } },
+            { onSuccess: (response) => setFeedback(response.message), onError: showError },
+          );
         }}
         onUpload={(file) => {
           setFeedback(undefined);
           setUpload(undefined);
-          uploading.mutate({ file, targetFolder: folderId });
+          uploading.mutate(
+            { file, folderId, onProgress: setUpload },
+            { onSuccess: (response) => setFeedback(response.message), onError: showError },
+          );
         }}
-        onDownload={(file) => downloading.mutate(file.id)}
+        onDownload={(file) =>
+          downloading.mutate(
+            { params: { id: file.id }, query: {}, body: {} },
+            { onSuccess: (response) => saveDownload(response.data), onError: showError },
+          )
+        }
         onCancelUpload={() => {
-          if (upload) cancelling.mutate(upload.id);
+          if (upload)
+            cancelling.mutate(
+              { params: { id: upload.id }, query: {}, body: {} },
+              {
+                onSuccess: (response) => {
+                  setUpload(response.data);
+                  setFeedback(response.message);
+                },
+                onError: showError,
+              },
+            );
         }}
         onFilePage={(offset) =>
           void navigate({

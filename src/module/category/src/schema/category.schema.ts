@@ -1,6 +1,7 @@
+import { z } from "zod";
+
 import { knownCategories, params } from "@timestate/module-private-files/schemas";
 import { rpcProcedureInput } from "@timestate/packages-errors";
-import { z } from "zod";
 export const categories = knownCategories;
 export const categorySchema = z.enum(categories);
 export const categoryRecord = z.object({ fileId: z.uuid(), category: categorySchema.nullable() });

@@ -1,12 +1,13 @@
-import { onError } from "@orpc/server";
-import { RPCHandler } from "@orpc/server/fastify";
-import { ResponseHeadersHandlerPlugin } from "@orpc/server/plugins";
 import type {
   FastifyInstance,
   FastifyRequest,
   RawServerDefault,
   RouteGenericInterface,
 } from "fastify";
+
+import { onError } from "@orpc/server";
+import { RPCHandler } from "@orpc/server/fastify";
+import { ResponseHeadersHandlerPlugin } from "@orpc/server/plugins";
 
 export const RPC_PREFIX = "/api/rpc" as const;
 

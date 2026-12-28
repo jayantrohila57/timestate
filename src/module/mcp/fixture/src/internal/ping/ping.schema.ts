@@ -1,5 +1,6 @@
-import { rpcProcedureInput } from "@timestate/packages-errors";
 import { z } from "zod";
+
+import { rpcProcedureInput } from "@timestate/packages-errors";
 
 export const pingInputSchema = z.object({});
 export const pingProcedureInput = rpcProcedureInput({ body: pingInputSchema });

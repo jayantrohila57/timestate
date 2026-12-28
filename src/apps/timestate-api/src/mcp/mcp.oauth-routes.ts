@@ -1,3 +1,8 @@
+import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
+import type { TimestateApiRuntime } from "@/runtime/runtime.types.js";
+
+import { z } from "zod";
+
 import {
   mcpResource,
   mcpScopes,
@@ -9,10 +14,8 @@ import {
   isTrustedLocalMcpRequest,
   sendWebResponseToFastify,
 } from "@timestate/packages/mcp";
-import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
-import { z } from "zod";
+
 import { createTimestateRpcContext } from "@/rpc/rpc.context.js";
-import type { TimestateApiRuntime } from "@/runtime/runtime.types.js";
 
 const escapeHtml = (s: string) =>
   s

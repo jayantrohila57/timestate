@@ -1,5 +1,6 @@
 import { ListBucketsCommand } from "@aws-sdk/client-s3";
 import { describe, expect, it, vi } from "vitest";
+
 import { pingS3 } from "./storage.health.js";
 
 describe("pingS3", () => {

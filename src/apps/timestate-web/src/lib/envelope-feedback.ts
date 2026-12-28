@@ -1,10 +1,12 @@
+import type { z } from "zod";
+
 import { type DisplayPreferences, localizeErrorMessage } from "@timestate/feature-intl";
 import {
   ERROR_CODES,
   isTimestateResponse,
   type TimestateResponse,
 } from "@timestate/packages-errors";
-import type { z } from "zod";
+
 import { parseTimestateEnvelope } from "@/lib/timestate-client";
 
 export class BankApiError extends Error {

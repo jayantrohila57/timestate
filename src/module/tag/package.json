@@ -28,7 +28,8 @@
     "zod": "catalog:",
     "@timestate/module-private-files": "workspace:*",
     "@timestate/feature-events": "workspace:*",
-    "@timestate/feature-query-kit": "workspace:*"
+    "@timestate/feature-query-kit": "workspace:*",
+    "@tanstack/react-query": "catalog:"
   },
   "devDependencies": {
     "@timestate/packages-typescript-config": "workspace:*",

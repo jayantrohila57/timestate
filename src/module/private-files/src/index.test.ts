@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { buildPrivateObjectKey } from "./core/private-files.service.js";
 
 describe("private-files module", () => {

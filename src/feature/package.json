@@ -13,7 +13,8 @@
     "@timestate/feature-realtime": "workspace:*",
     "@timestate/feature-intl": "workspace:*",
     "@timestate/feature-api-host": "workspace:*",
-    "@timestate/feature-queue-jobs": "workspace:*"
+    "@timestate/feature-queue-jobs": "workspace:*",
+    "@timestate/feature-query-kit": "workspace:*"
   },
   "exports": {
     "./auth": {
@@ -55,6 +56,10 @@
     "./queue-jobs": {
       "types": "./queue-jobs/dist/index.d.ts",
       "default": "./queue-jobs/dist/index.js"
+    },
+    "./query-kit": {
+      "types": "./query-kit/dist/index.d.ts",
+      "default": "./query-kit/dist/index.js"
     }
   }
 }

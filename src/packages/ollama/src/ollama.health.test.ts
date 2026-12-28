@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+
 import { createOllamaClient } from "./ollama.client.js";
 import { pingOllama } from "./ollama.health.js";
 

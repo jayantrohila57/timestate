@@ -1,3 +1,6 @@
+import type { FastifyInstance, FastifyRequest } from "fastify";
+import type { TimestateRpcContext } from "./rpc.types.js";
+
 import {
   getOpenAPIMeta,
   OpenAPIGenerator,
@@ -10,6 +13,7 @@ import { OpenAPIReferenceHandlerPlugin } from "@orpc/openapi/plugins";
 import { onError, type Router } from "@orpc/server";
 import { ResponseHeadersHandlerPlugin } from "@orpc/server/plugins";
 import { ZodToJsonSchemaConverter } from "@orpc/zod";
+
 import {
   ERROR_CODES,
   error,
@@ -18,9 +22,8 @@ import {
   isTimestateResponse,
   type TimestateResponse,
 } from "@timestate/packages-errors";
-import type { FastifyInstance, FastifyRequest } from "fastify";
+
 import { operationForRoute, withResponseMessage } from "./rpc.response-messages.js";
-import type { TimestateRpcContext } from "./rpc.types.js";
 
 export const REST_PREFIX = "/api/rest";
 

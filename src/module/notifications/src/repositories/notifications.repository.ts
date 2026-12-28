@@ -1,6 +1,9 @@
 import { randomUUID } from "node:crypto";
-import { type Db, userNotification } from "@timestate/packages-db";
+
 import { and, asc, count, desc, eq, gt, isNull, or, sql } from "drizzle-orm";
+
+import { type Db, userNotification } from "@timestate/packages-db";
+
 import {
   type NotificationFilter,
   type NotificationKind,

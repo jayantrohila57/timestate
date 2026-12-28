@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { fastifyListenEnvSchema } from "./fastify.env.js";
 
 describe("fastifyListenEnvSchema", () => {

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { createFastifyServer } from "./fastify.client.js";
 import { registerTimestateBrowserCors } from "./fastify.cors.js";
 

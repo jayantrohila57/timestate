@@ -1,10 +1,11 @@
+import { z } from "zod";
+
 import {
   managementId,
   managementPaged,
   managementPaging,
 } from "@timestate/feature-auth/management-schemas";
 import { rpcProcedureInput } from "@timestate/packages-errors";
-import { z } from "zod";
 export const sessionsFilter = z.strictObject({
   ...managementPaging,
   activeOnly: z.enum(["true", "false"]).default("true"),

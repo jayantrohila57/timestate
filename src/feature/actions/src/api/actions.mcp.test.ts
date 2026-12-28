@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { createActionRegistry, defineModuleActions } from "../core/actions.registry.js";
 import { collectMcpAllowedProcedurePaths, defaultRpcPathForAction } from "./actions.mcp.js";
 

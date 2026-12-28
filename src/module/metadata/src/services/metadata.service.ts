@@ -1,5 +1,8 @@
+import type { TimestateRpcContext } from "@timestate/packages-rpc";
+
 import { randomUUID } from "node:crypto";
 import { Worker } from "node:worker_threads";
+
 import { createObjectStorageService } from "@timestate/feature-object-storage";
 import {
   type FileRow,
@@ -7,7 +10,7 @@ import {
   privateFilesRepository as repo,
 } from "@timestate/module-private-files";
 import { failed, success } from "@timestate/packages-errors";
-import type { TimestateRpcContext } from "@timestate/packages-rpc";
+
 import { metadataRepository } from "../repositories/metadata.repository.js";
 import { type MetadataResult, metadataRecord, metadataResult } from "../schema/metadata.schema.js";
 

@@ -1,6 +1,8 @@
-import { ERROR_CODES, type Result, toProblem, tryAsync } from "@timestate/packages-errors";
-import { sql } from "drizzle-orm";
 import type { Db } from "./db.types.js";
+
+import { sql } from "drizzle-orm";
+
+import { ERROR_CODES, type Result, toProblem, tryAsync } from "@timestate/packages-errors";
 
 export async function pingDb(db: Db): Promise<Result<void>> {
   return tryAsync(

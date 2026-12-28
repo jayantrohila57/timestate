@@ -1,9 +1,10 @@
 import type { z } from "zod";
-import { ERROR_CODES } from "./errors.codes.js";
 import type { TimestateResponse } from "./errors.response.js";
+import type { Result } from "./errors.types.js";
+
+import { ERROR_CODES } from "./errors.codes.js";
 import { failed } from "./errors.response.js";
 import { fail, ok } from "./errors.result.js";
-import type { Result } from "./errors.types.js";
 
 export function parseInput<T>(schema: z.ZodType<T>, input: unknown): Result<T> {
   const parsed = schema.safeParse(input);

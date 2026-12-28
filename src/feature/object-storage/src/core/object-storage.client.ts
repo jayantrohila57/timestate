@@ -1,3 +1,9 @@
+import type {
+  CreateObjectStorageServiceOptions,
+  ObjectStorageService,
+  PutObjectParams,
+} from "../types/object-storage.types.js";
+
 import {
   CreateBucketCommand,
   DeleteObjectCommand,
@@ -7,11 +13,6 @@ import {
   ListObjectsV2Command,
   PutObjectCommand,
 } from "@aws-sdk/client-s3";
-import type {
-  CreateObjectStorageServiceOptions,
-  ObjectStorageService,
-  PutObjectParams,
-} from "../types/object-storage.types.js";
 
 function httpStatus(error: unknown): number | undefined {
   return (error as { $metadata?: { httpStatusCode?: number } }).$metadata?.httpStatusCode;

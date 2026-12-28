@@ -1,4 +1,4 @@
-import { createContext, type ReactNode, useContext, useState } from "react";
+import { createContext, type ReactNode, useContext, useEffect, useRef, useState } from "react";
 export type MutationStatus = "pending" | "success" | "failed" | "error";
 type Notice = { id: number; message: string; status: MutationStatus };
 type Feedback = {
@@ -9,6 +9,20 @@ const Context = createContext<Feedback>({ begin: () => 0, finish: () => undefine
 let nextId = 0;
 export function MutationFeedbackProvider({ children }: { children: ReactNode }) {
   const [notices, setNotices] = useState<Notice[]>([]);
+  const timers = useRef(new Map<number, ReturnType<typeof setTimeout>>());
+  const dismiss = (id: number) => {
+    const timer = timers.current.get(id);
+    if (timer) clearTimeout(timer);
+    timers.current.delete(id);
+    setNotices((current) => current.filter((item) => item.id !== id));
+  };
+  useEffect(
+    () => () => {
+      for (const timer of timers.current.values()) clearTimeout(timer);
+      timers.current.clear();
+    },
+    [],
+  );
   const feedback: Feedback = {
     begin(label) {
       const id = ++nextId;
@@ -21,6 +35,12 @@ export function MutationFeedbackProvider({ children }: { children: ReactNode }) 
     finish(id, status, message) {
       setNotices((current) =>
         current.map((item) => (item.id === id ? { id, status, message } : item)),
+      );
+      const previous = timers.current.get(id);
+      if (previous) clearTimeout(previous);
+      timers.current.set(
+        id,
+        setTimeout(() => dismiss(id), 5000),
       );
     },
   };
@@ -53,11 +73,7 @@ export function MutationFeedbackProvider({ children }: { children: ReactNode }) 
           >
             {n.message}
             {n.status !== "pending" && (
-              <button
-                type="button"
-                aria-label="Dismiss"
-                onClick={() => setNotices((list) => list.filter((item) => item.id !== n.id))}
-              >
+              <button type="button" aria-label="Dismiss" onClick={() => dismiss(n.id)}>
                 ×
               </button>
             )}

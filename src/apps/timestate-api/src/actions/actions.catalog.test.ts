@@ -1,5 +1,7 @@
-import { collectMcpAllowedProcedurePaths } from "@timestate/feature/actions";
 import { describe, expect, it } from "vitest";
+
+import { collectMcpAllowedProcedurePaths } from "@timestate/feature/actions";
+
 import { appActionRegistry, appPermissionPolicy } from "./actions.catalog.js";
 
 describe("app action catalog", () => {

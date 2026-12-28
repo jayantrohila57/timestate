@@ -1,11 +1,13 @@
-import { randomUUID } from "node:crypto";
-import { sha256Hex } from "@timestate/packages-crypto";
-import { fail, ok, type Result, toProblem } from "@timestate/packages-errors";
-import { sanitizeFileName, validateUploadedFile } from "@timestate/packages-files";
 import type {
   CreatePrivateFileServiceOptions,
   PrivateFileRecord,
 } from "../types/private-files.types.js";
+
+import { randomUUID } from "node:crypto";
+
+import { sha256Hex } from "@timestate/packages-crypto";
+import { fail, ok, type Result, toProblem } from "@timestate/packages-errors";
+import { sanitizeFileName, validateUploadedFile } from "@timestate/packages-files";
 
 export function buildPrivateObjectKey(ownerId: string, fileId: string, fileName: string): string {
   return `users/${ownerId}/files/${fileId}/${fileName}`;

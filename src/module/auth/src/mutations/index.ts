@@ -1,8 +1,21 @@
 import { type QueryScope, useKitMutation } from "@timestate/feature-query-kit";
-import { signIn, signOut, signUp } from "../client-contracts.js";
+
+import { signIn, signOut, signUp } from "./contracts.js";
+
 export const useSignUpMutation = (scope: QueryScope) =>
   useKitMutation(scope, signUp, ["auth", "activity", "stats"]);
 export const useSignInMutation = (scope: QueryScope) =>
   useKitMutation(scope, signIn, ["auth", "activity", "stats"]);
 export const useSignOutMutation = (scope: QueryScope) =>
   useKitMutation(scope, signOut, ["auth", "activity", "stats"]);
+
+export * from "./contracts.js";
+
+export const callAuthSignUp = signUp.callEnvelope;
+export const useAuthSignUp = useSignUpMutation;
+
+export const callAuthSignIn = signIn.callEnvelope;
+export const useAuthSignIn = useSignInMutation;
+
+export const callAuthSignOut = signOut.callEnvelope;
+export const useAuthSignOut = useSignOutMutation;

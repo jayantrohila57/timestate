@@ -1,4 +1,5 @@
 import { bigint, index, jsonb, pgTable, text, timestamp } from "drizzle-orm/pg-core";
+
 import { authUser } from "./db.auth.schema.js";
 
 export const privateFolder = pgTable(

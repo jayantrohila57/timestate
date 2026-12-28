@@ -1,11 +1,13 @@
+import type { SupportedLocale } from "./intl.locales.js";
+
 import { z } from "zod";
+
 import { supportedLocaleSchema } from "../schema/intl.schema.js";
 import {
   formatPresetNames,
   formatPresetsForLocale,
   type IntlFormatPresets,
 } from "./intl.formats.js";
-import type { SupportedLocale } from "./intl.locales.js";
 import { getMessages } from "./intl.messages.js";
 import { getRegionalLocaleProfile, type IntlConfig } from "./intl.profile.js";
 
