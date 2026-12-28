@@ -12,13 +12,13 @@
       "source": "features/action-kit/src/account-menu.tsx",
       "target": "src/account-menu.tsx",
       "upstreamSha256": "b122dbee486c83b4adf36644cdca9232ba84f817fa7fdb9806a414b2a899db10",
-      "mappedSha256": "3d20d3d13b0608e03af7470133438e8d5732a3dcbf51c2ced18c9e38bef6cb48"
+      "mappedSha256": "8a5ab96ee476d996abe4492f775e9154e9487f6cb146570b99e57090051eecdc"
     },
     {
       "source": "features/action-kit/src/action-button.tsx",
       "target": "src/action-button.tsx",
       "upstreamSha256": "854f15b40f66a2851b83d27b7b184fbc3b9aa4b0f25b0af338f4eafdbcb0ea22",
-      "mappedSha256": "653a0c18aed5e04b4b63a951ed4a80ebfdd73b9a0286df5ed0e7d01f0afbe98b"
+      "mappedSha256": "de766dae07f7fafeaa9d9a56343eedfd2539823828bafc653cebda75d9013ff2"
     },
     {
       "source": "features/action-kit/src/action-confirmation.tsx",
@@ -72,7 +72,7 @@
       "source": "features/action-kit/src/theme-button.tsx",
       "target": "src/theme-button.tsx",
       "upstreamSha256": "ee293e727707082a53053bc51d17c55690f6fece525ea2859895354258e7ad7c",
-      "mappedSha256": "1c479fb94e2e1c64e718e0b3de4307d00fd6c7f94789c0c6b083b41e142e30d2"
+      "mappedSha256": "46f8002c10fb9a2a52767903777c6bcbe62b9dec0cf630de2bec1df6978ad316"
     }
   ],
   "adaptations": [

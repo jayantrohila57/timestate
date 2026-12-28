@@ -115,7 +115,6 @@ function AuthenticatedShell() {
   return (
     <ApplicationShell
       brand={common("appName")}
-      brandDescription={labels("authBrandDescription")}
       title={title}
       backNavigation={{
         ...createAppBackNavigation(
@@ -150,6 +149,7 @@ function AuthenticatedShell() {
       }}
       breadcrumbs={
         <RegistryBreadcrumbs
+          roles={session.roles}
           app="auth"
           home={{
             href: absoluteAppHref(
@@ -174,6 +174,7 @@ function AuthenticatedShell() {
         collapseNavigation: labels("collapseNavigation"),
         expandNavigation: labels("expandNavigation"),
         goBack: labels("goBack"),
+        goForward: labels("goForward"),
         toggleTheme: labels("toggleTheme"),
         lightTheme: labels("lightTheme"),
         darkTheme: labels("darkTheme"),
@@ -222,7 +223,7 @@ function AuthSidebarNavigation({ locale }: { locale: string }) {
           onClick={closeMobile}
         >
           <ShellNavIcon icon={icons[route.icon]} />
-          {t(presentation.labelKey)}
+          <span className="shell-nav-label">{t(presentation.labelKey)}</span>
           <LocalizedRouteIndicators presentation={presentation} />
         </Link>
       ))}

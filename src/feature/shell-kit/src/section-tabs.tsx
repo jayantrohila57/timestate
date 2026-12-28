@@ -14,6 +14,8 @@ export type SectionTab = {
 };
 export type SectionTabsProps = {
   label: string;
+  sectionPath: string;
+  publicSectionPath?: string;
   title: string;
   description: string;
   headingLevel?: 1 | 2;
@@ -27,6 +29,8 @@ export type SectionTabsProps = {
 /** Move focus/selected state through Base UI; the actual route, not local state, selects the tab. */
 export function SectionTabs({
   label,
+  sectionPath,
+  publicSectionPath,
   title,
   description,
   headingLevel = 1,
@@ -76,7 +80,11 @@ export function SectionTabs({
   }
 
   return (
-    <section className="app-section-panel">
+    <section
+      className="app-section-panel"
+      data-shell-section-path={sectionPath}
+      data-shell-section-public-path={publicSectionPath}
+    >
       <header className="app-section-heading">
         <div className="app-section-heading-text">
           <Heading>{title}</Heading>
@@ -106,9 +114,18 @@ export function SectionTabs({
             ))}
           </TabsList>
         </div>
-        {selected === null && <div className="app-section-tab-content">{children}</div>}
+        {selected === null && (
+          <div className="app-section-tab-content" data-shell-section-outlet="true">
+            {children}
+          </div>
+        )}
         {items.map((item) => (
-          <TabsPanel key={item.value} value={item.value} className="app-section-tab-content">
+          <TabsPanel
+            key={item.value}
+            value={item.value}
+            className="app-section-tab-content"
+            data-shell-section-outlet={selected === item.value ? "true" : undefined}
+          >
             {selected === item.value ? children : null}
           </TabsPanel>
         ))}

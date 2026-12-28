@@ -26,7 +26,9 @@ import { Route as LocalePublicSignInIndexRouteImport } from './routes/$locale/_p
 import { Route as LocalePublicSignUpIndexRouteImport } from './routes/$locale/_public/sign-up/index'
 import { Route as LocaleAuthenticatedAccountActivityIndexRouteImport } from './routes/$locale/_authenticated/account/activity/index'
 import { Route as LocaleAuthenticatedAccountActivityActivityIdRouteRouteImport } from './routes/$locale/_authenticated/account/activity/$activityId/route'
+import { Route as LocaleAuthenticatedAccountAppearanceIndexRouteImport } from './routes/$locale/_authenticated/account/appearance/index'
 import { Route as LocaleAuthenticatedAccountNotificationsIndexRouteImport } from './routes/$locale/_authenticated/account/notifications/index'
+import { Route as LocaleAuthenticatedAccountSecurityIndexRouteImport } from './routes/$locale/_authenticated/account/security/index'
 import { Route as LocaleAuthenticatedAccountActivityActivityIdIndexRouteImport } from './routes/$locale/_authenticated/account/activity/$activityId/index'
 
 const IndexRoute = IndexRouteImport.update({
@@ -120,11 +122,23 @@ const LocaleAuthenticatedAccountActivityActivityIdRouteRoute =
     path: '/$activityId',
     getParentRoute: () => LocaleAuthenticatedAccountActivityRouteRoute,
   } as any)
+const LocaleAuthenticatedAccountAppearanceIndexRoute =
+  LocaleAuthenticatedAccountAppearanceIndexRouteImport.update({
+    id: '/appearance/',
+    path: '/appearance/',
+    getParentRoute: () => LocaleAuthenticatedAccountRouteRoute,
+  } as any)
 const LocaleAuthenticatedAccountNotificationsIndexRoute =
   LocaleAuthenticatedAccountNotificationsIndexRouteImport.update({
     id: '/',
     path: '/',
     getParentRoute: () => LocaleAuthenticatedAccountNotificationsRouteRoute,
+  } as any)
+const LocaleAuthenticatedAccountSecurityIndexRoute =
+  LocaleAuthenticatedAccountSecurityIndexRouteImport.update({
+    id: '/security/',
+    path: '/security/',
+    getParentRoute: () => LocaleAuthenticatedAccountRouteRoute,
   } as any)
 const LocaleAuthenticatedAccountActivityActivityIdIndexRoute =
   LocaleAuthenticatedAccountActivityActivityIdIndexRouteImport.update({
@@ -150,7 +164,9 @@ export interface FileRoutesByFullPath {
   '/$locale/sign-up/': typeof LocalePublicSignUpIndexRoute
   '/$locale/account/activity/$activityId': typeof LocaleAuthenticatedAccountActivityActivityIdRouteRouteWithChildren
   '/$locale/account/activity/': typeof LocaleAuthenticatedAccountActivityIndexRoute
+  '/$locale/account/appearance/': typeof LocaleAuthenticatedAccountAppearanceIndexRoute
   '/$locale/account/notifications/': typeof LocaleAuthenticatedAccountNotificationsIndexRoute
+  '/$locale/account/security/': typeof LocaleAuthenticatedAccountSecurityIndexRoute
   '/$locale/account/activity/$activityId/': typeof LocaleAuthenticatedAccountActivityActivityIdIndexRoute
 }
 export interface FileRoutesByTo {
@@ -162,7 +178,9 @@ export interface FileRoutesByTo {
   '/$locale/sign-in': typeof LocalePublicSignInIndexRoute
   '/$locale/sign-up': typeof LocalePublicSignUpIndexRoute
   '/$locale/account/activity': typeof LocaleAuthenticatedAccountActivityIndexRoute
+  '/$locale/account/appearance': typeof LocaleAuthenticatedAccountAppearanceIndexRoute
   '/$locale/account/notifications': typeof LocaleAuthenticatedAccountNotificationsIndexRoute
+  '/$locale/account/security': typeof LocaleAuthenticatedAccountSecurityIndexRoute
   '/$locale/account/activity/$activityId': typeof LocaleAuthenticatedAccountActivityActivityIdIndexRoute
 }
 export interface FileRoutesById {
@@ -184,7 +202,9 @@ export interface FileRoutesById {
   '/$locale/_public/sign-up/': typeof LocalePublicSignUpIndexRoute
   '/$locale/_authenticated/account/activity/$activityId': typeof LocaleAuthenticatedAccountActivityActivityIdRouteRouteWithChildren
   '/$locale/_authenticated/account/activity/': typeof LocaleAuthenticatedAccountActivityIndexRoute
+  '/$locale/_authenticated/account/appearance/': typeof LocaleAuthenticatedAccountAppearanceIndexRoute
   '/$locale/_authenticated/account/notifications/': typeof LocaleAuthenticatedAccountNotificationsIndexRoute
+  '/$locale/_authenticated/account/security/': typeof LocaleAuthenticatedAccountSecurityIndexRoute
   '/$locale/_authenticated/account/activity/$activityId/': typeof LocaleAuthenticatedAccountActivityActivityIdIndexRoute
 }
 export interface FileRouteTypes {
@@ -205,7 +225,9 @@ export interface FileRouteTypes {
     | '/$locale/sign-up/'
     | '/$locale/account/activity/$activityId'
     | '/$locale/account/activity/'
+    | '/$locale/account/appearance/'
     | '/$locale/account/notifications/'
+    | '/$locale/account/security/'
     | '/$locale/account/activity/$activityId/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -217,7 +239,9 @@ export interface FileRouteTypes {
     | '/$locale/sign-in'
     | '/$locale/sign-up'
     | '/$locale/account/activity'
+    | '/$locale/account/appearance'
     | '/$locale/account/notifications'
+    | '/$locale/account/security'
     | '/$locale/account/activity/$activityId'
   id:
     | '__root__'
@@ -238,7 +262,9 @@ export interface FileRouteTypes {
     | '/$locale/_public/sign-up/'
     | '/$locale/_authenticated/account/activity/$activityId'
     | '/$locale/_authenticated/account/activity/'
+    | '/$locale/_authenticated/account/appearance/'
     | '/$locale/_authenticated/account/notifications/'
+    | '/$locale/_authenticated/account/security/'
     | '/$locale/_authenticated/account/activity/$activityId/'
   fileRoutesById: FileRoutesById
 }
@@ -368,12 +394,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleAuthenticatedAccountActivityActivityIdRouteRouteImport
       parentRoute: typeof LocaleAuthenticatedAccountActivityRouteRoute
     }
+    '/$locale/_authenticated/account/appearance/': {
+      id: '/$locale/_authenticated/account/appearance/'
+      path: '/appearance'
+      fullPath: '/$locale/account/appearance/'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountAppearanceIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountRouteRoute
+    }
     '/$locale/_authenticated/account/notifications/': {
       id: '/$locale/_authenticated/account/notifications/'
       path: '/'
       fullPath: '/$locale/account/notifications/'
       preLoaderRoute: typeof LocaleAuthenticatedAccountNotificationsIndexRouteImport
       parentRoute: typeof LocaleAuthenticatedAccountNotificationsRouteRoute
+    }
+    '/$locale/_authenticated/account/security/': {
+      id: '/$locale/_authenticated/account/security/'
+      path: '/security'
+      fullPath: '/$locale/account/security/'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountSecurityIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountRouteRoute
     }
     '/$locale/_authenticated/account/activity/$activityId/': {
       id: '/$locale/_authenticated/account/activity/$activityId/'
@@ -438,6 +478,8 @@ interface LocaleAuthenticatedAccountRouteRouteChildren {
   LocaleAuthenticatedAccountNotificationsRouteRoute: typeof LocaleAuthenticatedAccountNotificationsRouteRouteWithChildren
   LocaleAuthenticatedAccountSplatRoute: typeof LocaleAuthenticatedAccountSplatRoute
   LocaleAuthenticatedAccountIndexRoute: typeof LocaleAuthenticatedAccountIndexRoute
+  LocaleAuthenticatedAccountAppearanceIndexRoute: typeof LocaleAuthenticatedAccountAppearanceIndexRoute
+  LocaleAuthenticatedAccountSecurityIndexRoute: typeof LocaleAuthenticatedAccountSecurityIndexRoute
 }
 
 const LocaleAuthenticatedAccountRouteRouteChildren: LocaleAuthenticatedAccountRouteRouteChildren =
@@ -448,6 +490,10 @@ const LocaleAuthenticatedAccountRouteRouteChildren: LocaleAuthenticatedAccountRo
       LocaleAuthenticatedAccountNotificationsRouteRouteWithChildren,
     LocaleAuthenticatedAccountSplatRoute: LocaleAuthenticatedAccountSplatRoute,
     LocaleAuthenticatedAccountIndexRoute: LocaleAuthenticatedAccountIndexRoute,
+    LocaleAuthenticatedAccountAppearanceIndexRoute:
+      LocaleAuthenticatedAccountAppearanceIndexRoute,
+    LocaleAuthenticatedAccountSecurityIndexRoute:
+      LocaleAuthenticatedAccountSecurityIndexRoute,
   }
 
 const LocaleAuthenticatedAccountRouteRouteWithChildren =

@@ -70,7 +70,7 @@ export function ConsoleNavigation() {
                 onClick={closeMobile}
               >
                 <ShellNavIcon icon={sidebarIcons[route.icon]} />
-                {t(view?.labelKey ?? route.labelKey)}
+                <span className="shell-nav-label">{t(view?.labelKey ?? route.labelKey)}</span>
                 {view && <LocalizedRouteIndicators presentation={view} />}
               </Link>
             );

@@ -13,6 +13,8 @@ Use the highest bump that applies to the complete change. Evaluate compatibility
 | Breaking change during initial development (`0.y.z`)             | Minor, with migration notes |
 | Breaking change once the public interfaces are stable (`1.0.0+`) | Major, with migration notes |
 
+During alpha development, use SemVer prerelease versions such as `0.41.0-alpha.1`. Increment the prerelease sequence for subsequent checkpoints targeting the same version; promote to the version without the suffix only when stable for that release. The numeric core remains governed by the table above. The repository validator accepts valid SemVer prerelease identifiers and requires an exact changelog match, including the suffix. Existing stable tags are immutable. The shared sidebar currently displays the Alpha stage.
+
 Use `1.0.0` when the project explicitly declares its interfaces stable. The patch bump for maintenance and the breaking-change rule before `1.0.0` are local conventions. See [Semantic Versioning 2.0.0](https://semver.org/).
 
 ## When asked to commit

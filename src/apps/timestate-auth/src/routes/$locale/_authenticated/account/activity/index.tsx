@@ -1,5 +1,46 @@
-import { createFileRoute } from "@tanstack/react-router";
+import type { SupportedLocale } from "@timestate/feature-intl";
+
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
+
+import { ShellSectionState } from "@timestate/feature-shell-kit";
+import { PersonalActivityList, useActivityList } from "@timestate/module-activity/client";
+
+import { authScope } from "@/lib/auth-scope";
 
 export const Route = createFileRoute("/$locale/_authenticated/account/activity/")({
-  component: () => null,
+  component: ActivityPage,
 });
+function ActivityPage() {
+  const { locale } = Route.useParams(),
+    { session } = Route.useRouteContext();
+  const [offset, setOffset] = useState(0);
+  const query = useActivityList(authScope(locale as SupportedLocale, session.id), {
+    query: { limit: 25, offset },
+    params: {},
+    body: {},
+  });
+  let state: "loading" | "error" | "empty" | "data" = "empty";
+  if (query.isPending) state = "loading";
+  else if (query.isError) state = "error";
+  else if (query.data?.total) state = "data";
+  return (
+    <ShellSectionState state={state}>
+      {query.data && (
+        <PersonalActivityList
+          data={query.data}
+          locale={locale}
+          onPageChange={setOffset}
+          renderLink={(item) => (
+            <Link
+              to="/$locale/account/activity/$activityId"
+              params={{ locale, activityId: item.id }}
+            >
+              {item.actionId}
+            </Link>
+          )}
+        />
+      )}
+    </ShellSectionState>
+  );
+}

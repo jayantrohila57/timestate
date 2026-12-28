@@ -23,6 +23,7 @@ export function ThemeButton({
   onChange,
   label = "Theme",
   variant = "icon",
+  appearance = "ghost",
   toast,
   onError,
   errorMessage = "Could not change theme. Try again.",
@@ -36,6 +37,7 @@ export function ThemeButton({
   errorMessage?: string;
   label?: string;
   variant?: ActionVariant;
+  appearance?: "ghost" | "outline";
   labels?: Record<ThemeMode, string>;
   tooltipPlacement?: "top" | "bottom-end";
 }) {
@@ -53,8 +55,11 @@ export function ThemeButton({
           <DropdownMenuTrigger
             render={
               <Button
-                variant="ghost"
+                variant={appearance}
                 size={variant === "icon" ? "icon" : "default"}
+                className={
+                  appearance === "outline" && variant === "icon" ? "size-7 sm:size-7" : undefined
+                }
                 aria-label={label}
                 title={label}
                 disabled={runner.pending}

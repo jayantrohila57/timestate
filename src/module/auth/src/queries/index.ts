@@ -34,3 +34,11 @@ export const useAuthSession = (...args: Parameters<typeof session.query>) =>
   useQuery(session.query(...args));
 
 export * from "./auth.stats.query.js";
+export * from "./personal.contracts.js";
+
+import { personalSessionList, profile } from "./personal.contracts.js";
+
+export const usePersonalProfile = (...args: Parameters<typeof profile.query>) =>
+  useQuery(profile.query(...args));
+export const usePersonalSessions = (...args: Parameters<typeof personalSessionList.query>) =>
+  useQuery(personalSessionList.query(...args));

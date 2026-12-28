@@ -10,14 +10,16 @@ export type ShellBackNavigation = {
 };
 
 type HistoryEntry = { index: number; key: string; url?: string | null };
-type BrowserNavigation = {
+type BrowserNavigation = EventTarget & {
   currentEntry?: HistoryEntry | null;
   entries: () => HistoryEntry[];
   traverseTo: (key: string) => { finished: Promise<unknown> };
 };
 
 function browserNavigation(): BrowserNavigation | undefined {
-  return (window as Window & { navigation?: BrowserNavigation }).navigation;
+  return typeof window === "undefined"
+    ? undefined
+    : (window as Window & { navigation?: BrowserNavigation }).navigation;
 }
 
 export function navigateBackSafely(config: ShellBackNavigation) {
@@ -28,7 +30,7 @@ export function navigateBackSafely(config: ShellBackNavigation) {
     : undefined;
   const href = previous?.url;
   if (href && href !== location.href && config.isTrustedHref(href)) {
-    if (browser && previous && config.isSameAppHref(href)) {
+    if (browser && previous && new URL(href).origin === location.origin) {
       void browser.traverseTo(previous.key).finished.catch(() => fallback(config));
     } else {
       navigateAcrossApps(href, true);
@@ -44,6 +46,40 @@ export function navigateBackSafely(config: ShellBackNavigation) {
     return;
   }
   fallback(config);
+}
+
+function forwardEntry(config: ShellBackNavigation) {
+  const browser = browserNavigation();
+  const current = browser?.currentEntry;
+  if (!(browser && current)) return undefined;
+  const next = browser.entries().find((entry) => entry.index === current.index + 1);
+  const href = next?.url;
+  return next &&
+    href &&
+    href !== location.href &&
+    config.isTrustedHref(href) &&
+    new URL(href).origin === location.origin
+    ? { browser, next }
+    : undefined;
+}
+export function canNavigateForward(config: ShellBackNavigation) {
+  return Boolean(forwardEntry(config));
+}
+export function subscribeNavigation(listener: () => void) {
+  const browser = browserNavigation();
+  browser?.addEventListener("currententrychange", listener);
+  window.addEventListener("popstate", listener);
+  window.addEventListener("pageshow", listener);
+  return () => {
+    browser?.removeEventListener("currententrychange", listener);
+    window.removeEventListener("popstate", listener);
+    window.removeEventListener("pageshow", listener);
+  };
+}
+export function navigateForwardSafely(config: ShellBackNavigation) {
+  const destination = forwardEntry(config);
+  if (destination)
+    void destination.browser.traverseTo(destination.next.key).finished.catch(() => undefined);
 }
 
 function fallback(config: ShellBackNavigation) {

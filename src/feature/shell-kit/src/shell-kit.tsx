@@ -14,6 +14,8 @@ import {
 } from "react";
 
 import { Button } from "@timestate/packages-ui/components/button";
+import { GroupText } from "@timestate/packages-ui/components/group";
+import { ScrollArea } from "@timestate/packages-ui/components/scroll-area";
 import { Separator } from "@timestate/packages-ui/components/separator";
 import {
   Sheet,
@@ -137,6 +139,7 @@ export type ShellSidebarProps = {
   label?: string;
   description?: string;
   header?: ReactNode;
+  headerAction?: ReactNode;
   footer?: ReactNode;
   children: ReactNode;
   className?: string;
@@ -149,6 +152,7 @@ export function ShellSidebar({
   description = "Application navigation",
   direction = "ltr",
   header,
+  headerAction,
   footer,
   children,
   className,
@@ -165,24 +169,37 @@ export function ShellSidebar({
           <Separator
             orientation="horizontal"
             aria-hidden="true"
-            className="mx-2 data-[orientation=horizontal]:w-auto"
+            className="mx-2 opacity-60 data-[orientation=horizontal]:w-auto"
             data-sidebar-separator="header"
           />
         </>
       )}
-      <nav
-        data-slot="shell-sidebar-content"
-        aria-label={label}
-        className="flex min-h-0 flex-1 flex-col gap-1 overflow-auto px-2 py-1"
+      {headerAction && (
+        <div data-slot="shell-sidebar-header-action" className="shrink-0 px-2 pt-1">
+          {headerAction}
+        </div>
+      )}
+      <ScrollArea
+        className="min-h-0 flex-1"
+        scrollFade
+        fill
+        overscrollContain
+        data-slot="shell-sidebar-scroll"
       >
-        {children}
-      </nav>
+        <nav
+          data-slot="shell-sidebar-content"
+          aria-label={label}
+          className="flex min-h-full min-w-0 flex-col gap-1 px-2 py-1"
+        >
+          {children}
+        </nav>
+      </ScrollArea>
       {footer && (
         <>
           <Separator
             orientation="horizontal"
             aria-hidden="true"
-            className="mx-2 data-[orientation=horizontal]:w-auto"
+            className="mx-2 opacity-60 data-[orientation=horizontal]:w-auto"
             data-sidebar-separator="footer"
           />
           <div data-slot="shell-sidebar-footer" className="shrink-0 px-2 py-1.5">
@@ -197,7 +214,10 @@ export function ShellSidebar({
       <SheetContent
         side={direction === "rtl" ? "right" : "left"}
         id={sidebarId}
-        className={classes("bg-sidebar text-sidebar-foreground", className)}
+        className={classes(
+          "flex min-h-0 flex-col overflow-hidden bg-sidebar text-sidebar-foreground",
+          className,
+        )}
       >
         <SheetTitle className="sr-only">{label}</SheetTitle>
         <SheetDescription className="sr-only">{description}</SheetDescription>
@@ -214,7 +234,9 @@ export function ShellSidebar({
       data-collapsible={collapsible}
       data-state={open ? "expanded" : "collapsed"}
       className={classes(
-        open || iconRail ? "flex shrink-0 flex-col bg-sidebar text-sidebar-foreground" : "hidden",
+        open || iconRail
+          ? "flex min-h-0 shrink-0 flex-col bg-sidebar text-sidebar-foreground"
+          : "hidden",
         iconRail ? "w-12" : "w-(--shell-sidebar-width)",
         variant === "sidebar" && "border-e",
         className,
@@ -237,7 +259,14 @@ export function ShellTrigger({
   if (compact) {
     return (
       <SheetTrigger
-        render={<Button type="button" variant="ghost" size="icon-sm" className={className} />}
+        render={
+          <Button
+            type="button"
+            variant="outline"
+            size="icon-sm"
+            className={classes("size-7 sm:size-7", className)}
+          />
+        }
         aria-label={label}
         title={label}
         aria-expanded={mobileOpen}
@@ -250,9 +279,9 @@ export function ShellTrigger({
   return (
     <Button
       type="button"
-      variant="ghost"
+      variant="outline"
       size="icon-sm"
-      className={className}
+      className={classes("size-7 sm:size-7", className)}
       aria-label={label}
       title={label}
       aria-expanded={open}
@@ -281,6 +310,7 @@ export function ShellInset({
 export type ShellHeaderProps = Omit<ComponentProps<"header">, "children" | "title"> & {
   title?: ReactNode;
   breadcrumbs?: ReactNode;
+  outlineBreadcrumb?: boolean;
   children?: ReactNode;
   actions?: ReactNode;
   showTrigger?: boolean;
@@ -291,6 +321,7 @@ export type ShellHeaderProps = Omit<ComponentProps<"header">, "children" | "titl
 export function ShellHeader({
   title,
   breadcrumbs,
+  outlineBreadcrumb = false,
   children,
   actions,
   showTrigger = true,
@@ -305,7 +336,7 @@ export function ShellHeader({
       {...props}
       data-slot="shell-header"
       className={classes(
-        "flex min-h-11 shrink-0 flex-nowrap items-center gap-2 border-b px-3 py-2",
+        "flex min-h-11 shrink-0 flex-nowrap items-center gap-2 border-b px-2 py-1.5",
         className,
       )}
     >
@@ -326,7 +357,13 @@ export function ShellHeader({
         </>
       )}
       <div data-slot="shell-header-context" className="flex min-w-0 flex-1 items-center gap-2">
-        {breadcrumbs ?? (title && <span className="truncate text-sm font-medium">{title}</span>)}
+        {breadcrumbs && outlineBreadcrumb ? (
+          <GroupText className="h-7 w-max min-w-[min(18.25rem,100%)] max-w-full overflow-hidden rounded-md bg-background px-[5px] dark:bg-input/32 [&_svg]:mx-0 [&_[data-slot=breadcrumb-item]:first-child]:shrink-0 [&_[data-slot=breadcrumb-item]:first-child_a]:px-0 [&_[data-slot=breadcrumb-item]:first-child_a]:shrink-0 [&_[data-slot=breadcrumb-item]:first-child_svg]:size-4 [&_[data-slot=breadcrumb-separator]]:shrink-0 [&_[data-slot=breadcrumb-item]:last-child]:min-w-0 [&_[data-slot=breadcrumb-page]]:truncate">
+            {breadcrumbs}
+          </GroupText>
+        ) : (
+          (breadcrumbs ?? (title && <span className="truncate text-sm font-medium">{title}</span>))
+        )}
         {children}
       </div>
       {actions && (

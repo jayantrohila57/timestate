@@ -11,6 +11,27 @@ const forwardedHeaders = [
   "user-agent",
 ];
 
+function finishAuthResponse(response: Response, responseHeaders: Headers): TimestateResponse<null> {
+  for (const cookie of response.headers.getSetCookie()) {
+    responseHeaders.append("set-cookie", cookie);
+  }
+
+  if (response.ok) {
+    return success(null);
+  }
+  if (response.status === 429) {
+    const retryAfter = response.headers.get("retry-after");
+    if (retryAfter !== null) {
+      responseHeaders.set("retry-after", retryAfter);
+    }
+    return failed("Too many authentication attempts", { code: "RATE_LIMITED" });
+  }
+  if (response.status >= 500) {
+    return error("Authentication service unavailable", { code: "AUTH_UNAVAILABLE" });
+  }
+  return failed("Authentication request rejected", { code: "AUTH_REJECTED" });
+}
+
 export type CreateAuthRpcRouterOptions = {
   /** SPA origins allowed on auth mutations (must match Better Auth `trustedOrigins`). */
   readonly clientOrigins?: readonly string[];
@@ -28,7 +49,7 @@ export function createAuthService(
   ]);
 
   async function mutate(
-    path: "sign-up/email" | "sign-in/email" | "sign-out",
+    path: "sign-up/email" | "sign-in/email" | "sign-out" | "update-user" | "revoke-session",
     requestHeaders: Readonly<Record<string, string>>,
     responseHeaders: Headers | undefined,
     body: object,
@@ -63,24 +84,7 @@ export function createAuthService(
       }),
     );
 
-    for (const cookie of response.headers.getSetCookie()) {
-      responseHeaders.append("set-cookie", cookie);
-    }
-
-    if (response.ok) {
-      return success(null);
-    }
-    if (response.status === 429) {
-      const retryAfter = response.headers.get("retry-after");
-      if (retryAfter !== null) {
-        responseHeaders.set("retry-after", retryAfter);
-      }
-      return failed("Too many authentication attempts", { code: "RATE_LIMITED" });
-    }
-    if (response.status >= 500) {
-      return error("Authentication service unavailable", { code: "AUTH_UNAVAILABLE" });
-    }
-    return failed("Authentication request rejected", { code: "AUTH_REJECTED" });
+    return finishAuthResponse(response, responseHeaders);
   }
 
   return { mutate };

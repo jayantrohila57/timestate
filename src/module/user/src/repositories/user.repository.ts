@@ -1,6 +1,6 @@
 import type { UsersFilter } from "../schema/user.schema.js";
 
-import { and, count, desc, eq, ilike, or, sql } from "drizzle-orm";
+import { and, count, desc, eq, gt, ilike, inArray, or } from "drizzle-orm";
 
 import {
   type AdminExecutor,
@@ -20,10 +20,7 @@ export const userRepository = {
     );
     const [rows, totals] = await Promise.all([
       db
-        .select({
-          user: authUser,
-          active: sql<string>`(select count(*)::text from ${authSession} where ${authSession.userId}=${authUser.id} and ${authSession.expiresAt}>now())`,
-        })
+        .select()
         .from(authUser)
         .where(where)
         .orderBy(desc(authUser.createdAt), authUser.id)
@@ -31,8 +28,27 @@ export const userRepository = {
         .offset(filter.offset),
       db.select({ total: count() }).from(authUser).where(where),
     ]);
+    // Count sessions only for the users on the page. The previous correlated raw SQL
+    // relied on column qualification that Drizzle removes in a single-table select,
+    // causing the unqualified outer user ID to resolve to the inner session ID.
+    const activeSessions = rows.length
+      ? await db
+          .select({ userId: authSession.userId, active: count() })
+          .from(authSession)
+          .where(
+            and(
+              inArray(
+                authSession.userId,
+                rows.map((row) => row.id),
+              ),
+              gt(authSession.expiresAt, new Date()),
+            ),
+          )
+          .groupBy(authSession.userId)
+      : [];
+    const activeByUser = new Map(activeSessions.map((row) => [row.userId, row.active]));
     return {
-      items: rows.map((row) => output(row.user, Number(row.active))),
+      items: rows.map((row) => output(row, activeByUser.get(row.id) ?? 0)),
       total: totals[0]?.total ?? 0,
       limit: filter.limit,
       offset: filter.offset,

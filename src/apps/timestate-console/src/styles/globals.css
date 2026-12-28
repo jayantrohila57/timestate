@@ -9,3 +9,8 @@
 @source "../../../../feature/field-kit/src";
 @source "../../../../packages/ui/src/components";
 @source "../../../../module/auth/src/components";
+@source "../../../../module/user/src/components";
+@source "../../../../module/role/src/components";
+@source "../../../../module/session/src/components";
+@source "../../../../module/audit/src/components";
+@source "../../../../module/health/src/components";

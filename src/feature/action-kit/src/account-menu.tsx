@@ -30,6 +30,7 @@ export function AccountMenu({
   accountLabel = "Account",
   menuLabel = "Account menu",
   variant = "icon",
+  appearance = "ghost",
   signOut,
   children,
   errorMessage = "Could not sign out. Try again.",
@@ -40,11 +41,13 @@ export function AccountMenu({
   accountLabel?: string;
   menuLabel?: string;
   variant?: ActionVariant;
+  appearance?: "ghost" | "outline";
   signOut: ActionDescriptor;
   children?: ReactNode;
   errorMessage?: string;
 }) {
   const runner = useAction(signOut);
+  const flushAvatar = appearance === "outline" && variant === "icon";
   return (
     <>
       <DropdownMenu>
@@ -52,20 +55,27 @@ export function AccountMenu({
           <DropdownMenuTrigger
             render={
               <Button
-                variant="ghost"
+                variant={appearance}
                 size={variant === "icon" ? "icon" : "default"}
                 aria-label={menuLabel}
                 title={menuLabel}
                 aria-busy={runner.pending}
+                className={flushAvatar ? "size-7 overflow-hidden p-0 sm:size-7" : undefined}
               />
             }
           >
             {runner.pending ? (
               <Spinner aria-hidden="true" />
             ) : (
-              <Avatar className="[--avatar-size:--spacing(5)]">
+              <Avatar
+                className={
+                  flushAvatar
+                    ? "absolute inset-0 size-full rounded-none [--avatar-size:--spacing(6)]"
+                    : "[--avatar-size:--spacing(5)]"
+                }
+              >
                 {identity?.image && <AvatarImage src={identity.image} alt="" />}
-                <AvatarFallback>
+                <AvatarFallback className="bg-primary text-primary-foreground">
                   {identity?.initials ?? <UserRound aria-hidden="true" className="size-3.5" />}
                 </AvatarFallback>
               </Avatar>

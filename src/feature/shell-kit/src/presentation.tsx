@@ -6,29 +6,59 @@ import { useEffect, useId, useState } from "react";
 
 import { ActionKit } from "@timestate/feature-action-kit";
 import { Button } from "@timestate/packages-ui/components/button";
+import {
+  Collapsible,
+  CollapsiblePanel,
+  CollapsibleTrigger,
+} from "@timestate/packages-ui/components/collapsible";
 import { Separator } from "@timestate/packages-ui/components/separator";
 
 import { ShellKit, useShellKit } from "./shell-kit.js";
 import { useShellTheme } from "./theme.js";
 
 export function ShellNavGroup({ label, children }: { label?: string; children: ReactNode }) {
+  const [open, setOpen] = useState(true);
+
   return (
-    <section className="shell-nav-group" data-slot="sidebar-group" aria-label={label}>
+    <Collapsible
+      render={<section className="shell-nav-group" data-slot="sidebar-group" aria-label={label} />}
+      open={!label || open}
+      onOpenChange={setOpen}
+    >
       {label && (
         <div className="shell-nav-group-heading">
-          <p className="shell-nav-group-label" data-slot="sidebar-group-label">
-            {label}
-          </p>
+          <CollapsibleTrigger
+            render={
+              <Button
+                variant="ghost"
+                type="button"
+                title={label}
+                aria-label={label}
+                className="shell-nav-group-trigger"
+              />
+            }
+          >
+            <span className="shell-nav-group-label" data-slot="sidebar-group-label">
+              {label}
+            </span>
+            <ChevronDownIcon
+              aria-hidden
+              className="shell-nav-group-chevron ms-auto shrink-0"
+              data-open={open}
+            />
+          </CollapsibleTrigger>
           <Separator
             orientation="horizontal"
             aria-hidden="true"
             data-sidebar-separator="group"
-            className="shell-nav-group-separator"
+            className="shell-nav-group-separator pointer-events-none"
           />
         </div>
       )}
-      {children}
-    </section>
+      <CollapsiblePanel keepMounted className="shell-nav-collapsible-panel">
+        <div className="shell-nav-group-items">{children}</div>
+      </CollapsiblePanel>
+    </Collapsible>
   );
 }
 
@@ -51,6 +81,7 @@ function PublicThemeAction({ labels }: { labels: PublicThemeLabels }) {
       value={theme}
       onChange={setTheme}
       variant="icon"
+      appearance="outline"
       label={labels.toggleTheme}
       errorMessage={labels.themeError}
       tooltipPlacement="bottom-end"
@@ -139,6 +170,57 @@ export function ShellNavIcon({ icon: Icon }: { icon: LucideIcon }) {
   return <Icon aria-hidden className="size-3.5 shrink-0" />;
 }
 
+/** Controlled disclosure-only row; it never navigates or receives a route-active highlight. */
+export function ShellNavDisclosure({
+  label,
+  icon,
+  open,
+  pinned = false,
+  onToggle,
+  children,
+  indicators,
+}: {
+  label: string;
+  icon: LucideIcon;
+  open: boolean;
+  pinned?: boolean;
+  onToggle: () => void;
+  children: ReactNode;
+  indicators?: ReactNode;
+}) {
+  return (
+    <Collapsible
+      open={open}
+      onOpenChange={() => {
+        if (!pinned) onToggle();
+      }}
+      className="shell-nav-expandable"
+      data-open={open}
+    >
+      <CollapsibleTrigger
+        render={
+          <Button
+            type="button"
+            variant="ghost"
+            aria-label={label}
+            title={label}
+            aria-disabled={pinned || undefined}
+            className="shell-nav-disclosure"
+          />
+        }
+      >
+        <ShellNavIcon icon={icon} />
+        <span className="shell-nav-label">{label}</span>
+        {indicators}
+        <ChevronDownIcon aria-hidden className="shell-nav-chevron ms-auto shrink-0" />
+      </CollapsibleTrigger>
+      <CollapsiblePanel keepMounted className="shell-nav-collapsible-panel">
+        <div className="shell-nav-group shell-nav-children">{children}</div>
+      </CollapsiblePanel>
+    </Collapsible>
+  );
+}
+
 export function ShellExpandableNavGroup({
   label,
   toggleLabel = label,
@@ -146,6 +228,8 @@ export function ShellExpandableNavGroup({
   children,
   active = false,
   activeChild,
+  defaultOpen = true,
+  showClosedChildrenInRail = true,
 }: {
   label: string;
   toggleLabel?: string;
@@ -153,8 +237,10 @@ export function ShellExpandableNavGroup({
   children: ReactNode;
   active?: boolean;
   activeChild?: string | undefined;
+  defaultOpen?: boolean;
+  showClosedChildrenInRail?: boolean;
 }) {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(defaultOpen);
   const contentId = useId();
   useEffect(() => {
     if (activeChild) setOpen(true);
@@ -182,7 +268,7 @@ export function ShellExpandableNavGroup({
       <div
         id={contentId}
         className="shell-nav-group shell-nav-children"
-        hidden={!(open || iconRail)}
+        hidden={!(open || (iconRail && showClosedChildrenInRail))}
       >
         {children}
       </div>

@@ -83,6 +83,7 @@
     "signOutError": "سائن آؤٹ نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
     "breadcrumbLabel": "بریڈ کرمب",
     "breadcrumbHome": "ہوم",
+    "breadcrumbChildren": "{label} کے صفحات",
     "breadcrumbOverflow": "مزید سابقہ صفحات",
     "itemCount": "{count, plural, one {# آئٹم} other {# آئٹمز}}",
     "unreadCount": "{count, plural, one {# غیر پڑھی} other {# غیر پڑھی}}",
@@ -93,6 +94,7 @@
     "collapseNavigation": "نیویگیشن چھپائیں",
     "expandNavigation": "نیویگیشن دکھائیں",
     "goBack": "واپس جائیں",
+    "goForward": "آگے جائیں",
     "toggleTheme": "رنگ کی تھیم تبدیل کریں",
     "lightTheme": "ہلکی",
     "darkTheme": "گہری",
@@ -239,6 +241,128 @@
     "notFoundDescription": "یہ پتہ دستیاب نہیں ہے۔",
     "goHome": "ہوم پر جائیں",
     "rolesLabel": "کردار",
+    "emptyPage": {
+      "title": "ابھی ترتیب نہیں دیا گیا",
+      "description": "{page} کا صفحہ ترتیب دینے کے لیے تیار ہے۔ دستیاب ہونے پر مواد یہاں دکھائی دے گا۔"
+    },
+    "finance": {
+      "banking": {
+        "title": "بینکاری",
+        "description": "بینکاری سے متعلق اپنی معلومات کا انتظام کریں۔"
+      },
+      "bankAccounts": {
+        "title": "بینک اکاؤنٹس",
+        "description": "بینک اکاؤنٹس سے متعلق اپنی معلومات کا انتظام کریں۔"
+      },
+      "deposits": {
+        "title": "ڈپازٹس",
+        "description": "ڈپازٹس سے متعلق اپنی معلومات کا انتظام کریں۔"
+      },
+      "creditBorrowing": {
+        "title": "کریڈٹ اور قرض",
+        "description": "کریڈٹ اور قرض سے متعلق اپنی معلومات کا انتظام کریں۔"
+      },
+      "creditCards": {
+        "title": "کریڈٹ کارڈز",
+        "description": "کریڈٹ کارڈز سے متعلق اپنی معلومات کا انتظام کریں۔"
+      },
+      "securedLoans": {
+        "title": "محفوظ قرضے",
+        "description": "محفوظ قرضے سے متعلق اپنی معلومات کا انتظام کریں۔"
+      },
+      "unsecuredLoans": {
+        "title": "غیر محفوظ قرضے",
+        "description": "غیر محفوظ قرضے سے متعلق اپنی معلومات کا انتظام کریں۔"
+      },
+      "creditLines": {
+        "title": "کریڈٹ لائنیں",
+        "description": "کریڈٹ لائنیں سے متعلق اپنی معلومات کا انتظام کریں۔"
+      },
+      "bnpl": {
+        "title": "ابھی خریدیں، بعد میں ادائیگی کریں",
+        "description": "ابھی خریدیں، بعد میں ادائیگی کریں سے متعلق اپنی معلومات کا انتظام کریں۔"
+      },
+      "retirement": {
+        "title": "ریٹائرمنٹ",
+        "description": "ریٹائرمنٹ سے متعلق اپنی معلومات کا انتظام کریں۔"
+      },
+      "providentFunds": {
+        "title": "پراویڈنٹ فنڈز",
+        "description": "پراویڈنٹ فنڈز سے متعلق اپنی معلومات کا انتظام کریں۔"
+      },
+      "pensionSchemes": {
+        "title": "پنشن اسکیمیں",
+        "description": "پنشن اسکیمیں سے متعلق اپنی معلومات کا انتظام کریں۔"
+      },
+      "investments": {
+        "title": "سرمایہ کاری",
+        "description": "سرمایہ کاری سے متعلق اپنی معلومات کا انتظام کریں۔"
+      },
+      "equity": {
+        "title": "ایکوئٹی",
+        "description": "ایکوئٹی سے متعلق اپنی معلومات کا انتظام کریں۔"
+      },
+      "mutualFunds": {
+        "title": "میوچل فنڈز",
+        "description": "میوچل فنڈز سے متعلق اپنی معلومات کا انتظام کریں۔"
+      },
+      "trading": {
+        "title": "ٹریڈنگ",
+        "description": "ٹریڈنگ سے متعلق اپنی معلومات کا انتظام کریں۔"
+      },
+      "fixedIncome": {
+        "title": "مقررہ آمدنی",
+        "description": "مقررہ آمدنی سے متعلق اپنی معلومات کا انتظام کریں۔"
+      },
+      "governmentSavings": {
+        "title": "سرکاری بچت",
+        "description": "سرکاری بچت سے متعلق اپنی معلومات کا انتظام کریں۔"
+      },
+      "goldCommodities": {
+        "title": "سونا اور اجناس",
+        "description": "سونا اور اجناس سے متعلق اپنی معلومات کا انتظام کریں۔"
+      },
+      "realEstate": {
+        "title": "ریل اسٹیٹ",
+        "description": "ریل اسٹیٹ سے متعلق اپنی معلومات کا انتظام کریں۔"
+      },
+      "insurance": {
+        "title": "انشورنس",
+        "description": "انشورنس سے متعلق اپنی معلومات کا انتظام کریں۔"
+      },
+      "healthInsurance": {
+        "title": "صحت کی انشورنس",
+        "description": "صحت کی انشورنس سے متعلق اپنی معلومات کا انتظام کریں۔"
+      },
+      "lifeInsurance": {
+        "title": "زندگی کی انشورنس",
+        "description": "زندگی کی انشورنس سے متعلق اپنی معلومات کا انتظام کریں۔"
+      },
+      "motorInsurance": {
+        "title": "موٹر انشورنس",
+        "description": "موٹر انشورنس سے متعلق اپنی معلومات کا انتظام کریں۔"
+      },
+      "propertyTravelInsurance": {
+        "title": "جائیداد اور سفری انشورنس",
+        "description": "جائیداد اور سفری انشورنس سے متعلق اپنی معلومات کا انتظام کریں۔"
+      },
+      "payments": {
+        "title": "ادائیگیاں",
+        "description": "ادائیگیاں سے متعلق اپنی معلومات کا انتظام کریں۔"
+      },
+      "digitalMoney": {
+        "title": "ڈیجیٹل رقم",
+        "description": "ڈیجیٹل رقم سے متعلق اپنی معلومات کا انتظام کریں۔"
+      },
+      "cash": {
+        "title": "نقد",
+        "description": "نقد سے متعلق اپنی معلومات کا انتظام کریں۔"
+      },
+      "transfersMandates": {
+        "title": "منتقلی اور مینڈیٹس",
+        "description": "منتقلی اور مینڈیٹس سے متعلق اپنی معلومات کا انتظام کریں۔"
+      }
+    },
     "nav": {
       "files": "فائلیں",
       "uploads": "اپ لوڈز",
@@ -256,7 +380,11 @@
       "storage": "اسٹوریج",
       "toggleLibrary": "لائبریری نیویگیشن کھولیں یا بند کریں",
       "library": "لائبریری",
+      "mastersGroup": "ماسٹر ڈیٹا",
+      "institutions": "ادارے",
       "resourcesGroup": "وسائل",
+      "financeGroup": "مالیات",
+      "banking": "بینکاری",
       "mainGroup": "مرکزی",
       "settingsGroup": "ترجیحات"
     },
@@ -363,6 +491,10 @@
       "libraryDescription": "اپنی فائلیں، فولڈرز، اپ لوڈز، زمرے اور ٹیگز منظم کریں۔",
       "settingsTitle": "ترتیبات",
       "settingsDescription": "زمرے اور ٹیگز کے انتظام کی سہولت یہاں منسلک ہو گی۔",
+      "mastersDescription": "اداروں کی حوالہ جاتی معلومات اور درجہ بندی کا انتظام کریں۔",
+      "resourcesDescription": "اپنی فائلوں، فولڈروں، اپ لوڈ کی تاریخ، سرگرمی اور اسٹوریج کا انتظام کریں۔",
+      "bankingTitle": "بینکاری",
+      "bankingDescription": "اپنی بینکاری کی معلومات کا انتظام کریں۔",
       "overviewTitle": "جائزہ",
       "overviewDescription": "آپ کی ورک اسپیس کا جائزہ۔",
       "storageTitle": "اسٹوریج",
@@ -403,5 +535,56 @@
     "retry": "دوبارہ کوشش کریں",
     "home": "ہوم پر جائیں",
     "back": "سیکشن پر واپس جائیں"
+  },
+  "AuthPersonal": {
+    "security": "سیکیورٹی",
+    "securityDescription": "آلات اور فعال سیشن دیکھیں۔",
+    "appearance": "ظاہری شکل",
+    "appearanceDescription": "اپنے ورک اسپیس کی تھیم اور زبان منتخب کریں۔",
+    "profile": "پروفائل",
+    "profileDescription": "اپنے اکاؤنٹ کی تفصیلات منظم کریں۔",
+    "displayName": "ظاہری نام",
+    "email": "ای میل پتہ",
+    "verification": "ای میل کی تصدیق",
+    "verified": "تصدیق شدہ",
+    "unverified": "غیر تصدیق شدہ",
+    "created": "اکاؤنٹ بنایا گیا",
+    "save": "پروفائل محفوظ کریں",
+    "sessions": "فعال سیشن",
+    "sessionsDescription": "اپنے اکاؤنٹ میں سائن ان آلات دیکھیں۔",
+    "noSessions": "کوئی فعال سیشن نہیں۔",
+    "unknownDevice": "نامعلوم آلہ",
+    "unknownIp": "نامعلوم IP",
+    "lastActive": "آخری سرگرمی",
+    "currentSession": "موجودہ سیشن",
+    "expires": "میعاد",
+    "signOutDevice": "آلے سے سائن آؤٹ",
+    "signOutTitle": "آلے سے سائن آؤٹ کریں؟",
+    "signOutDescription": "منتخب آلے پر دوبارہ سائن ان کرنا ہوگا۔",
+    "signOut": "سائن آؤٹ",
+    "theme": "رنگوں کی تھیم",
+    "language": "زبان",
+    "light": "روشن",
+    "dark": "گہرا",
+    "system": "سسٹم",
+    "activity": "اکاؤنٹ سرگرمی",
+    "recorded": "درج شدہ",
+    "account": "اکاؤنٹ",
+    "previous": "پچھلا",
+    "next": "اگلا",
+    "action": "عمل",
+    "outcome": "نتیجہ",
+    "time": "وقت",
+    "targetType": "ہدف کی قسم",
+    "targetId": "ہدف ID",
+    "resultCode": "نتیجہ کوڈ",
+    "notifications": "اطلاعات",
+    "unread": "غیر پڑھی",
+    "read": "پڑھی گئی",
+    "unreadOnly": "صرف غیر پڑھی",
+    "markAllRead": "سب پڑھی نشان زد کریں",
+    "markRead": "پڑھی نشان زد کریں",
+    "noNotifications": "اس منظر میں کوئی اطلاع نہیں۔",
+    "of": "از"
   }
 }

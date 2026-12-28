@@ -32,7 +32,9 @@
     "drizzle-orm": "catalog:",
     "@timestate/feature-form-kit": "workspace:*",
     "@timestate/packages-ui": "workspace:*",
-    "@timestate/feature-field-kit": "workspace:*"
+    "@timestate/feature-field-kit": "workspace:*",
+    "@timestate/feature-action-kit": "workspace:*",
+    "@timestate/feature-intl": "workspace:*"
   },
   "devDependencies": {
     "@timestate/packages-typescript-config": "workspace:*",

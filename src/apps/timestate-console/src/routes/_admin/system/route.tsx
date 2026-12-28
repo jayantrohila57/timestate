@@ -46,6 +46,12 @@ function SectionLayout() {
   }
   return (
     <SectionTabs
+      sectionPath={urlRegistry.console.system.path}
+      publicSectionPath={publicAppPath(
+        "console",
+        urlRegistry.console.system.path,
+        env.VITE_GATEWAY_ORIGIN,
+      )}
       label={t(parentView.titleKey)}
       title={t(parentView.titleKey)}
       description={t(parentView.descriptionKey ?? urlRegistry.console.system.descriptionKey)}

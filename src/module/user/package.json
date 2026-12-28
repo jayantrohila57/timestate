@@ -29,11 +29,15 @@
     "@timestate/feature-auth": "workspace:*",
     "@timestate/feature-events": "workspace:*",
     "@timestate/feature-query-kit": "workspace:*",
-    "@tanstack/react-query": "catalog:"
+    "@tanstack/react-query": "catalog:",
+    "@timestate/packages-ui": "workspace:*",
+    "react": "catalog:",
+    "@timestate/feature-action-kit": "workspace:*"
   },
   "devDependencies": {
     "@timestate/packages-typescript-config": "workspace:*",
     "@types/node": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "@types/react": "catalog:"
   }
 }

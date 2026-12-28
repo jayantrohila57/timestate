@@ -6,7 +6,7 @@
       "source": "features/breadcrumbs-kit/src/breadcrumbs-kit.tsx",
       "target": "src/breadcrumbs-kit.tsx",
       "upstreamSha256": "93182c73f5909d44a110662de269da0bf3852bf84a2a943c9ce603001096d152",
-      "mappedSha256": "1e3515442de06ac1da2d64c970c6c6fdb888116e7fff2eafd1415a9cb755b3dd"
+      "mappedSha256": "0212d1930db3eb795c2eb06a52a03382bb1a1a95082418908c0745538e95f073"
     },
     {
       "source": "features/breadcrumbs-kit/src/index.ts",
@@ -18,6 +18,7 @@
   "adaptations": [
     "Map UI imports to existing COSS shared package, NodeNext relative .js imports",
     "Use COSS Menu native link item and compact CSS Avatar sizing where applicable",
-    "Biome formatting; COSS polymorphic Button native anchor does not require nativeButton prop"
+    "Biome formatting; COSS polymorphic Button native anchor does not require nativeButton prop",
+    "Local optional child-route COSS PreviewCard and same-crumb accessible Popover disclosure, no extra icon; registry-derived host links."
   ]
 }

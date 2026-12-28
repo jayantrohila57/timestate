@@ -83,6 +83,7 @@
     "signOutError": "साइन आउट नहीं हो सका। पुनः प्रयास करें।",
     "breadcrumbLabel": "ब्रेडक्रंब",
     "breadcrumbHome": "होम",
+    "breadcrumbChildren": "{label} के पृष्ठ",
     "breadcrumbOverflow": "और पिछले पृष्ठ",
     "itemCount": "{count, plural, one {# आइटम} other {# आइटम}}",
     "unreadCount": "{count, plural, one {# अपठित} other {# अपठित}}",
@@ -93,6 +94,7 @@
     "collapseNavigation": "नेविगेशन छिपाएँ",
     "expandNavigation": "नेविगेशन दिखाएँ",
     "goBack": "वापस जाएँ",
+    "goForward": "आगे जाएँ",
     "toggleTheme": "रंग थीम बदलें",
     "lightTheme": "हल्की",
     "darkTheme": "गहरी",
@@ -239,6 +241,128 @@
     "notFoundDescription": "यह पता उपलब्ध नहीं है।",
     "goHome": "मुखपृष्ठ पर जाएँ",
     "rolesLabel": "भूमिकाएँ",
+    "emptyPage": {
+      "title": "अभी सेटअप नहीं हुआ है",
+      "description": "{page} पृष्ठ सेटअप के लिए तैयार है। सामग्री उपलब्ध होने पर यहाँ दिखाई देगी।"
+    },
+    "finance": {
+      "banking": {
+        "title": "बैंकिंग",
+        "description": "बैंकिंग से संबंधित अपनी जानकारी प्रबंधित करें।"
+      },
+      "bankAccounts": {
+        "title": "बैंक खाते",
+        "description": "बैंक खाते से संबंधित अपनी जानकारी प्रबंधित करें।"
+      },
+      "deposits": {
+        "title": "जमा",
+        "description": "जमा से संबंधित अपनी जानकारी प्रबंधित करें।"
+      },
+      "creditBorrowing": {
+        "title": "क्रेडिट और उधार",
+        "description": "क्रेडिट और उधार से संबंधित अपनी जानकारी प्रबंधित करें।"
+      },
+      "creditCards": {
+        "title": "क्रेडिट कार्ड",
+        "description": "क्रेडिट कार्ड से संबंधित अपनी जानकारी प्रबंधित करें।"
+      },
+      "securedLoans": {
+        "title": "सुरक्षित ऋण",
+        "description": "सुरक्षित ऋण से संबंधित अपनी जानकारी प्रबंधित करें।"
+      },
+      "unsecuredLoans": {
+        "title": "असुरक्षित ऋण",
+        "description": "असुरक्षित ऋण से संबंधित अपनी जानकारी प्रबंधित करें।"
+      },
+      "creditLines": {
+        "title": "क्रेडिट लाइनें",
+        "description": "क्रेडिट लाइनें से संबंधित अपनी जानकारी प्रबंधित करें।"
+      },
+      "bnpl": {
+        "title": "अभी खरीदें, बाद में भुगतान करें",
+        "description": "अभी खरीदें, बाद में भुगतान करें से संबंधित अपनी जानकारी प्रबंधित करें।"
+      },
+      "retirement": {
+        "title": "सेवानिवृत्ति",
+        "description": "सेवानिवृत्ति से संबंधित अपनी जानकारी प्रबंधित करें।"
+      },
+      "providentFunds": {
+        "title": "भविष्य निधि",
+        "description": "भविष्य निधि से संबंधित अपनी जानकारी प्रबंधित करें।"
+      },
+      "pensionSchemes": {
+        "title": "पेंशन योजनाएँ",
+        "description": "पेंशन योजनाएँ से संबंधित अपनी जानकारी प्रबंधित करें।"
+      },
+      "investments": {
+        "title": "निवेश",
+        "description": "निवेश से संबंधित अपनी जानकारी प्रबंधित करें।"
+      },
+      "equity": {
+        "title": "इक्विटी",
+        "description": "इक्विटी से संबंधित अपनी जानकारी प्रबंधित करें।"
+      },
+      "mutualFunds": {
+        "title": "म्यूचुअल फंड",
+        "description": "म्यूचुअल फंड से संबंधित अपनी जानकारी प्रबंधित करें।"
+      },
+      "trading": {
+        "title": "ट्रेडिंग",
+        "description": "ट्रेडिंग से संबंधित अपनी जानकारी प्रबंधित करें।"
+      },
+      "fixedIncome": {
+        "title": "निश्चित आय",
+        "description": "निश्चित आय से संबंधित अपनी जानकारी प्रबंधित करें।"
+      },
+      "governmentSavings": {
+        "title": "सरकारी बचत",
+        "description": "सरकारी बचत से संबंधित अपनी जानकारी प्रबंधित करें।"
+      },
+      "goldCommodities": {
+        "title": "सोना और कमोडिटीज",
+        "description": "सोना और कमोडिटीज से संबंधित अपनी जानकारी प्रबंधित करें।"
+      },
+      "realEstate": {
+        "title": "रियल एस्टेट",
+        "description": "रियल एस्टेट से संबंधित अपनी जानकारी प्रबंधित करें।"
+      },
+      "insurance": {
+        "title": "बीमा",
+        "description": "बीमा से संबंधित अपनी जानकारी प्रबंधित करें।"
+      },
+      "healthInsurance": {
+        "title": "स्वास्थ्य बीमा",
+        "description": "स्वास्थ्य बीमा से संबंधित अपनी जानकारी प्रबंधित करें।"
+      },
+      "lifeInsurance": {
+        "title": "जीवन बीमा",
+        "description": "जीवन बीमा से संबंधित अपनी जानकारी प्रबंधित करें।"
+      },
+      "motorInsurance": {
+        "title": "वाहन बीमा",
+        "description": "वाहन बीमा से संबंधित अपनी जानकारी प्रबंधित करें।"
+      },
+      "propertyTravelInsurance": {
+        "title": "संपत्ति और यात्रा बीमा",
+        "description": "संपत्ति और यात्रा बीमा से संबंधित अपनी जानकारी प्रबंधित करें।"
+      },
+      "payments": {
+        "title": "भुगतान",
+        "description": "भुगतान से संबंधित अपनी जानकारी प्रबंधित करें।"
+      },
+      "digitalMoney": {
+        "title": "डिजिटल धन",
+        "description": "डिजिटल धन से संबंधित अपनी जानकारी प्रबंधित करें।"
+      },
+      "cash": {
+        "title": "नकद",
+        "description": "नकद से संबंधित अपनी जानकारी प्रबंधित करें।"
+      },
+      "transfersMandates": {
+        "title": "हस्तांतरण और अधिदेश",
+        "description": "हस्तांतरण और अधिदेश से संबंधित अपनी जानकारी प्रबंधित करें।"
+      }
+    },
     "nav": {
       "files": "फ़ाइलें",
       "uploads": "अपलोड",
@@ -256,7 +380,11 @@
       "storage": "स्टोरेज",
       "toggleLibrary": "पुस्तकालय नेविगेशन टॉगल करें",
       "library": "पुस्तकालय",
+      "mastersGroup": "मास्टर डेटा",
+      "institutions": "संस्थाएँ",
       "resourcesGroup": "संसाधन",
+      "financeGroup": "वित्त",
+      "banking": "बैंकिंग",
       "mainGroup": "मुख्य",
       "settingsGroup": "प्राथमिकताएँ"
     },
@@ -363,6 +491,10 @@
       "libraryDescription": "अपनी फ़ाइलें, फ़ोल्डर, अपलोड, श्रेणियाँ और टैग प्रबंधित करें।",
       "settingsTitle": "सेटिंग्स",
       "settingsDescription": "श्रेणी और टैग प्रबंधन की सुविधा यहाँ जोड़ी जाएगी।",
+      "mastersDescription": "संस्थाओं की संदर्भ जानकारी और वर्गीकरण प्रबंधित करें।",
+      "resourcesDescription": "अपनी फ़ाइलें, फ़ोल्डर, अपलोड इतिहास, गतिविधि और संग्रहण प्रबंधित करें।",
+      "bankingTitle": "बैंकिंग",
+      "bankingDescription": "अपनी बैंकिंग जानकारी प्रबंधित करें।",
       "overviewTitle": "अवलोकन",
       "overviewDescription": "आपके कार्यक्षेत्र का अवलोकन।",
       "storageTitle": "स्टोरेज",
@@ -403,5 +535,56 @@
     "retry": "फिर से कोशिश करें",
     "home": "होम पर जाएँ",
     "back": "सेक्शन पर वापस जाएँ"
+  },
+  "AuthPersonal": {
+    "security": "सुरक्षा",
+    "securityDescription": "डिवाइस और सक्रिय सत्र देखें।",
+    "appearance": "रूप",
+    "appearanceDescription": "अपने कार्यक्षेत्र की थीम और भाषा चुनें।",
+    "profile": "प्रोफ़ाइल",
+    "profileDescription": "अपने खाते का विवरण प्रबंधित करें।",
+    "displayName": "प्रदर्शित नाम",
+    "email": "ईमेल पता",
+    "verification": "ईमेल सत्यापन",
+    "verified": "सत्यापित",
+    "unverified": "असत्यापित",
+    "created": "खाता बनाया गया",
+    "save": "प्रोफ़ाइल सहेजें",
+    "sessions": "सक्रिय सत्र",
+    "sessionsDescription": "अपने खाते में साइन इन किए गए डिवाइस देखें।",
+    "noSessions": "कोई सक्रिय सत्र नहीं।",
+    "unknownDevice": "अज्ञात डिवाइस",
+    "unknownIp": "अज्ञात IP",
+    "lastActive": "अंतिम सक्रियता",
+    "currentSession": "वर्तमान सत्र",
+    "expires": "समाप्ति",
+    "signOutDevice": "डिवाइस से साइन आउट",
+    "signOutTitle": "डिवाइस से साइन आउट करें?",
+    "signOutDescription": "चयनित डिवाइस पर फिर से साइन इन करना होगा।",
+    "signOut": "साइन आउट",
+    "theme": "रंग थीम",
+    "language": "भाषा",
+    "light": "हल्का",
+    "dark": "गहरा",
+    "system": "सिस्टम",
+    "activity": "खाता गतिविधि",
+    "recorded": "दर्ज",
+    "account": "खाता",
+    "previous": "पिछला",
+    "next": "अगला",
+    "action": "कार्रवाई",
+    "outcome": "परिणाम",
+    "time": "समय",
+    "targetType": "लक्ष्य प्रकार",
+    "targetId": "लक्ष्य ID",
+    "resultCode": "परिणाम कोड",
+    "notifications": "सूचनाएँ",
+    "unread": "अपठित",
+    "read": "पठित",
+    "unreadOnly": "केवल अपठित",
+    "markAllRead": "सभी पठित चिह्नित करें",
+    "markRead": "पठित चिह्नित करें",
+    "noNotifications": "इस दृश्य में कोई सूचना नहीं।",
+    "of": "में से"
   }
 }

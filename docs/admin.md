@@ -4,7 +4,7 @@ Timestate's Console is a separate SPA; build the backend first. Admin users auth
 
 ## Scope
 
-- GET /admin/users — paginated user listing, literal case-insensitive name/email, role and active/suspended filters
+- GET /admin/users — paginated user listing, literal case-insensitive name/email, role and active/suspended filters; active session counts are aggregated for the current page of user IDs and exclude expired sessions.
 - GET /admin/users/{id} — safe detail including roles, suspension and session count
 - PUT /admin/users/{id}/roles — replace canonical role set; no arbitrary role IDs
 - POST /admin/users/{id}/suspend and /unsuspend — suspend revokes existing sessions, unsuspend does not restore sessions
@@ -12,7 +12,7 @@ Timestate's Console is a separate SPA; build the backend first. Admin users auth
 - DELETE /admin/users/{id}/sessions/{sessionId} and DELETE /admin/users/{id}/sessions — revoke one/all sessions belonging to target
 - GET /admin/roles and GET /admin/roles/{id} — live immutable registry definitions and granted action IDs
 
-No deleting accounts, impersonating users, changing passwords, editing role definitions, remote deployments or Console UI in this phase.
+No deleting accounts, impersonating users, changing passwords, editing role definitions, or remote deployments. The Console consumes these APIs through actor-scoped Query Kit hooks; see [Console app](console-app.md).
 
 ## Authorization and atomic safeguards
 

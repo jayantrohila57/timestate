@@ -14,10 +14,12 @@ import { ActionTooltip } from "./action-tooltip.js";
 export function ActionButton({
   action,
   variant = "full",
+  appearance = "ghost",
   errorMessage = "Action failed. Try again.",
 }: {
   action: ActionDescriptor;
   variant?: ActionVariant;
+  appearance?: "ghost" | "outline";
   errorMessage?: string;
 }) {
   const runner = useAction(action);
@@ -25,8 +27,11 @@ export function ActionButton({
     <>
       <ActionTooltip variant={variant} label={action.label}>
         <Button
-          variant={action.destructive ? "destructive" : "ghost"}
+          variant={action.destructive ? "destructive" : appearance}
           size={variant === "icon" ? "icon" : "default"}
+          className={
+            appearance === "outline" && variant === "icon" ? "size-7 sm:size-7" : undefined
+          }
           aria-label={action.label}
           title={action.label}
           disabled={action.disabled || runner.pending}

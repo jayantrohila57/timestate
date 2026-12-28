@@ -27,7 +27,9 @@
     "@timestate/feature-font-kit": "workspace:*",
     "lucide-react": "1.96.0",
     "@timestate/feature-url-registry": "workspace:*",
-    "zustand": "catalog:"
+    "zustand": "catalog:",
+    "@timestate/module-activity": "workspace:*",
+    "@timestate/module-notifications": "workspace:*"
   },
   "devDependencies": {
     "@tailwindcss/vite": "catalog:",

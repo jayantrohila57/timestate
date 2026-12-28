@@ -126,7 +126,6 @@ function AdminShell() {
   return (
     <ApplicationShell
       brand={t("brand")}
-      brandDescription={shell("consoleBrandDescription")}
       title={title}
       backNavigation={{
         ...createAppBackNavigation(
@@ -151,6 +150,7 @@ function AdminShell() {
       }}
       breadcrumbs={
         <RegistryBreadcrumbs
+          roles={session.roles}
           app="console"
           basepath={appBasepath("console", env.VITE_GATEWAY_ORIGIN)}
           pathname={location.pathname}
@@ -170,6 +170,7 @@ function AdminShell() {
         collapseNavigation: shell("collapseNavigation"),
         expandNavigation: shell("expandNavigation"),
         goBack: shell("goBack"),
+        goForward: shell("goForward"),
         toggleTheme: shell("toggleTheme"),
         lightTheme: shell("lightTheme"),
         darkTheme: shell("darkTheme"),

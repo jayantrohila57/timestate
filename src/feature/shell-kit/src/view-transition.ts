@@ -8,11 +8,32 @@ function supportsNativeViewTransitions(): boolean {
   );
 }
 
+function withinSection(pathname: string, sectionPath: string) {
+  const path = pathname.replace(/\/+$/, "") || "/";
+  const section = sectionPath.replace(/\/+$/, "") || "/";
+  return path === section || (section !== "/" && path.startsWith(`${section}/`));
+}
+
+/** The mounted shared layout describes its route family; no app/domain imports are required. */
+function sameTabSection(fromPath: string, toPath: string): boolean {
+  const section = document.querySelector<HTMLElement>("[data-shell-section-path]");
+  if (!section?.querySelector("[data-shell-section-outlet=true]")) return false;
+  const paths = [
+    section.getAttribute("data-shell-section-path"),
+    section.getAttribute("data-shell-section-public-path"),
+  ];
+  return paths.some((path) => path && withinSection(fromPath, path) && withinSection(toPath, path));
+}
+
 /** Skip the first router resolution: the incoming document already owns that transition. */
 export function shellViewTransitionOptions():
   | false
   | {
-      types: (change: { fromLocation?: unknown; pathChanged: boolean }) => string[] | false;
+      types: (change: {
+        fromLocation?: { pathname: string };
+        toLocation: { pathname: string };
+        pathChanged: boolean;
+      }) => string[] | false;
     } {
   if (
     !(
@@ -22,8 +43,12 @@ export function shellViewTransitionOptions():
   )
     return false;
   return {
-    types: ({ fromLocation, pathChanged }) =>
-      fromLocation && pathChanged && supportsNativeViewTransitions() ? ["timestate-page"] : false,
+    types: ({ fromLocation, toLocation, pathChanged }) => {
+      if (!(fromLocation && pathChanged && supportsNativeViewTransitions())) return false;
+      return sameTabSection(fromLocation.pathname, toLocation.pathname)
+        ? ["timestate-section"]
+        : ["timestate-page"];
+    },
   };
 }
 

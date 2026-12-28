@@ -2,6 +2,38 @@ import { defineModuleActions } from "@timestate/feature-actions";
 
 export const authActions = defineModuleActions("auth", [
   {
+    id: "get.profile",
+    name: "Read profile",
+    description: "Read own personal profile",
+    resource: "profile",
+    operation: "get",
+    audit: false,
+  },
+  {
+    id: "list.ownsessions",
+    name: "List own sessions",
+    description: "Read token-free own sessions",
+    resource: "ownsessions",
+    operation: "list",
+    audit: false,
+  },
+  {
+    id: "update.profile",
+    name: "Update profile",
+    description: "Update own display name",
+    resource: "profile",
+    operation: "update",
+    audit: true,
+  },
+  {
+    id: "revoke.ownsession",
+    name: "Revoke personal session",
+    description: "Revoke own other session",
+    resource: "ownsession",
+    operation: "revoke",
+    audit: true,
+  },
+  {
     id: "signup.auth",
     name: "Sign up",
     description: "Public self-registration with default role",

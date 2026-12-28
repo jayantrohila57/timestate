@@ -21,8 +21,10 @@ export type RegisteredSheet<R extends object> = {
 export type SheetManagerState<R extends object> = {
   active: RegisteredSheet<R> | null;
   busy: boolean;
+  closing: boolean;
   open: <K extends SheetId<R>>(id: K, payload: R[K]) => boolean;
   close: (token: number) => boolean;
+  finishClose: (token: number) => void;
   setBusy: (token: number, busy: boolean) => void;
 };
 export type SheetControls = { onRequestClose: () => void; onBusyChange: (busy: boolean) => void };
@@ -33,26 +35,35 @@ function createSheetStore<R extends object>() {
   return createStore<SheetManagerState<R>>()((set, get) => ({
     active: null,
     busy: false,
+    closing: false,
     open(id, payload) {
       if (get().active) return false;
       returnFocus =
         typeof document !== "undefined" && document.activeElement instanceof HTMLElement
           ? document.activeElement
           : null;
-      set({ active: { id, payload, token: ++sequence } as RegisteredSheet<R>, busy: false });
+      set({
+        active: { id, payload, token: ++sequence } as RegisteredSheet<R>,
+        busy: false,
+        closing: false,
+      });
       return true;
     },
     close(token) {
-      if (get().active?.token !== token || get().busy) return false;
+      if (get().active?.token !== token || get().busy || get().closing) return false;
+      set({ closing: true });
+      return true;
+    },
+    finishClose(token) {
+      if (get().active?.token !== token || !get().closing) return;
       const trigger = returnFocus;
       returnFocus = null;
-      set({ active: null, busy: false });
+      set({ active: null, busy: false, closing: false });
       if (trigger && typeof requestAnimationFrame !== "undefined") {
         requestAnimationFrame(() => {
           if (!get().active && trigger.isConnected) trigger.focus({ preventScroll: true });
         });
       }
-      return true;
     },
     setBusy(token, busy) {
       const state = get();
@@ -84,13 +95,20 @@ export function createSheetManager<R extends object>() {
     render,
     loadingTitle,
     loadingDescription,
+    closeLabel,
+    direction = "ltr",
+    popupClassName,
   }: {
     render: (entry: RegisteredSheet<R>, controls: SheetControls) => ReactNode;
     loadingTitle: string;
     loadingDescription: string;
+    closeLabel: string;
+    direction?: "ltr" | "rtl";
+    popupClassName?: string;
   }) {
     const store = useManagerStore();
     const entry = useStore(store, (state) => state.active);
+    const closing = useStore(store, (state) => state.closing);
     const token = entry?.token;
     const controls = useMemo<SheetControls>(
       () => ({
@@ -103,36 +121,48 @@ export function createSheetManager<R extends object>() {
       }),
       [store, token],
     );
-    if (!entry) return null;
-
     return (
-      <Suspense
-        key={entry.token}
-        fallback={
-          <Sheet
-            open
-            onOpenChange={(open) => {
-              if (!open) controls.onRequestClose();
-            }}
-          >
-            <SheetPopup side="right" variant="inset">
-              <SheetHeader>
-                <SheetTitle>{loadingTitle}</SheetTitle>
-                <SheetDescription>{loadingDescription}</SheetDescription>
-              </SheetHeader>
-              <div
-                className="grid min-h-32 place-items-center"
-                role="status"
-                aria-label={loadingTitle}
-              >
-                <Spinner />
-              </div>
-            </SheetPopup>
-          </Sheet>
-        }
+      <Sheet
+        open={Boolean(entry) && !closing}
+        onOpenChange={(open) => {
+          if (!open) controls.onRequestClose();
+        }}
+        onOpenChangeComplete={(open) => {
+          if (!open && token !== undefined) store.getState().finishClose(token);
+        }}
       >
-        {render(entry, controls)}
-      </Suspense>
+        <SheetPopup
+          side="right"
+          variant="inset"
+          motion="gentle"
+          dir={direction}
+          portalProps={{ dir: "ltr", keepMounted: true }}
+          closeProps={{ "aria-label": closeLabel }}
+          className={popupClassName}
+        >
+          {entry && (
+            <Suspense
+              fallback={
+                <>
+                  <SheetHeader>
+                    <SheetTitle>{loadingTitle}</SheetTitle>
+                    <SheetDescription>{loadingDescription}</SheetDescription>
+                  </SheetHeader>
+                  <div
+                    className="grid min-h-32 place-items-center"
+                    role="status"
+                    aria-label={loadingTitle}
+                  >
+                    <Spinner />
+                  </div>
+                </>
+              }
+            >
+              {render(entry, controls)}
+            </Suspense>
+          )}
+        </SheetPopup>
+      </Sheet>
     );
   }
 

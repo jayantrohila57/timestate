@@ -17,6 +17,10 @@ import { userActions } from "@timestate/module/user";
 
 const authenticatedPlatformActions = [
   "session.auth",
+  "get.profile",
+  "update.profile",
+  "list.ownsessions",
+  "revoke.ownsession",
   "stats.auth",
   "ok.db",
   "summary.db",

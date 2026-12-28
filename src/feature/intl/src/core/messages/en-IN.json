@@ -83,6 +83,7 @@
     "signOutError": "Could not sign out. Try again.",
     "breadcrumbLabel": "Breadcrumb",
     "breadcrumbHome": "Home",
+    "breadcrumbChildren": "Pages in {label}",
     "breadcrumbOverflow": "More ancestors",
     "itemCount": "{count, plural, one {# item} other {# items}}",
     "unreadCount": "{count, plural, one {# unread} other {# unread}}",
@@ -93,6 +94,7 @@
     "collapseNavigation": "Collapse navigation",
     "expandNavigation": "Expand navigation",
     "goBack": "Go back",
+    "goForward": "Go forward",
     "toggleTheme": "Toggle colour theme",
     "lightTheme": "Light",
     "darkTheme": "Dark",
@@ -239,6 +241,128 @@
     "notFoundDescription": "This address is not available.",
     "goHome": "Go to home",
     "rolesLabel": "Roles",
+    "emptyPage": {
+      "title": "Not set up yet",
+      "description": "The {page} page is ready for setup. Content will appear here when available."
+    },
+    "finance": {
+      "banking": {
+        "title": "Banking",
+        "description": "Manage your banking information."
+      },
+      "bankAccounts": {
+        "title": "Bank Accounts",
+        "description": "Manage your bank accounts information."
+      },
+      "deposits": {
+        "title": "Deposits",
+        "description": "Manage your deposits information."
+      },
+      "creditBorrowing": {
+        "title": "Credit & Borrowing",
+        "description": "Manage your credit & borrowing information."
+      },
+      "creditCards": {
+        "title": "Credit Cards",
+        "description": "Manage your credit cards information."
+      },
+      "securedLoans": {
+        "title": "Secured Loans",
+        "description": "Manage your secured loans information."
+      },
+      "unsecuredLoans": {
+        "title": "Unsecured Loans",
+        "description": "Manage your unsecured loans information."
+      },
+      "creditLines": {
+        "title": "Credit Lines",
+        "description": "Manage your credit lines information."
+      },
+      "bnpl": {
+        "title": "BNPL",
+        "description": "Manage your buy now, pay later information."
+      },
+      "retirement": {
+        "title": "Retirement",
+        "description": "Manage your retirement information."
+      },
+      "providentFunds": {
+        "title": "Provident Funds",
+        "description": "Manage your provident funds information."
+      },
+      "pensionSchemes": {
+        "title": "Pension Schemes",
+        "description": "Manage your pension schemes information."
+      },
+      "investments": {
+        "title": "Investments",
+        "description": "Manage your investments information."
+      },
+      "equity": {
+        "title": "Equity",
+        "description": "Manage your equity information."
+      },
+      "mutualFunds": {
+        "title": "Mutual Funds",
+        "description": "Manage your mutual funds information."
+      },
+      "trading": {
+        "title": "Trading",
+        "description": "Manage your trading information."
+      },
+      "fixedIncome": {
+        "title": "Fixed Income",
+        "description": "Manage your fixed income information."
+      },
+      "governmentSavings": {
+        "title": "Government Savings",
+        "description": "Manage your government savings information."
+      },
+      "goldCommodities": {
+        "title": "Gold & Commodities",
+        "description": "Manage your gold & commodities information."
+      },
+      "realEstate": {
+        "title": "Real Estate",
+        "description": "Manage your real estate information."
+      },
+      "insurance": {
+        "title": "Insurance",
+        "description": "Manage your insurance information."
+      },
+      "healthInsurance": {
+        "title": "Health Insurance",
+        "description": "Manage your health insurance information."
+      },
+      "lifeInsurance": {
+        "title": "Life Insurance",
+        "description": "Manage your life insurance information."
+      },
+      "motorInsurance": {
+        "title": "Motor Insurance",
+        "description": "Manage your motor insurance information."
+      },
+      "propertyTravelInsurance": {
+        "title": "Property & Travel Insurance",
+        "description": "Manage your property & travel insurance information."
+      },
+      "payments": {
+        "title": "Payments",
+        "description": "Manage your payments information."
+      },
+      "digitalMoney": {
+        "title": "Digital Money",
+        "description": "Manage your digital money information."
+      },
+      "cash": {
+        "title": "Cash",
+        "description": "Manage your cash information."
+      },
+      "transfersMandates": {
+        "title": "Transfers & Mandates",
+        "description": "Manage your transfers & mandates information."
+      }
+    },
     "nav": {
       "files": "Files",
       "uploads": "Uploads",
@@ -256,7 +380,11 @@
       "storage": "Storage",
       "toggleLibrary": "Toggle Library navigation",
       "library": "Library",
+      "mastersGroup": "Masters",
+      "institutions": "Institutions",
       "resourcesGroup": "Resources",
+      "financeGroup": "Finance",
+      "banking": "Banking",
       "mainGroup": "Main",
       "settingsGroup": "Preferences"
     },
@@ -363,6 +491,10 @@
       "libraryDescription": "Manage your files, folders, uploads, categories and tags.",
       "settingsTitle": "Settings",
       "settingsDescription": "Category and tag management will be connected here.",
+      "mastersDescription": "Manage your institution reference information and classifications.",
+      "resourcesDescription": "Manage your files, folders, upload history, activity and storage.",
+      "bankingTitle": "Banking",
+      "bankingDescription": "Manage your banking information.",
       "overviewTitle": "Overview",
       "overviewDescription": "Your workspace overview.",
       "storageTitle": "Storage",
@@ -403,5 +535,56 @@
     "retry": "Try again",
     "home": "Go home",
     "back": "Back to section"
+  },
+  "AuthPersonal": {
+    "security": "Security",
+    "securityDescription": "Review devices and active sessions.",
+    "appearance": "Appearance",
+    "appearanceDescription": "Personalize the theme and language of your workspace.",
+    "profile": "Profile",
+    "profileDescription": "Manage your personal account details.",
+    "displayName": "Display name",
+    "email": "Email address",
+    "verification": "Email verification",
+    "verified": "Verified",
+    "unverified": "Not verified",
+    "created": "Account created",
+    "save": "Save profile",
+    "sessions": "Active sessions",
+    "sessionsDescription": "Review devices signed into your account.",
+    "noSessions": "No active sessions.",
+    "unknownDevice": "Unknown device",
+    "unknownIp": "Unknown IP",
+    "lastActive": "Last active",
+    "currentSession": "Current session",
+    "expires": "Expires",
+    "signOutDevice": "Sign out device",
+    "signOutTitle": "Sign out device?",
+    "signOutDescription": "The selected device will need to sign in again.",
+    "signOut": "Sign out",
+    "theme": "Colour theme",
+    "language": "Language",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "activity": "Account activity",
+    "recorded": "Recorded",
+    "account": "Account",
+    "previous": "Previous",
+    "next": "Next",
+    "action": "Action",
+    "outcome": "Outcome",
+    "time": "Time",
+    "targetType": "Target type",
+    "targetId": "Target ID",
+    "resultCode": "Result code",
+    "notifications": "Notifications",
+    "unread": "Unread",
+    "read": "Read",
+    "unreadOnly": "Unread only",
+    "markAllRead": "Mark all read",
+    "markRead": "Mark read",
+    "noNotifications": "No notifications in this view.",
+    "of": "of"
   }
 }

@@ -414,9 +414,15 @@ importers:
       '@timestate/feature-url-registry':
         specifier: workspace:*
         version: link:../../feature/url-registry
+      '@timestate/module-activity':
+        specifier: workspace:*
+        version: link:../../module/activity
       '@timestate/module-auth':
         specifier: workspace:*
         version: link:../../module/auth
+      '@timestate/module-notifications':
+        specifier: workspace:*
+        version: link:../../module/notifications
       '@timestate/packages-config':
         specifier: workspace:*
         version: link:../../packages/config
@@ -505,9 +511,24 @@ importers:
       '@timestate/feature-url-registry':
         specifier: workspace:*
         version: link:../../feature/url-registry
+      '@timestate/module-audit':
+        specifier: workspace:*
+        version: link:../../module/audit
       '@timestate/module-auth':
         specifier: workspace:*
         version: link:../../module/auth
+      '@timestate/module-health':
+        specifier: workspace:*
+        version: link:../../module/health
+      '@timestate/module-role':
+        specifier: workspace:*
+        version: link:../../module/role
+      '@timestate/module-session':
+        specifier: workspace:*
+        version: link:../../module/session
+      '@timestate/module-user':
+        specifier: workspace:*
+        version: link:../../module/user
       '@timestate/packages-config':
         specifier: workspace:*
         version: link:../../packages/config
@@ -1480,6 +1501,9 @@ importers:
       '@timestate/feature-audit':
         specifier: workspace:*
         version: link:../../feature/audit
+      '@timestate/feature-intl':
+        specifier: workspace:*
+        version: link:../../feature/intl
       '@timestate/feature-metrics':
         specifier: workspace:*
         version: link:../../feature/metrics
@@ -1498,9 +1522,15 @@ importers:
       '@timestate/packages-rpc':
         specifier: workspace:*
         version: link:../../packages/rpc
+      '@timestate/packages-ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       drizzle-orm:
         specifier: 'catalog:'
         version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
       zod:
         specifier: 'catalog:'
         version: 4.6.7
@@ -1511,6 +1541,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
@@ -1572,9 +1605,15 @@ importers:
       '@timestate/packages-rpc':
         specifier: workspace:*
         version: link:../../packages/rpc
+      '@timestate/packages-ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       drizzle-orm:
         specifier: 'catalog:'
         version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
       zod:
         specifier: 'catalog:'
         version: 4.6.7
@@ -1585,6 +1624,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
@@ -1594,6 +1636,9 @@ importers:
       '@tanstack/react-query':
         specifier: 'catalog:'
         version: 5.108.4(@types/react@19.3.3)(react@19.3.1)
+      '@timestate/feature-action-kit':
+        specifier: workspace:*
+        version: link:../../feature/action-kit
       '@timestate/feature-actions':
         specifier: workspace:*
         version: link:../../feature/actions
@@ -1606,6 +1651,9 @@ importers:
       '@timestate/feature-form-kit':
         specifier: workspace:*
         version: link:../../feature/form-kit
+      '@timestate/feature-intl':
+        specifier: workspace:*
+        version: link:../../feature/intl
       '@timestate/feature-metrics':
         specifier: workspace:*
         version: link:../../feature/metrics
@@ -1871,6 +1919,12 @@ importers:
       '@timestate/packages-storage':
         specifier: workspace:*
         version: link:../../packages/storage
+      '@timestate/packages-ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
       zod:
         specifier: 'catalog:'
         version: 4.6.7
@@ -1881,6 +1935,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
@@ -2003,6 +2060,9 @@ importers:
       '@timestate/feature-actions':
         specifier: workspace:*
         version: link:../../feature/actions
+      '@timestate/feature-intl':
+        specifier: workspace:*
+        version: link:../../feature/intl
       '@timestate/feature-metrics':
         specifier: workspace:*
         version: link:../../feature/metrics
@@ -2024,6 +2084,9 @@ importers:
       '@timestate/packages-rpc':
         specifier: workspace:*
         version: link:../../packages/rpc
+      '@timestate/packages-ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       drizzle-orm:
         specifier: 'catalog:'
         version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1)
@@ -2107,6 +2170,9 @@ importers:
       '@tanstack/react-query':
         specifier: 'catalog:'
         version: 5.108.4(@types/react@19.3.3)(react@19.3.1)
+      '@timestate/feature-action-kit':
+        specifier: workspace:*
+        version: link:../../feature/action-kit
       '@timestate/feature-actions':
         specifier: workspace:*
         version: link:../../feature/actions
@@ -2131,9 +2197,15 @@ importers:
       '@timestate/packages-rpc':
         specifier: workspace:*
         version: link:../../packages/rpc
+      '@timestate/packages-ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       drizzle-orm:
         specifier: 'catalog:'
         version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
       zod:
         specifier: 'catalog:'
         version: 4.6.7
@@ -2144,6 +2216,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
@@ -2153,6 +2228,9 @@ importers:
       '@tanstack/react-query':
         specifier: 'catalog:'
         version: 5.108.4(@types/react@19.3.3)(react@19.3.1)
+      '@timestate/feature-action-kit':
+        specifier: workspace:*
+        version: link:../../feature/action-kit
       '@timestate/feature-actions':
         specifier: workspace:*
         version: link:../../feature/actions
@@ -2177,9 +2255,15 @@ importers:
       '@timestate/packages-rpc':
         specifier: workspace:*
         version: link:../../packages/rpc
+      '@timestate/packages-ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       drizzle-orm:
         specifier: 'catalog:'
         version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
       zod:
         specifier: 'catalog:'
         version: 4.6.7
@@ -2190,6 +2274,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
@@ -2318,6 +2405,9 @@ importers:
       '@tanstack/react-query':
         specifier: 'catalog:'
         version: 5.108.4(@types/react@19.3.3)(react@19.3.1)
+      '@timestate/feature-action-kit':
+        specifier: workspace:*
+        version: link:../../feature/action-kit
       '@timestate/feature-actions':
         specifier: workspace:*
         version: link:../../feature/actions
@@ -2342,9 +2432,15 @@ importers:
       '@timestate/packages-rpc':
         specifier: workspace:*
         version: link:../../packages/rpc
+      '@timestate/packages-ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       drizzle-orm:
         specifier: 'catalog:'
         version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
       zod:
         specifier: 'catalog:'
         version: 4.6.7
@@ -2355,6 +2451,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
       typescript:
         specifier: 'catalog:'
         version: 7.0.2

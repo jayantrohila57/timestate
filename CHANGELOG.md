@@ -4,6 +4,23 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.41.0-alpha.1 - 2026-12-28
+
+### Added
+
+- Six Finance domain sections and 23 category routes with localizable URL-backed tabs, active-domain-pinned sidebar accordion, and honest illustrated setup states.
+- Masters navigation with one Institutions scaffold; types and branches remain contextual concepts. No financial records, institution data, or related APIs are added.
+- Shared Alpha sidebar badge and top-level lazy Upload sheet access with inset motion.
+- Auth personal profile, security/session management, appearance, personal activity and notifications with owner-scoped authenticated operations.
+- Console dashboard, user/role/session management and audit/health pages with existing admin authorization, module-owned presentation and live session counts.
+
+### Changed
+
+- Compact global header, outlined navigation and growing breadcrumb bar, safe Back/Forward controls, child hover cards and keyboard/touch navigation, independent sidebar scrolling, animated group disclosures, and consistent compact typography.
+- Dark sidebar surface and theme-consistent header accents; no underlying Library data changes.
+- Sibling section tabs capture only their child outlet for native view transitions; shared section title/description/tab navigation remain static.
+- Repository SemVer validation accepts prerelease identifiers and checks the full version against the changelog.
+
 ## 0.40.0 - 2026-12-28
 
 ### Added

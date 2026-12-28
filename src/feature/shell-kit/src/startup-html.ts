@@ -9,17 +9,18 @@ const startupStyle = `<style id="timestate-startup-css">
   body:has(#timestate-startup){margin:0;background:#fafafa}
   .dark body:has(#timestate-startup){background:#111}
   #timestate-startup{--startup-bg:#fff;--startup-sidebar:#fafafa;--startup-border:#e5e5e5;--startup-muted:#ececec;--startup-fg:#525252;box-sizing:border-box;display:flex;min-height:100svh;background:var(--startup-sidebar);color:var(--startup-fg);font:13px/1.4 system-ui,sans-serif}
-  .dark #timestate-startup{--startup-bg:#171717;--startup-sidebar:#111;--startup-border:#303030;--startup-muted:#2c2c2c;--startup-fg:#a3a3a3}
+  .dark #timestate-startup{--startup-bg:#171717;--startup-sidebar:oklch(0.228 0 0);--startup-border:#303030;--startup-muted:#2c2c2c;--startup-fg:#a3a3a3}
   #timestate-startup *{box-sizing:border-box}
   .ts-startup-sidebar{width:224px;flex-shrink:0;padding-inline:8px;overflow:hidden;display:flex;flex-direction:column}
-  .ts-startup-brand{height:52px;display:flex;align-items:center;gap:8px;padding-inline:8px}
+  .ts-startup-brand{height:50px;display:flex;align-items:center;gap:6px;padding-inline:4px}
   .ts-startup-mark{width:24px;height:24px;border-radius:6px;background:var(--startup-muted);flex-shrink:0}
-  .ts-startup-title{width:96px;height:11px;border-radius:3px;background:var(--startup-muted)}
-  .ts-startup-rule{height:1px;background:var(--startup-border);margin:0 0 8px}
+  .ts-startup-brand-divider{width:1px;height:16px;background:var(--startup-border);opacity:.6;flex-shrink:0}
+  .ts-startup-brand-logo{width:24px;height:24px;border-radius:6px;background:var(--startup-muted);flex-shrink:0}
+  .ts-startup-title{width:72px;height:11px;border-radius:3px;background:var(--startup-muted)}
+  .ts-startup-rule{height:1px;background:var(--startup-border);opacity:.6;margin:0 0 8px}
   .ts-startup-row{height:28px;display:flex;gap:8px;align-items:center;padding-inline:8px}
   .ts-startup-icon{width:14px;height:14px;border-radius:3px;background:var(--startup-muted)}
   .ts-startup-footer{margin-block-start:auto;padding-block-end:6px}
-  html:not([data-ts-startup-app=web]) .ts-startup-footer{display:none}
   .ts-startup-line{height:9px;width:78px;border-radius:3px;background:var(--startup-muted)}
   .ts-startup-inset{min-width:0;flex:1;display:flex;flex-direction:column;margin:6px;margin-inline-start:0;border:1px solid var(--startup-border);border-radius:9px;background:var(--startup-bg);overflow:hidden}
   .ts-startup-header{height:44px;flex-shrink:0;border-bottom:1px solid var(--startup-border);padding:0 12px;display:flex;gap:12px;align-items:center}
@@ -40,10 +41,10 @@ const startupStyle = `<style id="timestate-startup-css">
 
 const startupMarkup = `<div id="timestate-startup" aria-busy="true">
   <aside class="ts-startup-sidebar" aria-hidden="true">
-    <div class="ts-startup-brand"><span class="ts-startup-mark"></span><span class="ts-startup-title"></span></div>
+    <div class="ts-startup-brand"><span class="ts-startup-brand-logo"></span><span class="ts-startup-title"></span></div>
     <div class="ts-startup-rule"></div>
     ${Array.from({ length: 5 }, () => '<div class="ts-startup-row"><span class="ts-startup-icon"></span><span class="ts-startup-line"></span></div>').join("")}
-    <div class="ts-startup-footer"><div class="ts-startup-rule"></div><div class="ts-startup-row"><span class="ts-startup-icon"></span><span class="ts-startup-line"></span></div></div>
+    <div class="ts-startup-footer"><div class="ts-startup-rule"></div><div class="ts-startup-row" style="justify-content:flex-end"><span class="ts-startup-icon"></span></div></div>
   </aside>
   <main class="ts-startup-inset">
     <header class="ts-startup-header" aria-hidden="true"><span class="ts-startup-icon"></span><span class="ts-startup-breadcrumb"></span><span class="ts-startup-actions"><span class="ts-startup-icon"></span><span class="ts-startup-mark"></span></span></header>

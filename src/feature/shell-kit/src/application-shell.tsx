@@ -1,15 +1,30 @@
 import type { ReactNode } from "react";
 
-import { ArrowLeftIcon, PanelLeftCloseIcon, PanelLeftOpenIcon } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  Clock3Icon,
+  PanelLeftCloseIcon,
+  PanelLeftOpenIcon,
+} from "lucide-react";
+import { useSyncExternalStore } from "react";
 
 import { ActionKit } from "@timestate/feature-action-kit";
+import { Badge } from "@timestate/packages-ui/components/badge";
 import { Button } from "@timestate/packages-ui/components/button";
+import { Group, GroupSeparator } from "@timestate/packages-ui/components/group";
 import { Separator } from "@timestate/packages-ui/components/separator";
 import { Spinner } from "@timestate/packages-ui/components/spinner";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "@timestate/packages-ui/components/tooltip";
 
 import { navigateAcrossApps, useDocumentNavigationPending } from "./document-navigation.js";
-import { navigateBackSafely, type ShellBackNavigation } from "./safe-back.js";
+import {
+  canNavigateForward,
+  navigateBackSafely,
+  navigateForwardSafely,
+  type ShellBackNavigation,
+  subscribeNavigation,
+} from "./safe-back.js";
 import { ShellKit, useShellKit } from "./shell-kit.js";
 import { useShellTheme } from "./theme.js";
 
@@ -19,6 +34,7 @@ const defaultLabels = {
   collapseNavigation: "Collapse sidebar",
   expandNavigation: "Expand sidebar",
   goBack: "Go back",
+  goForward: "Go forward",
   toggleTheme: "Toggle color theme",
   lightTheme: "Light",
   darkTheme: "Dark",
@@ -34,10 +50,10 @@ const defaultLabels = {
 };
 export type ApplicationShellProps = {
   brand: string;
-  brandDescription: string;
   title: string;
   breadcrumbs?: ReactNode;
   navigation: ReactNode;
+  navigationAction?: ReactNode;
   backNavigation: ShellBackNavigation;
   navigationFooter?: ReactNode;
   account?: { href: string; roleSummary?: string; documentNavigation?: boolean };
@@ -48,64 +64,76 @@ export type ApplicationShellProps = {
   direction?: "ltr" | "rtl";
 };
 
-function SidebarBrand({
-  brand,
-  description,
+function SidebarBrand({ brand }: { brand: string }) {
+  return (
+    <div className="app-shell-brand">
+      <span
+        aria-hidden="true"
+        className="grid size-6 shrink-0 place-items-center rounded-md bg-primary text-primary-foreground"
+        data-slot="shell-brand-logo"
+      >
+        <Clock3Icon className="size-3.5" aria-hidden />
+      </span>
+      <div className="app-shell-brand-copy">
+        <span className="app-shell-brand-title">{brand}</span>
+      </div>
+      <Badge variant="outline" size="sm" className="app-shell-brand-alpha">
+        Alpha
+      </Badge>
+    </div>
+  );
+}
+
+function SidebarCollapse({
   collapseLabel,
   expandLabel,
   direction,
 }: {
-  brand: string;
-  description: string;
   collapseLabel: string;
   expandLabel: string;
   direction: "ltr" | "rtl";
 }) {
-  const { compact, open, sidebarId, setOpen } = useShellKit();
-  const Icon = open ? PanelLeftCloseIcon : PanelLeftOpenIcon;
-  const toggleLabel = open ? collapseLabel : expandLabel;
+  const { compact, open, mobileOpen, sidebarId, setOpen, closeMobile } = useShellKit();
+  const expanded = compact ? mobileOpen : open;
+  const Icon = expanded ? PanelLeftCloseIcon : PanelLeftOpenIcon;
+  const label = expanded ? collapseLabel : expandLabel;
   return (
-    <div className="app-shell-brand">
-      {!compact && (
-        <Tooltip disableHoverablePopup>
-          <TooltipTrigger
-            delay={200}
-            closeOnClick
-            render={
-              <Button
-                variant="ghost"
-                size="icon-xs"
-                className="app-shell-collapse-toggle"
-                type="button"
-                aria-label={toggleLabel}
-                aria-expanded={open}
-                aria-controls={sidebarId}
-                data-slot="shell-brand-toggle"
-                onClick={() => setOpen(!open)}
-              />
-            }
-          >
-            <Icon aria-hidden className="size-4 rtl:rotate-180" />
-          </TooltipTrigger>
-          <TooltipPopup side={direction === "rtl" ? "left" : "right"}>{toggleLabel}</TooltipPopup>
-        </Tooltip>
-      )}
-      <div className="app-shell-brand-copy">
-        <span className="app-shell-brand-title">{brand}</span>
-        <span className="app-shell-brand-description" title={description}>
-          {description}
-        </span>
-      </div>
+    <div
+      className="flex h-7 items-center justify-end px-1"
+      data-slot="shell-sidebar-collapse-footer"
+    >
+      <Tooltip disableHoverablePopup>
+        <TooltipTrigger
+          delay={200}
+          closeOnClick
+          render={
+            <Button
+              variant="ghost"
+              size="icon-xs"
+              className="app-shell-collapse-toggle"
+              type="button"
+              aria-label={label}
+              aria-expanded={expanded}
+              aria-controls={sidebarId}
+              data-slot="shell-brand-toggle"
+              onClick={() => (compact ? closeMobile() : setOpen(!open))}
+            />
+          }
+        >
+          <Icon aria-hidden className="size-4 rtl:rotate-180" />
+        </TooltipTrigger>
+        <TooltipPopup side={direction === "rtl" ? "left" : "right"}>{label}</TooltipPopup>
+      </Tooltip>
     </div>
   );
 }
 
 export function ApplicationShell({
   brand,
-  brandDescription,
   title,
   breadcrumbs,
   navigation,
+  navigationAction,
   backNavigation,
   navigationFooter,
   account,
@@ -117,9 +145,14 @@ export function ApplicationShell({
 }: ApplicationShellProps) {
   const { theme, setTheme } = useShellTheme();
   const navigating = useDocumentNavigationPending();
+  const forwardAvailable = useSyncExternalStore(
+    subscribeNavigation,
+    () => canNavigateForward(backNavigation),
+    () => false,
+  );
 
   return (
-    <ShellKit.Provider className="app-shell" sidebarWidth="14rem">
+    <ShellKit.Provider className="app-shell app-protected-shell" sidebarWidth="14rem">
       <ShellKit.Sidebar
         variant="inset"
         collapsible="icon"
@@ -127,33 +160,52 @@ export function ApplicationShell({
         direction={direction}
         label={labels.navigation}
         description={brand}
-        header={
-          <SidebarBrand
-            brand={brand}
-            description={brandDescription}
+        header={<SidebarBrand brand={brand} />}
+        headerAction={navigationAction}
+        footer={
+          <SidebarCollapse
             collapseLabel={labels.collapseNavigation}
             expandLabel={labels.expandNavigation}
             direction={direction}
           />
         }
-        footer={navigationFooter}
       >
         {navigation}
+        {navigationFooter && (
+          <div className="mt-auto" data-slot="shell-sidebar-preferences">
+            {navigationFooter}
+          </div>
+        )}
       </ShellKit.Sidebar>
       <ShellKit.Inset className="app-shell-inset" data-variant="inset">
         <ShellKit.Header
           title={title}
           breadcrumbs={breadcrumbs}
+          outlineBreadcrumb
           triggerLabel={labels.toggleNavigation}
           backAction={
-            <ActionKit.Button
-              variant="icon"
-              action={{
-                label: labels.goBack,
-                icon: <ArrowLeftIcon aria-hidden className="size-4 rtl:rotate-180" />,
-                onAction: () => navigateBackSafely(backNavigation),
-              }}
-            />
+            <Group orientation="horizontal" className="shrink-0 items-stretch">
+              <ActionKit.Button
+                variant="icon"
+                appearance="outline"
+                action={{
+                  label: labels.goBack,
+                  icon: <ArrowLeftIcon aria-hidden className="size-4 rtl:rotate-180" />,
+                  onAction: () => navigateBackSafely(backNavigation),
+                }}
+              />
+              <GroupSeparator />
+              <ActionKit.Button
+                variant="icon"
+                appearance="outline"
+                action={{
+                  label: labels.goForward,
+                  disabled: !forwardAvailable,
+                  icon: <ArrowRightIcon aria-hidden className="size-4 rtl:rotate-180" />,
+                  onAction: () => navigateForwardSafely(backNavigation),
+                }}
+              />
+            </Group>
           }
           actions={
             <ActionKit.Group label={labels.actions}>
@@ -161,6 +213,7 @@ export function ApplicationShell({
                 value={theme}
                 onChange={setTheme}
                 variant="icon"
+                appearance="outline"
                 label={labels.toggleTheme}
                 errorMessage={labels.themeError}
                 labels={{
@@ -186,6 +239,7 @@ export function ApplicationShell({
                 accountLabel={labels.account}
                 menuLabel={labels.accountMenu}
                 variant="icon"
+                appearance="outline"
                 errorMessage={labels.signOutError}
                 signOut={{
                   label: signingOut ? labels.signingOut : labels.signOut,

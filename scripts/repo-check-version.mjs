@@ -4,11 +4,14 @@ const { version } = JSON.parse(readFileSync(new URL("../package.json", import.me
 const changelog = readFileSync(new URL("../CHANGELOG.md", import.meta.url), "utf8");
 const headings = [...changelog.matchAll(/^## (.+)$/gm)].map(([, heading]) => heading);
 const [firstHeading, latestRelease] = headings;
-const versionPattern = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
+const versionPattern =
+  /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*)?(?:\+[0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*)?$/;
 const releaseVersion = latestRelease?.match(/^([^ ]+) - \d{4}-\d{2}-\d{2}$/)?.[1];
 
 if (typeof version !== "string" || !versionPattern.test(version)) {
-  throw new Error("Set the root package.json version to MAJOR.MINOR.PATCH.");
+  throw new Error(
+    "Set the root package.json version to valid SemVer (MAJOR.MINOR.PATCH, optionally with a prerelease suffix).",
+  );
 }
 
 if (firstHeading !== "Unreleased") {

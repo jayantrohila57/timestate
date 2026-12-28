@@ -48,6 +48,12 @@ function PersonalSection() {
       ?.value ?? account.path;
   return (
     <SectionTabs
+      sectionPath={routeHref(account, { locale })}
+      publicSectionPath={publicAppPath(
+        "auth",
+        routeHref(account, { locale }),
+        env.VITE_GATEWAY_ORIGIN,
+      )}
       label={t(parentView.titleKey)}
       title={t(parentView.titleKey)}
       description={t(parentView.descriptionKey ?? account.descriptionKey)}

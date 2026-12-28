@@ -73,6 +73,7 @@ export function SheetPopup({
   variant = "default",
   closeProps,
   portalProps,
+  motion = "default",
   ...props
 }: SheetPrimitive.Popup.Props & {
   showCloseButton?: boolean;
@@ -80,10 +81,17 @@ export function SheetPopup({
   variant?: "default" | "inset";
   closeProps?: SheetPrimitive.Close.Props;
   portalProps?: SheetPrimitive.Portal.Props;
+  motion?: "default" | "gentle";
 }): React.ReactElement {
   return (
     <SheetPortal {...portalProps}>
-      <SheetBackdrop />
+      <SheetBackdrop
+        className={
+          motion === "gentle"
+            ? "transition-opacity duration-300 ease-out data-ending-style:duration-200 data-ending-style:ease-in motion-reduce:transition-none"
+            : undefined
+        }
+      />
       <SheetViewport side={side} variant={variant}>
         <SheetPrimitive.Popup
           className={cn(
@@ -98,6 +106,14 @@ export function SheetPopup({
               "col-start-2 w-[calc(100%-(--spacing(12)))] max-w-md border-s data-ending-style:translate-x-8 data-starting-style:translate-x-8",
             variant === "inset" &&
               "before:hidden sm:rounded-2xl sm:border sm:before:rounded-[calc(var(--radius-2xl)-1px)] sm:**:data-[slot=sheet-footer]:rounded-b-[calc(var(--radius-2xl)-1px)]",
+            motion === "gentle" &&
+              "duration-[320ms] ease-out data-ending-style:duration-250 data-ending-style:ease-in motion-reduce:transition-none",
+            motion === "gentle" &&
+              side === "right" &&
+              "data-ending-style:translate-x-4 data-starting-style:translate-x-4",
+            motion === "gentle" &&
+              side === "left" &&
+              "data-ending-style:-translate-x-4 data-starting-style:-translate-x-4",
             className,
           )}
           data-slot="sheet-popup"

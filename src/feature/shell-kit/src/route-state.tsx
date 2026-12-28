@@ -4,6 +4,13 @@ import { InboxIcon } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@timestate/packages-ui/components/button";
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@timestate/packages-ui/components/empty";
 import { Spinner } from "@timestate/packages-ui/components/spinner";
 
 export type RouteStateKind = "pending" | "error" | "notFound" | "forbidden" | "empty";
@@ -41,7 +48,7 @@ export function classifyRouteError(error: unknown): "error" | "notFound" | "forb
 }
 
 /** Small pen-plotter-inspired diagrams: monochrome geometry, no decorative gradients. */
-function RouteStateIllustration({ kind }: { kind: "error" | "notFound" | "forbidden" }) {
+function RouteStateIllustration({ kind }: { kind: "error" | "notFound" | "forbidden" | "empty" }) {
   return (
     <svg
       aria-hidden="true"
@@ -59,6 +66,19 @@ function RouteStateIllustration({ kind }: { kind: "error" | "notFound" | "forbid
         <path d="M80 4v8m0 64v8M4 44h8m136 0h8" />
       </g>
       <g stroke="currentColor" strokeWidth=".9" strokeLinecap="round" strokeLinejoin="round">
+        {kind === "empty" && (
+          <>
+            <rect x="36" y="20" width="88" height="52" rx="3" />
+            <path d="M36 30h88m-81-5h2m4 0h2m4 0h2" opacity=".45" />
+            <path d="M60 41h18l6 6h16v15H60zM64 53h31" />
+            <path
+              d="M46 38h7m-7 6h7m-7 6h7M108 39h8m-8 5h8m-8 5h8"
+              opacity=".35"
+              strokeDasharray="2 2"
+            />
+            <path d="M72 14h16m-8-4v8M29 44h7m88 0h7" opacity=".5" />
+          </>
+        )}
         {kind === "error" && (
           <>
             <rect x="35" y="17" width="90" height="54" rx="3" />
@@ -205,5 +225,26 @@ export function RouteStateView({
         )}
       </div>
     </section>
+  );
+}
+
+/** Honest presentation-only empty page: no data query or implied count. */
+export function ShellPageEmptyState({
+  title,
+  description,
+}: {
+  title: string;
+  description: string;
+}) {
+  return (
+    <Empty className="app-page-empty min-h-0 gap-2 px-3 py-6 md:py-6">
+      <EmptyMedia className="mb-1">
+        <RouteStateIllustration kind="empty" />
+      </EmptyMedia>
+      <EmptyHeader className="gap-1">
+        <EmptyTitle className="font-medium text-sm">{title}</EmptyTitle>
+        <EmptyDescription className="mt-0 max-w-xs text-xs">{description}</EmptyDescription>
+      </EmptyHeader>
+    </Empty>
   );
 }

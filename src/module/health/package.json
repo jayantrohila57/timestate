@@ -30,12 +30,15 @@
     "@timestate/packages-storage": "workspace:*",
     "zod": "catalog:",
     "@timestate/feature-query-kit": "workspace:*",
-    "@tanstack/react-query": "catalog:"
+    "@tanstack/react-query": "catalog:",
+    "@timestate/packages-ui": "workspace:*",
+    "react": "catalog:"
   },
   "devDependencies": {
     "@timestate/packages-typescript-config": "workspace:*",
     "@types/node": "catalog:",
     "typescript": "catalog:",
-    "vitest": "catalog:"
+    "vitest": "catalog:",
+    "@types/react": "catalog:"
   }
 }
