@@ -2,11 +2,10 @@
 
 Runnable packages live under `src/apps/`.
 
-| Package                     | Role                                                                   |
-| --------------------------- | ---------------------------------------------------------------------- |
-| `@timestate/timestate-api`  | Public HTTP API (auth, oRPC, REST) — [Timestate API](timestate-api.md) |
-| `@timestate/timestate-web`  | Browser SPA (Vite, TanStack Router) — [Web app](web-app.md)            |
-| `@timestate/timestate-auth` | Central sign-in and personal account CSR SPA — [Auth app](auth-app.md) |
+| Package                    | Role                                                                   |
+| -------------------------- | ---------------------------------------------------------------------- |
+| `@timestate/timestate-api` | Public HTTP API (auth, oRPC, REST) — [Timestate API](timestate-api.md) |
+| `@timestate/timestate-web` | Browser SPA (Vite, TanStack Router) — [Web app](web-app.md)            |
 
 To add another app:
 
@@ -46,9 +45,7 @@ Thin **Vite SPA** — UI only; domain logic and HTTP APIs stay in modules/featur
 
 See [Web app](web-app.md).
 
-### Auth (`@timestate/timestate-auth`)
-
-Central Vite CSR SPA on port 4008. Owns sign-in, sign-up and personal Account/Activity/Notifications routes. Web and Auth use the same API cookie and validate cross-app return targets. No SSR or separate authentication backend. See [Auth app](auth-app.md).
+The standalone Auth browser app is retired. Web owns sign-in, account, settings, and legal/privacy routes. The API and authentication/management modules remain unchanged.
 
 The separate Console browser application is retired. User, role, session, audit and management APIs remain on the existing authorized API host; no data or permission policy changes.
 

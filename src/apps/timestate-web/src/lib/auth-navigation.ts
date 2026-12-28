@@ -1,7 +1,6 @@
 import {
   type AuthAppOrigins,
   absoluteAppHref,
-  buildAuthUrl,
   safeAppReturnTo,
 } from "@timestate/packages-config/auth-redirect";
 import { routeHref, urlRegistry } from "@timestate/packages-config/url-registry";
@@ -9,50 +8,11 @@ import { routeHref, urlRegistry } from "@timestate/packages-config/url-registry"
 import { env } from "@/env";
 
 const origins: AuthAppOrigins = {
-  authOrigin: env.VITE_AUTH_ORIGIN,
   webOrigin: env.VITE_WEB_ORIGIN,
   gatewayOrigin: env.VITE_GATEWAY_ORIGIN,
 };
 
-export function libraryAuthHref(
-  locale: string,
-  mode: "sign-in" | "sign-up",
-  returnTo?: string,
-  legacyRedirect?: string,
-) {
-  const fallback = absoluteAppHref(
-    "web",
-    routeHref(urlRegistry.web.library, { locale }),
-    origins.webOrigin,
-    origins.gatewayOrigin,
-  );
-  let destination = returnTo;
-  if (!destination && legacyRedirect) {
-    try {
-      destination = new URL(legacyRedirect, origins.webOrigin).href;
-    } catch {
-      destination = fallback;
-    }
-  }
-  return buildAuthUrl(
-    origins.authOrigin,
-    locale,
-    mode,
-    safeAppReturnTo(destination, origins, fallback),
-    origins.gatewayOrigin,
-  );
-}
-
-export function authAccountHref(locale: string) {
-  return absoluteAppHref(
-    "auth",
-    routeHref(urlRegistry.auth.account, { locale }),
-    origins.authOrigin,
-    origins.gatewayOrigin,
-  );
-}
-
-/** Redirect previously published personal paths from Web to the central Auth route registry. */
+/** Redirect previously published personal paths to the canonical Web Account route registry. */
 export function aliasPersonalHref(
   locale: string,
   location: { pathname: string; searchStr: string; hash: string },
@@ -65,19 +25,41 @@ export function aliasPersonalHref(
   const options = { search: location.searchStr, hash: location.hash };
   const [section, id] = segments;
   try {
-    let href = routeHref(urlRegistry.auth.account, { locale }, options);
+    let href = routeHref(urlRegistry.web.account, { locale }, options);
     if (section === "notifications")
-      href = routeHref(urlRegistry.auth.notifications, { locale }, options);
+      href = routeHref(urlRegistry.web.notifications, { locale }, options);
     if (section === "activity")
       href = id
         ? routeHref(
-            urlRegistry.auth.activityDetail,
+            urlRegistry.web.accountActivityDetail,
             { locale, activityId: decodeURIComponent(id) },
             options,
           )
-        : routeHref(urlRegistry.auth.activity, { locale }, options);
-    return absoluteAppHref("auth", href, origins.authOrigin, origins.gatewayOrigin);
+        : routeHref(urlRegistry.web.accountActivity, { locale }, options);
+    return href;
   } catch {
     return undefined;
   }
+}
+
+export function authDestination(locale: string, returnTo?: string, legacyRedirect?: string) {
+  const fallback = absoluteAppHref(
+    "web",
+    routeHref(urlRegistry.web.overview, { locale }),
+    origins.webOrigin,
+    origins.gatewayOrigin,
+  );
+  let destination = returnTo;
+  if (!destination && legacyRedirect) {
+    try {
+      destination = new URL(legacyRedirect, origins.webOrigin).href;
+    } catch {
+      return fallback;
+    }
+  }
+  return safeAppReturnTo(destination, origins, fallback);
+}
+export function authDestinationPath(locale: string, returnTo?: string, legacyRedirect?: string) {
+  const url = new URL(authDestination(locale, returnTo, legacyRedirect));
+  return url.pathname + url.search + url.hash;
 }

@@ -10,11 +10,6 @@ export {
   timestateApiEnvSchema,
 } from "./apps/timestate-api.env.js";
 export {
-  type AuthClientEnv,
-  authClientEnvSchema,
-  parseAuthClientEnv,
-} from "./apps/timestate-auth.env.js";
-export {
   parseWebClientEnv,
   type WebClientEnv,
   webClientEnvSchema,

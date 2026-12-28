@@ -13,6 +13,8 @@
 @source "../../../../module/file/src/components";
 @source "../../../../packages/ui/src/components";
 @source "../../../../module/auth/src/components";
+@source "../../../../module/activity/src/components";
+@source "../../../../module/notifications/src/components";
 
 .app-shell {
   --ws-bg: var(--sidebar);

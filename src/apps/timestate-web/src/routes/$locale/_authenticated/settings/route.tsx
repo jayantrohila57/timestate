@@ -1,17 +1,23 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
-import { useTranslations } from "use-intl";
 
-import { SectionFrame } from "@timestate/feature-shell-kit";
+import { urlNavigation, urlRegistry } from "@timestate/packages-config/url-registry";
 
-export const Route = createFileRoute("/$locale/_authenticated/settings")({
-  component: SectionLayout,
-});
+import { WebAccountSection } from "@/lib/account-section";
 
-function SectionLayout() {
-  const t = useTranslations("Web.sections");
+export const Route = createFileRoute("/$locale/_authenticated/settings")({ component: Layout });
+function Layout() {
+  const { locale } = Route.useParams();
   return (
-    <SectionFrame title={t("appSettingsTitle")} description={t("appSettingsDescription")}>
+    <WebAccountSection
+      parent={urlRegistry.web.settings}
+      routes={[
+        urlRegistry.web.settings,
+        ...urlNavigation.web.settingsSections.map((section) => section.parent),
+      ]}
+      locale={locale}
+      exactParent
+    >
       <Outlet />
-    </SectionFrame>
+    </WebAccountSection>
   );
 }

@@ -33,7 +33,9 @@
     "zustand": "catalog:",
     "@timestate/feature-explorer-kit": "workspace:*",
     "@timestate/module-tag": "workspace:*",
-    "@timestate/feature-uploader-kit": "workspace:*"
+    "@timestate/feature-uploader-kit": "workspace:*",
+    "@timestate/module-activity": "workspace:*",
+    "@timestate/module-notifications": "workspace:*"
   },
   "devDependencies": {
     "@tailwindcss/vite": "catalog:",

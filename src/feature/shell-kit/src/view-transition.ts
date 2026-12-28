@@ -84,18 +84,21 @@ const contentTransitionDurationMs = 350;
 export const shellViewTransitionCss = `
   @view-transition{navigation:auto}
   :root{view-transition-name:none;--timestate-view-transition-duration:${contentTransitionDurationMs}ms}
-  .app-shell-content,.app-public-content,.ts-startup-content{view-transition-name:timestate-content}
+  .app-shell-content,.ts-startup-content{view-transition-name:timestate-content}
+  .app-public-content,html[data-ts-startup-layout=public] .ts-startup-content{view-transition-name:timestate-public-content}
+  .app-public-content:has([data-public-route-outlet]){view-transition-name:none}
+  [data-public-route-outlet]{view-transition-name:timestate-public-content}
   ::view-transition{pointer-events:none}
-  ::view-transition-group(root),::view-transition-group(timestate-content){animation:none}
+  ::view-transition-group(root),::view-transition-group(timestate-content),::view-transition-group(timestate-public-content){animation:none}
   ::view-transition-old(root){display:none}
   ::view-transition-new(root){animation:none}
-  ::view-transition-old(timestate-content){animation:var(--timestate-view-transition-duration) ease-in-out both ts-view-fade-out;mix-blend-mode:normal}
-  ::view-transition-new(timestate-content){animation:var(--timestate-view-transition-duration) ease-in-out both ts-view-fade-in;mix-blend-mode:normal}
+  ::view-transition-old(timestate-content),::view-transition-old(timestate-public-content){animation:var(--timestate-view-transition-duration) ease-in-out both ts-view-fade-out;mix-blend-mode:normal}
+  ::view-transition-new(timestate-content),::view-transition-new(timestate-public-content){animation:var(--timestate-view-transition-duration) ease-in-out both ts-view-fade-in;mix-blend-mode:normal}
   @keyframes ts-view-fade-out{from{opacity:1}to{opacity:0}}
   @keyframes ts-view-fade-in{from{opacity:0}to{opacity:1}}
   @media(prefers-reduced-motion:reduce){
     @view-transition{navigation:none}
-    .app-shell-content,.app-public-content,.ts-startup-content{view-transition-name:none}
-    ::view-transition-group(root),::view-transition-group(timestate-content),::view-transition-old(root),::view-transition-new(root),::view-transition-old(timestate-content),::view-transition-new(timestate-content){animation:none!important}
+    .app-shell-content,.app-public-content,.ts-startup-content,[data-public-route-outlet],html[data-ts-startup-layout=public] .ts-startup-content{view-transition-name:none}
+    ::view-transition-group(root),::view-transition-group(timestate-content),::view-transition-old(root),::view-transition-new(root),::view-transition-old(timestate-content),::view-transition-new(timestate-content),::view-transition-group(timestate-public-content),::view-transition-old(timestate-public-content),::view-transition-new(timestate-public-content){animation:none!important}
   }
 `;

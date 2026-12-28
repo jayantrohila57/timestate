@@ -333,6 +333,9 @@ button.app-shell-brand-icon:focus-visible {
 .app-public-shell {
   min-height: 100svh;
 }
+.app-public-shell [data-slot="shell-header"] {
+  border-bottom-color: transparent;
+}
 .app-public-inset {
   margin-inline-start: 0.375rem;
 }

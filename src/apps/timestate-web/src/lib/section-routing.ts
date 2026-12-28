@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import { routeHref, urlNavigation, urlRegistry } from "@timestate/packages-config/url-registry";
 
-import { aliasPersonalHref, libraryAuthHref } from "@/lib/auth-navigation";
+import { aliasPersonalHref } from "@/lib/auth-navigation";
 
 type RouteLocation = { pathname: string; searchStr: string; hash: string };
 
@@ -78,15 +78,6 @@ export function resolveLegacyWebHref(location: RouteLocation, locale: string) {
     .replace(/\/$/, "");
   const migrated = raw === "file-management" || raw.startsWith("file-management/");
   const relative = migrated ? raw.replace(/^file-management/, "library") : raw;
-  if (relative === "sign-in" || relative === "sign-up") {
-    const search = new URLSearchParams(location.searchStr);
-    return libraryAuthHref(
-      locale,
-      relative,
-      search.get("returnTo") ?? undefined,
-      search.get("redirect") ?? undefined,
-    );
-  }
   if (personalResource.test(relative)) return aliasPersonalHref(locale, location);
   const fileRoute = relative.match(legacyFileResource);
   if (fileRoute) return resolveLegacyFile(fileRoute, location, locale);

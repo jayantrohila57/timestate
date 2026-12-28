@@ -4,6 +4,18 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.41.0-alpha.7 - 2026-12-28
+
+### Changed
+
+- Introduce a minimal public Web landing using the shared shell and Get Started action; signed-in visitors go directly to Overview.
+- Consolidate all browser routes into Web: public Sign In/Sign Up, Account and Security, Settings with Appearance and Language & Region, and Legal & Privacy with Privacy & Data and Help & Support. The standalone Auth SPA and its browser origin, gateway upstream, configuration and package are retired. Old Auth browser paths return HTTP 410, with no redirects.
+- Match protected return paths against explicit canonical registry templates and published Web aliases; reject unknown paths and retired application origins. Use distinct public/protected view-transition surfaces so authentication forms do not shrink into the application canvas.
+
+### Preserved
+
+- Better Auth, session cookies, password/profile/session management, authorization, audit, role/user management, API endpoints, existing database schema/data and reusable UI modules. Existing Web resource and financial routes are unchanged.
+
 ## 0.41.0-alpha.6 - 2026-12-28
 
 ### Changed

@@ -17,10 +17,6 @@
       "types": "./dist/auth-redirect.d.ts",
       "default": "./dist/auth-redirect.js"
     },
-    "./timestate-auth": {
-      "types": "./dist/apps/timestate-auth.env.d.ts",
-      "default": "./dist/apps/timestate-auth.env.js"
-    },
     "./url-registry": {
       "types": "./dist/url-registry.d.ts",
       "default": "./dist/url-registry.js"

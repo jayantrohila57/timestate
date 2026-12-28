@@ -22,7 +22,6 @@ Keep each guide focused on one topic. Capture only what someone needs to underst
 | End-to-end app integration status                                   | [Integration](integration.md)                                                         |
 | Run or change the Timestate API (`timestate-api`)                   | [Timestate API](timestate-api.md)                                                     |
 | Run or change the web SPA (`@timestate/timestate-web`)              | [Web app](web-app.md)                                                                 |
-| Run or change the central browser authentication SPA                | [Auth app](auth-app.md)                                                               |
 | Shared UI tokens, COSS/Base UI and Shell Kit                        | [UI shell](ui-shell.md)                                                               |
 | Add a runnable app                                                  | [Apps](apps.md)                                                                       |
 | Create a domain module, feature, or infrastructure library          | [Libraries](libraries.md)                                                             |

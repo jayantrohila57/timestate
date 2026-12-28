@@ -22,7 +22,15 @@ function AppRouteState({ kind, retry }: { kind: RouteStateKind; retry?: () => Pr
   const child = urlNavigation.web.libraryChildren.find((item) =>
     isRoutePath(pathname, routeHref(item, { locale }), true),
   );
-  const fallback = isRoutePath(pathname, library, true) ? library : home;
+  const account = routeHref(urlRegistry.web.account, { locale });
+  const activity = routeHref(urlRegistry.web.accountActivity, { locale });
+  const fallback = isRoutePath(pathname, activity, true)
+    ? activity
+    : isRoutePath(pathname, account, true)
+      ? account
+      : isRoutePath(pathname, library, true)
+        ? library
+        : home;
   const sectionHome = child ? routeHref(child, { locale }) : fallback;
 
   const go = (href: string) => {

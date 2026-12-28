@@ -7,7 +7,6 @@ describe("parseWebClientEnv", () => {
     expect(parseWebClientEnv({ MODE: "development" })).toEqual({
       MODE: "development",
       VITE_API_ORIGIN: "http://localhost:4001",
-      VITE_AUTH_ORIGIN: "http://localhost:4008",
       VITE_WEB_ORIGIN: "http://localhost:4000",
     });
   });

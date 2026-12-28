@@ -9,6 +9,7 @@ export { navigateAcrossApps, useDocumentNavigationPending } from "./document-nav
 export { useNavAccordion } from "./nav-accordion.js";
 export {
   PublicFrame,
+  PublicHomeActions,
   PublicHomeFrame,
   SectionFrame,
   ShellExpandableNavGroup,

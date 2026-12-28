@@ -56,7 +56,12 @@ export type ApplicationShellProps = {
   navigationAction?: ReactNode;
   backNavigation: ShellBackNavigation;
   navigationFooter?: ReactNode;
-  account?: { href: string; identity?: AccountIdentity | undefined; documentNavigation?: boolean };
+  account?: {
+    href: string;
+    identity?: AccountIdentity | undefined;
+    documentNavigation?: boolean;
+    onNavigate?: (href: string) => void;
+  };
   signingOut: boolean;
   onSignOut: () => void | Promise<void>;
   children: ReactNode;
@@ -232,7 +237,11 @@ export function ApplicationShell({
               <ActionKit.AccountMenu
                 {...(account?.identity ? { identity: account.identity } : {})}
                 {...(account ? { accountHref: account.href } : {})}
-                {...(account?.documentNavigation ? { onAccountNavigate: navigateAcrossApps } : {})}
+                {...(account?.onNavigate
+                  ? { onAccountNavigate: account.onNavigate }
+                  : account?.documentNavigation
+                    ? { onAccountNavigate: navigateAcrossApps }
+                    : {})}
                 accountLabel={labels.account}
                 menuLabel={labels.accountMenu}
                 variant="icon"

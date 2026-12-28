@@ -188,7 +188,7 @@
       "renameFailed": "فولڈر کا نام نہیں بدل سکا۔"
     },
     "workspace": "ورک اسپیس",
-    "homeDescription": "اپنی دستاویزات نجی ورک اسپیس میں منظم کریں۔",
+    "homeDescription": "آپ کے مالی ریکارڈ اور دستاویزات کا ایک نجی، قابل اعتماد ذریعہ۔",
     "getStarted": "شروع کریں",
     "notFoundTitle": "صفحہ نہیں ملا",
     "notFoundDescription": "یہ پتہ دستیاب نہیں ہے۔",
@@ -336,6 +336,7 @@
       "mastersGroup": "ماسٹر ڈیٹا",
       "institutions": "ادارے",
       "resourcesGroup": "وسائل",
+      "legalPrivacyGroup": "قانونی اور رازداری",
       "financeGroup": "مالیات",
       "banking": "بینکاری",
       "mainGroup": "مرکزی",

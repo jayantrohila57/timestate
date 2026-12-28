@@ -25,11 +25,9 @@ export const gatewayOriginSchema = z.enum([
 export const authAppOriginsSchema = z.object({
   VITE_GATEWAY_ORIGIN: gatewayOriginSchema.optional(),
   VITE_API_ORIGIN: browserOriginSchema.default("http://localhost:4001"),
-  VITE_AUTH_ORIGIN: browserOriginSchema.default("http://localhost:4008"),
   VITE_WEB_ORIGIN: browserOriginSchema.default("http://localhost:4000"),
 });
 export type AuthAppOrigins = {
-  authOrigin: string;
   webOrigin: string;
   gatewayOrigin?: string | undefined;
 };
@@ -41,13 +39,12 @@ export function withGatewayOrigins<T extends z.infer<typeof authAppOriginsSchema
   return {
     ...env,
     VITE_API_ORIGIN: gateway,
-    VITE_AUTH_ORIGIN: gateway,
     VITE_WEB_ORIGIN: gateway,
   };
 }
 
-export function appBasepath(app: UrlApp, gatewayOrigin?: string): string {
-  return gatewayOrigin && app !== "web" ? `/${app}` : "/";
+export function appBasepath(_app: UrlApp, _gatewayOrigin?: string): string {
+  return "/";
 }
 
 /** Registry paths stay app-relative; only browser-facing links gain the gateway mount. */
@@ -92,10 +89,7 @@ function trustedReturnTo(value: string, origins: AuthAppOrigins): string | undef
       url.pathname.includes("//")
     )
       return undefined;
-    const rules = [
-      { origin: browserOriginSchema.parse(origins.authOrigin), app: "auth" },
-      { origin: browserOriginSchema.parse(origins.webOrigin), app: "web" },
-    ] as const;
+    const rules = [{ origin: browserOriginSchema.parse(origins.webOrigin), app: "web" }] as const;
     if (
       !rules.some((rule) => {
         const pathname = internalReturnPath(rule.app, url.pathname, origins.gatewayOrigin);
@@ -133,7 +127,6 @@ export function createAppBackNavigation(
   const fallback = safeAppReturnTo(undefined, origins, fallbackHref);
   const appOrigin = {
     web: origins.webOrigin,
-    auth: origins.authOrigin,
   }[app];
   return {
     fallbackHref: fallback,
@@ -154,19 +147,19 @@ export function createAppBackNavigation(
 }
 
 export function buildAuthUrl(
-  authOrigin: string,
+  webOrigin: string,
   locale: string,
   mode: "sign-in" | "sign-up" | "account",
   returnTo?: string,
   gatewayOrigin?: string,
 ): string {
   const target = {
-    "sign-in": urlRegistry.auth.signIn,
-    "sign-up": urlRegistry.auth.signUp,
-    account: urlRegistry.auth.account,
+    "sign-in": urlRegistry.web.signIn,
+    "sign-up": urlRegistry.web.signUp,
+    account: urlRegistry.web.account,
   }[mode];
   const url = new URL(
-    absoluteAppHref("auth", routeHref(target, { locale }), authOrigin, gatewayOrigin),
+    absoluteAppHref("web", routeHref(target, { locale }), webOrigin, gatewayOrigin),
   );
   if (returnTo && mode !== "account") url.searchParams.set("returnTo", returnTo);
   return url.href;

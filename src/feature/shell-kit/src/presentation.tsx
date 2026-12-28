@@ -181,24 +181,45 @@ export function PublicFrame({
 export function PublicHomeFrame({
   title,
   description,
+  children,
+}: {
+  title: string;
+  description: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className="grid w-full max-w-4xl grid-cols-1 items-center gap-6 md:grid-cols-[minmax(0,1fr)_1px_minmax(0,1fr)] md:gap-8">
+      <div className="space-y-2" data-public-intro="true">
+        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+        <p className="text-sm text-muted-foreground">{description}</p>
+      </div>
+      <Separator
+        orientation="vertical"
+        className="hidden h-full min-h-32 md:block"
+        aria-hidden="true"
+      />
+      <Separator orientation="horizontal" className="md:hidden" aria-hidden="true" />
+      <div data-public-route-outlet="true" className="grid min-w-0 place-items-center">
+        {children}
+      </div>
+    </section>
+  );
+}
+export function PublicHomeActions({
   primaryAction,
   navigation,
   localeNavigation,
 }: {
-  title: string;
-  description: string;
   primaryAction: ReactNode;
   navigation: ReactNode;
   localeNavigation: ReactNode;
 }) {
   return (
-    <section className="app-public-home">
-      <h1>{title}</h1>
-      <p>{description}</p>
-      <div className="app-public-primary">{primaryAction}</div>
-      <div className="app-public-links">{navigation}</div>
-      <div className="app-public-locales">{localeNavigation}</div>
-    </section>
+    <div className="flex w-full flex-col items-start gap-3">
+      {primaryAction}
+      <div className="app-public-links text-xs">{navigation}</div>
+      <div className="app-public-locales text-xs">{localeNavigation}</div>
+    </div>
   );
 }
 

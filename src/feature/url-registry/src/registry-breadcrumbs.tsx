@@ -124,8 +124,6 @@ function homeHref(app: UrlApp, locale: string) {
   switch (app) {
     case "web":
       return routeHref(urlRegistry.web.overview, { locale });
-    case "auth":
-      return routeHref(urlRegistry.auth.account, { locale });
   }
 }
 

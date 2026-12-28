@@ -11,7 +11,7 @@ import { RegistryBreadcrumbs, UrlPresentationProvider } from "@timestate/feature
 import { routeHref, urlLocales, urlRegistry } from "@timestate/packages-config/url-registry";
 
 afterEach(cleanup);
-function fixture(app: "web" | "auth", pathname: string, locale: SupportedLocale = "en-IN") {
+function fixture(app: "web", pathname: string, locale: SupportedLocale = "en-IN") {
   const config = buildUseIntlProviderProps(buildIntlConfigForPreferences({ locale }));
   const navigate = vi.fn();
   render(
@@ -59,10 +59,10 @@ describe("breadcrumb click-only child menu", () => {
     expect(screen.getByRole("link", { name: "Bank Accounts" })).toBeTruthy();
   });
   it.each(urlLocales)("distinguishes Account ancestor from Overview leaf in %s", async (locale) => {
-    const account = routeHref(urlRegistry.auth.account, { locale });
+    const account = routeHref(urlRegistry.web.account, { locale });
     const config = buildUseIntlProviderProps(buildIntlConfigForPreferences({ locale }));
     const t = createTranslator({ locale, messages: config.messages });
-    fixture("auth", `${account}/security/sessions`, locale);
+    fixture("web", `${account}/security/sessions`, locale);
     const navigation = screen.getByRole("navigation");
     expect(
       within(navigation).getByRole("button", {
@@ -81,12 +81,12 @@ describe("breadcrumb click-only child menu", () => {
         ?.getAttribute("aria-current"),
     ).toBe("page");
     cleanup();
-    fixture("auth", `${account}/appearance/theme`, locale);
+    fixture("web", `/${locale}/settings/appearance/theme`, locale);
     expect(
       screen.getByRole("button", {
-        name: t("Shell.breadcrumbChildren", { label: t("Web.nav.account") }),
+        name: t("Shell.breadcrumbChildren", { label: t("Web.nav.settings") }),
       }).textContent,
-    ).toBe(t("Web.nav.account"));
+    ).toBe(t("Web.nav.settings"));
     expect(
       screen.getByRole("button", {
         name: t("Shell.breadcrumbChildren", { label: t("AuthSections.appearance") }),
@@ -99,7 +99,7 @@ describe("breadcrumb click-only child menu", () => {
         ?.getAttribute("aria-current"),
     ).toBe("page");
     cleanup();
-    fixture("auth", account, locale);
+    fixture("web", account, locale);
     const overview = screen.getByRole("button", { current: "page" });
     expect(overview.textContent).toBe(t("AuthSections.overview"));
   });

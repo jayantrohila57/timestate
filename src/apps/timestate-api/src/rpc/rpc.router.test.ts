@@ -14,7 +14,6 @@ function testRouterRuntime(): TimestateApiRuntime {
     env: {
       BETTER_AUTH_URL: "http://localhost:4001",
       TIMESTATE_WEB_ORIGIN: "http://localhost:4000",
-      TIMESTATE_AUTH_ORIGIN: "http://localhost:4008",
     } as TimestateApiRuntime["env"],
     permissionPolicy,
   } as TimestateApiRuntime;

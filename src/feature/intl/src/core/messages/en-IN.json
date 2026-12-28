@@ -188,7 +188,7 @@
       "renameFailed": "Could not rename the folder."
     },
     "workspace": "Workspace",
-    "homeDescription": "Organise your documents in a private workspace.",
+    "homeDescription": "A private source of truth for your financial records and documents.",
     "getStarted": "Get started",
     "notFoundTitle": "Page not found",
     "notFoundDescription": "This address is not available.",
@@ -336,6 +336,7 @@
       "mastersGroup": "Masters",
       "institutions": "Institutions",
       "resourcesGroup": "Resources",
+      "legalPrivacyGroup": "Legal & Privacy",
       "financeGroup": "Finance",
       "banking": "Banking",
       "mainGroup": "Main",

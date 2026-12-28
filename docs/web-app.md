@@ -25,23 +25,23 @@ Client env: `parseWebClientEnv` / **`VITE_API_ORIGIN`** (default `http://localho
 
 ## Routes and access
 
-The pathless `_authenticated` route group owns the session guard and sole application shell. The Library section owns URL-backed library tabs. Authentication and Personal account routes live in the dedicated Auth SPA on port 4008; Web redirects legacy paths there. Statistics remains an API capability for listing KPIs, not a standalone Web screen. Existing URLs remain available as redirects, preserving deep identifiers, query parameters and hashes. All rendered pages retain explicit route/index layout pairs.
+The pathless `_authenticated` route group owns the session guard and sole application shell. The Library section owns URL-backed library tabs. Web owns public sign-in/sign-up, Account (Personal and Security), Settings (Appearance and Language & Region), and Legal & Privacy (Privacy & Data and Help & Support). The retired Auth app paths are not redirected. Statistics remains an API capability for listing KPIs, not a standalone Web screen. Existing URLs remain available as redirects, preserving deep identifiers, query parameters and hashes. All rendered pages retain explicit route/index layout pairs.
 
-| Canonical route                        | Access   | Purpose                                                                                                |
-| -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
-| `/`, `/$locale/`                       | Redirect | Locale Overview entry                                                                                  |
-| `/$locale/overview`                    | Session  | Blank app Overview section                                                                             |
-| `/$locale/settings`                    | Session  | Blank app Settings section (separate from the library)                                                 |
-| `/$locale/sign-in`, `/$locale/sign-up` | Redirect | Auth SPA with validated return path                                                                    |
-| `/$locale/library`                     | Session  | Library parent; blank Library tab                                                                      |
-| `/$locale/library/storage`             | Session  | Blank Storage tab scaffold                                                                             |
-| `/$locale/library/history`             | Session  | History tab (upload history)                                                                           |
-| `/$locale/library/activity`            | Session  | Blank Library activity scaffold                                                                        |
-| `/$locale/library?perspective=bin`     | Session  | Explorer Bin scaffold (no trash listing or restore workflow yet); legacy `/library/bin` redirects here |
-| `/$locale/account`                     | Redirect | Auth SPA Account tab                                                                                   |
-| `/$locale/account/activity`            | Redirect | Auth SPA Personal activity tab                                                                         |
-| `/$locale/account/notifications`       | Redirect | Auth SPA Personal notifications tab                                                                    |
-| `/$locale/stats`                       | Redirect | Workspace; statistics remain available through APIs                                                    |
+| Canonical route                        | Access    | Purpose                                                                                                |
+| -------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------ |
+| `/`, `/$locale/`                       | Redirect  | Locale Overview entry                                                                                  |
+| `/$locale/overview`                    | Session   | Blank app Overview section                                                                             |
+| `/$locale/settings`                    | Session   | Blank app Settings section (separate from the library)                                                 |
+| `/$locale/sign-in`, `/$locale/sign-up` | Public    | Web sign-in/sign-up with validated return path                                                         |
+| `/$locale/library`                     | Session   | Library parent; blank Library tab                                                                      |
+| `/$locale/library/storage`             | Session   | Blank Storage tab scaffold                                                                             |
+| `/$locale/library/history`             | Session   | History tab (upload history)                                                                           |
+| `/$locale/library/activity`            | Session   | Blank Library activity scaffold                                                                        |
+| `/$locale/library?perspective=bin`     | Session   | Explorer Bin scaffold (no trash listing or restore workflow yet); legacy `/library/bin` redirects here |
+| `/$locale/account`                     | Protected | Account overview                                                                                       |
+| `/$locale/account/activity`            | Protected | Account activity                                                                                       |
+| `/$locale/account/notifications`       | Protected | Account notifications                                                                                  |
+| `/$locale/stats`                       | Redirect  | Workspace; statistics remain available through APIs                                                    |
 
 The nested Library history route is `/library/history/$uploadId`. The parent `/library` is the blank Library tab, reserved for file browsing. There is no Files page or tab. Previously published `/file-management` paths and retired `/library/files`, flat `/files`, and workspace file paths redirect to Library, preserving query parameters and hash. Valid legacy file identifiers and detail actions are retained in the `fileId` and `fileAction` query parameters; upload-create aliases trigger the existing lazy scaffold. Legacy Storage, history and activity paths redirect to their canonical tabs; Bin redirects into the Explorer perspective. Folder routes redirect to Library, setting a valid `folderId` query when present. Retired Settings/category/tag paths converge on Library. Unsupported deeper paths remain not-found; personal aliases redirect to Auth.
 
@@ -55,7 +55,6 @@ Protected deep links use an absolute return URL validated against the configured
 cp src/apps/timestate-web/.env.example src/apps/timestate-web/.env   # optional
 cp src/apps/timestate-api/.env.example src/apps/timestate-api/.env
 pnpm --filter @timestate/timestate-api dev   # 4001 — Postgres auth migrations required
-pnpm --filter @timestate/timestate-auth dev  # 4008 — central Auth
 pnpm --filter @timestate/timestate-web dev             # 4000
 ```
 
@@ -63,7 +62,7 @@ Open `http://localhost:4000`. Ensure API `.env` includes `TIMESTATE_WEB_ORIGIN=h
 
 ### Browser verification (auth redirect)
 
-1. Visit `/en-IN/library` while signed out; it opens the Auth SPA with the absolute, validated return URL.
+1. Visit `/en-IN/library` while signed out; it opens Web sign-in with the absolute, validated return URL.
 2. Sign in through Auth and return to the workspace. The API’s HTTP-only session cookie authenticates both browser apps.
 3. Open the header Account link; it opens Auth’s protected account section.
 4. Sign out from either app; the API revokes the session and protected access redirects to Auth again.
@@ -143,3 +142,9 @@ All scaffolded Web destination bodies render a shared localized COSS Empty state
 The Web Masters navigation group has one Institutions page (`/$locale/masters/institutions`), with its own section heading and illustrated setup state. The group landing URL redirects to Institutions. Institution Types will be a future filter; branch information belongs inside a bank-account detail. No institution records, third-party data, business schema, filters or forms are added.
 
 Import History is the existing `/$locale/library/history` navigation page; it remains an illustrated setup scaffold, not a live history table. The authenticated Web shell now owns one actor-scoped Uploader Kit provider. Its reusable layout is lazily mounted on first upload intent, using the same Zustand visibility state (closed/open/minimized). The actual local host supplies honest idle status only; no picker, transfer, progress, jobs or processing are activated. Minimize/outside/Escape transitions to the bottom-right card and restoring reopens the same layout. Idle X closes; future active X minimizes. Shared COSS Button/Sheet stay unchanged.
+
+The locale root renders a minimal public Get Started landing for anonymous visitors and redirects signed-in users to Overview.
+
+### Account, Settings and Legal & Privacy
+
+Each path is locale-prefixed. `/account` includes profile, activity (and activity ID), notifications, and `/account/security/{sessions,password,connected-accounts,device-authorization,permissions}`. `/settings` remains the overview, with `/settings/appearance/{theme,density,sidebar,zoom}` and `/settings/language-region/{language,region,currency,date-time,numbers}`. `/legal-privacy/privacy-data/{consents,legal-acceptance,data-export,account-deletion}` and `/legal-privacy/help-support/{overview,support-tickets}` retain their honest deferred states. Parent section indexes open their first child. No old Auth application route aliases exist.

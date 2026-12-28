@@ -14,7 +14,7 @@ import {
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useTranslations } from "use-intl";
 
-import { ApplicationShell, navigateAcrossApps, useShellKit } from "@timestate/feature-shell-kit";
+import { ApplicationShell, useShellKit } from "@timestate/feature-shell-kit";
 import { UploaderProvider, useUploaderKit } from "@timestate/feature-uploader-kit/provider";
 import {
   committedRoutePathname,
@@ -23,15 +23,10 @@ import {
 } from "@timestate/feature-url-registry";
 import { useAccountMenuIdentity, useAuthSignOut } from "@timestate/module-auth/client";
 import { UploadSidebarAction } from "@timestate/module-upload/trigger";
-import {
-  absoluteAppHref,
-  buildAuthUrl,
-  createAppBackNavigation,
-} from "@timestate/packages-config/auth-redirect";
+import { absoluteAppHref, createAppBackNavigation } from "@timestate/packages-config/auth-redirect";
 import { routeHref, urlRegistry } from "@timestate/packages-config/url-registry";
 
 import { env } from "@/env";
-import { authAccountHref, libraryAuthHref } from "@/lib/auth-navigation";
 import {
   authScope,
   authSessionQueryKey,
@@ -80,8 +75,10 @@ export const Route = createFileRoute("/$locale/_authenticated")({
     const session = await queryClient.fetchQuery(authSessionQueryOptions(locale));
     if (!session)
       throw redirect({
-        href: libraryAuthHref(locale, "sign-in", new URL(location.href, env.VITE_WEB_ORIGIN).href),
-        reloadDocument: true,
+        to: urlRegistry.web.signIn.path,
+        params: { locale },
+        search: { returnTo: new URL(location.href, env.VITE_WEB_ORIGIN).href },
+        replace: true,
       });
     return { session };
   },
@@ -149,9 +146,12 @@ function AuthenticatedShell() {
   const signOutIntent = useRef(false);
   useEffect(() => {
     if (sessionQuery.isSuccess && !sessionQuery.data && !signOutIntent.current) {
-      window.location.assign(
-        libraryAuthHref(locale, "sign-in", new URL(location.href, env.VITE_WEB_ORIGIN).href),
-      );
+      void navigate({
+        to: urlRegistry.web.signIn.path,
+        params: { locale },
+        search: { returnTo: new URL(location.href, env.VITE_WEB_ORIGIN).href },
+        replace: true,
+      });
     }
   }, [sessionQuery.isSuccess, sessionQuery.data, location.href, locale]);
   async function signOut() {
@@ -161,9 +161,12 @@ function AuthenticatedShell() {
       await signingOut.mutateAsync({ query: {}, params: {}, body: {} });
       await clearAuthCache(queryClient, scope);
       queryClient.setQueryData(authSessionQueryKey(supportedLocale), null);
-      navigateAcrossApps(
-        buildAuthUrl(env.VITE_AUTH_ORIGIN, locale, "sign-in", undefined, env.VITE_GATEWAY_ORIGIN),
-      );
+      await navigate({
+        to: urlRegistry.web.signIn.path,
+        params: { locale },
+        search: {},
+        replace: true,
+      });
     } catch (error) {
       signOutIntent.current = false;
       throw error;
@@ -178,7 +181,6 @@ function AuthenticatedShell() {
           ...createAppBackNavigation(
             "web",
             {
-              authOrigin: env.VITE_AUTH_ORIGIN,
               webOrigin: env.VITE_WEB_ORIGIN,
               gatewayOrigin: env.VITE_GATEWAY_ORIGIN,
             },
@@ -236,8 +238,8 @@ function AuthenticatedShell() {
         navigation={<LibraryNavigation locale={locale} />}
         navigationFooter={<LibraryFooterNavigation locale={locale} />}
         account={{
-          href: authAccountHref(locale),
-          documentNavigation: true,
+          href: routeHref(urlRegistry.web.account, { locale }),
+          onNavigate: (href) => void navigate({ href }),
           identity: accountIdentity,
         }}
         signingOut={signingOut.isPending}

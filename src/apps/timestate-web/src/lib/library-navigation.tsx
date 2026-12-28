@@ -35,7 +35,6 @@ import {
   ShellNavDisclosure,
   ShellNavGroup,
   ShellNavIcon,
-  ShellNavLink,
   useNavAccordion,
   useShellKit,
 } from "@timestate/feature-shell-kit";
@@ -56,7 +55,7 @@ import {
   urlRegistry,
 } from "@timestate/packages-config/url-registry";
 
-import { authAccountHref } from "@/lib/auth-navigation";
+import { accountRouteIcons } from "@/lib/account-section";
 
 export const webRouteIcons = {
   "layout-dashboard": LayoutDashboardIcon,
@@ -145,14 +144,39 @@ export function LibraryNavigation({ locale }: { locale: string }) {
               includeChildren
               onClick={closeMobile}
             >
-              <ShellNavIcon icon={webRouteIcons[route.icon]} />
+              <ShellNavIcon icon={sectionIcons[route.icon]} />
               <span className="shell-nav-label">{t(view?.labelKey ?? route.labelKey)}</span>
               {view && <LocalizedRouteIndicators presentation={view} />}
             </CommittedNavLink>
           );
         })}
       </ShellNavGroup>
+      <AccountNavigation locale={locale} />
     </>
+  );
+}
+
+function AccountNavigation({ locale }: { locale: string }) {
+  const { closeMobile } = useShellKit();
+  const t = useTranslations();
+  return (
+    <ShellNavGroup label={t("Web.nav.account")}>
+      {urlNavigation.web.personal.map((route) => (
+        <CommittedNavLink
+          key={route.path}
+          to={route.path}
+          activePath={routeHref(route, { locale })}
+          title={t(route.labelKey)}
+          params={{ locale }}
+          includeChildren={route.path !== urlRegistry.web.account.path}
+          onClick={closeMobile}
+        >
+          <ShellNavIcon icon={sectionIcons[route.icon]} />
+          <span className="shell-nav-label">{t(route.labelKey)}</span>
+        </CommittedNavLink>
+      ))}
+      <DomainNavigationGroup locale={locale} domains={urlNavigation.web.accountSections} />
+    </ShellNavGroup>
   );
 }
 
@@ -177,7 +201,7 @@ function MastersNavigation({ locale }: { locale: string }) {
             title={t(view?.labelKey ?? route.labelKey)}
             onClick={closeMobile}
           >
-            <ShellNavIcon icon={webRouteIcons[route.icon]} />
+            <ShellNavIcon icon={sectionIcons[route.icon]} />
             <span className="shell-nav-label">{t(view?.labelKey ?? route.labelKey)}</span>
             {view && <LocalizedRouteIndicators presentation={view} />}
           </CommittedNavLink>
@@ -188,17 +212,34 @@ function MastersNavigation({ locale }: { locale: string }) {
 }
 
 type FinanceDomain = (typeof urlNavigation.web.finance)[number];
+type LegalPrivacyDomain = (typeof urlNavigation.web.legalPrivacy)[number];
+type AccountDomain = (typeof urlNavigation.web.accountSections)[number];
+const sectionIcons = { ...webRouteIcons, ...accountRouteIcons };
 
 function FinanceNavigationGroup({ locale }: { locale: string }) {
+  return <DomainNavigationGroup locale={locale} domains={urlNavigation.web.finance} />;
+}
+
+function LegalPrivacyNavigation({ locale }: { locale: string }) {
+  return <DomainNavigationGroup locale={locale} domains={urlNavigation.web.legalPrivacy} />;
+}
+
+function DomainNavigationGroup({
+  locale,
+  domains,
+}: {
+  locale: string;
+  domains: readonly (FinanceDomain | LegalPrivacyDomain | AccountDomain)[];
+}) {
   const pathname = useRouterState({ select: committedRoutePathname });
-  const active = urlNavigation.web.finance.find(({ children }) =>
+  const active = domains.find(({ children }) =>
     children.some((route) => isRoutePath(pathname, routeHref(route, { locale }), true)),
   )?.parent.path;
   const { preview, toggle } = useNavAccordion(active);
 
   return (
     <>
-      {urlNavigation.web.finance.map((domain) => {
+      {domains.map((domain) => {
         const path = domain.parent.path;
         return (
           <FinanceNavigation
@@ -222,7 +263,7 @@ function FinanceNavigation({
   pinned,
   onToggle,
 }: {
-  domain: FinanceDomain;
+  domain: FinanceDomain | LegalPrivacyDomain | AccountDomain;
   locale: string;
   open: boolean;
   pinned: boolean;
@@ -240,7 +281,7 @@ function FinanceNavigation({
   return (
     <ShellNavDisclosure
       label={t(view.labelKey)}
-      icon={webRouteIcons[parent.icon]}
+      icon={sectionIcons[parent.icon]}
       indicators={<LocalizedRouteIndicators presentation={view} />}
       open={open}
       pinned={pinned}
@@ -257,7 +298,7 @@ function FinanceNavigation({
             params={{ locale }}
             onClick={closeMobile}
           >
-            <ShellNavIcon icon={webRouteIcons[route.icon]} />
+            <ShellNavIcon icon={sectionIcons[route.icon]} />
             <span className="shell-nav-label">{t(presentation?.labelKey ?? route.labelKey)}</span>
             {presentation && <LocalizedRouteIndicators presentation={presentation} />}
           </CommittedNavLink>
@@ -273,31 +314,25 @@ export function LibraryFooterNavigation({ locale }: { locale: string }) {
   const [settings] = urlNavigation.web.preferences;
   const view = useRoutePresentation("web.settings", "sidebar");
   return (
-    <ShellNavGroup label={t(urlNavigationGroups["web.preferences"].labelKey)}>
-      <CommittedNavLink
-        to={settings.path}
-        activePath={routeHref(settings, { locale })}
-        title={t(view.labelKey)}
-        params={{ locale }}
-        onClick={closeMobile}
-      >
-        <ShellNavIcon icon={webRouteIcons[settings.icon]} />
-        <span className="shell-nav-label">{t(view.labelKey)}</span>
-        <LocalizedRouteIndicators presentation={view} />
-      </CommittedNavLink>
-    </ShellNavGroup>
-  );
-}
-
-export function LibraryAccount({ locale }: { locale: string }) {
-  const { closeMobile } = useShellKit();
-  const t = useTranslations();
-  return (
-    <ShellNavLink>
-      <a href={authAccountHref(locale)} onClick={closeMobile}>
-        {t(urlRegistry.auth.account.labelKey)}
-      </a>
-    </ShellNavLink>
+    <>
+      <ShellNavGroup label={t(urlNavigationGroups["web.preferences"].labelKey)}>
+        <CommittedNavLink
+          to={settings.path}
+          activePath={routeHref(settings, { locale })}
+          includeChildren
+          title={t(view.labelKey)}
+          params={{ locale }}
+          onClick={closeMobile}
+        >
+          <ShellNavIcon icon={webRouteIcons[settings.icon]} />
+          <span className="shell-nav-label">{t(view.labelKey)}</span>
+          <LocalizedRouteIndicators presentation={view} />
+        </CommittedNavLink>
+      </ShellNavGroup>
+      <ShellNavGroup label={t(urlNavigationGroups["web.legalPrivacy"].labelKey)}>
+        <LegalPrivacyNavigation locale={locale} />
+      </ShellNavGroup>
+    </>
   );
 }
 
