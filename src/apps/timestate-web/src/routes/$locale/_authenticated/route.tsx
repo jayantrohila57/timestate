@@ -21,7 +21,7 @@ import {
   RegistryBreadcrumbs,
   UrlPresentationProvider,
 } from "@timestate/feature-url-registry";
-import { useAuthSignOut } from "@timestate/module-auth/client";
+import { useAccountMenuIdentity, useAuthSignOut } from "@timestate/module-auth/client";
 import { UploadSidebarAction } from "@timestate/module-upload/trigger";
 import {
   absoluteAppHref,
@@ -143,6 +143,7 @@ function AuthenticatedShell() {
     draft: (count) => sheetCopy("draft", { count }),
   };
   const scope = authScope(supportedLocale);
+  const accountIdentity = useAccountMenuIdentity(authScope(supportedLocale, session.id));
   const sessionQuery = useQuery(authSessionQueryOptions(supportedLocale));
   const signingOut = useAuthSignOut(scope);
   const signOutIntent = useRef(false);
@@ -238,7 +239,7 @@ function AuthenticatedShell() {
         account={{
           href: authAccountHref(locale),
           documentNavigation: true,
-          roleSummary: labels("roleSummary", { roles: session.roles.join(", ") }),
+          identity: accountIdentity,
         }}
         signingOut={signingOut.isPending}
         onSignOut={signOut}

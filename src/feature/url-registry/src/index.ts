@@ -1,3 +1,4 @@
+export { CommittedNavLink } from "./committed-nav-link.js";
 export { committedRoutePathname } from "./committed-path.js";
 export {
   UrlPresentationProvider,

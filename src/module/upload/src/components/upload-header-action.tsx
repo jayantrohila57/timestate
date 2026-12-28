@@ -44,24 +44,30 @@ export function UploadSidebarAction({
   const action = (
     <Button
       type="button"
-      size="lg"
+      size={collapsed ? "icon-lg" : "lg"}
       variant="outline"
       aria-label={label}
       aria-haspopup="dialog"
       aria-expanded={open}
       onClick={onOpen}
-      className="w-full min-w-0 justify-start gap-2 overflow-hidden px-2 [&_svg]:mx-0"
+      className={
+        collapsed
+          ? "size-8 justify-center p-0 [&_svg]:mx-0"
+          : "w-full min-w-0 justify-start gap-2 overflow-hidden px-2 [&_svg]:mx-0"
+      }
     >
       <UploadIcon aria-hidden className="size-4" />
-      <span className="app-shell-upload-label">{label}</span>
+      <span className={collapsed ? "sr-only" : "app-shell-upload-label"}>{label}</span>
     </Button>
   );
-  return collapsed ? (
-    <Tooltip>
-      <TooltipTrigger render={action} />
-      <TooltipPopup side="right">{label}</TooltipPopup>
-    </Tooltip>
-  ) : (
-    action
+  return (
+    <div className="flex h-10 items-center justify-center sm:h-9">
+      <Tooltip disabled={!collapsed} disableHoverablePopup>
+        <TooltipTrigger render={action} delay={200} closeOnClick />
+        <TooltipPopup side="inline-end" sideOffset={8}>
+          {label}
+        </TooltipPopup>
+      </Tooltip>
+    </div>
   );
 }

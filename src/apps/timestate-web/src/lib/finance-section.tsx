@@ -1,11 +1,12 @@
 import type { RouteId } from "@timestate/packages-config/url-registry";
 import type { ReactNode } from "react";
 
-import { useLocation, useNavigate } from "@tanstack/react-router";
+import { useNavigate, useRouterState } from "@tanstack/react-router";
 import { useTranslations } from "use-intl";
 
 import { SectionTabs } from "@timestate/feature-shell-kit";
 import {
+  committedRoutePathname,
   LocalizedRouteIndicators,
   useRoutePresentation,
   useRoutePresentationList,
@@ -29,7 +30,7 @@ export function FinanceSection({
   children: ReactNode;
 }) {
   const t = useTranslations();
-  const pathname = useLocation().pathname;
+  const pathname = useRouterState({ select: committedRoutePathname });
   const locale = pathname.split("/")[1] ?? "en-IN";
   const navigate = useNavigate();
   const view = useRoutePresentation(routeIdOf("web", domain.parent) as RouteId, "breadcrumb");

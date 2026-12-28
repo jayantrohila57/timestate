@@ -40,5 +40,21 @@ import { personalSessionList, profile } from "./personal.contracts.js";
 
 export const usePersonalProfile = (...args: Parameters<typeof profile.query>) =>
   useQuery(profile.query(...args));
+/** Actor-scoped profile identity for account chrome; never reuse another actor's data. */
+export function useAccountMenuIdentity(scope: QueryScope, enabled = true) {
+  const query = usePersonalProfile(
+    scope,
+    { query: {}, params: {}, body: {} },
+    {
+      enabled: Boolean(scope.actorId) && enabled,
+      staleTime: 30_000,
+    },
+  );
+  const record = query.data;
+  if (!(enabled && record) || record.id !== scope.actorId) return undefined;
+  const name = record.name.trim();
+  return name && name !== record.email ? { name, subtitle: record.email } : { name: record.email };
+}
+
 export const usePersonalSessions = (...args: Parameters<typeof personalSessionList.query>) =>
   useQuery(personalSessionList.query(...args));

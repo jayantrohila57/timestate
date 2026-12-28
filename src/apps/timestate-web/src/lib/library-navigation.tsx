@@ -1,4 +1,4 @@
-import { Link, useLocation } from "@tanstack/react-router";
+import { useRouterState } from "@tanstack/react-router";
 import {
   ActivityIcon,
   ArrowLeftRightIcon,
@@ -40,6 +40,8 @@ import {
   useShellKit,
 } from "@timestate/feature-shell-kit";
 import {
+  CommittedNavLink,
+  committedRoutePathname,
   LocalizedRouteIndicators,
   useRoutePresentation,
   useRoutePresentationList,
@@ -102,52 +104,51 @@ export function LibraryNavigation({ locale }: { locale: string }) {
   return (
     <>
       <ShellNavGroup label={t(urlNavigationGroups["web.main"].labelKey)}>
-        <Link
+        <CommittedNavLink
           to={overview.path}
+          activePath={routeHref(overview, { locale })}
           title={t(overviewView.labelKey)}
           params={{ locale }}
-          activeProps={{ "aria-current": "page" }}
           onClick={closeMobile}
         >
           <ShellNavIcon icon={webRouteIcons[overview.icon]} />
           <span className="shell-nav-label">{t(overviewView.labelKey)}</span>
           <LocalizedRouteIndicators presentation={overviewView} />
-        </Link>
+        </CommittedNavLink>
       </ShellNavGroup>
       <ShellNavGroup label={t(urlNavigationGroups["web.finance"].labelKey)}>
         <FinanceNavigationGroup locale={locale} />
       </ShellNavGroup>
       <MastersNavigation locale={locale} />
       <ShellNavGroup label={t(urlNavigationGroups["web.resources"].labelKey)}>
-        <Link
+        <CommittedNavLink
           to={library.path}
+          activePath={routeHref(library, { locale })}
           title={t(libraryView.labelKey)}
           params={{ locale }}
-          activeOptions={{ exact: true }}
-          activeProps={{ "aria-current": "page" }}
           onClick={closeMobile}
         >
           <ShellNavIcon icon={webRouteIcons[library.icon]} />
           <span className="shell-nav-label">{t(libraryView.labelKey)}</span>
           <LocalizedRouteIndicators presentation={libraryView} />
-        </Link>
+        </CommittedNavLink>
         {urlNavigation.web.libraryChildren.map((route, index) => {
           const view = childViews[index];
           return (
-            <Link
+            <CommittedNavLink
               key={route.path}
               to={route.path}
+              activePath={routeHref(route, { locale })}
               title={t(view?.labelKey ?? route.labelKey)}
               params={{ locale }}
               search={{}}
-              activeOptions={{ includeSearch: false }}
-              activeProps={{ "aria-current": "page" }}
+              includeChildren
               onClick={closeMobile}
             >
               <ShellNavIcon icon={webRouteIcons[route.icon]} />
               <span className="shell-nav-label">{t(view?.labelKey ?? route.labelKey)}</span>
               {view && <LocalizedRouteIndicators presentation={view} />}
-            </Link>
+            </CommittedNavLink>
           );
         })}
       </ShellNavGroup>
@@ -168,19 +169,18 @@ function MastersNavigation({ locale }: { locale: string }) {
       {urlNavigation.web.masters.map((route, index) => {
         const view = views[index];
         return (
-          <Link
+          <CommittedNavLink
             key={route.path}
             to={route.path}
+            activePath={routeHref(route, { locale })}
             params={{ locale }}
             title={t(view?.labelKey ?? route.labelKey)}
-            activeOptions={{ exact: true }}
-            activeProps={{ "aria-current": "page" }}
             onClick={closeMobile}
           >
             <ShellNavIcon icon={webRouteIcons[route.icon]} />
             <span className="shell-nav-label">{t(view?.labelKey ?? route.labelKey)}</span>
             {view && <LocalizedRouteIndicators presentation={view} />}
-          </Link>
+          </CommittedNavLink>
         );
       })}
     </ShellNavGroup>
@@ -190,7 +190,7 @@ function MastersNavigation({ locale }: { locale: string }) {
 type FinanceDomain = (typeof urlNavigation.web.finance)[number];
 
 function FinanceNavigationGroup({ locale }: { locale: string }) {
-  const pathname = useLocation().pathname;
+  const pathname = useRouterState({ select: committedRoutePathname });
   const active = urlNavigation.web.finance.find(({ children }) =>
     children.some((route) => isRoutePath(pathname, routeHref(route, { locale }), true)),
   )?.parent.path;
@@ -249,19 +249,18 @@ function FinanceNavigation({
       {children.map((route, index) => {
         const presentation = childViews[index];
         return (
-          <Link
+          <CommittedNavLink
             key={route.path}
             to={route.path}
+            activePath={routeHref(route, { locale })}
             title={t(presentation?.labelKey ?? route.labelKey)}
             params={{ locale }}
-            activeOptions={{ exact: true }}
-            activeProps={{ "aria-current": "page" }}
             onClick={closeMobile}
           >
             <ShellNavIcon icon={webRouteIcons[route.icon]} />
             <span className="shell-nav-label">{t(presentation?.labelKey ?? route.labelKey)}</span>
             {presentation && <LocalizedRouteIndicators presentation={presentation} />}
-          </Link>
+          </CommittedNavLink>
         );
       })}
     </ShellNavDisclosure>
@@ -275,17 +274,17 @@ export function LibraryFooterNavigation({ locale }: { locale: string }) {
   const view = useRoutePresentation("web.settings", "sidebar");
   return (
     <ShellNavGroup label={t(urlNavigationGroups["web.preferences"].labelKey)}>
-      <Link
+      <CommittedNavLink
         to={settings.path}
+        activePath={routeHref(settings, { locale })}
         title={t(view.labelKey)}
         params={{ locale }}
-        activeProps={{ "aria-current": "page" }}
         onClick={closeMobile}
       >
         <ShellNavIcon icon={webRouteIcons[settings.icon]} />
         <span className="shell-nav-label">{t(view.labelKey)}</span>
         <LocalizedRouteIndicators presentation={view} />
-      </Link>
+      </CommittedNavLink>
     </ShellNavGroup>
   );
 }

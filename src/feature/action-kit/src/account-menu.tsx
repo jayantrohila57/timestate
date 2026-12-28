@@ -83,14 +83,24 @@ export function AccountMenu({
             {variant === "full" && (identity?.name ?? accountLabel)}
           </DropdownMenuTrigger>
         </ActionTooltip>
-        <DropdownMenuContent align="end" className="min-w-44">
+        <DropdownMenuContent
+          align="end"
+          className="action-kit-menu-popup min-w-44 max-w-[min(18rem,calc(100vw-2rem))]"
+        >
           {(identity?.name || identity?.subtitle) && (
             <>
               <DropdownMenuGroup>
                 <DropdownMenuLabel>
-                  <span className="block font-medium text-foreground">{identity?.name}</span>
+                  <span
+                    className="block truncate font-medium text-foreground"
+                    title={identity?.name}
+                  >
+                    {identity?.name}
+                  </span>
                   {identity?.subtitle && (
-                    <span className="block truncate">{identity.subtitle}</span>
+                    <span className="block truncate" title={identity.subtitle}>
+                      {identity.subtitle}
+                    </span>
                   )}
                 </DropdownMenuLabel>
               </DropdownMenuGroup>

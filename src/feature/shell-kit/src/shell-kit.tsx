@@ -138,6 +138,7 @@ export type ShellSidebarProps = {
   direction?: "ltr" | "rtl";
   label?: string;
   description?: string;
+  railLabels?: { expand: string; collapse: string };
   header?: ReactNode;
   headerAction?: ReactNode;
   footer?: ReactNode;
@@ -151,13 +152,14 @@ export function ShellSidebar({
   label = "Navigation",
   description = "Application navigation",
   direction = "ltr",
+  railLabels = { expand: "Expand sidebar", collapse: "Collapse sidebar" },
   header,
   headerAction,
   footer,
   children,
   className,
 }: ShellSidebarProps) {
-  const { compact, open, sidebarId } = useShellKit();
+  const { compact, open, sidebarId, setOpen } = useShellKit();
   const iconRail = !(compact || open) && collapsible === "icon";
   const content = (
     <>
@@ -235,7 +237,7 @@ export function ShellSidebar({
       data-state={open ? "expanded" : "collapsed"}
       className={classes(
         open || iconRail
-          ? "flex min-h-0 shrink-0 flex-col bg-sidebar text-sidebar-foreground"
+          ? "relative flex min-h-0 shrink-0 flex-col bg-sidebar text-sidebar-foreground"
           : "hidden",
         iconRail ? "w-12" : "w-(--shell-sidebar-width)",
         variant === "sidebar" && "border-e",
@@ -243,6 +245,19 @@ export function ShellSidebar({
       )}
     >
       {content}
+      {collapsible === "icon" && (
+        <Button
+          type="button"
+          variant="ghost"
+          aria-label={open ? railLabels.collapse : railLabels.expand}
+          title={open ? railLabels.collapse : railLabels.expand}
+          aria-expanded={open}
+          aria-controls={sidebarId}
+          data-slot="shell-sidebar-rail"
+          className="absolute inset-y-0 end-0 z-10 h-auto w-1.5 min-w-0 rounded-none p-0"
+          onClick={() => setOpen(!open)}
+        />
+      )}
     </aside>
   );
 }

@@ -1,8 +1,9 @@
-import { createFileRoute, Outlet, useLocation, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useTranslations } from "use-intl";
 
 import { SectionTabs } from "@timestate/feature-shell-kit";
 import {
+  committedRoutePathname,
   LocalizedRouteIndicators,
   useRoutePresentation,
   useRoutePresentationList,
@@ -22,7 +23,7 @@ export const Route = createFileRoute("/_admin/system")({ component: SectionLayou
 function SectionLayout() {
   const t = useTranslations();
   const navigate = useNavigate();
-  const pathname = useLocation({ select: (location) => location.pathname });
+  const pathname = useRouterState({ select: committedRoutePathname });
   const parentView = useRoutePresentation("console.system", "breadcrumb");
   const tabViews = useRoutePresentationList(
     urlNavigation.console.system.map((route) => routeIdOf("console", route)),

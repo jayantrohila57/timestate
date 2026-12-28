@@ -295,7 +295,7 @@ export interface ToastProviderProps extends Toast.Provider.Props {
 
 export function ToastProvider({
   children,
-  position = "bottom-right",
+  position = "top-center",
   portalProps,
   ...props
 }: ToastProviderProps): React.ReactElement {

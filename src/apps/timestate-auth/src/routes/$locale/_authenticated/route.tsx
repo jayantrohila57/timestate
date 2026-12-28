@@ -4,7 +4,6 @@ import type { RouterContext } from "@/router-context";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   createFileRoute,
-  Link,
   Outlet,
   redirect,
   useNavigate,
@@ -23,6 +22,7 @@ import {
   useShellKit,
 } from "@timestate/feature-shell-kit";
 import {
+  CommittedNavLink,
   committedRoutePathname,
   LocalizedRouteIndicators,
   RegistryBreadcrumbs,
@@ -30,7 +30,7 @@ import {
   useRoutePresentation,
   useRoutePresentationList,
 } from "@timestate/feature-url-registry";
-import { useAuthSignOut } from "@timestate/module-auth/client";
+import { useAccountMenuIdentity, useAuthSignOut } from "@timestate/module-auth/client";
 import {
   absoluteAppHref,
   appBasepath,
@@ -93,6 +93,7 @@ function AuthenticatedShell() {
   const accountPresentation = useRoutePresentation("auth.account", "breadcrumb");
   const title = t(accountPresentation.titleKey);
   const scope = authScope(supportedLocale);
+  const accountIdentity = useAccountMenuIdentity(authScope(supportedLocale, session.id));
   const sessionQuery = useQuery(authSessionQueryOptions(supportedLocale));
   const signingOut = useAuthSignOut(scope);
   const signOutIntent = useRef(false);
@@ -202,7 +203,7 @@ function AuthenticatedShell() {
           env.VITE_AUTH_ORIGIN,
           env.VITE_GATEWAY_ORIGIN,
         ),
-        roleSummary: labels("roleSummary", { roles: session.roles.join(", ") }),
+        identity: accountIdentity,
       }}
       signingOut={signingOut.isPending}
       onSignOut={signOut}
@@ -258,22 +259,19 @@ function AuthSidebarNavigation({ locale }: { locale: string }) {
           {group.items.map((route) => {
             const view = views.find((item) => item.route.path === route.path);
             return (
-              <Link
+              <CommittedNavLink
                 key={route.path}
                 to={route.path}
+                activePath={routeHref(route, { locale })}
+                includeChildren={route.path !== urlRegistry.auth.account.path}
                 title={t(view?.labelKey ?? route.labelKey)}
                 params={{ locale }}
-                activeOptions={{
-                  exact: route.path === urlRegistry.auth.account.path,
-                  includeSearch: false,
-                }}
-                activeProps={{ "aria-current": "page" }}
                 onClick={closeMobile}
               >
                 <ShellNavIcon icon={authRouteIcons[route.icon]} />
                 <span className="shell-nav-label">{t(view?.labelKey ?? route.labelKey)}</span>
                 {view && <LocalizedRouteIndicators presentation={view} />}
-              </Link>
+              </CommittedNavLink>
             );
           })}
         </ShellNavDisclosure>

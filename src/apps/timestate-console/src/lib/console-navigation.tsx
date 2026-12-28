@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import {
   ActivityIcon,
   ClipboardListIcon,
@@ -11,6 +10,7 @@ import { useTranslations } from "use-intl";
 
 import { ShellNavGroup, ShellNavIcon, useShellKit } from "@timestate/feature-shell-kit";
 import {
+  CommittedNavLink,
   LocalizedRouteIndicators,
   useRoutePresentation,
   useRoutePresentationList,
@@ -61,18 +61,18 @@ export function ConsoleNavigation() {
           {items.map((route) => {
             const view = views.find((item) => item.route.path === route.path);
             return (
-              <Link
+              <CommittedNavLink
                 key={route.path}
                 to={route.path}
+                activePath={route.path}
+                includeChildren={route.path !== routes.dashboard.path}
                 title={t(view?.labelKey ?? route.labelKey)}
-                activeOptions={{ exact: route.path === routes.dashboard.path }}
-                activeProps={{ "aria-current": "page" }}
                 onClick={closeMobile}
               >
                 <ShellNavIcon icon={sidebarIcons[route.icon]} />
                 <span className="shell-nav-label">{t(view?.labelKey ?? route.labelKey)}</span>
                 {view && <LocalizedRouteIndicators presentation={view} />}
-              </Link>
+              </CommittedNavLink>
             );
           })}
         </ShellNavGroup>

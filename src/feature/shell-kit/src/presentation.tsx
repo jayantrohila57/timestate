@@ -1,8 +1,8 @@
 import type { LucideIcon } from "lucide-react";
-import type { ReactNode } from "react";
+import type { ReactElement, ReactNode } from "react";
 
 import { ChevronDownIcon, Clock3Icon } from "lucide-react";
-import { useEffect, useId, useState } from "react";
+import { Children, cloneElement, isValidElement, useEffect, useId, useState } from "react";
 
 import { ActionKit } from "@timestate/feature-action-kit";
 import { Button } from "@timestate/packages-ui/components/button";
@@ -11,19 +11,52 @@ import {
   CollapsiblePanel,
   CollapsibleTrigger,
 } from "@timestate/packages-ui/components/collapsible";
+import { Popover, PopoverPopup, PopoverTrigger } from "@timestate/packages-ui/components/popover";
 import { Separator } from "@timestate/packages-ui/components/separator";
+import { Tooltip, TooltipPopup, TooltipTrigger } from "@timestate/packages-ui/components/tooltip";
 
 import { ShellKit, useShellKit } from "./shell-kit.js";
 import { useShellTheme } from "./theme.js";
 
+/** Direct link render composition, with no wrapper DOM or replacement navigation. */
+function RailLinkTooltip({
+  label,
+  link,
+}: {
+  label: string;
+  link: ReactElement<{ title?: string | undefined }>;
+}) {
+  const { open, compact } = useShellKit();
+  return (
+    <Tooltip disabled={open || compact} disableHoverablePopup>
+      <TooltipTrigger render={cloneElement(link, { title: undefined })} delay={200} closeOnClick />
+      <TooltipPopup side="inline-end" sideOffset={8}>
+        {label}
+      </TooltipPopup>
+    </Tooltip>
+  );
+}
+
+function railLinks(children: ReactNode) {
+  return Children.map(children, (child) => {
+    if (!isValidElement<{ title?: string }>(child) || typeof child.props.title !== "string")
+      return child;
+    return <RailLinkTooltip label={child.props.title} link={child} />;
+  });
+}
+
 export function ShellNavGroup({ label, children }: { label?: string; children: ReactNode }) {
   const [open, setOpen] = useState(true);
+  const { compact, open: sidebarOpen } = useShellKit();
+  const iconRail = !(compact || sidebarOpen);
 
   return (
     <Collapsible
       render={<section className="shell-nav-group" data-slot="sidebar-group" aria-label={label} />}
-      open={!label || open}
-      onOpenChange={setOpen}
+      open={iconRail || !label || open}
+      onOpenChange={(next) => {
+        if (!iconRail) setOpen(next);
+      }}
     >
       {label && (
         <div className="shell-nav-group-heading">
@@ -32,8 +65,11 @@ export function ShellNavGroup({ label, children }: { label?: string; children: R
               <Button
                 variant="ghost"
                 type="button"
-                title={label}
-                aria-label={label}
+                title={iconRail ? undefined : label}
+                aria-label={iconRail ? undefined : label}
+                aria-hidden={iconRail || undefined}
+                disabled={iconRail}
+                tabIndex={iconRail ? -1 : undefined}
                 className="shell-nav-group-trigger"
               />
             }
@@ -56,7 +92,7 @@ export function ShellNavGroup({ label, children }: { label?: string; children: R
         </div>
       )}
       <CollapsiblePanel keepMounted className="shell-nav-collapsible-panel">
-        <div className="shell-nav-group-items">{children}</div>
+        <div className="shell-nav-group-items">{railLinks(children)}</div>
       </CollapsiblePanel>
     </Collapsible>
   );
@@ -188,6 +224,59 @@ export function ShellNavDisclosure({
   children: ReactNode;
   indicators?: ReactNode;
 }) {
+  const { compact, open: sidebarOpen } = useShellKit();
+  const iconRail = !(compact || sidebarOpen);
+  const [previewOpen, setPreviewOpen] = useState(false);
+  useEffect(() => {
+    if (!iconRail) setPreviewOpen(false);
+  }, [iconRail]);
+  if (iconRail) {
+    return (
+      <div className="shell-nav-expandable">
+        <Popover open={previewOpen} onOpenChange={setPreviewOpen}>
+          <PopoverTrigger
+            render={
+              <Button
+                type="button"
+                variant="ghost"
+                aria-label={label}
+                data-active-child={pinned ? "true" : undefined}
+                className="shell-nav-disclosure"
+              />
+            }
+          >
+            <ShellNavIcon icon={icon} />
+            <span className="shell-nav-label">{label}</span>
+            {indicators}
+          </PopoverTrigger>
+          <PopoverPopup
+            side="inline-end"
+            align="start"
+            sideOffset={8}
+            tooltipStyle
+            className="w-max min-w-36 max-w-[min(18rem,calc(100vw-4rem))]"
+            aria-label={label}
+            initialFocus={(interaction) => interaction === "keyboard" || interaction === "touch"}
+            onClickCapture={(event) => {
+              if (
+                event.button === 0 &&
+                !event.metaKey &&
+                !event.ctrlKey &&
+                !event.shiftKey &&
+                !event.altKey &&
+                event.target instanceof Element &&
+                event.target.closest("a[href]")
+              )
+                setPreviewOpen(false);
+            }}
+          >
+            <p className="px-2 py-1 text-xs font-medium text-muted-foreground">{label}</p>
+            <div className="shell-nav-preview-links shell-nav-group-items">{children}</div>
+          </PopoverPopup>
+        </Popover>
+      </div>
+    );
+  }
   return (
     <Collapsible
       open={open}
@@ -215,7 +304,7 @@ export function ShellNavDisclosure({
         <ChevronDownIcon aria-hidden className="shell-nav-chevron ms-auto shrink-0" />
       </CollapsibleTrigger>
       <CollapsiblePanel keepMounted className="shell-nav-collapsible-panel">
-        <div className="shell-nav-group shell-nav-children">{children}</div>
+        <div className="shell-nav-group shell-nav-children">{railLinks(children)}</div>
       </CollapsiblePanel>
     </Collapsible>
   );

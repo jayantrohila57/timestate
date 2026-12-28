@@ -4,6 +4,14 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.41.0-alpha.3 - 2026-12-28
+
+### Changed
+
+- Unify tab, breadcrumb and sidebar active navigation around the committed route. Shared section tabs retain the 350 ms native underline transition; sidebar active highlights change atomically without overlapping old and new entries.
+- Collapsed rail uses square solid-primary selected items, click-triggered child-route popovers, COSS leaf tooltips, decorative group separators, a dedicated reversible edge control and a correctly sized square Upload button. Expanded accordion state is preserved.
+- Shared account menu shows the actual owner-scoped name and email; theme/account popovers have softer opening/closing motion. Move the shared COSS toast provider to top-center and add restrained theme-aware brand shadows.
+
 ## 0.41.0-alpha.2 - 2026-12-28
 
 ### Added

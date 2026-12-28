@@ -18,7 +18,7 @@ import {
   RegistryBreadcrumbs,
   UrlPresentationProvider,
 } from "@timestate/feature-url-registry";
-import { useAuthSignOut } from "@timestate/module-auth/client";
+import { useAccountMenuIdentity, useAuthSignOut } from "@timestate/module-auth/client";
 import {
   absoluteAppHref,
   appBasepath,
@@ -86,6 +86,10 @@ function AdminShell() {
   const scope = authScope();
   const signOutMutation = useAuthSignOut(scope);
   const session = sessionQuery.isSuccess ? sessionQuery.data : null;
+  const accountIdentity = useAccountMenuIdentity(
+    authScope(session?.id ?? null),
+    Boolean(session && sessionHasAdminRole(session.roles)),
+  );
 
   const redirectTarget = useRef<
     typeof urlRegistry.console.signIn.path | typeof urlRegistry.console.forbidden.path | null
@@ -168,7 +172,7 @@ function AdminShell() {
       account={{
         href: consoleAccountUrl(),
         documentNavigation: true,
-        roleSummary: shell("roleSummary", { roles: session.roles.join(", ") }),
+        identity: accountIdentity,
       }}
       labels={{
         navigation: shell("navigation"),

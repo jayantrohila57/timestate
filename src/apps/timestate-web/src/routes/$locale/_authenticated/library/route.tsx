@@ -1,8 +1,9 @@
-import { createFileRoute, Outlet, useLocation, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useTranslations } from "use-intl";
 
 import { SectionTabs } from "@timestate/feature-shell-kit";
 import {
+  committedRoutePathname,
   LocalizedRouteIndicators,
   useRoutePresentationList,
 } from "@timestate/feature-url-registry";
@@ -22,7 +23,7 @@ export const Route = createFileRoute("/$locale/_authenticated/library")({
 
 function LibrarySection() {
   const { locale } = Route.useParams();
-  const location = useLocation();
+  const pathname = useRouterState({ select: committedRoutePathname });
   const navigate = useNavigate();
   const t = useTranslations();
   const resourcesLabel = t(urlNavigationGroups["web.resources"].labelKey);
@@ -41,7 +42,7 @@ function LibrarySection() {
     };
   });
   const active =
-    [...items].reverse().find((item) => isRoutePath(location.pathname, item.href, true))?.value ??
+    [...items].reverse().find((item) => isRoutePath(pathname, item.href, true))?.value ??
     urlNavigation.web.libraryTabs[0].path;
   return (
     <>

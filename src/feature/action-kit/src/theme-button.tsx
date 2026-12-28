@@ -71,7 +71,7 @@ export function ThemeButton({
             {variant === "full" && label}
           </DropdownMenuTrigger>
         </ActionTooltip>
-        <DropdownMenuContent align="end" side="bottom" className="min-w-32">
+        <DropdownMenuContent align="end" side="bottom" className="action-kit-menu-popup min-w-32">
           <DropdownMenuRadioGroup
             value={value}
             onValueChange={(next) => {

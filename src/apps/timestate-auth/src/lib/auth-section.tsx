@@ -1,7 +1,7 @@
 import type { RouteDefinition, RouteIcon } from "@timestate/packages-config/url-registry";
 import type { ReactNode } from "react";
 
-import { useLocation, useNavigate } from "@tanstack/react-router";
+import { useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   ActivityIcon,
   BellIcon,
@@ -24,6 +24,7 @@ import { useTranslations } from "use-intl";
 
 import { SectionTabs } from "@timestate/feature-shell-kit";
 import {
+  committedRoutePathname,
   LocalizedRouteIndicators,
   useRoutePresentation,
   useRoutePresentationList,
@@ -65,7 +66,7 @@ export function AuthSection({
   children: ReactNode;
 }) {
   const t = useTranslations(),
-    location = useLocation(),
+    pathname = useRouterState({ select: committedRoutePathname }),
     navigate = useNavigate();
   const parentView = useRoutePresentation(routeIdOf("auth", parent), "breadcrumb");
   const views = useRoutePresentationList(
@@ -86,8 +87,8 @@ export function AuthSection({
     };
   });
   const active =
-    [...items].reverse().find((item) => isRoutePath(location.pathname, item.internalHref, true))
-      ?.value ?? "";
+    [...items].reverse().find((item) => isRoutePath(pathname, item.internalHref, true))?.value ??
+    "";
   const title = personal ? t("AuthSections.personal") : t(parentView.titleKey);
   return (
     <SectionTabs

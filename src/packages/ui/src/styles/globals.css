@@ -173,6 +173,23 @@
   color: var(--sidebar-primary-foreground);
   flex-shrink: 0;
 }
+/* Brand-only depth; preserve the primary surface, typography and all layout dimensions. */
+[data-slot="shell-brand-logo"],
+.app-public-brand .app-shell-brand-icon {
+  box-shadow: 0 1px 3px rgb(0 0 0 / 15%);
+}
+.app-shell-brand-title,
+.app-public-brand > span:last-child {
+  text-shadow: 0 1px 1px rgb(0 0 0 / 12%);
+}
+.dark [data-slot="shell-brand-logo"],
+.dark .app-public-brand .app-shell-brand-icon {
+  box-shadow: 0 1px 3px rgb(0 0 0 / 32%);
+}
+.dark .app-shell-brand-title,
+.dark .app-public-brand > span:last-child {
+  text-shadow: 0 1px 1px rgb(0 0 0 / 32%);
+}
 button.app-shell-brand-icon {
   cursor: pointer;
 }
@@ -713,24 +730,50 @@ button.app-shell-brand-icon:focus-visible {
 .app-shell-sidebar[data-state="collapsed"][data-collapsible="icon"] .shell-nav-group-separator {
   opacity: 0.55;
 }
+.app-shell-sidebar[data-state="collapsed"][data-collapsible="icon"] .shell-nav-group-trigger {
+  pointer-events: none;
+  background: transparent;
+}
+/* A square 28px rail hit surface preserves the existing row height and icon center.
+   It is anchored to the fixed 32px column, not centered in the animating sidebar width. */
+.app-shell-sidebar[data-state="collapsed"][data-collapsible="icon"] {
+  --shell-rail-nav-size: 1.75rem;
+}
 .app-shell-sidebar[data-state="collapsed"][data-collapsible="icon"]
   :is(
-    :is(.shell-nav-group-items, .shell-nav-children) > a,
+    .shell-nav-group-items > a,
+    .shell-nav-children > a,
     .shell-nav-single > a,
-    .shell-nav-expandable-row > a
+    .shell-nav-expandable-row > a,
+    .shell-nav-disclosure
   ) {
-  justify-content: flex-start;
+  position: relative;
+  flex: none;
+  align-self: flex-start;
+  inline-size: var(--shell-rail-nav-size);
+  block-size: var(--shell-rail-nav-size);
+  min-inline-size: var(--shell-rail-nav-size);
+  min-block-size: var(--shell-rail-nav-size);
+  max-inline-size: var(--shell-rail-nav-size);
+  margin-inline-start: calc((2rem - var(--shell-rail-nav-size)) / 2);
+  margin-inline-end: 0;
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+  border-radius: calc(var(--radius) * 0.8);
+}
+.app-shell-sidebar[data-state="collapsed"][data-collapsible="icon"] .shell-nav-label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
   white-space: nowrap;
 }
-/* In the 48px rail the navigation hit rectangle is the 32px inset column. */
-.app-shell-sidebar[data-state="collapsed"][data-collapsible="icon"]
-  :is(
-    :is(.shell-nav-group-items, .shell-nav-children) > a,
-    .shell-nav-single > a,
-    .shell-nav-expandable-row > a
-  ) {
-  padding-inline-start: 0.5625rem;
-  padding-inline-end: 0;
+@media (pointer: coarse) {
+  .app-shell-sidebar[data-state="collapsed"][data-collapsible="icon"] {
+    --shell-rail-nav-size: 2rem;
+  }
 }
 .app-shell-upload-label {
   flex: none;
@@ -939,6 +982,20 @@ button.app-shell-brand-icon:focus-visible {
   inline-size: 100%;
 }
 
+/* The route-owned tab trigger stays in the live shared layout. Only the selected color
+   and native COSS underline move, beginning with the committed outlet and breadcrumb. */
+.app-section-tab-list [data-slot="tab-indicator"],
+.app-section-tab-list [role="tab"] {
+  transition-duration: var(--timestate-view-transition-duration, 350ms);
+  transition-timing-function: ease-in-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-section-tab-list [data-slot="tab-indicator"],
+  .app-section-tab-list [role="tab"] {
+    transition-duration: 0ms;
+  }
+}
+
 /* The full tab remains clickable, but its hover surface stops above the underline. */
 .app-section-tab-list [role="tab"] {
   isolation: isolate;
@@ -1103,4 +1160,70 @@ button.app-shell-brand-icon:focus-visible {
   ::view-transition-new(timestate-breadcrumb) {
     animation: none;
   }
+}
+
+/* Header Action Kit menus retain native Base UI placement and accessibility. */
+.action-kit-menu-popup {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 220ms ease-out,
+    transform 220ms ease-out;
+}
+.action-kit-menu-popup[data-starting-style],
+.action-kit-menu-popup[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.97);
+}
+.action-kit-menu-popup[data-ending-style] {
+  transition-duration: 180ms;
+  transition-timing-function: ease-in;
+}
+@media (prefers-reduced-motion: reduce) {
+  .action-kit-menu-popup {
+    transition: none;
+  }
+}
+
+/* Dedicated edge target lives outside sidebar icon hit areas, including the icon rail. */
+[data-slot="shell-sidebar-rail"] {
+  cursor: ew-resize;
+  background: transparent;
+}
+[data-slot="shell-sidebar-rail"]:hover,
+[data-slot="shell-sidebar-rail"]:focus-visible {
+  background: var(--border);
+}
+.shell-nav-preview-links > a {
+  color: var(--muted-foreground);
+}
+.shell-nav-preview-links > a:hover,
+.shell-nav-preview-links > a[aria-current="page"] {
+  color: var(--accent-foreground);
+  background: var(--accent);
+}
+
+/* Actual route links and the icon-only parent of the committed child share the solid primary active tone. */
+.shell-nav-group-items > a[aria-current="page"],
+.shell-nav-children > a[aria-current="page"],
+.shell-nav-single > a[aria-current="page"],
+.app-shell-sidebar .shell-nav-disclosure[data-active-child="true"] {
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+.shell-nav-preview-links > a[aria-current="page"] {
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+
+.app-shell-sidebar .shell-nav-disclosure[data-active-child="true"] svg {
+  opacity: 1;
+}
+
+/* Committed navigation highlights are atomic. Do not crossfade two active rows. */
+.shell-nav-group-items > a,
+.shell-nav-children > a,
+.shell-nav-single > a,
+.app-shell-sidebar .shell-nav-disclosure {
+  transition-property: none;
 }

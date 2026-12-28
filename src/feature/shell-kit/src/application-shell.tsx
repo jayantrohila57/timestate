@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { useSyncExternalStore } from "react";
 
-import { ActionKit } from "@timestate/feature-action-kit";
+import { type AccountIdentity, ActionKit } from "@timestate/feature-action-kit";
 import { Badge } from "@timestate/packages-ui/components/badge";
 import { Button } from "@timestate/packages-ui/components/button";
 import { Group, GroupSeparator } from "@timestate/packages-ui/components/group";
@@ -56,7 +56,7 @@ export type ApplicationShellProps = {
   navigationAction?: ReactNode;
   backNavigation: ShellBackNavigation;
   navigationFooter?: ReactNode;
-  account?: { href: string; roleSummary?: string; documentNavigation?: boolean };
+  account?: { href: string; identity?: AccountIdentity | undefined; documentNavigation?: boolean };
   signingOut: boolean;
   onSignOut: () => void | Promise<void>;
   children: ReactNode;
@@ -160,6 +160,7 @@ export function ApplicationShell({
         direction={direction}
         label={labels.navigation}
         description={brand}
+        railLabels={{ expand: labels.expandNavigation, collapse: labels.collapseNavigation }}
         header={<SidebarBrand brand={brand} />}
         headerAction={navigationAction}
         footer={
@@ -229,11 +230,7 @@ export function ApplicationShell({
                 data-header-separator="account"
               />
               <ActionKit.AccountMenu
-                identity={
-                  account?.roleSummary
-                    ? { name: labels.account, subtitle: account.roleSummary }
-                    : { name: labels.account }
-                }
+                {...(account?.identity ? { identity: account.identity } : {})}
                 {...(account ? { accountHref: account.href } : {})}
                 {...(account?.documentNavigation ? { onAccountNavigate: navigateAcrossApps } : {})}
                 accountLabel={labels.account}
