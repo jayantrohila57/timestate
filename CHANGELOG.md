@@ -4,6 +4,23 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.40.0 - 2026-12-28
+
+### Added
+
+- Reusable COSS Explorer Kit with Icons, List and Columns views, owner-scoped folder/file listings, direct-child counts, editable address, navigation history, searchable dropdown, sort and protected creation flow.
+- URL-backed folder and group disclosures, compact collapsed explorer rail, inset maximize transition, localized empty/error illustrations, and shared segmented loading indicators.
+- Six default protected Library root folders per owner, with unique stable system identifiers and idempotent provisioning.
+
+### Changed
+
+- File and folder APIs remain owner-scoped; folder names cannot be changed, while file rename and ordinary folder move/delete constraints remain separate. Bin is a Library Explorer perspective scaffold, not a working trash listing; the legacy Bin URL redirects to it. Products remains a scaffold pending business-domain data.
+- Folder creation uses an anchored Form Kit popover and existing mutation feedback. Search does not replace the current viewer. Tree states keep compact fixed rows.
+
+### Migration
+
+- Apply migration 0009 to introduce protected root keys and seed missing defaults. Existing matching folders are adopted only when unambiguous; other existing data is preserved. No financial records, personal files, local credentials or certificates are included.
+
 ## 0.39.0 - 2026-12-28
 
 ### Added

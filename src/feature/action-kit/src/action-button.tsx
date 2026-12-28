@@ -2,9 +2,10 @@
 
 import type { ActionDescriptor, ActionVariant } from "./action.types.js";
 
-import { LoaderCircle, MousePointerClick } from "lucide-react";
+import { MousePointerClick } from "lucide-react";
 
 import { Button } from "@timestate/packages-ui/components/button";
+import { Spinner } from "@timestate/packages-ui/components/spinner";
 
 import { Confirmation } from "./action-confirmation.js";
 import { useAction } from "./action-runner.js";
@@ -33,7 +34,7 @@ export function ActionButton({
           onClick={runner.request}
         >
           {runner.pending ? (
-            <LoaderCircle aria-hidden="true" className="motion-safe:animate-spin" />
+            <Spinner aria-hidden="true" />
           ) : (
             (action.icon ?? <MousePointerClick aria-hidden="true" />)
           )}

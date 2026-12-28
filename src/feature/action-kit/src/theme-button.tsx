@@ -2,7 +2,7 @@
 
 import type { ActionToast, ActionVariant, ThemeMode } from "./action.types.js";
 
-import { LoaderCircle, Monitor, Moon, Sun } from "lucide-react";
+import { Monitor, Moon, Sun } from "lucide-react";
 
 import { Button } from "@timestate/packages-ui/components/button";
 import {
@@ -12,6 +12,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@timestate/packages-ui/components/dropdown-menu";
+import { Spinner } from "@timestate/packages-ui/components/spinner";
 
 import { useAction } from "./action-runner.js";
 import { ActionTooltip } from "./action-tooltip.js";
@@ -61,11 +62,7 @@ export function ThemeButton({
               />
             }
           >
-            {runner.pending ? (
-              <LoaderCircle aria-hidden="true" className="motion-safe:animate-spin" />
-            ) : (
-              <Icon aria-hidden="true" />
-            )}
+            {runner.pending ? <Spinner aria-hidden="true" /> : <Icon aria-hidden="true" />}
             {variant === "full" && label}
           </DropdownMenuTrigger>
         </ActionTooltip>

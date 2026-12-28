@@ -1,4 +1,14 @@
-import { bigint, index, jsonb, pgTable, text, timestamp } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import {
+  bigint,
+  check,
+  index,
+  jsonb,
+  pgTable,
+  text,
+  timestamp,
+  uniqueIndex,
+} from "drizzle-orm/pg-core";
 
 import { authUser } from "./db.auth.schema.js";
 
@@ -11,11 +21,21 @@ export const privateFolder = pgTable(
       .references(() => authUser.id),
     parentId: text("parent_id"),
     name: text("name").notNull(),
+    systemKey: text("system_key", {
+      enum: ["banking", "credit_borrowing", "retirement", "investments", "insurance", "payments"],
+    }),
     createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
     deletedAt: timestamp("deleted_at", { withTimezone: true, mode: "date" }),
   },
-  (table) => [index("private_folder_owner_parent_idx").on(table.ownerId, table.parentId)],
+  (table) => [
+    index("private_folder_owner_parent_idx").on(table.ownerId, table.parentId),
+    uniqueIndex("private_folder_owner_system_key_uidx").on(table.ownerId, table.systemKey),
+    check(
+      "private_folder_system_root_check",
+      sql`${table.systemKey} is null or (${table.parentId} is null and ${table.deletedAt} is null and ${table.systemKey} in ('banking','credit_borrowing','retirement','investments','insurance','payments'))`,
+    ),
+  ],
 );
 
 export const privateFile = pgTable(

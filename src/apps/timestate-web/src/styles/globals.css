@@ -4,11 +4,13 @@
 @source "../../../../feature/shell-kit/src";
 @source "../../../../feature/url-registry/src";
 @source "../../../../feature/breadcrumbs-kit/src";
+@source "../../../../feature/explorer-kit/src";
 @source "../../../../feature/action-kit/src";
 @source "../../../../feature/form-kit/src";
 @source "../../../../feature/field-kit/src";
 @source "../../../../feature/sheet-manager/src";
 @source "../../../../module/upload/src/components";
+@source "../../../../module/file/src/components";
 @source "../../../../packages/ui/src/components";
 @source "../../../../module/auth/src/components";
 
@@ -219,4 +221,33 @@
   .workspace-folder-list {
     grid-template-columns: 1fr;
   }
+}
+
+/* The active Explorer is a fixed-viewport workspace; descendant trees/viewers
+ * own their COSS ScrollArea, not the shell or document. Other routes unchanged. */
+.app-shell:has(.library-explorer) {
+  block-size: 100svh;
+  max-block-size: 100svh;
+  overflow: hidden;
+}
+.app-shell-inset:has(.library-explorer) {
+  min-block-size: 0;
+}
+.app-shell-content:has(.library-explorer),
+.app-section-panel:has(.library-explorer),
+.app-section-tabs:has(.library-explorer),
+.app-section-tab-content:has(.library-explorer) {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  min-block-size: 0;
+  overflow: hidden;
+}
+.app-section-panel:has(.library-explorer) .app-section-heading,
+.app-section-tabs:has(.library-explorer) .app-section-tab-scroll {
+  flex: none;
+}
+.library-explorer {
+  min-block-size: 0;
+  flex: 1 1 0%;
 }

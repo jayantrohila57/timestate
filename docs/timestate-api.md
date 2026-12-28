@@ -44,6 +44,8 @@ To expose another procedure, add explicit REST metadata with `restRoute`. Give e
 
 ## Library namespace
 
+Folder lists include `childItemCount` for every returned item: the number of active **immediate** child folders and files owned by the requesting account. It is zero for an empty folder, excludes deleted records and excludes grandchildren. The count is computed only for the page of listed folders with two grouped owner-scoped queries; no per-item query or persisted counter. Single-folder reads and mutation records may omit the count; clients refresh folder-list queries after folder/file/upload mutations.
+
 Library is the infrastructure-facing name for files, folders, uploads, file metadata, categories and tags. Each resource retains its domain module, service, registry and permissions.
 
 - Canonical REST: `/api/rest/library/{files,folders,uploads,categories,tags}`, including existing file metadata/category/tag subresources. Domain metrics are `/api/rest/library/stats/{files,folders,uploads,metadata,categories,tags}`.

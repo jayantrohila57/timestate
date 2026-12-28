@@ -1,0 +1,14 @@
+{
+  "source": "https://reui.io/r/base-nova/file-type.json",
+  "registryItem": "@reui/file-type",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/keenthemes/reui/blob/main/LICENSE.md",
+  "payloadSha256": "f83f51fb41e1c7fcdf3f9ef7a3979c5ee514b9abf804de307d2bc158085e562e",
+  "sourceSha256": "8f91460fa4c93a9e248333dbe0660e7f2f62fee0bebdc34737bd096373e62931",
+  "adaptations": [
+    "Use existing workspace cn utility",
+    "Repository Biome formatting",
+    "Retain MIT license and source attribution",
+    "Equivalent null-safe fallbacks in guarded lookups to satisfy strict repository lint"
+  ]
+}

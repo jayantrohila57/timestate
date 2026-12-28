@@ -21,11 +21,47 @@ const owner = (ctx: TimestateRpcContext) => {
 async function folderValid(db: PrivateFilesExecutor, ownerId: string, folderId?: string | null) {
   return folderId == null || (await repo.findFolder(db, ownerId, folderId)) !== undefined;
 }
+async function requireSystemParent(
+  db: PrivateFilesExecutor,
+  ownerId: string,
+  folderId: string | null | undefined,
+  movingId?: string,
+) {
+  if (!folderId) return invalid("Choose a folder under a system root");
+  const seen = new Set<string>(movingId ? [movingId] : []);
+  let parent: string | null = folderId;
+  while (parent !== null) {
+    if (seen.has(parent)) return invalid("A folder cannot be moved into itself or its descendants");
+    seen.add(parent);
+    const row = await repo.findFolder(db, ownerId, parent);
+    if (!row) return notFound();
+    if (row.parentId === null)
+      return row.systemKey === null ? invalid("Choose a folder under a system root") : undefined;
+    parent = row.parentId;
+  }
+  return invalid("Choose a folder under a system root");
+}
+
+async function ensureSystemRoots(
+  ctx: TimestateRpcContext,
+  db: PrivateFilesExecutor,
+  ownerId: string,
+) {
+  const conflicts = await folderRepository.ensureSystemRoots(db, ownerId);
+  if (conflicts.length > 0)
+    ctx.logger.warn(
+      { systemKeys: conflicts },
+      "Library system-folder provisioning skipped ambiguous roots",
+    );
+}
+
 export const privateFilesService = {
   async createFolder(ctx: TimestateRpcContext, body: FolderBody) {
     const ownerId = owner(ctx);
     return repo.transaction(ctx.database, ownerId, async (tx) => {
-      if (!(await folderValid(tx, ownerId, body.parentId))) return notFound();
+      await ensureSystemRoots(ctx, tx, ownerId);
+      const parentError = await requireSystemParent(tx, ownerId, body.parentId);
+      if (parentError) return parentError;
       return success(
         toFolderRecord(
           await repo.insertFolder(tx, {
@@ -39,32 +75,34 @@ export const privateFilesService = {
     });
   },
   async listFolders(ctx: TimestateRpcContext, filter: ListFilter) {
-    if (!(await folderValid(ctx.database.db, owner(ctx), filter.folderId))) return notFound();
-    return success(await folderRepository.listFolders(ctx.database.db, owner(ctx), filter));
+    const ownerId = owner(ctx);
+    return repo.transaction(ctx.database, ownerId, async (tx) => {
+      await ensureSystemRoots(ctx, tx, ownerId);
+      if (!(await folderValid(tx, ownerId, filter.folderId))) return notFound();
+      return success(await folderRepository.listFolders(tx, ownerId, filter));
+    });
   },
   async getFolder(ctx: TimestateRpcContext, id: string) {
-    const row = await repo.findFolder(ctx.database.db, owner(ctx), id);
-    return row ? success(toFolderRecord(row)) : notFound();
+    const ownerId = owner(ctx);
+    return repo.transaction(ctx.database, ownerId, async (tx) => {
+      await ensureSystemRoots(ctx, tx, ownerId);
+      const row = await repo.findFolder(tx, ownerId, id);
+      return row ? success(toFolderRecord(row)) : notFound();
+    });
   },
   async updateFolder(ctx: TimestateRpcContext, id: string, body: UpdateFolder) {
     const ownerId = owner(ctx);
     return repo.transaction(ctx.database, ownerId, async (tx) => {
       const current = await repo.findFolder(tx, ownerId, id);
       if (!current) return notFound();
+      if (current.systemKey !== null) return invalid("System folders cannot be renamed or moved");
+      if (body.name !== undefined && body.name !== current.name)
+        return invalid("Folder names cannot be changed");
       if (body.parentId !== undefined) {
-        const seen = new Set<string>([id]);
-        let parent = body.parentId;
-        while (parent !== null) {
-          if (seen.has(parent))
-            return invalid("A folder cannot be moved into itself or its descendants");
-          seen.add(parent);
-          const row = await repo.findFolder(tx, ownerId, parent);
-          if (!row) return notFound();
-          parent = row.parentId;
-        }
+        const parentError = await requireSystemParent(tx, ownerId, body.parentId, id);
+        if (parentError) return parentError;
       }
       const row = await folderRepository.updateFolder(tx, ownerId, id, {
-        ...(body.name === undefined ? {} : { name: body.name }),
         ...(body.parentId === undefined ? {} : { parentId: body.parentId }),
       });
       return row ? success(toFolderRecord(row)) : notFound();
@@ -73,7 +111,9 @@ export const privateFilesService = {
   async deleteFolder(ctx: TimestateRpcContext, id: string) {
     const ownerId = owner(ctx);
     return repo.transaction(ctx.database, ownerId, async (tx) => {
-      if (!(await repo.findFolder(tx, ownerId, id))) return notFound();
+      const current = await repo.findFolder(tx, ownerId, id);
+      if (!current) return notFound();
+      if (current.systemKey !== null) return invalid("System folders cannot be deleted");
       if (!(await folderRepository.folderEmpty(tx, ownerId, id)))
         return invalid("Folder must be empty before deletion");
       const row = await folderRepository.updateFolder(tx, ownerId, id, { deletedAt: new Date() });

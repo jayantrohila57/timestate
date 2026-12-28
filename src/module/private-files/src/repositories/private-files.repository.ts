@@ -32,6 +32,7 @@ export function toFolderRecord(row: FolderRow): FolderRecord {
     ownerId: row.ownerId,
     parentId: row.parentId,
     name: row.name,
+    systemKey: row.systemKey,
     createdAt: row.createdAt.toISOString(),
     updatedAt: row.updatedAt.toISOString(),
   };

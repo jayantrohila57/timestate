@@ -66,3 +66,5 @@ Keep each guide focused on one topic. Capture only what someone needs to underst
 - [Administration API](admin.md) — admin-only users, roles, suspensions, sessions and audit.
 
 - [Infrastructure integration](integration.md) — active infrastructure modules.
+
+- [Explorer Kit](explorer-kit.md) — reusable client-side explorer layout, tree/navigation helpers and scoped interaction state.

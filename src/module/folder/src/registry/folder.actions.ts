@@ -4,7 +4,7 @@ export const folderActions = defineModuleActions("folder", [
   {
     id: "create.folder",
     name: "Create folder",
-    description: "Create folder scoped to authenticated owner",
+    description: "Create a child folder under an authenticated owner’s system root",
     resource: "folder",
     operation: "create",
     audit: true,
@@ -46,7 +46,7 @@ export const folderActions = defineModuleActions("folder", [
   {
     id: "update.folder",
     name: "Update folder",
-    description: "Update folder scoped to authenticated owner",
+    description: "Move an ordinary folder; folder names and system roots are protected",
     resource: "folder",
     operation: "update",
     audit: true,
@@ -60,7 +60,7 @@ export const folderActions = defineModuleActions("folder", [
   {
     id: "delete.folder",
     name: "Delete folder",
-    description: "Delete folder scoped to authenticated owner",
+    description: "Delete an empty ordinary folder; system roots are protected",
     resource: "folder",
     operation: "delete",
     audit: true,

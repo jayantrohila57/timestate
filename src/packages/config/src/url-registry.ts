@@ -167,12 +167,7 @@ export const urlRegistry = {
       descriptionKey: "Web.pages.bin.description",
       icon: "trash",
       parent: "web.library",
-      group: "web.library",
-      order: 3,
-      sidebar: true,
-      tab: true,
-      searchAliases: ["trash", "deleted"],
-      searchable: true,
+      searchable: false,
     },
     storage: {
       path: "/$locale/library/storage",
@@ -597,17 +592,11 @@ export const urlNavigation = {
   web: {
     main: [urlRegistry.web.overview],
     resources: [urlRegistry.web.library],
-    libraryChildren: [
-      urlRegistry.web.history,
-      urlRegistry.web.activity,
-      urlRegistry.web.bin,
-      urlRegistry.web.storage,
-    ],
+    libraryChildren: [urlRegistry.web.history, urlRegistry.web.activity, urlRegistry.web.storage],
     libraryTabs: [
       urlRegistry.web.library,
       urlRegistry.web.history,
       urlRegistry.web.activity,
-      urlRegistry.web.bin,
       urlRegistry.web.storage,
     ],
     preferences: [urlRegistry.web.settings],

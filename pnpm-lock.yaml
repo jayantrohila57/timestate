@@ -581,6 +581,9 @@ importers:
       '@tanstack/react-router':
         specifier: 'catalog:'
         version: 1.171.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@timestate/feature-explorer-kit':
+        specifier: workspace:*
+        version: link:../../feature/explorer-kit
       '@timestate/feature-font-kit':
         specifier: workspace:*
         version: link:../../feature/font-kit
@@ -608,6 +611,9 @@ importers:
       '@timestate/module-folder':
         specifier: workspace:*
         version: link:../../module/folder
+      '@timestate/module-tag':
+        specifier: workspace:*
+        version: link:../../module/tag
       '@timestate/module-upload':
         specifier: workspace:*
         version: link:../../module/upload
@@ -989,6 +995,40 @@ importers:
       vitest:
         specifier: 'catalog:'
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(jsdom@26.1.0)(vite@6.4.6(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15))
+
+  src/feature/explorer-kit:
+    dependencies:
+      '@timestate/feature-breadcrumbs-kit':
+        specifier: workspace:*
+        version: link:../breadcrumbs-kit
+      '@timestate/packages-ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      class-variance-authority:
+        specifier: 0.7.1
+        version: 0.7.1
+      lucide-react:
+        specifier: 1.96.0
+        version: 1.96.0(@types/react@19.3.3)(react@19.3.1)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      zustand:
+        specifier: 'catalog:'
+        version: 5.1.1(@types/react@19.3.3)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
+    devDependencies:
+      '@timestate/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
 
   src/feature/field-kit:
     dependencies:
@@ -1673,6 +1713,12 @@ importers:
       '@timestate/feature-events':
         specifier: workspace:*
         version: link:../../feature/events
+      '@timestate/feature-field-kit':
+        specifier: workspace:*
+        version: link:../../feature/field-kit
+      '@timestate/feature-form-kit':
+        specifier: workspace:*
+        version: link:../../feature/form-kit
       '@timestate/feature-metrics':
         specifier: workspace:*
         version: link:../../feature/metrics
@@ -1712,6 +1758,9 @@ importers:
       '@timestate/packages-rpc':
         specifier: workspace:*
         version: link:../../packages/rpc
+      '@timestate/packages-ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       drizzle-orm:
         specifier: 'catalog:'
         version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1)

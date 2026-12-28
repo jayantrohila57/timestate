@@ -140,9 +140,27 @@ describe("phase 9 — core app integration (Postgres)", () => {
       const adminCookie = await signUpAndPromote(adminCredentials, "admin");
       const viewerCookie = await signUpAndPromote(viewerCredentials, "viewer");
 
+      const roots = await rpc("privateFiles/folderList", {}, adminCookie);
+      const systemRoots = roots.json().json.data.items as { id: string; systemKey: string }[];
+      expect(systemRoots.map((folder) => folder.systemKey).sort()).toEqual([
+        "banking",
+        "credit_borrowing",
+        "insurance",
+        "investments",
+        "payments",
+        "retirement",
+      ]);
+      const parentId = systemRoots.find((folder) => folder.systemKey === "banking")?.id;
+      expect(parentId).toBeDefined();
+      const deniedRoot = await rpc(
+        "privateFiles/folderCreate",
+        { name: "Denied Root" },
+        adminCookie,
+      );
+      expect(deniedRoot.json().json.error?.code).toBe("VALIDATION_FAILED");
       const created = await rpc(
         "privateFiles/folderCreate",
-        { name: "Integrated Folder" },
+        { name: "Integrated Folder", parentId },
         adminCookie,
       );
       expect(created.json().json).toMatchObject({
@@ -167,15 +185,24 @@ describe("phase 9 — core app integration (Postgres)", () => {
       expect(events.some((event) => event.id === "folder.created")).toBe(true);
 
       const adminList = await rpc("privateFiles/folderList", {}, adminCookie);
-      expect(adminList.json().json.data.items).toEqual([
-        expect.objectContaining({ id: folderId, name: "Integrated Folder" }),
-      ]);
+      expect(adminList.json().json.data.items).toHaveLength(7);
+      expect(adminList.json().json.data.items).toContainEqual(
+        expect.objectContaining({
+          id: folderId,
+          name: "Integrated Folder",
+          systemKey: null,
+          parentId,
+        }),
+      );
 
       const forbidden = await rpc("privateFiles/folderCreate", { name: "Denied" }, viewerCookie);
       expect(forbidden.json().json.error?.code).toBe("FORBIDDEN");
 
       const viewerList = await rpc("privateFiles/folderList", {}, viewerCookie);
-      expect(viewerList.json().json.data.items).toEqual([]);
+      expect(viewerList.json().json.data.items).toHaveLength(6);
+      expect(viewerList.json().json.data.items).not.toContainEqual(
+        expect.objectContaining({ id: folderId }),
+      );
     } finally {
       unsubscribe();
       runtime.events.dispose();
@@ -251,11 +278,21 @@ describe("phase 9 — core app integration (Postgres)", () => {
       const token = signin.cookies.find((c) => c.name.endsWith(".session_token"));
       const cookie = `${token?.name}=${token?.value}`;
 
+      const roots = await server.inject({
+        method: "POST",
+        url: "/api/rpc/privateFiles/folderList",
+        headers: { cookie, origin: "http://localhost:4000" },
+        payload: { json: { body: {} } },
+      });
+      const parentId = (roots.json().json.data.items as { id: string; systemKey: string }[]).find(
+        (folder) => folder.systemKey === "banking",
+      )?.id;
+      expect(parentId).toBeDefined();
       const created = await server.inject({
         method: "POST",
         url: "/api/rpc/privateFiles/folderCreate",
         headers: { cookie, origin: "http://localhost:4000" },
-        payload: { json: { body: { name: "Still Created" } } },
+        payload: { json: { body: { name: "Still Created", parentId } } },
       });
       expect(created.json().json.status).toBe("success");
 
@@ -263,14 +300,17 @@ describe("phase 9 — core app integration (Postgres)", () => {
         .select()
         .from(privateFolder)
         .where(eq(privateFolder.ownerId, userId));
-      expect(rows).toHaveLength(1);
+      expect(rows).toHaveLength(7);
+      const createdRow = rows.find((row) => row.systemKey === null);
+      expect(createdRow).toBeDefined();
       expect(warnSpy).toHaveBeenCalled();
       const auditCount = await database.db
         .select()
         .from(auditLog)
-        .where(eq(auditLog.targetId, rows[0]?.id ?? "missing"));
+        .where(eq(auditLog.targetId, createdRow?.id ?? "missing"));
       expect(auditCount).toHaveLength(0);
-      if (rows[0]) await database.db.delete(privateFolder).where(eq(privateFolder.id, rows[0].id));
+      if (createdRow)
+        await database.db.delete(privateFolder).where(eq(privateFolder.id, createdRow.id));
     } finally {
       warnSpy.mockRestore();
       runtime.events.dispose();

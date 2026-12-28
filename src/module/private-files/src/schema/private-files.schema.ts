@@ -112,11 +112,21 @@ export const fileRecordSchema = z.object({
   createdAt: z.iso.datetime(),
   updatedAt: z.iso.datetime(),
 });
+export const systemFolderKeys = [
+  "banking",
+  "credit_borrowing",
+  "retirement",
+  "investments",
+  "insurance",
+  "payments",
+] as const;
 export const folderRecordSchema = z.object({
   id,
   ownerId: z.string(),
   parentId: id.nullable(),
   name: z.string(),
+  systemKey: z.enum(systemFolderKeys).nullable(),
+  childItemCount: z.number().int().nonnegative().optional(),
   createdAt: z.iso.datetime(),
   updatedAt: z.iso.datetime(),
 });
@@ -136,7 +146,9 @@ export const fileListSchema = listData(
     inspectionStatus: z.enum(knownInspectionStatuses),
   }),
 );
-export const folderListSchema = listData(folderRecordSchema);
+export const folderListSchema = listData(
+  folderRecordSchema.extend({ childItemCount: z.number().int().nonnegative() }),
+);
 export const downloadSchema = z.object({ file: fileRecordSchema, contentBase64: z.string() });
 export const deletedSchema = z.object({ id, deleted: z.literal(true) });
 export type FolderRecord = z.infer<typeof folderRecordSchema>;

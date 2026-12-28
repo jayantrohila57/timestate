@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import type { AccountIdentity, ActionDescriptor, ActionVariant } from "./action.types.js";
 
-import { LoaderCircle, LogOut, UserRound } from "lucide-react";
+import { LogOut, UserRound } from "lucide-react";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@timestate/packages-ui/components/avatar";
 import { Button } from "@timestate/packages-ui/components/button";
@@ -17,6 +17,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@timestate/packages-ui/components/dropdown-menu";
+import { Spinner } from "@timestate/packages-ui/components/spinner";
 
 import { Confirmation } from "./action-confirmation.js";
 import { useAction } from "./action-runner.js";
@@ -60,7 +61,7 @@ export function AccountMenu({
             }
           >
             {runner.pending ? (
-              <LoaderCircle aria-hidden="true" className="motion-safe:animate-spin" />
+              <Spinner aria-hidden="true" />
             ) : (
               <Avatar className="[--avatar-size:--spacing(5)]">
                 {identity?.image && <AvatarImage src={identity.image} alt="" />}

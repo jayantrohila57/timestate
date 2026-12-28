@@ -1,3 +1,5 @@
+import { spinnerDuration, spinnerSegments } from "@timestate/packages-ui/components/spinner";
+
 import { shellViewTransitionCss } from "./view-transition.js";
 
 /** Static pre-React presentation; no session assumptions, data, or interactive links. */
@@ -25,7 +27,7 @@ const startupStyle = `<style id="timestate-startup-css">
   .ts-startup-actions{margin-inline-start:auto;display:flex;align-items:center;gap:10px}
   .ts-startup-content{flex:1;min-height:180px;display:grid;place-items:center}
   .ts-startup-status{display:flex;align-items:center;gap:8px}
-  .ts-startup-spinner{width:14px;height:14px;border:2px solid var(--startup-muted);border-block-start-color:var(--startup-fg);border-radius:50%;animation:ts-startup-spin .75s linear infinite}
+  .ts-startup-spinner{width:14px;height:14px;flex-shrink:0;animation:ts-startup-spin ${spinnerDuration} steps(12,end) infinite}
   @keyframes ts-startup-spin{to{transform:rotate(360deg)}}
   ${shellViewTransitionCss}
   html[data-ts-startup-layout=public] .ts-startup-sidebar{display:none}
@@ -45,7 +47,7 @@ const startupMarkup = `<div id="timestate-startup" aria-busy="true">
   </aside>
   <main class="ts-startup-inset">
     <header class="ts-startup-header" aria-hidden="true"><span class="ts-startup-icon"></span><span class="ts-startup-breadcrumb"></span><span class="ts-startup-actions"><span class="ts-startup-icon"></span><span class="ts-startup-mark"></span></span></header>
-    <div class="ts-startup-content"><div class="ts-startup-status" role="status" aria-live="polite"><span class="ts-startup-spinner" aria-hidden="true"></span><span id="ts-startup-message">Loading…</span></div></div>
+    <div class="ts-startup-content"><div class="ts-startup-status" role="status" aria-live="polite"><svg class="ts-startup-spinner" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">${spinnerSegments.map(({ transform, opacity }) => `<path d="M12 3v4" transform="${transform}" opacity="${opacity}"/>`).join("")}</svg><span id="ts-startup-message">Loading…</span></div></div>
   </main>
 </div><script>;(function(){var m=document.getElementById("ts-startup-message");if(m){var l=document.documentElement.lang;m.textContent=l==="hi-IN"?"लोड हो रहा है…":l==="ur-IN"?"لوڈ ہو رہا ہے…":"Loading…"}})();</script>`;
 

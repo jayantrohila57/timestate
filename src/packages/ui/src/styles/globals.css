@@ -788,3 +788,18 @@ button.app-shell-brand-icon:focus-visible {
     animation: none;
   }
 }
+
+/* Local COSS spinner: stepped radial segments, stationary for reduced motion. */
+.timestate-spinner {
+  animation: timestate-spinner-turn 1s steps(12, end) infinite;
+}
+@keyframes timestate-spinner-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .timestate-spinner {
+    animation: none;
+  }
+}

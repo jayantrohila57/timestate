@@ -20,6 +20,14 @@
     "./components": {
       "types": "./dist/components/index.d.ts",
       "default": "./dist/components/index.js"
+    },
+    "./new-folder-dialog": {
+      "types": "./dist/components/library-new-folder-dialog.d.ts",
+      "default": "./dist/components/library-new-folder-dialog.js"
+    },
+    "./file-details-dialog": {
+      "types": "./dist/components/library-file-details-dialog.d.ts",
+      "default": "./dist/components/library-file-details-dialog.js"
     }
   },
   "scripts": {
@@ -45,7 +53,10 @@
     "@timestate/module-metadata": "workspace:*",
     "@tanstack/react-query": "catalog:",
     "@timestate/feature-metrics": "workspace:*",
-    "@timestate/module-upload": "workspace:*"
+    "@timestate/module-upload": "workspace:*",
+    "@timestate/packages-ui": "workspace:*",
+    "@timestate/feature-form-kit": "workspace:*",
+    "@timestate/feature-field-kit": "workspace:*"
   },
   "devDependencies": {
     "@timestate/packages-typescript-config": "workspace:*",
