@@ -10,7 +10,14 @@ import { FormBody, FormFooter, FormSection, FormShell } from "@timestate/feature
 import { getMessages } from "@timestate/feature-intl";
 import { Avatar, AvatarFallback } from "@timestate/packages-ui/components/avatar";
 import { Badge } from "@timestate/packages-ui/components/badge";
-import { Card, CardHeader, CardPanel } from "@timestate/packages-ui/components/card";
+import {
+  Card,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardPanel,
+  CardTitle,
+} from "@timestate/packages-ui/components/card";
 import { DataDetails } from "@timestate/packages-ui/components/data-panel";
 
 type Profile = z.infer<typeof personalProfile>;
@@ -42,7 +49,7 @@ function ProfileIdentity({
         </AvatarFallback>
       </Avatar>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-semibold" title={profile.name}>
+        <p className="break-words text-sm font-semibold" title={profile.name}>
           {profile.name}
         </p>
         <p className="break-all text-xs text-muted-foreground">{profile.email}</p>
@@ -71,10 +78,14 @@ export function PersonalOverview({
   return (
     <FormShell className="w-full max-w-3xl">
       <Card className="rounded-lg">
-        <CardHeader className="p-4">
-          <ProfileIdentity profile={profile} locale={locale} action={profileLink} />
+        <CardHeader className="p-3">
+          <CardTitle className="text-sm">{getMessages(locale).AuthSections.overview}</CardTitle>
+          <CardDescription className="text-xs">
+            {getMessages(locale).AuthSections.overviewDescription}
+          </CardDescription>
         </CardHeader>
-        <CardPanel className="border-t p-0">
+        <CardPanel className="space-y-3 border-t p-3">
+          <ProfileIdentity profile={profile} locale={locale} />
           <DataDetails
             entries={[
               { label: labels.email, value: profile.email },
@@ -101,35 +112,13 @@ export function PersonalOverview({
             ]}
           />
         </CardPanel>
+        <CardFooter className="justify-end border-t p-3 text-xs underline-offset-4 [&_a:hover]:underline">
+          {profileLink}
+        </CardFooter>
       </Card>
     </FormShell>
   );
 }
-export function PersonalPermissions({
-  locale,
-  roles,
-}: {
-  locale: string;
-  roles: readonly string[];
-}) {
-  const labels = getMessages(locale).AuthSections;
-  return (
-    <FormShell className="w-full max-w-3xl">
-      <Card className="rounded-lg p-4">
-        <FormSection title={labels.permissions} description={labels.permissionsDescription}>
-          <div className="flex flex-wrap gap-2">
-            {roles.map((role) => (
-              <Badge key={role} variant="outline">
-                {role}
-              </Badge>
-            ))}
-          </div>
-        </FormSection>
-      </Card>
-    </FormShell>
-  );
-}
-
 export function PersonalProfile({
   profile,
   pending,
@@ -144,68 +133,58 @@ export function PersonalProfile({
   const labels = getMessages(locale).AuthPersonal;
   const schema = z.object({ name: z.string().trim().min(1).max(100) });
   return (
-    <FormShell className="w-full max-w-3xl">
-      <Card className="rounded-lg">
-        <CardHeader className="p-4">
-          <ProfileIdentity profile={profile} locale={locale} />
-        </CardHeader>
-        <CardPanel className="border-t p-4">
-          <FormKit
-            key={profile.name}
-            schema={schema}
-            defaultValues={{ name: profile.name }}
-            isPending={pending}
-            lang={locale}
-            onSubmit={async ({ name }) => {
-              await onSave(name);
-            }}
-          >
-            {({ control }) => (
-              <>
-                <FormBody>
-                  <FormSection title={labels.profile} description={labels.profileDescription}>
-                    <FormKit.Field
-                      name="name"
-                      control={control}
-                      render={({ field, fieldState }) => (
-                        <TextField
-                          {...FormKit.bindField({ field, fieldState }, pending)}
-                          id="profile-name"
-                          label={labels.displayName}
-                          required
-                          locale={locale}
-                        />
-                      )}
-                    />
+    <FormShell className="w-full min-w-0 gap-3">
+      <FormKit
+        key={profile.name}
+        schema={schema}
+        defaultValues={{ name: profile.name }}
+        isPending={pending}
+        lang={locale}
+        onSubmit={async ({ name }) => {
+          await onSave(name);
+        }}
+      >
+        {({ control }) => (
+          <>
+            <div className="space-y-4 min-w-0">
+              <ProfileIdentity profile={profile} locale={locale} />
+              <FormBody>
+                <FormSection
+                  title={<span className="sr-only">{labels.profile}</span>}
+                  className="gap-0"
+                >
+                  <FormKit.Field
+                    name="name"
+                    control={control}
+                    render={({ field, fieldState }) => (
+                      <TextField
+                        {...FormKit.bindField({ field, fieldState }, pending)}
+                        id="profile-name"
+                        label={labels.displayName}
+                        required
+                        locale={locale}
+                      />
+                    )}
+                  />
 
-                    <DataDetails
-                      entries={[
-                        { label: labels.email, value: profile.email },
-                        {
-                          label: labels.verification,
-                          value: (
-                            <Badge variant={profile.emailVerified ? "success" : "warning"}>
-                              {profile.emailVerified ? labels.verified : labels.unverified}
-                            </Badge>
-                          ),
-                        },
-                        {
-                          label: labels.created,
-                          value: new Date(profile.createdAt).toLocaleDateString(locale),
-                        },
-                      ]}
-                    />
-                  </FormSection>
-                </FormBody>
-                <FormFooter className="mt-4 border-t pt-3">
-                  <FormKit.Reset />
-                  <FormKit.Submit>{labels.save}</FormKit.Submit>
-                </FormFooter>
-              </>
-            )}
-          </FormKit>
-        </CardPanel>
-      </Card>
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-3 text-xs">
+                    <span className="text-muted-foreground">{labels.created}</span>
+                    <time dateTime={profile.createdAt}>
+                      {new Date(profile.createdAt).toLocaleDateString(locale)}
+                    </time>
+                  </div>
+                </FormSection>
+              </FormBody>
+            </div>
+            <div className="border-t pt-3 mt-3">
+              <FormFooter className="w-full">
+                <FormKit.Reset />
+                <FormKit.Submit>{labels.save}</FormKit.Submit>
+              </FormFooter>
+            </div>
+          </>
+        )}
+      </FormKit>
     </FormShell>
   );
 }
@@ -226,81 +205,73 @@ export function PersonalSessions({
   const labels = getMessages(locale).AuthPersonal;
   const securityLabels = getMessages(locale).AuthSections;
   return (
-    <FormShell className="w-full max-w-3xl">
-      <Card className="rounded-lg p-4">
-        <FormSection
-          title={labels.sessions}
-          description={labels.sessionsDescription}
-          actions={
-            sessions.some((session) => !session.current) && (
-              <ActionKit.SignOutButton
-                action={{
-                  label: securityLabels.revokeOthers,
-                  disabled: pending,
-                  destructive: true,
-                  confirmation: {
-                    title: securityLabels.revokeOthers,
-                    description: securityLabels.revokeOthersDescription,
-                    confirmLabel: labels.signOut,
-                  },
-                  onAction: async () => {
-                    await onRevokeOthers();
-                  },
-                }}
-              />
-            )
-          }
-        >
-          {sessions.length === 0 ? (
-            <p className="text-sm text-muted-foreground">{labels.noSessions}</p>
-          ) : (
-            <ul className="divide-y">
-              {sessions.map((item) => (
-                <li
-                  className="flex flex-wrap items-center justify-between gap-3 py-3"
-                  key={item.id}
-                >
-                  <div className="min-w-0 space-y-1">
-                    <p className="flex flex-wrap items-center gap-2 text-xs font-medium">
-                      <span
-                        className="max-w-[min(100%,28rem)] truncate"
-                        title={item.userAgent ?? labels.unknownDevice}
-                      >
-                        {item.userAgent ?? labels.unknownDevice}
-                      </span>
-                      {item.current && <Badge variant="success">{labels.currentSession}</Badge>}
-                    </p>
-                    <p className="text-xs text-muted-foreground">
-                      {item.ipAddress ?? labels.unknownIp} · {labels.lastActive}{" "}
-                      {new Date(item.updatedAt).toLocaleString(locale)}
-                    </p>
-                    <p className="text-xs text-muted-foreground">
-                      {labels.expires} {new Date(item.expiresAt).toLocaleString(locale)}
-                    </p>
-                  </div>
-                  {!item.current && (
-                    <ActionKit.SignOutButton
-                      action={{
-                        label: labels.signOutDevice,
-                        disabled: pending,
-                        destructive: true,
-                        confirmation: {
-                          title: labels.signOutTitle,
-                          description: labels.signOutDescription,
-                          confirmLabel: labels.signOut,
-                        },
-                        onAction: async () => {
-                          await onRevoke(item.id);
-                        },
-                      }}
-                    />
-                  )}
-                </li>
-              ))}
-            </ul>
-          )}
-        </FormSection>
-      </Card>
+    <FormShell className="w-full min-w-0 gap-3">
+      <div className="min-w-0">
+        {sessions.length === 0 ? (
+          <p className="text-sm text-muted-foreground">{labels.noSessions}</p>
+        ) : (
+          <ul className="divide-y">
+            {sessions.map((item) => (
+              <li className="flex flex-wrap items-center justify-between gap-3 py-3" key={item.id}>
+                <div className="min-w-0 max-w-full flex-1 basis-36 space-y-1">
+                  <p className="flex flex-wrap items-center gap-2 text-xs font-medium">
+                    <span
+                      className="min-w-0 max-w-full break-all"
+                      title={item.userAgent ?? labels.unknownDevice}
+                    >
+                      {item.userAgent ?? labels.unknownDevice}
+                    </span>
+                    {item.current && <Badge variant="success">{labels.currentSession}</Badge>}
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    {item.ipAddress ?? labels.unknownIp} · {labels.lastActive}{" "}
+                    {new Date(item.updatedAt).toLocaleString(locale)}
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    {labels.expires} {new Date(item.expiresAt).toLocaleString(locale)}
+                  </p>
+                </div>
+                {!item.current && (
+                  <ActionKit.SignOutButton
+                    action={{
+                      label: labels.signOutDevice,
+                      disabled: pending,
+                      destructive: true,
+                      confirmation: {
+                        title: labels.signOutTitle,
+                        description: labels.signOutDescription,
+                        confirmLabel: labels.signOut,
+                      },
+                      onAction: async () => {
+                        await onRevoke(item.id);
+                      },
+                    }}
+                  />
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+      {sessions.some((session) => !session.current) && (
+        <div className="flex flex-wrap justify-end border-t pt-3">
+          <ActionKit.SignOutButton
+            action={{
+              label: securityLabels.revokeOthers,
+              disabled: pending,
+              destructive: true,
+              confirmation: {
+                title: securityLabels.revokeOthers,
+                description: securityLabels.revokeOthersDescription,
+                confirmLabel: labels.signOut,
+              },
+              onAction: async () => {
+                await onRevokeOthers();
+              },
+            }}
+          />
+        </div>
+      )}
     </FormShell>
   );
 }
@@ -336,25 +307,25 @@ export function PersonalPassword({
     { name: "confirmPassword", label: labels.confirmPassword, autoComplete: "new-password" },
   ] as const;
   return (
-    <FormShell className="w-full max-w-3xl">
-      <Card className="rounded-lg p-4">
-        <FormKit
-          key={revision}
-          schema={schema}
-          defaultValues={{ currentPassword: "", newPassword: "", confirmPassword: "" }}
-          isPending={pending}
-          lang={locale}
-          onSubmit={async ({ currentPassword, newPassword }) => {
-            await onSave({ currentPassword, newPassword });
-            setRevision((v) => v + 1);
-          }}
-        >
-          {({ control }) => (
-            <>
+    <FormShell className="w-full min-w-0 gap-3">
+      <FormKit
+        key={revision}
+        schema={schema}
+        defaultValues={{ currentPassword: "", newPassword: "", confirmPassword: "" }}
+        isPending={pending}
+        lang={locale}
+        onSubmit={async ({ currentPassword, newPassword }) => {
+          await onSave({ currentPassword, newPassword });
+          setRevision((v) => v + 1);
+        }}
+      >
+        {({ control }) => (
+          <>
+            <div className="min-w-0">
               <FormBody>
                 <FormSection
-                  title={labels.changePassword}
-                  description={labels.passwordChangeDescription}
+                  title={<span className="sr-only">{labels.changePassword}</span>}
+                  className="gap-0"
                 >
                   {fields.map((field) => (
                     <FormKit.Field
@@ -375,14 +346,16 @@ export function PersonalPassword({
                   ))}
                 </FormSection>
               </FormBody>
-              <FormFooter className="mt-4 border-t pt-3">
+            </div>
+            <div className="border-t pt-3 mt-3">
+              <FormFooter className="w-full">
                 <FormKit.Reset />
                 <FormKit.Submit>{labels.changePassword}</FormKit.Submit>
               </FormFooter>
-            </>
-          )}
-        </FormKit>
-      </Card>
+            </div>
+          </>
+        )}
+      </FormKit>
     </FormShell>
   );
 }

@@ -131,6 +131,14 @@ describe("registry-driven protected return paths", () => {
     "/en-IN/tags/create/edit",
     "/en-IN/file-management/unpublished",
     "/en-IN/account/unknown",
+    "/en-IN/account",
+    "/en-IN/account/profile",
+    "/en-IN/settings",
+    "/en-IN/settings/appearance/theme",
+    "/en-IN/library/storage",
+    "/en-IN/library/activity",
+    "/en-IN/file-management/activity",
+    "/en-IN/storage",
     "/en-IN/account/activity/foo/bar",
     "/auth/en-IN/account/privacy-data/unknown",
     "/auth/en-IN/account/privacy-data/consents",
@@ -138,6 +146,13 @@ describe("registry-driven protected return paths", () => {
     "/auth/en-IN/account/appearance/theme",
     "/auth/en-IN/account/help-support/overview",
     "/en-IN/account/privacy-data/consents",
+    "/en-IN/legal-privacy/privacy-data",
+    "/en-IN/legal-privacy/privacy-data/consents",
+    "/en-IN/legal-privacy/privacy-data/legal-acceptance",
+    "/en-IN/legal-privacy/privacy-data/data-export",
+    "/en-IN/legal-privacy/privacy-data/account-deletion",
+    "/en-IN/legal-privacy/help-support/overview",
+    "/en-IN/help-support",
     "/auth/en-IN/account/profile/extra",
     "/auth/en-IN/activity/foo/bar",
     "/auth/en-IN/activity/%00",
@@ -160,9 +175,9 @@ describe("registry-driven protected return paths", () => {
     const authHref = `${origin}/auth/en-IN/account/activity/activity%20id?source=test#details`;
     expect(safeAppReturnTo(authHref, origins, fallback)).toBe(fallback);
     const alias = `${origin}/en-IN/account/activity/older-id?source=test#details`;
-    expect(safeAppReturnTo(alias, origins, fallback)).toBe(alias);
+    expect(safeAppReturnTo(alias, origins, fallback)).toBe(fallback);
     const navigation = createAppBackNavigation("web", origins, fallback);
-    expect(navigation.isSameAppHref(alias)).toBe(true);
+    expect(navigation.isSameAppHref(alias)).toBe(false);
     expect(navigation.isSameAppHref(authHref)).toBe(false);
     for (const value of [
       "https://evil.test/auth/en-IN/account/profile",

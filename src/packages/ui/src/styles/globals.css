@@ -1247,7 +1247,8 @@ button.app-shell-brand-icon:focus-visible {
 .shell-nav-group-items > a[aria-current="page"],
 .shell-nav-children > a[aria-current="page"],
 .shell-nav-single > a[aria-current="page"],
-.app-shell-sidebar .shell-nav-disclosure[data-active-child="true"] {
+.app-shell-sidebar .shell-nav-disclosure[data-active-child="true"],
+[data-workspace-dialog-shell] .shell-nav-disclosure[aria-current="true"] {
   color: var(--primary-foreground);
   background: var(--primary);
 }
@@ -1266,4 +1267,30 @@ button.app-shell-brand-icon:focus-visible {
 .shell-nav-single > a,
 .app-shell-sidebar .shell-nav-disclosure {
   transition-property: none;
+}
+
+/* Settings dialog: fixed inset and independent vertical scroll. */
+[data-workspace-dialog-shell] .shell-nav-disclosure {
+  block-size: auto;
+  min-block-size: 1.75rem;
+  white-space: normal;
+  padding-inline-start: 0.875rem;
+}
+[data-workspace-dialog-shell] [data-settings-card] {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+[data-settings-card] dl.divide-y {
+  padding-inline: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+}
+[data-settings-card] dd {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 639px) {
+  [data-workspace-dialog-shell] [data-slot="shell-sidebar-content"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
 }

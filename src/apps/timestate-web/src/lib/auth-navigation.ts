@@ -12,36 +12,6 @@ const origins: AuthAppOrigins = {
   gatewayOrigin: env.VITE_GATEWAY_ORIGIN,
 };
 
-/** Redirect previously published personal paths to the canonical Web Account route registry. */
-export function aliasPersonalHref(
-  locale: string,
-  location: { pathname: string; searchStr: string; hash: string },
-) {
-  const relative = location.pathname
-    .slice(routeHref(urlRegistry.web.localeRoot, { locale }).length + 1)
-    .replace(/\/$/, "");
-  const segments = relative.split("/");
-  if (segments[0] === "account") segments.shift();
-  const options = { search: location.searchStr, hash: location.hash };
-  const [section, id] = segments;
-  try {
-    let href = routeHref(urlRegistry.web.account, { locale }, options);
-    if (section === "notifications")
-      href = routeHref(urlRegistry.web.notifications, { locale }, options);
-    if (section === "activity")
-      href = id
-        ? routeHref(
-            urlRegistry.web.accountActivityDetail,
-            { locale, activityId: decodeURIComponent(id) },
-            options,
-          )
-        : routeHref(urlRegistry.web.accountActivity, { locale }, options);
-    return href;
-  } catch {
-    return undefined;
-  }
-}
-
 export function authDestination(locale: string, returnTo?: string, legacyRedirect?: string) {
   const fallback = absoluteAppHref(
     "web",

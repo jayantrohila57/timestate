@@ -132,6 +132,45 @@ export function ShellProvider({
   );
 }
 
+/** Context-free inset sidebar surface for embedded layouts (e.g. a workspace dialog). */
+export function ShellStaticSidebar({
+  children,
+  className,
+  label,
+}: {
+  children?: ReactNode;
+  className?: string;
+  label: string;
+}) {
+  return (
+    <aside
+      data-slot="shell-sidebar"
+      data-variant="inset"
+      className={classes(
+        "relative flex min-h-0 shrink-0 flex-col bg-sidebar text-sidebar-foreground",
+        className,
+      )}
+    >
+      <ScrollArea
+        className="min-h-0 flex-1"
+        scrollFade
+        fill
+        overscrollContain
+        verticalOnly
+        data-slot="shell-sidebar-scroll"
+      >
+        <nav
+          data-slot="shell-sidebar-content"
+          aria-label={label}
+          className="flex min-h-full min-w-0 flex-col gap-1 px-2 py-1"
+        >
+          {children}
+        </nav>
+      </ScrollArea>
+    </aside>
+  );
+}
+
 export type ShellSidebarProps = {
   variant?: "sidebar" | "inset";
   collapsible?: "offcanvas" | "icon";

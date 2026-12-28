@@ -107,6 +107,12 @@ export function AccountMenu({
               <DropdownMenuSeparator />
             </>
           )}
+          {!accountHref && onAccountNavigate && (
+            <DropdownMenuItem onClick={() => onAccountNavigate("")}>
+              <UserRound />
+              {accountLabel}
+            </DropdownMenuItem>
+          )}
           {accountHref && (
             <DropdownMenuLinkItem
               render={

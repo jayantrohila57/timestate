@@ -1,11 +1,14 @@
+import type { ReactNode } from "react";
 import type { z } from "zod";
 import type { notificationList } from "../schema/notifications.schema.js";
 
 import { getMessages } from "@timestate/feature-intl";
+import { Badge } from "@timestate/packages-ui/components/badge";
 import { Button } from "@timestate/packages-ui/components/button";
 
 export function PersonalNotifications({
   data,
+  empty,
   unreadCount,
   unreadOnly,
   onUnreadOnly,
@@ -16,6 +19,7 @@ export function PersonalNotifications({
   locale,
 }: {
   data: z.infer<typeof notificationList>;
+  empty?: ReactNode;
   unreadCount: number;
   unreadOnly: boolean;
   onUnreadOnly: (value: boolean) => void;
@@ -27,13 +31,14 @@ export function PersonalNotifications({
 }) {
   const labels = getMessages(locale).AuthPersonal;
   return (
-    <section aria-label={labels.notifications} className="space-y-3">
+    <section aria-label={labels.notifications} className="grid min-w-0 gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-sm">
-          {unreadCount} {labels.unread}
-        </p>
-        <div className="flex gap-2">
+        <Badge variant={unreadCount > 0 ? "info" : "outline"}>
+          {new Intl.NumberFormat(locale).format(unreadCount)} {labels.unread}
+        </Badge>
+        <div className="flex flex-wrap gap-2">
           <Button
+            size="sm"
             variant={unreadOnly ? "secondary" : "outline"}
             aria-pressed={unreadOnly}
             onClick={() => onUnreadOnly(!unreadOnly)}
@@ -42,6 +47,7 @@ export function PersonalNotifications({
           </Button>
           <Button
             variant="outline"
+            size="sm"
             disabled={pending || unreadCount === 0}
             onClick={() => {
               void onReadAll().catch(() => {});
@@ -52,20 +58,23 @@ export function PersonalNotifications({
         </div>
       </div>
       {data.items.length === 0 ? (
-        <p className="text-sm text-muted-foreground">{labels.noNotifications}</p>
+        (empty ?? <p className="text-sm text-muted-foreground">{labels.noNotifications}</p>)
       ) : (
         <ul className="divide-y">
           {data.items.map((item) => (
             <li key={item.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
-              <div>
-                <p className="text-sm font-medium">{item.message}</p>
+              <div className="min-w-0 flex-1 basis-32">
+                <p className="text-xs font-medium break-words">{item.message}</p>
                 <p className="text-xs text-muted-foreground">
                   {new Date(item.createdAt).toLocaleString(locale)} ·{" "}
-                  {item.readAt ? labels.read : labels.unread}
+                  <Badge size="sm" variant={item.readAt ? "outline" : "info"}>
+                    {item.readAt ? labels.read : labels.unread}
+                  </Badge>
                 </p>
               </div>
               {!item.readAt && (
                 <Button
+                  size="sm"
                   variant="ghost"
                   disabled={pending}
                   onClick={() => {
@@ -79,14 +88,15 @@ export function PersonalNotifications({
           ))}
         </ul>
       )}
-      <div className="flex flex-wrap justify-between gap-3 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-3 text-xs text-muted-foreground">
         <p>
           {data.total === 0 ? 0 : data.offset + 1}–
           {Math.min(data.offset + data.items.length, data.total)} {labels.of} {data.total}
         </p>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button
             variant="outline"
+            size="sm"
             disabled={data.offset === 0}
             onClick={() => onPageChange(Math.max(0, data.offset - data.limit))}
           >
@@ -94,6 +104,7 @@ export function PersonalNotifications({
           </Button>
           <Button
             variant="outline"
+            size="sm"
             disabled={data.offset + data.limit >= data.total}
             onClick={() => onPageChange(data.offset + data.limit)}
           >

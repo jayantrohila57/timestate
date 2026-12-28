@@ -29,6 +29,15 @@ export {
 export { navigateBackSafely, type ShellBackNavigation } from "./safe-back.js";
 export { type SectionTab, SectionTabs, type SectionTabsProps } from "./section-tabs.js";
 export {
+  createSettingsDialogStore,
+  type SettingsDestination,
+  SettingsDialogProvider,
+  type SettingsDialogState,
+  type SettingsFamilyPath,
+  type SettingsLeafPath,
+  useSettingsDialog,
+} from "./settings-dialog-state.js";
+export {
   ShellHeader,
   type ShellHeaderProps,
   ShellInset,
@@ -48,3 +57,9 @@ export {
 } from "./shell-kit.js";
 export { initializeShellTheme, useShellTheme } from "./theme.js";
 export { shellViewTransitionOptions } from "./view-transition.js";
+export {
+  WorkspaceDialog,
+  WorkspaceDialogNavGroup,
+  WorkspaceDialogNavItem,
+  WorkspaceDialogPage,
+} from "./workspace-dialog.js";

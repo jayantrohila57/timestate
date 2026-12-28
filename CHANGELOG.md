@@ -4,6 +4,19 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.41.0-alpha.9 - 2026-12-29
+
+### Changed
+
+- Consolidate Account and Settings into one authenticated, square inset dialog with actor-scoped Zustand state and 14 modal destinations. Combine appearance and regional preferences, Profile/Overview, and Privacy & Data into compact inline sections, move Notifications and Storage into their intended groups, and retain a separate honest Account Deletion scaffold with no destructive action.
+- Introduce shared public and authenticated Legal & Support dialogs with six typed destinations and localized, honest coming-soon states. No legal text, consent, support submission or provider integration is introduced.
+- Polish direct Settings page headers, profile and password forms, session rows, account activity timeline, notifications, empty states, and independently vertical-scrolling dialog panels. Keep real owner-scoped queries and mutations intact.
+
+### Removed
+
+- Retire 33 former Account, Settings, Library Storage/Activity, Privacy and Help canonical Web route templates, their route files and obsolete compatibility aliases. The Library and Import History remain; account Activity and Storage move to Settings. There are no redirects to the removed pages.
+- Remove user-facing Permissions settings only; role management, authorization enforcement, existing API contracts, migrations and records remain untouched.
+
 ## 0.41.0-alpha.8 - 2026-12-28
 
 ### Changed

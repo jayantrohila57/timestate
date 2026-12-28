@@ -36,6 +36,7 @@ import {
   ShellNavGroup,
   ShellNavIcon,
   useNavAccordion,
+  useSettingsDialog,
   useShellKit,
 } from "@timestate/feature-shell-kit";
 import {
@@ -46,14 +47,15 @@ import {
   useRoutePresentationList,
 } from "@timestate/feature-url-registry";
 import {
+  helpSupportDialog,
   isRoutePath,
   matchUrlRoute,
   routeHref,
   routeIdOf,
   urlNavigation,
   urlNavigationGroups,
-  urlRegistry,
 } from "@timestate/packages-config/url-registry";
+import { Button } from "@timestate/packages-ui/components/button";
 
 import { accountRouteIcons } from "@/lib/account-section";
 
@@ -151,32 +153,7 @@ export function LibraryNavigation({ locale }: { locale: string }) {
           );
         })}
       </ShellNavGroup>
-      <AccountNavigation locale={locale} />
     </>
-  );
-}
-
-function AccountNavigation({ locale }: { locale: string }) {
-  const { closeMobile } = useShellKit();
-  const t = useTranslations();
-  return (
-    <ShellNavGroup label={t("Web.nav.account")}>
-      {urlNavigation.web.personal.map((route) => (
-        <CommittedNavLink
-          key={route.path}
-          to={route.path}
-          activePath={routeHref(route, { locale })}
-          title={t(route.labelKey)}
-          params={{ locale }}
-          includeChildren={route.path !== urlRegistry.web.account.path}
-          onClick={closeMobile}
-        >
-          <ShellNavIcon icon={sectionIcons[route.icon]} />
-          <span className="shell-nav-label">{t(route.labelKey)}</span>
-        </CommittedNavLink>
-      ))}
-      <DomainNavigationGroup locale={locale} domains={urlNavigation.web.accountSections} />
-    </ShellNavGroup>
   );
 }
 
@@ -212,16 +189,10 @@ function MastersNavigation({ locale }: { locale: string }) {
 }
 
 type FinanceDomain = (typeof urlNavigation.web.finance)[number];
-type LegalPrivacyDomain = (typeof urlNavigation.web.legalPrivacy)[number];
-type AccountDomain = (typeof urlNavigation.web.accountSections)[number];
 const sectionIcons = { ...webRouteIcons, ...accountRouteIcons };
 
 function FinanceNavigationGroup({ locale }: { locale: string }) {
   return <DomainNavigationGroup locale={locale} domains={urlNavigation.web.finance} />;
-}
-
-function LegalPrivacyNavigation({ locale }: { locale: string }) {
-  return <DomainNavigationGroup locale={locale} domains={urlNavigation.web.legalPrivacy} />;
 }
 
 function DomainNavigationGroup({
@@ -229,7 +200,7 @@ function DomainNavigationGroup({
   domains,
 }: {
   locale: string;
-  domains: readonly (FinanceDomain | LegalPrivacyDomain | AccountDomain)[];
+  domains: readonly FinanceDomain[];
 }) {
   const pathname = useRouterState({ select: committedRoutePathname });
   const active = domains.find(({ children }) =>
@@ -263,7 +234,7 @@ function FinanceNavigation({
   pinned,
   onToggle,
 }: {
-  domain: FinanceDomain | LegalPrivacyDomain | AccountDomain;
+  domain: FinanceDomain;
   locale: string;
   open: boolean;
   pinned: boolean;
@@ -308,31 +279,50 @@ function FinanceNavigation({
   );
 }
 
-export function LibraryFooterNavigation({ locale }: { locale: string }) {
+export function LibraryFooterNavigation() {
+  const settingsOpen = useSettingsDialog((state) => state.dialog === "settings");
+  const helpOpen = useSettingsDialog((state) => state.dialog === "help");
+  const onOpenHelp = useSettingsDialog((state) => state.openHelp);
+  const onOpenSettings = useSettingsDialog((state) => state.openSettings);
   const { closeMobile } = useShellKit();
   const t = useTranslations();
-  const [settings] = urlNavigation.web.preferences;
-  const view = useRoutePresentation("web.settings", "sidebar");
   return (
-    <>
-      <ShellNavGroup label={t(urlNavigationGroups["web.preferences"].labelKey)}>
-        <CommittedNavLink
-          to={settings.path}
-          activePath={routeHref(settings, { locale })}
-          includeChildren
-          title={t(view.labelKey)}
-          params={{ locale }}
-          onClick={closeMobile}
-        >
-          <ShellNavIcon icon={webRouteIcons[settings.icon]} />
-          <span className="shell-nav-label">{t(view.labelKey)}</span>
-          <LocalizedRouteIndicators presentation={view} />
-        </CommittedNavLink>
-      </ShellNavGroup>
-      <ShellNavGroup label={t(urlNavigationGroups["web.legalPrivacy"].labelKey)}>
-        <LegalPrivacyNavigation locale={locale} />
-      </ShellNavGroup>
-    </>
+    <ShellNavGroup label={t(urlNavigationGroups["web.legalSettings"].labelKey)} collapsible={false}>
+      <Button
+        type="button"
+        variant="ghost"
+        className="shell-nav-disclosure"
+        title={t("Web.nav.settings")}
+        aria-label={t("Web.nav.settings")}
+        aria-haspopup="dialog"
+        aria-expanded={settingsOpen}
+        data-active-child={settingsOpen ? "true" : undefined}
+        onClick={() => {
+          closeMobile();
+          onOpenSettings();
+        }}
+      >
+        <ShellNavIcon icon={webRouteIcons.settings} />
+        <span className="shell-nav-label">{t("Web.nav.settings")}</span>
+      </Button>
+      <Button
+        type="button"
+        variant="ghost"
+        className="shell-nav-disclosure"
+        title={t(helpSupportDialog.labelKey)}
+        aria-label={t(helpSupportDialog.labelKey)}
+        aria-haspopup="dialog"
+        aria-expanded={helpOpen}
+        data-active-child={helpOpen ? "true" : undefined}
+        onClick={() => {
+          closeMobile();
+          onOpenHelp();
+        }}
+      >
+        <ShellNavIcon icon={sectionIcons[helpSupportDialog.icon]} />
+        <span className="shell-nav-label">{t(helpSupportDialog.labelKey)}</span>
+      </Button>
+    </ShellNavGroup>
   );
 }
 

@@ -2,8 +2,6 @@ import { z } from "zod";
 
 import { routeHref, urlNavigation, urlRegistry } from "@timestate/packages-config/url-registry";
 
-import { aliasPersonalHref } from "@/lib/auth-navigation";
-
 type RouteLocation = { pathname: string; searchStr: string; hash: string };
 
 export function libraryRootHref(location: RouteLocation, locale: string) {
@@ -17,8 +15,6 @@ export function libraryRootHref(location: RouteLocation, locale: string) {
 // Recognise only previously published file routes; they now resolve into the Library root.
 const legacyFileResource =
   /^(?:(?:workspace|library)\/)?files(?:\/([^/]+)(?:\/(edit|metadata|category|tags))?)?$/;
-const personalResource =
-  /^(?:account(?:\/(?:activity(?:\/[^/]+)?|notifications))?|activity(?:\/[^/]+)?|notifications)$/;
 
 function resolveLegacyFile(fileRoute: RegExpMatchArray, location: RouteLocation, locale: string) {
   const [, id, action] = fileRoute;
@@ -60,14 +56,7 @@ function resolveLegacyLibraryIndex(
   location: RouteLocation,
   locale: string,
 ) {
-  if ((migrated && relative === "library") || relative === "library/settings")
-    return libraryRootHref(location, locale);
-  if (relative === "storage")
-    return routeHref(
-      urlRegistry.web.storage,
-      { locale },
-      { search: location.searchStr, hash: location.hash },
-    );
+  if (migrated && relative === "library") return libraryRootHref(location, locale);
   if (["stats", "workspace", "files"].includes(relative)) return libraryRootHref(location, locale);
   return undefined;
 }
@@ -78,7 +67,6 @@ export function resolveLegacyWebHref(location: RouteLocation, locale: string) {
     .replace(/\/$/, "");
   const migrated = raw === "file-management" || raw.startsWith("file-management/");
   const relative = migrated ? raw.replace(/^file-management/, "library") : raw;
-  if (personalResource.test(relative)) return aliasPersonalHref(locale, location);
   const fileRoute = relative.match(legacyFileResource);
   if (fileRoute) return resolveLegacyFile(fileRoute, location, locale);
   const simple = resolveLegacyLibraryIndex(relative, migrated, location, locale);
@@ -86,7 +74,7 @@ export function resolveLegacyWebHref(location: RouteLocation, locale: string) {
   const folder = resolveLegacyFolder(relative, location, locale);
   if (folder.matched) return folder.href;
   const taxonomy = relative.match(
-    /^(?:(?:workspace|library(?:\/settings)?)\/)?(categories|tags(?:\/(?:create|(?!(?:create)(?:\/|$))[^/]+(?:\/edit)?))?)$/,
+    /^(?:(?:workspace|library)\/)?(categories|tags(?:\/(?:create|(?!(?:create)(?:\/|$))[^/]+(?:\/edit)?))?)$/,
   );
   if (taxonomy) return libraryRootHref(location, locale);
   const history = relative.match(/^(?:(?:workspace|library)\/)?uploads(?:\/([^/]+))?$/);

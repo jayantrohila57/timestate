@@ -4,13 +4,16 @@ export * from "./console-auth.js";
 export {
   PersonalOverview,
   PersonalPassword,
-  PersonalPermissions,
   PersonalProfile,
   PersonalSessions,
 } from "./personal-account.js";
 export {
   PersonalAppearance,
+  PersonalCurrencyFormats,
   PersonalLanguage,
+  PersonalLanguageRegion,
+  PersonalPreferences,
+  PersonalPrivacyData,
   PersonalRegionalPreference,
   PersonalTheme,
 } from "./personal-appearance.js";

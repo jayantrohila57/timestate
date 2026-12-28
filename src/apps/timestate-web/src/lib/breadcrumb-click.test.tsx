@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { createTranslator, IntlProvider } from "use-intl";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -37,7 +37,7 @@ function fixture(app: "web", pathname: string, locale: SupportedLocale = "en-IN"
 
 describe("breadcrumb click-only child menu", () => {
   it("does not open on hover, opens by clicking, preserves the parent link, and closes on child navigation", async () => {
-    const navigate = fixture("web", "/en-IN/library/activity");
+    const navigate = fixture("web", "/en-IN/library/history/example");
     const trigger = screen.getByRole("button", { name: "Pages in Library" });
     fireEvent.mouseEnter(trigger);
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
@@ -46,7 +46,7 @@ describe("breadcrumb click-only child menu", () => {
     expect(screen.getByRole("link", { name: "Library" }).getAttribute("href")).toBe(
       "/en-IN/library",
     );
-    fireEvent.click(screen.getByRole("link", { name: "Import History" }));
+    fireEvent.click(screen.getByRole("link", { name: "Import History", current: "page" }));
     expect(navigate).toHaveBeenCalledWith("/en-IN/library/history");
     await waitFor(() => expect(trigger.getAttribute("aria-expanded")).toBe("false"));
   });
@@ -58,49 +58,16 @@ describe("breadcrumb click-only child menu", () => {
     expect(screen.queryByRole("link", { name: "Banking" })).toBeNull();
     expect(screen.getByRole("link", { name: "Bank Accounts" })).toBeTruthy();
   });
-  it.each(urlLocales)("distinguishes Account ancestor from Overview leaf in %s", async (locale) => {
-    const account = routeHref(urlRegistry.web.account, { locale });
+  it.each(urlLocales)("retains the registered Resources breadcrumb in %s", async (locale) => {
     const config = buildUseIntlProviderProps(buildIntlConfigForPreferences({ locale }));
     const t = createTranslator({ locale, messages: config.messages });
-    fixture("web", `${account}/security/sessions`, locale);
-    const navigation = screen.getByRole("navigation");
-    expect(
-      within(navigation).getByRole("button", {
-        name: t("Shell.breadcrumbChildren", { label: t("Web.nav.account") }),
-      }).textContent,
-    ).toBe(t("Web.nav.account"));
-    expect(
-      within(navigation).getByRole("button", {
-        name: t("Shell.breadcrumbChildren", { label: t("AuthSections.security") }),
-      }).textContent,
-    ).toBe(t("AuthSections.security"));
-    expect(
-      within(navigation)
-        .getByText(t("AuthSections.sessions"))
-        .closest('[aria-current="page"]')
-        ?.getAttribute("aria-current"),
-    ).toBe("page");
-    cleanup();
-    fixture("web", `/${locale}/settings/appearance/theme`, locale);
-    expect(
-      screen.getByRole("button", {
-        name: t("Shell.breadcrumbChildren", { label: t("Web.nav.settings") }),
-      }).textContent,
-    ).toBe(t("Web.nav.settings"));
-    expect(
-      screen.getByRole("button", {
-        name: t("Shell.breadcrumbChildren", { label: t("AuthSections.appearance") }),
-      }).textContent,
-    ).toBe(t("AuthSections.appearance"));
-    expect(
-      screen
-        .getByText(t("AuthSections.theme"))
-        .closest('[aria-current="page"]')
-        ?.getAttribute("aria-current"),
-    ).toBe("page");
-    cleanup();
-    fixture("web", account, locale);
-    const overview = screen.getByRole("button", { current: "page" });
-    expect(overview.textContent).toBe(t("AuthSections.overview"));
+    fixture("web", routeHref(urlRegistry.web.history, { locale }), locale);
+    const trigger = screen.getByRole("button", {
+      name: t("Shell.breadcrumbChildren", { label: t("Web.nav.library") }),
+    });
+    fireEvent.click(trigger);
+    await waitFor(() => expect(trigger.getAttribute("aria-expanded")).toBe("true"));
+    expect(screen.queryByText(t("Web.nav.storage"))).toBeNull();
+    expect(screen.queryByText(t("Web.nav.activity"))).toBeNull();
   });
 });

@@ -14,7 +14,12 @@ import {
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useTranslations } from "use-intl";
 
-import { ApplicationShell, useShellKit } from "@timestate/feature-shell-kit";
+import {
+  ApplicationShell,
+  SettingsDialogProvider,
+  useSettingsDialog,
+  useShellKit,
+} from "@timestate/feature-shell-kit";
 import { UploaderProvider, useUploaderKit } from "@timestate/feature-uploader-kit/provider";
 import {
   committedRoutePathname,
@@ -38,6 +43,7 @@ import {
   LibraryNavigation,
   useLibraryRouteTitle,
 } from "@/lib/library-navigation";
+import { SettingsDialogHost } from "@/lib/settings-dialog-host";
 
 const LazyUploadSheet = lazy(() =>
   import("@timestate/module-upload/sheet").then((module) => ({
@@ -91,7 +97,9 @@ function AuthenticatedLayout() {
   return (
     <UrlPresentationProvider actorKey={actorKey}>
       <UploaderProvider key={actorKey}>
-        <AuthenticatedShell />
+        <SettingsDialogProvider>
+          <AuthenticatedShell />
+        </SettingsDialogProvider>
       </UploaderProvider>
     </UrlPresentationProvider>
   );
@@ -110,6 +118,7 @@ function AuthenticatedShell() {
   const committedPath = useRouterState({ select: committedRoutePathname });
   const navigate = useNavigate();
   const { session } = Route.useRouteContext();
+  const openSettings = useSettingsDialog((state) => state.openSettings);
   const title = useLibraryRouteTitle(committedPath);
   const canUpload = session.roles.includes("user") || session.roles.includes("admin");
   const { visibility, open: openSheet } = useUploaderKit();
@@ -236,10 +245,9 @@ function AuthenticatedShell() {
           )
         }
         navigation={<LibraryNavigation locale={locale} />}
-        navigationFooter={<LibraryFooterNavigation locale={locale} />}
+        navigationFooter={<LibraryFooterNavigation />}
         account={{
-          href: routeHref(urlRegistry.web.account, { locale }),
-          onNavigate: (href) => void navigate({ href }),
+          onNavigate: () => openSettings("profile"),
           identity: accountIdentity,
         }}
         signingOut={signingOut.isPending}
@@ -247,6 +255,7 @@ function AuthenticatedShell() {
       >
         <Outlet />
       </ApplicationShell>
+      <SettingsDialogHost locale={locale} session={session} />
       {canUpload && (uploaderActivated || visibility !== "closed") && (
         <Suspense fallback={null}>
           <LazyUploadSheet labels={uploadLabels} direction={locale === "ur-IN" ? "rtl" : "ltr"} />

@@ -17,7 +17,9 @@
     "@timestate/packages-ui": "workspace:*",
     "lucide-react": "1.96.0",
     "react": "catalog:",
-    "@timestate/feature-action-kit": "workspace:*"
+    "@timestate/feature-action-kit": "workspace:*",
+    "zustand": "catalog:",
+    "@timestate/packages-config": "workspace:*"
   },
   "devDependencies": {
     "@timestate/packages-typescript-config": "workspace:*",

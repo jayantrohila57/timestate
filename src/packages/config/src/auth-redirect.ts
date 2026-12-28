@@ -149,18 +149,17 @@ export function createAppBackNavigation(
 export function buildAuthUrl(
   webOrigin: string,
   locale: string,
-  mode: "sign-in" | "sign-up" | "account",
+  mode: "sign-in" | "sign-up",
   returnTo?: string,
   gatewayOrigin?: string,
 ): string {
   const target = {
     "sign-in": urlRegistry.web.signIn,
     "sign-up": urlRegistry.web.signUp,
-    account: urlRegistry.web.account,
   }[mode];
   const url = new URL(
     absoluteAppHref("web", routeHref(target, { locale }), webOrigin, gatewayOrigin),
   );
-  if (returnTo && mode !== "account") url.searchParams.set("returnTo", returnTo);
+  if (returnTo) url.searchParams.set("returnTo", returnTo);
   return url.href;
 }

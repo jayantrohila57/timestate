@@ -36,7 +36,6 @@ The pathless `_authenticated` route group owns the session guard and sole applic
 | `/$locale/library`                     | Session   | Library parent; blank Library tab                                                                      |
 | `/$locale/library/storage`             | Session   | Blank Storage tab scaffold                                                                             |
 | `/$locale/library/history`             | Session   | History tab (upload history)                                                                           |
-| `/$locale/library/activity`            | Session   | Blank Library activity scaffold                                                                        |
 | `/$locale/library?perspective=bin`     | Session   | Explorer Bin scaffold (no trash listing or restore workflow yet); legacy `/library/bin` redirects here |
 | `/$locale/account`                     | Protected | Account overview                                                                                       |
 | `/$locale/account/activity`            | Protected | Account activity                                                                                       |
@@ -147,4 +146,4 @@ The locale root renders a minimal public Get Started landing for anonymous visit
 
 ### Account, Settings and Legal & Privacy
 
-Each path is locale-prefixed. `/account` includes profile, activity (and activity ID), notifications, and `/account/security/{sessions,password,connected-accounts,device-authorization,permissions}`. `/settings` remains the overview, with `/settings/appearance/{theme,density,sidebar,zoom}` and `/settings/language-region/{language,region,currency,date-time,numbers}`. `/legal-privacy/privacy-data/{consents,legal-acceptance,data-export,account-deletion}` and `/legal-privacy/help-support/{overview,support-tickets}` retain their honest deferred states. Parent section indexes open their first child. No old Auth application route aliases exist.
+Settings is a single authenticated shell modal, not a URL family. Account, Security (including Privacy & Data), Preferences and Storage & Usage use typed modal destinations. Legal & Support is a separate authenticated shell modal, with no standalone route. No old Auth or retired Settings URLs redirect.

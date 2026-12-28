@@ -1,5 +1,3 @@
-import type { SessionUser } from "@/lib/auth-api";
-
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createMemoryHistory, RouterProvider } from "@tanstack/react-router";
 import {
@@ -12,18 +10,25 @@ import {
   waitFor,
   within,
 } from "@testing-library/react";
+import { createTranslator } from "use-intl";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { getMessages } from "@timestate/feature-intl";
 import { MutationFeedbackProvider } from "@timestate/feature-query-kit";
-import { useNavAccordion } from "@timestate/feature-shell-kit";
+import { createSettingsDialogStore, useNavAccordion } from "@timestate/feature-shell-kit";
 import {
+  isProtectedReturnPath,
+  legalSupportGroups,
+  matchUrlRoute,
   routeEntries,
   routeHref,
+  settingsDialogGroups,
+  settingsDialogItems,
   urlLocales,
-  urlNavigation,
   urlRegistry,
 } from "@timestate/packages-config/url-registry";
 
+import { resolveLegacyWebHref } from "@/lib/section-routing";
 import { createAppRouter } from "@/router";
 
 vi.mock("@/lib/auth-api", () => ({
@@ -56,62 +61,113 @@ function renderAt(path: string) {
 
 afterEach(cleanup);
 
-describe("protected account route", () => {
-  it("redirects anonymous users to sign-in", async () => {
-    vi.mocked(fetchAuthSession).mockResolvedValue(null);
-    const { router } = renderAt("/en-IN/account");
-
-    await waitFor(() => {
-      expect(router.state.location.pathname).toBe("/en-IN/sign-in");
-    });
-  });
-
-  it("renders grouped Personal navigation without exposing the session identifier", async () => {
-    const session: SessionUser = { id: "user-1", roles: ["user"] };
-    vi.mocked(fetchAuthSession).mockResolvedValue(session);
-    const { view } = renderAt("/en-IN/account");
-
-    expect(await view.findByRole("tab", { name: "Overview" })).toBeTruthy();
-    expect(screen.queryByText(/user-1/)).toBeNull();
-    expect(screen.getByRole("tab", { name: "Profile" })).toBeTruthy();
-    expect(urlNavigation.web.accountSections.map((section) => section.parent.labelKey)).toContain(
-      "AuthSections.security",
-    );
-    expect(urlNavigation.web.legalPrivacy.map((section) => section.parent.labelKey)).toContain(
-      "AuthSections.privacyData",
-    );
-  });
-
-  it("matches every registered personal leaf and existing activity deep link", () => {
+describe("modal-only account and settings", () => {
+  it.each(urlLocales)(
+    "localizes all Settings item labels, titles, descriptions, and shell counts in %s",
+    (locale) => {
+      const errors: string[] = [];
+      const t = createTranslator({
+        locale,
+        messages: getMessages(locale),
+        onError: (error) => errors.push(error.message),
+      });
+      for (const group of legalSupportGroups) {
+        expect(t(group.labelKey)).not.toBe(group.labelKey);
+        for (const leaf of group.children) {
+          expect(t(leaf.labelKey)).not.toBe(leaf.labelKey);
+          expect(t(leaf.descriptionKey)).not.toBe(leaf.descriptionKey);
+        }
+      }
+      for (const group of settingsDialogGroups) {
+        expect(t(group.labelKey)).not.toBe(group.labelKey);
+        for (const leaf of group.children) {
+          expect(t(leaf.labelKey)).not.toBe(leaf.labelKey);
+          expect(t(leaf.titleKey)).not.toBe(leaf.titleKey);
+          expect(t(leaf.descriptionKey)).not.toBe(leaf.descriptionKey);
+        }
+      }
+      for (const count of [0, 1, 2, 1000]) {
+        for (const key of [
+          "Shell.itemCount",
+          "Shell.unreadCount",
+          "Web.explorer.itemCount",
+        ] as const) {
+          const value = t(key, { count });
+          expect(value).not.toBe(key);
+          expect(value).toContain(new Intl.NumberFormat(locale).format(count));
+        }
+      }
+      expect(errors).toEqual([]);
+    },
+  );
+  it("rejects every retired route and obsolete alias in all four locales", () => {
     const router = createAppRouter({ queryClient: new QueryClient() });
     router.update({ history: createMemoryHistory() });
-    for (const route of [
-      ...urlNavigation.web.personal,
-      ...urlNavigation.web.accountSections.flatMap((section) => section.children),
-    ]) {
-      const path = routeHref(route, { locale: "en-IN" });
-      const match = router.matchRoutes(path).at(-1);
-      expect(match?.routeId, path).not.toMatch(/\/\$$/);
-      expect(match?.routeId, path).toBeTruthy();
-      expect(match?.pathname.replace(/\/$/, ""), path).toBe(path);
-    }
-    const deep = routeHref(urlRegistry.web.accountActivityDetail, {
-      locale: "en-IN",
-      activityId: "example",
-    });
-    expect(router.matchRoutes(deep).at(-1)?.params).toMatchObject({ activityId: "example" });
-  });
-
-  it("keeps the historical Security entry and opens Sessions in its own layout", async () => {
-    vi.mocked(fetchAuthSession).mockResolvedValue({ id: "user-1", roles: ["user"] });
-    const { router, view } = renderAt("/en-IN/account/security");
-    await waitFor(() =>
-      expect(router.state.location.pathname).toBe("/en-IN/account/security/sessions"),
-    );
-    expect(
-      await within(view.container).findByRole("tab", { name: "Active sessions" }),
-    ).toBeTruthy();
-    expect(within(view.container).queryByRole("tab", { name: "Overview" })).toBeNull();
+    const retired = [
+      "account",
+      "account/profile",
+      "account/activity",
+      "account/activity/sample",
+      "account/notifications",
+      "account/security",
+      "account/security/sessions",
+      "account/security/password",
+      "account/security/connected-accounts",
+      "account/security/device-authorization",
+      "account/security/permissions",
+      "settings",
+      "settings/appearance",
+      "settings/appearance/theme",
+      "settings/appearance/density",
+      "settings/appearance/sidebar",
+      "settings/appearance/zoom",
+      "settings/language-region",
+      "settings/language-region/language",
+      "settings/language-region/region",
+      "settings/language-region/currency",
+      "settings/language-region/date-time",
+      "settings/language-region/numbers",
+      "legal-privacy/help-support",
+      "legal-privacy/help-support/overview",
+      "legal-privacy/help-support/support-tickets",
+      "legal-privacy/privacy-data",
+      "legal-privacy/privacy-data/consents",
+      "legal-privacy/privacy-data/legal-acceptance",
+      "legal-privacy/privacy-data/data-export",
+      "legal-privacy/privacy-data/account-deletion",
+      "library/storage",
+      "library/activity",
+      "storage",
+      "activity",
+      "activity/sample",
+      "notifications",
+      "file-management/activity",
+      "file-management/storage",
+      "help-support",
+      "legal-privacy",
+      "library/settings",
+      "library/settings/categories",
+      "library/settings/tags",
+      "file-management/settings",
+      "file-management/settings/categories",
+      "file-management/settings/tags",
+    ];
+    for (const locale of urlLocales)
+      for (const path of retired) {
+        const href = `/${locale}/${path}`;
+        expect(matchUrlRoute("web", href), href).toBeUndefined();
+        expect(isProtectedReturnPath("web", href), href).toBe(false);
+        expect(
+          resolveLegacyWebHref({ pathname: href, searchStr: "", hash: "" }, locale),
+          href,
+        ).toBeUndefined();
+        expect(router.matchRoutes(href).at(-1)?.routeId, href).toMatch(/\/\$$/);
+      }
+    expect(routeEntries("web")).toHaveLength(40);
+    expect(routeEntries("web").filter(({ route }) => route.access === "session")).toHaveLength(36);
+    const leaves = settingsDialogGroups.flatMap((group) => [...group.children]);
+    expect(leaves).toHaveLength(14);
+    expect(new Set(leaves.map((leaf) => leaf.id)).size).toBe(14);
   });
 });
 
@@ -165,7 +221,7 @@ describe("single Web SPA route migration", () => {
     const { router } = renderAt("/en-IN/sign-in");
     await waitFor(() => expect(router.state.location.pathname).toBe("/en-IN/overview"));
   });
-  it("uses one Settings header and primary route tabs", async () => {
+  it("uses the Settings modal-only navigation", async () => {
     vi.mocked(fetchAuthSession).mockResolvedValue({ id: "user-1", roles: ["user"] });
     const measure = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue({
       width: 1200,
@@ -178,18 +234,46 @@ describe("single Web SPA route migration", () => {
       bottom: 800,
       toJSON: () => ({}),
     });
-    const { view } = renderAt("/en-IN/settings/appearance/theme");
-    expect(await view.findByRole("tab", { name: "Appearance" })).toBeTruthy();
-    expect(view.getByRole("tab", { name: "Language & Region" })).toBeTruthy();
-    expect(view.container.querySelectorAll(".app-section-heading")).toHaveLength(1);
+    const { view } = renderAt("/en-IN/overview");
+    expect(await view.findByRole("button", { name: "Settings" })).toBeTruthy();
     const prefs = view.container.querySelector("[data-slot=shell-sidebar-preferences]");
-    expect(prefs?.textContent).toContain("Preferences");
-    expect(prefs?.textContent).toContain("Legal & Privacy");
-    expect(prefs?.textContent?.indexOf("Preferences")).toBeLessThan(
-      prefs?.textContent?.indexOf("Legal & Privacy") ?? 0,
-    );
+    expect(prefs?.textContent).toContain("Legal & Settings");
+    expect(prefs?.textContent).toContain("Legal & Support");
+    expect(
+      within(prefs as HTMLElement).getByRole("button", { name: "Legal & Support" }),
+    ).toBeTruthy();
     expect(prefs?.querySelectorAll("a[href*='/settings/appearance']")).toHaveLength(0);
     measure.mockRestore();
+  });
+  it("opens the same Legal & Support dialog in the public shell without exposing account settings", async () => {
+    vi.mocked(fetchAuthSession).mockResolvedValue(null);
+    const { view, router } = renderAt("/en-IN");
+    const legal = await view.findByRole("button", { name: "Legal & Support" });
+    const parent = view.container.querySelector("[data-public-intro-footer]");
+    fireEvent.click(legal);
+    const dialog = await screen.findByRole("dialog", { name: "Legal & Support" });
+    expect(dialog.querySelector('[data-slot="shell-sidebar"]')).toBeTruthy();
+    expect(dialog.querySelectorAll('[data-slot="shell-sidebar"] button')).toHaveLength(6);
+    fireEvent.click(within(dialog).getByRole("button", { name: "FAQs" }));
+    expect(dialog.querySelector('[data-slot="workspace-dialog-page-title"]')?.textContent).toBe(
+      "FAQs",
+    );
+    fireEvent.click(within(dialog).getByRole("button", { name: "Privacy Policy" }));
+    expect(dialog.querySelector('[data-slot="workspace-dialog-page-title"]')?.textContent).toBe(
+      "Privacy Policy",
+    );
+    expect(screen.queryByRole("dialog", { name: "Settings" })).toBeNull();
+    expect(router.state.location.pathname).toBe("/en-IN");
+    await act(async () => {
+      await router.navigate({ to: urlRegistry.web.signIn.path, params: { locale: "en-IN" } });
+    });
+    expect(view.container.querySelector("[data-public-intro-footer]")).toBe(parent);
+    expect(screen.getByRole("dialog", { name: "Legal & Support" })).toBe(dialog);
+    fireEvent.keyDown(dialog, { key: "Escape" });
+    await waitFor(() =>
+      expect(screen.queryByRole("dialog", { name: "Legal & Support" })).toBeNull(),
+    );
+    expect(router.state.location.pathname).toBe("/en-IN/sign-in");
   });
   it("renders the anonymous Web landing and its Get Started link", async () => {
     vi.mocked(fetchAuthSession).mockResolvedValue(null);
@@ -250,4 +334,180 @@ describe("single Web SPA route migration", () => {
       expect(viewport?.getAttribute("data-position")).toBe("top-center");
     },
   );
+  it("opens and closes the workspace settings dialog without navigating", async () => {
+    vi.mocked(fetchAuthSession).mockResolvedValue({ id: "user-1", roles: ["user"] });
+    const measure = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue({
+      width: 1200,
+      height: 800,
+      x: 0,
+      y: 0,
+      top: 0,
+      left: 0,
+      right: 1200,
+      bottom: 800,
+      toJSON: () => ({}),
+    });
+    try {
+      const { view, router } = renderAt("/en-IN/overview");
+      const settings = await view.findByRole("button", { name: "Settings" });
+      const before = router.state.location.href;
+      settings.focus();
+      fireEvent.click(settings);
+      const dialog = await screen.findByRole("dialog", { name: "Settings" });
+      expect(dialog).toBeTruthy();
+      expect(settings.getAttribute("aria-expanded")).toBe("true");
+      expect(router.state.location.href).toBe(before);
+      expect(within(dialog).getByRole("button", { name: "Close settings" })).toBeTruthy();
+      expect(dialog.querySelector("[data-slot=shell-sidebar][data-variant=inset]")).toBeTruthy();
+      expect(dialog.querySelector("[data-slot=shell-inset][data-variant=inset]")).toBeTruthy();
+      expect(dialog.querySelector("[data-slot=dialog-title]")?.classList.contains("sr-only")).toBe(
+        false,
+      );
+      fireEvent.keyDown(dialog, { key: "Escape" });
+      await waitFor(() => expect(screen.queryByRole("dialog", { name: "Settings" })).toBeNull());
+      expect(settings.getAttribute("aria-expanded")).toBe("false");
+      expect(router.state.location.href).toBe(before);
+    } finally {
+      measure.mockRestore();
+    }
+  });
+  it("scopes Settings open and close state to a single authenticated store", () => {
+    const first = createSettingsDialogStore(),
+      second = createSettingsDialogStore();
+    first.getState().openSettings("overview");
+    expect(first.getState().selected).toBe("profile");
+    expect(first.getState().dialog).toBe("settings");
+    first.getState().openHelp("cookies");
+    expect(first.getState().helpSelected).toBe("cookies");
+    expect(first.getState().dialog).toBe("help");
+    first.getState().closeSettings();
+    expect(first.getState().dialog).toBe("help");
+    first.getState().closeHelp();
+    expect(second.getState().dialog).toBeNull();
+    first.getState().closeSettings();
+    expect(first.getState().dialog).toBeNull();
+  });
+  it("keeps one Settings dialog mounted across authenticated route switches", async () => {
+    vi.mocked(fetchAuthSession).mockResolvedValue({ id: "user-1", roles: ["user"] });
+    const measure = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue({
+      width: 1200,
+      height: 800,
+      x: 0,
+      y: 0,
+      top: 0,
+      left: 0,
+      right: 1200,
+      bottom: 800,
+      toJSON: () => ({}),
+    });
+    try {
+      const { view, router } = renderAt("/en-IN/overview");
+      const trigger = await view.findByRole("button", { name: "Settings" });
+      fireEvent.click(trigger);
+      const dialog = await screen.findByRole("dialog", { name: "Settings" });
+      await act(async () => {
+        await router.navigate({ to: urlRegistry.web.history.path, params: { locale: "en-IN" } });
+      });
+      expect(router.state.location.pathname).toBe("/en-IN/library/history");
+      expect(screen.getByRole("dialog", { name: "Settings" })).toBe(dialog);
+      expect(document.querySelectorAll("[data-workspace-dialog-shell=true]")).toHaveLength(1);
+      expect(dialog.querySelectorAll("[data-settings-card]")).toHaveLength(1);
+      expect(
+        Array.from(
+          dialog.querySelectorAll('[data-slot="workspace-dialog-nav-group"] h3'),
+          (heading) => heading.textContent,
+        ),
+      ).toEqual(["Account", "Security", "Preferences", "Storage & Usage"]);
+      expect(
+        dialog.querySelectorAll('[data-slot="workspace-dialog-nav-group"] button'),
+      ).toHaveLength(14);
+      expect(within(dialog).getByRole("button", { name: "Activity" })).toBeTruthy();
+      expect(within(dialog).getByRole("button", { name: "Notifications" })).toBeTruthy();
+      expect(within(dialog).getByRole("button", { name: "Profile" })).toBeTruthy();
+      expect(within(dialog).queryByRole("button", { name: "Overview" })).toBeNull();
+      expect(within(dialog).queryByRole("button", { name: "Permissions" })).toBeNull();
+      expect(dialog.querySelector("[data-settings-card]")?.getAttribute("data-settings-card")).toBe(
+        "profile",
+      );
+      expect(
+        dialog.querySelector('[data-slot="workspace-dialog-nav-group"][aria-label="Preferences"]')
+          ?.textContent,
+      ).toContain("Notifications");
+      fireEvent.click(within(dialog).getByRole("button", { name: "Preferences" }));
+      expect(dialog.querySelector("[data-settings-card]")?.getAttribute("data-settings-card")).toBe(
+        "preferences",
+      );
+      expect(
+        dialog.querySelectorAll('[data-settings-card] [data-slot="form-section"]'),
+      ).toHaveLength(4);
+      expect(dialog.querySelectorAll('[data-settings-card] [data-slot="card"]')).toHaveLength(0);
+      expect(within(dialog).getAllByText("Coming soon")).toHaveLength(3);
+      fireEvent.click(within(dialog).getByRole("button", { name: "Language & Region" }));
+      expect(
+        dialog.querySelectorAll('[data-settings-card] [data-slot="form-section"]'),
+      ).toHaveLength(2);
+      expect(dialog.querySelectorAll('[data-settings-card] [data-slot="card"]')).toHaveLength(0);
+      fireEvent.click(within(dialog).getByRole("button", { name: "Currency & Formats" }));
+      expect(
+        dialog.querySelectorAll('[data-settings-card] [data-slot="form-section"]'),
+      ).toHaveLength(3);
+      expect(dialog.querySelectorAll('[data-settings-card] [data-slot="card"]')).toHaveLength(0);
+      expect(within(dialog).queryByRole("tab")).toBeNull();
+      expect(dialog.querySelectorAll('button[aria-current="true"]')).toHaveLength(1);
+      fireEvent.click(within(dialog).getByRole("button", { name: "Privacy & Data" }));
+      expect(
+        dialog.querySelectorAll('[data-settings-card] [data-slot="form-section"]'),
+      ).toHaveLength(3);
+      expect(within(dialog).getAllByText("Coming soon")).toHaveLength(3);
+      fireEvent.click(within(dialog).getByRole("button", { name: "Account Deletion" }));
+      expect(dialog.querySelector('[data-slot="workspace-dialog-page-title"]')?.textContent).toBe(
+        "Account Deletion",
+      );
+      expect(dialog.querySelector("[data-settings-card]")?.getAttribute("data-settings-card")).toBe(
+        "accountDeletion",
+      );
+      expect(within(dialog).getByText("Coming soon")).toBeTruthy();
+      expect(dialog.querySelectorAll("[data-settings-card] button")).toHaveLength(0);
+      fireEvent.click(within(dialog).getByRole("button", { name: "Usage" }));
+      expect(within(dialog).getByText("Coming soon")).toBeTruthy();
+      expect(dialog.querySelector("[data-settings-card]")?.getAttribute("data-settings-card")).toBe(
+        "usage",
+      );
+      fireEvent.click(within(dialog).getByRole("button", { name: "Storage" }));
+      expect(within(dialog).getByText("Coming soon")).toBeTruthy();
+      expect(dialog.querySelector('[data-slot="route-state-illustration"]')).toBeTruthy();
+      fireEvent.click(within(dialog).getByRole("button", { name: "Password" }));
+      expect(dialog.querySelector("[data-settings-card]")?.getAttribute("data-settings-card")).toBe(
+        settingsDialogItems.password.id,
+      );
+      expect(dialog.querySelectorAll("[data-settings-card]")).toHaveLength(1);
+      expect(dialog.querySelectorAll('[data-settings-card] [data-slot="card"]')).toHaveLength(0);
+      const viewport = dialog.querySelector<HTMLElement>(
+        '[data-slot="workspace-dialog-content"] [data-slot="scroll-area-viewport"]',
+      );
+      expect(viewport?.style.overflowX).toBe("hidden");
+      expect(viewport?.style.overflowY).toBe("auto");
+      expect(router.state.location.pathname).toBe("/en-IN/library/history");
+      fireEvent.keyDown(dialog, { key: "Escape" });
+      await waitFor(() => expect(screen.queryByRole("dialog", { name: "Settings" })).toBeNull());
+      expect(router.state.location.pathname).toBe("/en-IN/library/history");
+      fireEvent.click(view.getByRole("button", { name: "Legal & Support" }));
+      const help = await screen.findByRole("dialog", { name: "Legal & Support" });
+      expect(help.querySelector('[data-slot="shell-sidebar"]')).toBeTruthy();
+      expect(help.querySelectorAll('[data-slot="shell-sidebar"] button')).toHaveLength(6);
+      fireEvent.click(within(help).getByRole("button", { name: "Contact Support" }));
+      expect(help.querySelector('[data-slot="workspace-dialog-page-title"]')?.textContent).toBe(
+        "Contact Support",
+      );
+      expect(help.querySelector('[data-slot="workspace-dialog-content"]')).toBeTruthy();
+      expect(screen.queryByRole("dialog", { name: "Settings" })).toBeNull();
+      fireEvent.keyDown(help, { key: "Escape" });
+      await waitFor(() =>
+        expect(screen.queryByRole("dialog", { name: "Legal & Support" })).toBeNull(),
+      );
+      expect(router.state.location.pathname).toBe("/en-IN/library/history");
+    } finally {
+      measure.mockRestore();
+    }
+  });
 });

@@ -14,24 +14,18 @@ import { Route as LocaleRouteRouteImport } from './routes/$locale/route'
 import { Route as LocaleSplatRouteImport } from './routes/$locale/$'
 import { Route as LocaleAuthenticatedRouteRouteImport } from './routes/$locale/_authenticated/route'
 import { Route as LocalePublicRouteRouteImport } from './routes/$locale/_public/route'
-import { Route as LocaleAuthenticatedAccountRouteRouteImport } from './routes/$locale/_authenticated/account/route'
 import { Route as LocaleAuthenticatedBankingRouteRouteImport } from './routes/$locale/_authenticated/banking/route'
 import { Route as LocaleAuthenticatedCreditBorrowingRouteRouteImport } from './routes/$locale/_authenticated/credit-borrowing/route'
 import { Route as LocaleAuthenticatedInsuranceRouteRouteImport } from './routes/$locale/_authenticated/insurance/route'
 import { Route as LocaleAuthenticatedInvestmentsRouteRouteImport } from './routes/$locale/_authenticated/investments/route'
-import { Route as LocaleAuthenticatedLegalPrivacyRouteRouteImport } from './routes/$locale/_authenticated/legal-privacy/route'
 import { Route as LocaleAuthenticatedLibraryRouteRouteImport } from './routes/$locale/_authenticated/library/route'
 import { Route as LocaleAuthenticatedMastersRouteRouteImport } from './routes/$locale/_authenticated/masters/route'
 import { Route as LocaleAuthenticatedOverviewRouteRouteImport } from './routes/$locale/_authenticated/overview/route'
 import { Route as LocaleAuthenticatedPaymentsRouteRouteImport } from './routes/$locale/_authenticated/payments/route'
 import { Route as LocaleAuthenticatedRetirementRouteRouteImport } from './routes/$locale/_authenticated/retirement/route'
-import { Route as LocaleAuthenticatedSettingsRouteRouteImport } from './routes/$locale/_authenticated/settings/route'
 import { Route as LocalePublicIndexRouteImport } from './routes/$locale/_public/index'
 import { Route as LocalePublicSignInRouteRouteImport } from './routes/$locale/_public/sign-in/route'
 import { Route as LocalePublicSignUpRouteRouteImport } from './routes/$locale/_public/sign-up/route'
-import { Route as LocaleAuthenticatedAccountSplatRouteImport } from './routes/$locale/_authenticated/account/$'
-import { Route as LocaleAuthenticatedAccountPersonalRouteRouteImport } from './routes/$locale/_authenticated/account/_personal/route'
-import { Route as LocaleAuthenticatedAccountSecurityRouteRouteImport } from './routes/$locale/_authenticated/account/security/route'
 import { Route as LocaleAuthenticatedBankingIndexRouteImport } from './routes/$locale/_authenticated/banking/index'
 import { Route as LocaleAuthenticatedBankingBankAccountsRouteRouteImport } from './routes/$locale/_authenticated/banking/bank-accounts/route'
 import { Route as LocaleAuthenticatedBankingDepositsRouteRouteImport } from './routes/$locale/_authenticated/banking/deposits/route'
@@ -54,14 +48,10 @@ import { Route as LocaleAuthenticatedInvestmentsGovernmentSavingsRouteRouteImpor
 import { Route as LocaleAuthenticatedInvestmentsMutualFundsRouteRouteImport } from './routes/$locale/_authenticated/investments/mutual-funds/route'
 import { Route as LocaleAuthenticatedInvestmentsRealEstateRouteRouteImport } from './routes/$locale/_authenticated/investments/real-estate/route'
 import { Route as LocaleAuthenticatedInvestmentsTradingRouteRouteImport } from './routes/$locale/_authenticated/investments/trading/route'
-import { Route as LocaleAuthenticatedLegalPrivacyHelpSupportRouteRouteImport } from './routes/$locale/_authenticated/legal-privacy/help-support/route'
-import { Route as LocaleAuthenticatedLegalPrivacyPrivacyDataRouteRouteImport } from './routes/$locale/_authenticated/legal-privacy/privacy-data/route'
 import { Route as LocaleAuthenticatedLibraryIndexRouteImport } from './routes/$locale/_authenticated/library/index'
 import { Route as LocaleAuthenticatedLibrarySplatRouteImport } from './routes/$locale/_authenticated/library/$'
-import { Route as LocaleAuthenticatedLibraryActivityRouteRouteImport } from './routes/$locale/_authenticated/library/activity/route'
 import { Route as LocaleAuthenticatedLibraryBinRouteRouteImport } from './routes/$locale/_authenticated/library/bin/route'
 import { Route as LocaleAuthenticatedLibraryHistoryRouteRouteImport } from './routes/$locale/_authenticated/library/history/route'
-import { Route as LocaleAuthenticatedLibraryStorageRouteRouteImport } from './routes/$locale/_authenticated/library/storage/route'
 import { Route as LocaleAuthenticatedMastersIndexRouteImport } from './routes/$locale/_authenticated/masters/index'
 import { Route as LocaleAuthenticatedMastersSplatRouteImport } from './routes/$locale/_authenticated/masters/$'
 import { Route as LocaleAuthenticatedMastersInstitutionsRouteRouteImport } from './routes/$locale/_authenticated/masters/institutions/route'
@@ -73,15 +63,8 @@ import { Route as LocaleAuthenticatedPaymentsTransfersMandatesRouteRouteImport }
 import { Route as LocaleAuthenticatedRetirementIndexRouteImport } from './routes/$locale/_authenticated/retirement/index'
 import { Route as LocaleAuthenticatedRetirementPensionSchemesRouteRouteImport } from './routes/$locale/_authenticated/retirement/pension-schemes/route'
 import { Route as LocaleAuthenticatedRetirementProvidentFundsRouteRouteImport } from './routes/$locale/_authenticated/retirement/provident-funds/route'
-import { Route as LocaleAuthenticatedSettingsIndexRouteImport } from './routes/$locale/_authenticated/settings/index'
-import { Route as LocaleAuthenticatedSettingsAppearanceRouteRouteImport } from './routes/$locale/_authenticated/settings/appearance/route'
-import { Route as LocaleAuthenticatedSettingsLanguageRegionRouteRouteImport } from './routes/$locale/_authenticated/settings/language-region/route'
 import { Route as LocalePublicSignInIndexRouteImport } from './routes/$locale/_public/sign-in/index'
 import { Route as LocalePublicSignUpIndexRouteImport } from './routes/$locale/_public/sign-up/index'
-import { Route as LocaleAuthenticatedAccountPersonalIndexRouteImport } from './routes/$locale/_authenticated/account/_personal/index'
-import { Route as LocaleAuthenticatedAccountPersonalActivityRouteRouteImport } from './routes/$locale/_authenticated/account/_personal/activity/route'
-import { Route as LocaleAuthenticatedAccountPersonalNotificationsRouteRouteImport } from './routes/$locale/_authenticated/account/_personal/notifications/route'
-import { Route as LocaleAuthenticatedAccountSecurityIndexRouteImport } from './routes/$locale/_authenticated/account/security/index'
 import { Route as LocaleAuthenticatedBankingBankAccountsIndexRouteImport } from './routes/$locale/_authenticated/banking/bank-accounts/index'
 import { Route as LocaleAuthenticatedBankingDepositsIndexRouteImport } from './routes/$locale/_authenticated/banking/deposits/index'
 import { Route as LocaleAuthenticatedCreditBorrowingBnplIndexRouteImport } from './routes/$locale/_authenticated/credit-borrowing/bnpl/index'
@@ -100,47 +83,16 @@ import { Route as LocaleAuthenticatedInvestmentsGovernmentSavingsIndexRouteImpor
 import { Route as LocaleAuthenticatedInvestmentsMutualFundsIndexRouteImport } from './routes/$locale/_authenticated/investments/mutual-funds/index'
 import { Route as LocaleAuthenticatedInvestmentsRealEstateIndexRouteImport } from './routes/$locale/_authenticated/investments/real-estate/index'
 import { Route as LocaleAuthenticatedInvestmentsTradingIndexRouteImport } from './routes/$locale/_authenticated/investments/trading/index'
-import { Route as LocaleAuthenticatedLegalPrivacyHelpSupportIndexRouteImport } from './routes/$locale/_authenticated/legal-privacy/help-support/index'
-import { Route as LocaleAuthenticatedLegalPrivacyPrivacyDataIndexRouteImport } from './routes/$locale/_authenticated/legal-privacy/privacy-data/index'
-import { Route as LocaleAuthenticatedLibraryActivityIndexRouteImport } from './routes/$locale/_authenticated/library/activity/index'
 import { Route as LocaleAuthenticatedLibraryBinIndexRouteImport } from './routes/$locale/_authenticated/library/bin/index'
 import { Route as LocaleAuthenticatedLibraryHistoryIndexRouteImport } from './routes/$locale/_authenticated/library/history/index'
 import { Route as LocaleAuthenticatedLibraryHistoryUploadIdRouteRouteImport } from './routes/$locale/_authenticated/library/history/$uploadId/route'
-import { Route as LocaleAuthenticatedLibraryStorageIndexRouteImport } from './routes/$locale/_authenticated/library/storage/index'
 import { Route as LocaleAuthenticatedMastersInstitutionsIndexRouteImport } from './routes/$locale/_authenticated/masters/institutions/index'
 import { Route as LocaleAuthenticatedPaymentsCashIndexRouteImport } from './routes/$locale/_authenticated/payments/cash/index'
 import { Route as LocaleAuthenticatedPaymentsDigitalMoneyIndexRouteImport } from './routes/$locale/_authenticated/payments/digital-money/index'
 import { Route as LocaleAuthenticatedPaymentsTransfersMandatesIndexRouteImport } from './routes/$locale/_authenticated/payments/transfers-mandates/index'
 import { Route as LocaleAuthenticatedRetirementPensionSchemesIndexRouteImport } from './routes/$locale/_authenticated/retirement/pension-schemes/index'
 import { Route as LocaleAuthenticatedRetirementProvidentFundsIndexRouteImport } from './routes/$locale/_authenticated/retirement/provident-funds/index'
-import { Route as LocaleAuthenticatedSettingsAppearanceIndexRouteImport } from './routes/$locale/_authenticated/settings/appearance/index'
-import { Route as LocaleAuthenticatedSettingsLanguageRegionIndexRouteImport } from './routes/$locale/_authenticated/settings/language-region/index'
-import { Route as LocaleAuthenticatedAccountPersonalActivityIndexRouteImport } from './routes/$locale/_authenticated/account/_personal/activity/index'
-import { Route as LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRouteImport } from './routes/$locale/_authenticated/account/_personal/activity/$activityId/route'
-import { Route as LocaleAuthenticatedAccountPersonalNotificationsIndexRouteImport } from './routes/$locale/_authenticated/account/_personal/notifications/index'
-import { Route as LocaleAuthenticatedAccountPersonalProfileIndexRouteImport } from './routes/$locale/_authenticated/account/_personal/profile/index'
-import { Route as LocaleAuthenticatedAccountSecurityConnectedAccountsIndexRouteImport } from './routes/$locale/_authenticated/account/security/connected-accounts/index'
-import { Route as LocaleAuthenticatedAccountSecurityDeviceAuthorizationIndexRouteImport } from './routes/$locale/_authenticated/account/security/device-authorization/index'
-import { Route as LocaleAuthenticatedAccountSecurityPasswordIndexRouteImport } from './routes/$locale/_authenticated/account/security/password/index'
-import { Route as LocaleAuthenticatedAccountSecurityPermissionsIndexRouteImport } from './routes/$locale/_authenticated/account/security/permissions/index'
-import { Route as LocaleAuthenticatedAccountSecuritySessionsIndexRouteImport } from './routes/$locale/_authenticated/account/security/sessions/index'
-import { Route as LocaleAuthenticatedLegalPrivacyHelpSupportOverviewIndexRouteImport } from './routes/$locale/_authenticated/legal-privacy/help-support/overview/index'
-import { Route as LocaleAuthenticatedLegalPrivacyHelpSupportSupportTicketsIndexRouteImport } from './routes/$locale/_authenticated/legal-privacy/help-support/support-tickets/index'
-import { Route as LocaleAuthenticatedLegalPrivacyPrivacyDataAccountDeletionIndexRouteImport } from './routes/$locale/_authenticated/legal-privacy/privacy-data/account-deletion/index'
-import { Route as LocaleAuthenticatedLegalPrivacyPrivacyDataConsentsIndexRouteImport } from './routes/$locale/_authenticated/legal-privacy/privacy-data/consents/index'
-import { Route as LocaleAuthenticatedLegalPrivacyPrivacyDataDataExportIndexRouteImport } from './routes/$locale/_authenticated/legal-privacy/privacy-data/data-export/index'
-import { Route as LocaleAuthenticatedLegalPrivacyPrivacyDataLegalAcceptanceIndexRouteImport } from './routes/$locale/_authenticated/legal-privacy/privacy-data/legal-acceptance/index'
 import { Route as LocaleAuthenticatedLibraryHistoryUploadIdIndexRouteImport } from './routes/$locale/_authenticated/library/history/$uploadId/index'
-import { Route as LocaleAuthenticatedSettingsAppearanceDensityIndexRouteImport } from './routes/$locale/_authenticated/settings/appearance/density/index'
-import { Route as LocaleAuthenticatedSettingsAppearanceSidebarIndexRouteImport } from './routes/$locale/_authenticated/settings/appearance/sidebar/index'
-import { Route as LocaleAuthenticatedSettingsAppearanceThemeIndexRouteImport } from './routes/$locale/_authenticated/settings/appearance/theme/index'
-import { Route as LocaleAuthenticatedSettingsAppearanceZoomIndexRouteImport } from './routes/$locale/_authenticated/settings/appearance/zoom/index'
-import { Route as LocaleAuthenticatedSettingsLanguageRegionCurrencyIndexRouteImport } from './routes/$locale/_authenticated/settings/language-region/currency/index'
-import { Route as LocaleAuthenticatedSettingsLanguageRegionDateTimeIndexRouteImport } from './routes/$locale/_authenticated/settings/language-region/date-time/index'
-import { Route as LocaleAuthenticatedSettingsLanguageRegionLanguageIndexRouteImport } from './routes/$locale/_authenticated/settings/language-region/language/index'
-import { Route as LocaleAuthenticatedSettingsLanguageRegionNumbersIndexRouteImport } from './routes/$locale/_authenticated/settings/language-region/numbers/index'
-import { Route as LocaleAuthenticatedSettingsLanguageRegionRegionIndexRouteImport } from './routes/$locale/_authenticated/settings/language-region/region/index'
-import { Route as LocaleAuthenticatedAccountPersonalActivityActivityIdIndexRouteImport } from './routes/$locale/_authenticated/account/_personal/activity/$activityId/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -166,12 +118,6 @@ const LocalePublicRouteRoute = LocalePublicRouteRouteImport.update({
   id: '/_public',
   getParentRoute: () => LocaleRouteRoute,
 } as any)
-const LocaleAuthenticatedAccountRouteRoute =
-  LocaleAuthenticatedAccountRouteRouteImport.update({
-    id: '/account',
-    path: '/account',
-    getParentRoute: () => LocaleAuthenticatedRouteRoute,
-  } as any)
 const LocaleAuthenticatedBankingRouteRoute =
   LocaleAuthenticatedBankingRouteRouteImport.update({
     id: '/banking',
@@ -194,12 +140,6 @@ const LocaleAuthenticatedInvestmentsRouteRoute =
   LocaleAuthenticatedInvestmentsRouteRouteImport.update({
     id: '/investments',
     path: '/investments',
-    getParentRoute: () => LocaleAuthenticatedRouteRoute,
-  } as any)
-const LocaleAuthenticatedLegalPrivacyRouteRoute =
-  LocaleAuthenticatedLegalPrivacyRouteRouteImport.update({
-    id: '/legal-privacy',
-    path: '/legal-privacy',
     getParentRoute: () => LocaleAuthenticatedRouteRoute,
   } as any)
 const LocaleAuthenticatedLibraryRouteRoute =
@@ -232,12 +172,6 @@ const LocaleAuthenticatedRetirementRouteRoute =
     path: '/retirement',
     getParentRoute: () => LocaleAuthenticatedRouteRoute,
   } as any)
-const LocaleAuthenticatedSettingsRouteRoute =
-  LocaleAuthenticatedSettingsRouteRouteImport.update({
-    id: '/settings',
-    path: '/settings',
-    getParentRoute: () => LocaleAuthenticatedRouteRoute,
-  } as any)
 const LocalePublicIndexRoute = LocalePublicIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -253,23 +187,6 @@ const LocalePublicSignUpRouteRoute = LocalePublicSignUpRouteRouteImport.update({
   path: '/sign-up',
   getParentRoute: () => LocalePublicRouteRoute,
 } as any)
-const LocaleAuthenticatedAccountSplatRoute =
-  LocaleAuthenticatedAccountSplatRouteImport.update({
-    id: '/$',
-    path: '/$',
-    getParentRoute: () => LocaleAuthenticatedAccountRouteRoute,
-  } as any)
-const LocaleAuthenticatedAccountPersonalRouteRoute =
-  LocaleAuthenticatedAccountPersonalRouteRouteImport.update({
-    id: '/_personal',
-    getParentRoute: () => LocaleAuthenticatedAccountRouteRoute,
-  } as any)
-const LocaleAuthenticatedAccountSecurityRouteRoute =
-  LocaleAuthenticatedAccountSecurityRouteRouteImport.update({
-    id: '/security',
-    path: '/security',
-    getParentRoute: () => LocaleAuthenticatedAccountRouteRoute,
-  } as any)
 const LocaleAuthenticatedBankingIndexRoute =
   LocaleAuthenticatedBankingIndexRouteImport.update({
     id: '/',
@@ -402,18 +319,6 @@ const LocaleAuthenticatedInvestmentsTradingRouteRoute =
     path: '/trading',
     getParentRoute: () => LocaleAuthenticatedInvestmentsRouteRoute,
   } as any)
-const LocaleAuthenticatedLegalPrivacyHelpSupportRouteRoute =
-  LocaleAuthenticatedLegalPrivacyHelpSupportRouteRouteImport.update({
-    id: '/help-support',
-    path: '/help-support',
-    getParentRoute: () => LocaleAuthenticatedLegalPrivacyRouteRoute,
-  } as any)
-const LocaleAuthenticatedLegalPrivacyPrivacyDataRouteRoute =
-  LocaleAuthenticatedLegalPrivacyPrivacyDataRouteRouteImport.update({
-    id: '/privacy-data',
-    path: '/privacy-data',
-    getParentRoute: () => LocaleAuthenticatedLegalPrivacyRouteRoute,
-  } as any)
 const LocaleAuthenticatedLibraryIndexRoute =
   LocaleAuthenticatedLibraryIndexRouteImport.update({
     id: '/',
@@ -426,12 +331,6 @@ const LocaleAuthenticatedLibrarySplatRoute =
     path: '/$',
     getParentRoute: () => LocaleAuthenticatedLibraryRouteRoute,
   } as any)
-const LocaleAuthenticatedLibraryActivityRouteRoute =
-  LocaleAuthenticatedLibraryActivityRouteRouteImport.update({
-    id: '/activity',
-    path: '/activity',
-    getParentRoute: () => LocaleAuthenticatedLibraryRouteRoute,
-  } as any)
 const LocaleAuthenticatedLibraryBinRouteRoute =
   LocaleAuthenticatedLibraryBinRouteRouteImport.update({
     id: '/bin',
@@ -442,12 +341,6 @@ const LocaleAuthenticatedLibraryHistoryRouteRoute =
   LocaleAuthenticatedLibraryHistoryRouteRouteImport.update({
     id: '/history',
     path: '/history',
-    getParentRoute: () => LocaleAuthenticatedLibraryRouteRoute,
-  } as any)
-const LocaleAuthenticatedLibraryStorageRouteRoute =
-  LocaleAuthenticatedLibraryStorageRouteRouteImport.update({
-    id: '/storage',
-    path: '/storage',
     getParentRoute: () => LocaleAuthenticatedLibraryRouteRoute,
   } as any)
 const LocaleAuthenticatedMastersIndexRoute =
@@ -516,24 +409,6 @@ const LocaleAuthenticatedRetirementProvidentFundsRouteRoute =
     path: '/provident-funds',
     getParentRoute: () => LocaleAuthenticatedRetirementRouteRoute,
   } as any)
-const LocaleAuthenticatedSettingsIndexRoute =
-  LocaleAuthenticatedSettingsIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => LocaleAuthenticatedSettingsRouteRoute,
-  } as any)
-const LocaleAuthenticatedSettingsAppearanceRouteRoute =
-  LocaleAuthenticatedSettingsAppearanceRouteRouteImport.update({
-    id: '/appearance',
-    path: '/appearance',
-    getParentRoute: () => LocaleAuthenticatedSettingsRouteRoute,
-  } as any)
-const LocaleAuthenticatedSettingsLanguageRegionRouteRoute =
-  LocaleAuthenticatedSettingsLanguageRegionRouteRouteImport.update({
-    id: '/language-region',
-    path: '/language-region',
-    getParentRoute: () => LocaleAuthenticatedSettingsRouteRoute,
-  } as any)
 const LocalePublicSignInIndexRoute = LocalePublicSignInIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -544,30 +419,6 @@ const LocalePublicSignUpIndexRoute = LocalePublicSignUpIndexRouteImport.update({
   path: '/',
   getParentRoute: () => LocalePublicSignUpRouteRoute,
 } as any)
-const LocaleAuthenticatedAccountPersonalIndexRoute =
-  LocaleAuthenticatedAccountPersonalIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => LocaleAuthenticatedAccountPersonalRouteRoute,
-  } as any)
-const LocaleAuthenticatedAccountPersonalActivityRouteRoute =
-  LocaleAuthenticatedAccountPersonalActivityRouteRouteImport.update({
-    id: '/activity',
-    path: '/activity',
-    getParentRoute: () => LocaleAuthenticatedAccountPersonalRouteRoute,
-  } as any)
-const LocaleAuthenticatedAccountPersonalNotificationsRouteRoute =
-  LocaleAuthenticatedAccountPersonalNotificationsRouteRouteImport.update({
-    id: '/notifications',
-    path: '/notifications',
-    getParentRoute: () => LocaleAuthenticatedAccountPersonalRouteRoute,
-  } as any)
-const LocaleAuthenticatedAccountSecurityIndexRoute =
-  LocaleAuthenticatedAccountSecurityIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => LocaleAuthenticatedAccountSecurityRouteRoute,
-  } as any)
 const LocaleAuthenticatedBankingBankAccountsIndexRoute =
   LocaleAuthenticatedBankingBankAccountsIndexRouteImport.update({
     id: '/',
@@ -683,24 +534,6 @@ const LocaleAuthenticatedInvestmentsTradingIndexRoute =
     path: '/',
     getParentRoute: () => LocaleAuthenticatedInvestmentsTradingRouteRoute,
   } as any)
-const LocaleAuthenticatedLegalPrivacyHelpSupportIndexRoute =
-  LocaleAuthenticatedLegalPrivacyHelpSupportIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => LocaleAuthenticatedLegalPrivacyHelpSupportRouteRoute,
-  } as any)
-const LocaleAuthenticatedLegalPrivacyPrivacyDataIndexRoute =
-  LocaleAuthenticatedLegalPrivacyPrivacyDataIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => LocaleAuthenticatedLegalPrivacyPrivacyDataRouteRoute,
-  } as any)
-const LocaleAuthenticatedLibraryActivityIndexRoute =
-  LocaleAuthenticatedLibraryActivityIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => LocaleAuthenticatedLibraryActivityRouteRoute,
-  } as any)
 const LocaleAuthenticatedLibraryBinIndexRoute =
   LocaleAuthenticatedLibraryBinIndexRouteImport.update({
     id: '/',
@@ -718,12 +551,6 @@ const LocaleAuthenticatedLibraryHistoryUploadIdRouteRoute =
     id: '/$uploadId',
     path: '/$uploadId',
     getParentRoute: () => LocaleAuthenticatedLibraryHistoryRouteRoute,
-  } as any)
-const LocaleAuthenticatedLibraryStorageIndexRoute =
-  LocaleAuthenticatedLibraryStorageIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => LocaleAuthenticatedLibraryStorageRouteRoute,
   } as any)
 const LocaleAuthenticatedMastersInstitutionsIndexRoute =
   LocaleAuthenticatedMastersInstitutionsIndexRouteImport.update({
@@ -762,206 +589,29 @@ const LocaleAuthenticatedRetirementProvidentFundsIndexRoute =
     path: '/',
     getParentRoute: () => LocaleAuthenticatedRetirementProvidentFundsRouteRoute,
   } as any)
-const LocaleAuthenticatedSettingsAppearanceIndexRoute =
-  LocaleAuthenticatedSettingsAppearanceIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => LocaleAuthenticatedSettingsAppearanceRouteRoute,
-  } as any)
-const LocaleAuthenticatedSettingsLanguageRegionIndexRoute =
-  LocaleAuthenticatedSettingsLanguageRegionIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => LocaleAuthenticatedSettingsLanguageRegionRouteRoute,
-  } as any)
-const LocaleAuthenticatedAccountPersonalActivityIndexRoute =
-  LocaleAuthenticatedAccountPersonalActivityIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => LocaleAuthenticatedAccountPersonalActivityRouteRoute,
-  } as any)
-const LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRoute =
-  LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRouteImport.update({
-    id: '/$activityId',
-    path: '/$activityId',
-    getParentRoute: () => LocaleAuthenticatedAccountPersonalActivityRouteRoute,
-  } as any)
-const LocaleAuthenticatedAccountPersonalNotificationsIndexRoute =
-  LocaleAuthenticatedAccountPersonalNotificationsIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () =>
-      LocaleAuthenticatedAccountPersonalNotificationsRouteRoute,
-  } as any)
-const LocaleAuthenticatedAccountPersonalProfileIndexRoute =
-  LocaleAuthenticatedAccountPersonalProfileIndexRouteImport.update({
-    id: '/profile/',
-    path: '/profile/',
-    getParentRoute: () => LocaleAuthenticatedAccountPersonalRouteRoute,
-  } as any)
-const LocaleAuthenticatedAccountSecurityConnectedAccountsIndexRoute =
-  LocaleAuthenticatedAccountSecurityConnectedAccountsIndexRouteImport.update({
-    id: '/connected-accounts/',
-    path: '/connected-accounts/',
-    getParentRoute: () => LocaleAuthenticatedAccountSecurityRouteRoute,
-  } as any)
-const LocaleAuthenticatedAccountSecurityDeviceAuthorizationIndexRoute =
-  LocaleAuthenticatedAccountSecurityDeviceAuthorizationIndexRouteImport.update({
-    id: '/device-authorization/',
-    path: '/device-authorization/',
-    getParentRoute: () => LocaleAuthenticatedAccountSecurityRouteRoute,
-  } as any)
-const LocaleAuthenticatedAccountSecurityPasswordIndexRoute =
-  LocaleAuthenticatedAccountSecurityPasswordIndexRouteImport.update({
-    id: '/password/',
-    path: '/password/',
-    getParentRoute: () => LocaleAuthenticatedAccountSecurityRouteRoute,
-  } as any)
-const LocaleAuthenticatedAccountSecurityPermissionsIndexRoute =
-  LocaleAuthenticatedAccountSecurityPermissionsIndexRouteImport.update({
-    id: '/permissions/',
-    path: '/permissions/',
-    getParentRoute: () => LocaleAuthenticatedAccountSecurityRouteRoute,
-  } as any)
-const LocaleAuthenticatedAccountSecuritySessionsIndexRoute =
-  LocaleAuthenticatedAccountSecuritySessionsIndexRouteImport.update({
-    id: '/sessions/',
-    path: '/sessions/',
-    getParentRoute: () => LocaleAuthenticatedAccountSecurityRouteRoute,
-  } as any)
-const LocaleAuthenticatedLegalPrivacyHelpSupportOverviewIndexRoute =
-  LocaleAuthenticatedLegalPrivacyHelpSupportOverviewIndexRouteImport.update({
-    id: '/overview/',
-    path: '/overview/',
-    getParentRoute: () => LocaleAuthenticatedLegalPrivacyHelpSupportRouteRoute,
-  } as any)
-const LocaleAuthenticatedLegalPrivacyHelpSupportSupportTicketsIndexRoute =
-  LocaleAuthenticatedLegalPrivacyHelpSupportSupportTicketsIndexRouteImport.update(
-    {
-      id: '/support-tickets/',
-      path: '/support-tickets/',
-      getParentRoute: () =>
-        LocaleAuthenticatedLegalPrivacyHelpSupportRouteRoute,
-    } as any,
-  )
-const LocaleAuthenticatedLegalPrivacyPrivacyDataAccountDeletionIndexRoute =
-  LocaleAuthenticatedLegalPrivacyPrivacyDataAccountDeletionIndexRouteImport.update(
-    {
-      id: '/account-deletion/',
-      path: '/account-deletion/',
-      getParentRoute: () =>
-        LocaleAuthenticatedLegalPrivacyPrivacyDataRouteRoute,
-    } as any,
-  )
-const LocaleAuthenticatedLegalPrivacyPrivacyDataConsentsIndexRoute =
-  LocaleAuthenticatedLegalPrivacyPrivacyDataConsentsIndexRouteImport.update({
-    id: '/consents/',
-    path: '/consents/',
-    getParentRoute: () => LocaleAuthenticatedLegalPrivacyPrivacyDataRouteRoute,
-  } as any)
-const LocaleAuthenticatedLegalPrivacyPrivacyDataDataExportIndexRoute =
-  LocaleAuthenticatedLegalPrivacyPrivacyDataDataExportIndexRouteImport.update({
-    id: '/data-export/',
-    path: '/data-export/',
-    getParentRoute: () => LocaleAuthenticatedLegalPrivacyPrivacyDataRouteRoute,
-  } as any)
-const LocaleAuthenticatedLegalPrivacyPrivacyDataLegalAcceptanceIndexRoute =
-  LocaleAuthenticatedLegalPrivacyPrivacyDataLegalAcceptanceIndexRouteImport.update(
-    {
-      id: '/legal-acceptance/',
-      path: '/legal-acceptance/',
-      getParentRoute: () =>
-        LocaleAuthenticatedLegalPrivacyPrivacyDataRouteRoute,
-    } as any,
-  )
 const LocaleAuthenticatedLibraryHistoryUploadIdIndexRoute =
   LocaleAuthenticatedLibraryHistoryUploadIdIndexRouteImport.update({
     id: '/',
     path: '/',
     getParentRoute: () => LocaleAuthenticatedLibraryHistoryUploadIdRouteRoute,
   } as any)
-const LocaleAuthenticatedSettingsAppearanceDensityIndexRoute =
-  LocaleAuthenticatedSettingsAppearanceDensityIndexRouteImport.update({
-    id: '/density/',
-    path: '/density/',
-    getParentRoute: () => LocaleAuthenticatedSettingsAppearanceRouteRoute,
-  } as any)
-const LocaleAuthenticatedSettingsAppearanceSidebarIndexRoute =
-  LocaleAuthenticatedSettingsAppearanceSidebarIndexRouteImport.update({
-    id: '/sidebar/',
-    path: '/sidebar/',
-    getParentRoute: () => LocaleAuthenticatedSettingsAppearanceRouteRoute,
-  } as any)
-const LocaleAuthenticatedSettingsAppearanceThemeIndexRoute =
-  LocaleAuthenticatedSettingsAppearanceThemeIndexRouteImport.update({
-    id: '/theme/',
-    path: '/theme/',
-    getParentRoute: () => LocaleAuthenticatedSettingsAppearanceRouteRoute,
-  } as any)
-const LocaleAuthenticatedSettingsAppearanceZoomIndexRoute =
-  LocaleAuthenticatedSettingsAppearanceZoomIndexRouteImport.update({
-    id: '/zoom/',
-    path: '/zoom/',
-    getParentRoute: () => LocaleAuthenticatedSettingsAppearanceRouteRoute,
-  } as any)
-const LocaleAuthenticatedSettingsLanguageRegionCurrencyIndexRoute =
-  LocaleAuthenticatedSettingsLanguageRegionCurrencyIndexRouteImport.update({
-    id: '/currency/',
-    path: '/currency/',
-    getParentRoute: () => LocaleAuthenticatedSettingsLanguageRegionRouteRoute,
-  } as any)
-const LocaleAuthenticatedSettingsLanguageRegionDateTimeIndexRoute =
-  LocaleAuthenticatedSettingsLanguageRegionDateTimeIndexRouteImport.update({
-    id: '/date-time/',
-    path: '/date-time/',
-    getParentRoute: () => LocaleAuthenticatedSettingsLanguageRegionRouteRoute,
-  } as any)
-const LocaleAuthenticatedSettingsLanguageRegionLanguageIndexRoute =
-  LocaleAuthenticatedSettingsLanguageRegionLanguageIndexRouteImport.update({
-    id: '/language/',
-    path: '/language/',
-    getParentRoute: () => LocaleAuthenticatedSettingsLanguageRegionRouteRoute,
-  } as any)
-const LocaleAuthenticatedSettingsLanguageRegionNumbersIndexRoute =
-  LocaleAuthenticatedSettingsLanguageRegionNumbersIndexRouteImport.update({
-    id: '/numbers/',
-    path: '/numbers/',
-    getParentRoute: () => LocaleAuthenticatedSettingsLanguageRegionRouteRoute,
-  } as any)
-const LocaleAuthenticatedSettingsLanguageRegionRegionIndexRoute =
-  LocaleAuthenticatedSettingsLanguageRegionRegionIndexRouteImport.update({
-    id: '/region/',
-    path: '/region/',
-    getParentRoute: () => LocaleAuthenticatedSettingsLanguageRegionRouteRoute,
-  } as any)
-const LocaleAuthenticatedAccountPersonalActivityActivityIdIndexRoute =
-  LocaleAuthenticatedAccountPersonalActivityActivityIdIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () =>
-      LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRoute,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$locale': typeof LocaleRouteRouteWithChildren
   '/$locale/$': typeof LocaleSplatRoute
-  '/$locale/account': typeof LocaleAuthenticatedAccountRouteRouteWithChildren
   '/$locale/banking': typeof LocaleAuthenticatedBankingRouteRouteWithChildren
   '/$locale/credit-borrowing': typeof LocaleAuthenticatedCreditBorrowingRouteRouteWithChildren
   '/$locale/insurance': typeof LocaleAuthenticatedInsuranceRouteRouteWithChildren
   '/$locale/investments': typeof LocaleAuthenticatedInvestmentsRouteRouteWithChildren
-  '/$locale/legal-privacy': typeof LocaleAuthenticatedLegalPrivacyRouteRouteWithChildren
   '/$locale/library': typeof LocaleAuthenticatedLibraryRouteRouteWithChildren
   '/$locale/masters': typeof LocaleAuthenticatedMastersRouteRouteWithChildren
   '/$locale/overview': typeof LocaleAuthenticatedOverviewRouteRouteWithChildren
   '/$locale/payments': typeof LocaleAuthenticatedPaymentsRouteRouteWithChildren
   '/$locale/retirement': typeof LocaleAuthenticatedRetirementRouteRouteWithChildren
-  '/$locale/settings': typeof LocaleAuthenticatedSettingsRouteRouteWithChildren
   '/$locale/sign-in': typeof LocalePublicSignInRouteRouteWithChildren
   '/$locale/sign-up': typeof LocalePublicSignUpRouteRouteWithChildren
   '/$locale/': typeof LocalePublicIndexRoute
-  '/$locale/account/security': typeof LocaleAuthenticatedAccountSecurityRouteRouteWithChildren
   '/$locale/banking/bank-accounts': typeof LocaleAuthenticatedBankingBankAccountsRouteRouteWithChildren
   '/$locale/banking/deposits': typeof LocaleAuthenticatedBankingDepositsRouteRouteWithChildren
   '/$locale/credit-borrowing/bnpl': typeof LocaleAuthenticatedCreditBorrowingBnplRouteRouteWithChildren
@@ -980,21 +630,14 @@ export interface FileRoutesByFullPath {
   '/$locale/investments/mutual-funds': typeof LocaleAuthenticatedInvestmentsMutualFundsRouteRouteWithChildren
   '/$locale/investments/real-estate': typeof LocaleAuthenticatedInvestmentsRealEstateRouteRouteWithChildren
   '/$locale/investments/trading': typeof LocaleAuthenticatedInvestmentsTradingRouteRouteWithChildren
-  '/$locale/legal-privacy/help-support': typeof LocaleAuthenticatedLegalPrivacyHelpSupportRouteRouteWithChildren
-  '/$locale/legal-privacy/privacy-data': typeof LocaleAuthenticatedLegalPrivacyPrivacyDataRouteRouteWithChildren
-  '/$locale/library/activity': typeof LocaleAuthenticatedLibraryActivityRouteRouteWithChildren
   '/$locale/library/bin': typeof LocaleAuthenticatedLibraryBinRouteRouteWithChildren
   '/$locale/library/history': typeof LocaleAuthenticatedLibraryHistoryRouteRouteWithChildren
-  '/$locale/library/storage': typeof LocaleAuthenticatedLibraryStorageRouteRouteWithChildren
   '/$locale/masters/institutions': typeof LocaleAuthenticatedMastersInstitutionsRouteRouteWithChildren
   '/$locale/payments/cash': typeof LocaleAuthenticatedPaymentsCashRouteRouteWithChildren
   '/$locale/payments/digital-money': typeof LocaleAuthenticatedPaymentsDigitalMoneyRouteRouteWithChildren
   '/$locale/payments/transfers-mandates': typeof LocaleAuthenticatedPaymentsTransfersMandatesRouteRouteWithChildren
   '/$locale/retirement/pension-schemes': typeof LocaleAuthenticatedRetirementPensionSchemesRouteRouteWithChildren
   '/$locale/retirement/provident-funds': typeof LocaleAuthenticatedRetirementProvidentFundsRouteRouteWithChildren
-  '/$locale/settings/appearance': typeof LocaleAuthenticatedSettingsAppearanceRouteRouteWithChildren
-  '/$locale/settings/language-region': typeof LocaleAuthenticatedSettingsLanguageRegionRouteRouteWithChildren
-  '/$locale/account/$': typeof LocaleAuthenticatedAccountSplatRoute
   '/$locale/library/$': typeof LocaleAuthenticatedLibrarySplatRoute
   '/$locale/masters/$': typeof LocaleAuthenticatedMastersSplatRoute
   '/$locale/banking/': typeof LocaleAuthenticatedBankingIndexRoute
@@ -1006,14 +649,9 @@ export interface FileRoutesByFullPath {
   '/$locale/overview/': typeof LocaleAuthenticatedOverviewIndexRoute
   '/$locale/payments/': typeof LocaleAuthenticatedPaymentsIndexRoute
   '/$locale/retirement/': typeof LocaleAuthenticatedRetirementIndexRoute
-  '/$locale/settings/': typeof LocaleAuthenticatedSettingsIndexRoute
   '/$locale/sign-in/': typeof LocalePublicSignInIndexRoute
   '/$locale/sign-up/': typeof LocalePublicSignUpIndexRoute
-  '/$locale/account/activity': typeof LocaleAuthenticatedAccountPersonalActivityRouteRouteWithChildren
-  '/$locale/account/notifications': typeof LocaleAuthenticatedAccountPersonalNotificationsRouteRouteWithChildren
   '/$locale/library/history/$uploadId': typeof LocaleAuthenticatedLibraryHistoryUploadIdRouteRouteWithChildren
-  '/$locale/account/': typeof LocaleAuthenticatedAccountPersonalIndexRoute
-  '/$locale/account/security/': typeof LocaleAuthenticatedAccountSecurityIndexRoute
   '/$locale/banking/bank-accounts/': typeof LocaleAuthenticatedBankingBankAccountsIndexRoute
   '/$locale/banking/deposits/': typeof LocaleAuthenticatedBankingDepositsIndexRoute
   '/$locale/credit-borrowing/bnpl/': typeof LocaleAuthenticatedCreditBorrowingBnplIndexRoute
@@ -1032,54 +670,20 @@ export interface FileRoutesByFullPath {
   '/$locale/investments/mutual-funds/': typeof LocaleAuthenticatedInvestmentsMutualFundsIndexRoute
   '/$locale/investments/real-estate/': typeof LocaleAuthenticatedInvestmentsRealEstateIndexRoute
   '/$locale/investments/trading/': typeof LocaleAuthenticatedInvestmentsTradingIndexRoute
-  '/$locale/legal-privacy/help-support/': typeof LocaleAuthenticatedLegalPrivacyHelpSupportIndexRoute
-  '/$locale/legal-privacy/privacy-data/': typeof LocaleAuthenticatedLegalPrivacyPrivacyDataIndexRoute
-  '/$locale/library/activity/': typeof LocaleAuthenticatedLibraryActivityIndexRoute
   '/$locale/library/bin/': typeof LocaleAuthenticatedLibraryBinIndexRoute
   '/$locale/library/history/': typeof LocaleAuthenticatedLibraryHistoryIndexRoute
-  '/$locale/library/storage/': typeof LocaleAuthenticatedLibraryStorageIndexRoute
   '/$locale/masters/institutions/': typeof LocaleAuthenticatedMastersInstitutionsIndexRoute
   '/$locale/payments/cash/': typeof LocaleAuthenticatedPaymentsCashIndexRoute
   '/$locale/payments/digital-money/': typeof LocaleAuthenticatedPaymentsDigitalMoneyIndexRoute
   '/$locale/payments/transfers-mandates/': typeof LocaleAuthenticatedPaymentsTransfersMandatesIndexRoute
   '/$locale/retirement/pension-schemes/': typeof LocaleAuthenticatedRetirementPensionSchemesIndexRoute
   '/$locale/retirement/provident-funds/': typeof LocaleAuthenticatedRetirementProvidentFundsIndexRoute
-  '/$locale/settings/appearance/': typeof LocaleAuthenticatedSettingsAppearanceIndexRoute
-  '/$locale/settings/language-region/': typeof LocaleAuthenticatedSettingsLanguageRegionIndexRoute
-  '/$locale/account/activity/$activityId': typeof LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRouteWithChildren
-  '/$locale/account/activity/': typeof LocaleAuthenticatedAccountPersonalActivityIndexRoute
-  '/$locale/account/notifications/': typeof LocaleAuthenticatedAccountPersonalNotificationsIndexRoute
-  '/$locale/account/profile/': typeof LocaleAuthenticatedAccountPersonalProfileIndexRoute
-  '/$locale/account/security/connected-accounts/': typeof LocaleAuthenticatedAccountSecurityConnectedAccountsIndexRoute
-  '/$locale/account/security/device-authorization/': typeof LocaleAuthenticatedAccountSecurityDeviceAuthorizationIndexRoute
-  '/$locale/account/security/password/': typeof LocaleAuthenticatedAccountSecurityPasswordIndexRoute
-  '/$locale/account/security/permissions/': typeof LocaleAuthenticatedAccountSecurityPermissionsIndexRoute
-  '/$locale/account/security/sessions/': typeof LocaleAuthenticatedAccountSecuritySessionsIndexRoute
-  '/$locale/legal-privacy/help-support/overview/': typeof LocaleAuthenticatedLegalPrivacyHelpSupportOverviewIndexRoute
-  '/$locale/legal-privacy/help-support/support-tickets/': typeof LocaleAuthenticatedLegalPrivacyHelpSupportSupportTicketsIndexRoute
-  '/$locale/legal-privacy/privacy-data/account-deletion/': typeof LocaleAuthenticatedLegalPrivacyPrivacyDataAccountDeletionIndexRoute
-  '/$locale/legal-privacy/privacy-data/consents/': typeof LocaleAuthenticatedLegalPrivacyPrivacyDataConsentsIndexRoute
-  '/$locale/legal-privacy/privacy-data/data-export/': typeof LocaleAuthenticatedLegalPrivacyPrivacyDataDataExportIndexRoute
-  '/$locale/legal-privacy/privacy-data/legal-acceptance/': typeof LocaleAuthenticatedLegalPrivacyPrivacyDataLegalAcceptanceIndexRoute
   '/$locale/library/history/$uploadId/': typeof LocaleAuthenticatedLibraryHistoryUploadIdIndexRoute
-  '/$locale/settings/appearance/density/': typeof LocaleAuthenticatedSettingsAppearanceDensityIndexRoute
-  '/$locale/settings/appearance/sidebar/': typeof LocaleAuthenticatedSettingsAppearanceSidebarIndexRoute
-  '/$locale/settings/appearance/theme/': typeof LocaleAuthenticatedSettingsAppearanceThemeIndexRoute
-  '/$locale/settings/appearance/zoom/': typeof LocaleAuthenticatedSettingsAppearanceZoomIndexRoute
-  '/$locale/settings/language-region/currency/': typeof LocaleAuthenticatedSettingsLanguageRegionCurrencyIndexRoute
-  '/$locale/settings/language-region/date-time/': typeof LocaleAuthenticatedSettingsLanguageRegionDateTimeIndexRoute
-  '/$locale/settings/language-region/language/': typeof LocaleAuthenticatedSettingsLanguageRegionLanguageIndexRoute
-  '/$locale/settings/language-region/numbers/': typeof LocaleAuthenticatedSettingsLanguageRegionNumbersIndexRoute
-  '/$locale/settings/language-region/region/': typeof LocaleAuthenticatedSettingsLanguageRegionRegionIndexRoute
-  '/$locale/account/activity/$activityId/': typeof LocaleAuthenticatedAccountPersonalActivityActivityIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$locale': typeof LocalePublicIndexRoute
   '/$locale/$': typeof LocaleSplatRoute
-  '/$locale/account': typeof LocaleAuthenticatedAccountPersonalIndexRoute
-  '/$locale/legal-privacy': typeof LocaleAuthenticatedLegalPrivacyRouteRouteWithChildren
-  '/$locale/account/$': typeof LocaleAuthenticatedAccountSplatRoute
   '/$locale/library/$': typeof LocaleAuthenticatedLibrarySplatRoute
   '/$locale/masters/$': typeof LocaleAuthenticatedMastersSplatRoute
   '/$locale/banking': typeof LocaleAuthenticatedBankingIndexRoute
@@ -1091,10 +695,8 @@ export interface FileRoutesByTo {
   '/$locale/overview': typeof LocaleAuthenticatedOverviewIndexRoute
   '/$locale/payments': typeof LocaleAuthenticatedPaymentsIndexRoute
   '/$locale/retirement': typeof LocaleAuthenticatedRetirementIndexRoute
-  '/$locale/settings': typeof LocaleAuthenticatedSettingsIndexRoute
   '/$locale/sign-in': typeof LocalePublicSignInIndexRoute
   '/$locale/sign-up': typeof LocalePublicSignUpIndexRoute
-  '/$locale/account/security': typeof LocaleAuthenticatedAccountSecurityIndexRoute
   '/$locale/banking/bank-accounts': typeof LocaleAuthenticatedBankingBankAccountsIndexRoute
   '/$locale/banking/deposits': typeof LocaleAuthenticatedBankingDepositsIndexRoute
   '/$locale/credit-borrowing/bnpl': typeof LocaleAuthenticatedCreditBorrowingBnplIndexRoute
@@ -1113,45 +715,15 @@ export interface FileRoutesByTo {
   '/$locale/investments/mutual-funds': typeof LocaleAuthenticatedInvestmentsMutualFundsIndexRoute
   '/$locale/investments/real-estate': typeof LocaleAuthenticatedInvestmentsRealEstateIndexRoute
   '/$locale/investments/trading': typeof LocaleAuthenticatedInvestmentsTradingIndexRoute
-  '/$locale/legal-privacy/help-support': typeof LocaleAuthenticatedLegalPrivacyHelpSupportIndexRoute
-  '/$locale/legal-privacy/privacy-data': typeof LocaleAuthenticatedLegalPrivacyPrivacyDataIndexRoute
-  '/$locale/library/activity': typeof LocaleAuthenticatedLibraryActivityIndexRoute
   '/$locale/library/bin': typeof LocaleAuthenticatedLibraryBinIndexRoute
   '/$locale/library/history': typeof LocaleAuthenticatedLibraryHistoryIndexRoute
-  '/$locale/library/storage': typeof LocaleAuthenticatedLibraryStorageIndexRoute
   '/$locale/masters/institutions': typeof LocaleAuthenticatedMastersInstitutionsIndexRoute
   '/$locale/payments/cash': typeof LocaleAuthenticatedPaymentsCashIndexRoute
   '/$locale/payments/digital-money': typeof LocaleAuthenticatedPaymentsDigitalMoneyIndexRoute
   '/$locale/payments/transfers-mandates': typeof LocaleAuthenticatedPaymentsTransfersMandatesIndexRoute
   '/$locale/retirement/pension-schemes': typeof LocaleAuthenticatedRetirementPensionSchemesIndexRoute
   '/$locale/retirement/provident-funds': typeof LocaleAuthenticatedRetirementProvidentFundsIndexRoute
-  '/$locale/settings/appearance': typeof LocaleAuthenticatedSettingsAppearanceIndexRoute
-  '/$locale/settings/language-region': typeof LocaleAuthenticatedSettingsLanguageRegionIndexRoute
-  '/$locale/account/activity': typeof LocaleAuthenticatedAccountPersonalActivityIndexRoute
-  '/$locale/account/notifications': typeof LocaleAuthenticatedAccountPersonalNotificationsIndexRoute
-  '/$locale/account/profile': typeof LocaleAuthenticatedAccountPersonalProfileIndexRoute
-  '/$locale/account/security/connected-accounts': typeof LocaleAuthenticatedAccountSecurityConnectedAccountsIndexRoute
-  '/$locale/account/security/device-authorization': typeof LocaleAuthenticatedAccountSecurityDeviceAuthorizationIndexRoute
-  '/$locale/account/security/password': typeof LocaleAuthenticatedAccountSecurityPasswordIndexRoute
-  '/$locale/account/security/permissions': typeof LocaleAuthenticatedAccountSecurityPermissionsIndexRoute
-  '/$locale/account/security/sessions': typeof LocaleAuthenticatedAccountSecuritySessionsIndexRoute
-  '/$locale/legal-privacy/help-support/overview': typeof LocaleAuthenticatedLegalPrivacyHelpSupportOverviewIndexRoute
-  '/$locale/legal-privacy/help-support/support-tickets': typeof LocaleAuthenticatedLegalPrivacyHelpSupportSupportTicketsIndexRoute
-  '/$locale/legal-privacy/privacy-data/account-deletion': typeof LocaleAuthenticatedLegalPrivacyPrivacyDataAccountDeletionIndexRoute
-  '/$locale/legal-privacy/privacy-data/consents': typeof LocaleAuthenticatedLegalPrivacyPrivacyDataConsentsIndexRoute
-  '/$locale/legal-privacy/privacy-data/data-export': typeof LocaleAuthenticatedLegalPrivacyPrivacyDataDataExportIndexRoute
-  '/$locale/legal-privacy/privacy-data/legal-acceptance': typeof LocaleAuthenticatedLegalPrivacyPrivacyDataLegalAcceptanceIndexRoute
   '/$locale/library/history/$uploadId': typeof LocaleAuthenticatedLibraryHistoryUploadIdIndexRoute
-  '/$locale/settings/appearance/density': typeof LocaleAuthenticatedSettingsAppearanceDensityIndexRoute
-  '/$locale/settings/appearance/sidebar': typeof LocaleAuthenticatedSettingsAppearanceSidebarIndexRoute
-  '/$locale/settings/appearance/theme': typeof LocaleAuthenticatedSettingsAppearanceThemeIndexRoute
-  '/$locale/settings/appearance/zoom': typeof LocaleAuthenticatedSettingsAppearanceZoomIndexRoute
-  '/$locale/settings/language-region/currency': typeof LocaleAuthenticatedSettingsLanguageRegionCurrencyIndexRoute
-  '/$locale/settings/language-region/date-time': typeof LocaleAuthenticatedSettingsLanguageRegionDateTimeIndexRoute
-  '/$locale/settings/language-region/language': typeof LocaleAuthenticatedSettingsLanguageRegionLanguageIndexRoute
-  '/$locale/settings/language-region/numbers': typeof LocaleAuthenticatedSettingsLanguageRegionNumbersIndexRoute
-  '/$locale/settings/language-region/region': typeof LocaleAuthenticatedSettingsLanguageRegionRegionIndexRoute
-  '/$locale/account/activity/$activityId': typeof LocaleAuthenticatedAccountPersonalActivityActivityIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -1160,23 +732,18 @@ export interface FileRoutesById {
   '/$locale/_authenticated': typeof LocaleAuthenticatedRouteRouteWithChildren
   '/$locale/_public': typeof LocalePublicRouteRouteWithChildren
   '/$locale/$': typeof LocaleSplatRoute
-  '/$locale/_authenticated/account': typeof LocaleAuthenticatedAccountRouteRouteWithChildren
   '/$locale/_authenticated/banking': typeof LocaleAuthenticatedBankingRouteRouteWithChildren
   '/$locale/_authenticated/credit-borrowing': typeof LocaleAuthenticatedCreditBorrowingRouteRouteWithChildren
   '/$locale/_authenticated/insurance': typeof LocaleAuthenticatedInsuranceRouteRouteWithChildren
   '/$locale/_authenticated/investments': typeof LocaleAuthenticatedInvestmentsRouteRouteWithChildren
-  '/$locale/_authenticated/legal-privacy': typeof LocaleAuthenticatedLegalPrivacyRouteRouteWithChildren
   '/$locale/_authenticated/library': typeof LocaleAuthenticatedLibraryRouteRouteWithChildren
   '/$locale/_authenticated/masters': typeof LocaleAuthenticatedMastersRouteRouteWithChildren
   '/$locale/_authenticated/overview': typeof LocaleAuthenticatedOverviewRouteRouteWithChildren
   '/$locale/_authenticated/payments': typeof LocaleAuthenticatedPaymentsRouteRouteWithChildren
   '/$locale/_authenticated/retirement': typeof LocaleAuthenticatedRetirementRouteRouteWithChildren
-  '/$locale/_authenticated/settings': typeof LocaleAuthenticatedSettingsRouteRouteWithChildren
   '/$locale/_public/sign-in': typeof LocalePublicSignInRouteRouteWithChildren
   '/$locale/_public/sign-up': typeof LocalePublicSignUpRouteRouteWithChildren
   '/$locale/_public/': typeof LocalePublicIndexRoute
-  '/$locale/_authenticated/account/_personal': typeof LocaleAuthenticatedAccountPersonalRouteRouteWithChildren
-  '/$locale/_authenticated/account/security': typeof LocaleAuthenticatedAccountSecurityRouteRouteWithChildren
   '/$locale/_authenticated/banking/bank-accounts': typeof LocaleAuthenticatedBankingBankAccountsRouteRouteWithChildren
   '/$locale/_authenticated/banking/deposits': typeof LocaleAuthenticatedBankingDepositsRouteRouteWithChildren
   '/$locale/_authenticated/credit-borrowing/bnpl': typeof LocaleAuthenticatedCreditBorrowingBnplRouteRouteWithChildren
@@ -1195,21 +762,14 @@ export interface FileRoutesById {
   '/$locale/_authenticated/investments/mutual-funds': typeof LocaleAuthenticatedInvestmentsMutualFundsRouteRouteWithChildren
   '/$locale/_authenticated/investments/real-estate': typeof LocaleAuthenticatedInvestmentsRealEstateRouteRouteWithChildren
   '/$locale/_authenticated/investments/trading': typeof LocaleAuthenticatedInvestmentsTradingRouteRouteWithChildren
-  '/$locale/_authenticated/legal-privacy/help-support': typeof LocaleAuthenticatedLegalPrivacyHelpSupportRouteRouteWithChildren
-  '/$locale/_authenticated/legal-privacy/privacy-data': typeof LocaleAuthenticatedLegalPrivacyPrivacyDataRouteRouteWithChildren
-  '/$locale/_authenticated/library/activity': typeof LocaleAuthenticatedLibraryActivityRouteRouteWithChildren
   '/$locale/_authenticated/library/bin': typeof LocaleAuthenticatedLibraryBinRouteRouteWithChildren
   '/$locale/_authenticated/library/history': typeof LocaleAuthenticatedLibraryHistoryRouteRouteWithChildren
-  '/$locale/_authenticated/library/storage': typeof LocaleAuthenticatedLibraryStorageRouteRouteWithChildren
   '/$locale/_authenticated/masters/institutions': typeof LocaleAuthenticatedMastersInstitutionsRouteRouteWithChildren
   '/$locale/_authenticated/payments/cash': typeof LocaleAuthenticatedPaymentsCashRouteRouteWithChildren
   '/$locale/_authenticated/payments/digital-money': typeof LocaleAuthenticatedPaymentsDigitalMoneyRouteRouteWithChildren
   '/$locale/_authenticated/payments/transfers-mandates': typeof LocaleAuthenticatedPaymentsTransfersMandatesRouteRouteWithChildren
   '/$locale/_authenticated/retirement/pension-schemes': typeof LocaleAuthenticatedRetirementPensionSchemesRouteRouteWithChildren
   '/$locale/_authenticated/retirement/provident-funds': typeof LocaleAuthenticatedRetirementProvidentFundsRouteRouteWithChildren
-  '/$locale/_authenticated/settings/appearance': typeof LocaleAuthenticatedSettingsAppearanceRouteRouteWithChildren
-  '/$locale/_authenticated/settings/language-region': typeof LocaleAuthenticatedSettingsLanguageRegionRouteRouteWithChildren
-  '/$locale/_authenticated/account/$': typeof LocaleAuthenticatedAccountSplatRoute
   '/$locale/_authenticated/library/$': typeof LocaleAuthenticatedLibrarySplatRoute
   '/$locale/_authenticated/masters/$': typeof LocaleAuthenticatedMastersSplatRoute
   '/$locale/_authenticated/banking/': typeof LocaleAuthenticatedBankingIndexRoute
@@ -1221,14 +781,9 @@ export interface FileRoutesById {
   '/$locale/_authenticated/overview/': typeof LocaleAuthenticatedOverviewIndexRoute
   '/$locale/_authenticated/payments/': typeof LocaleAuthenticatedPaymentsIndexRoute
   '/$locale/_authenticated/retirement/': typeof LocaleAuthenticatedRetirementIndexRoute
-  '/$locale/_authenticated/settings/': typeof LocaleAuthenticatedSettingsIndexRoute
   '/$locale/_public/sign-in/': typeof LocalePublicSignInIndexRoute
   '/$locale/_public/sign-up/': typeof LocalePublicSignUpIndexRoute
-  '/$locale/_authenticated/account/_personal/activity': typeof LocaleAuthenticatedAccountPersonalActivityRouteRouteWithChildren
-  '/$locale/_authenticated/account/_personal/notifications': typeof LocaleAuthenticatedAccountPersonalNotificationsRouteRouteWithChildren
   '/$locale/_authenticated/library/history/$uploadId': typeof LocaleAuthenticatedLibraryHistoryUploadIdRouteRouteWithChildren
-  '/$locale/_authenticated/account/_personal/': typeof LocaleAuthenticatedAccountPersonalIndexRoute
-  '/$locale/_authenticated/account/security/': typeof LocaleAuthenticatedAccountSecurityIndexRoute
   '/$locale/_authenticated/banking/bank-accounts/': typeof LocaleAuthenticatedBankingBankAccountsIndexRoute
   '/$locale/_authenticated/banking/deposits/': typeof LocaleAuthenticatedBankingDepositsIndexRoute
   '/$locale/_authenticated/credit-borrowing/bnpl/': typeof LocaleAuthenticatedCreditBorrowingBnplIndexRoute
@@ -1247,46 +802,15 @@ export interface FileRoutesById {
   '/$locale/_authenticated/investments/mutual-funds/': typeof LocaleAuthenticatedInvestmentsMutualFundsIndexRoute
   '/$locale/_authenticated/investments/real-estate/': typeof LocaleAuthenticatedInvestmentsRealEstateIndexRoute
   '/$locale/_authenticated/investments/trading/': typeof LocaleAuthenticatedInvestmentsTradingIndexRoute
-  '/$locale/_authenticated/legal-privacy/help-support/': typeof LocaleAuthenticatedLegalPrivacyHelpSupportIndexRoute
-  '/$locale/_authenticated/legal-privacy/privacy-data/': typeof LocaleAuthenticatedLegalPrivacyPrivacyDataIndexRoute
-  '/$locale/_authenticated/library/activity/': typeof LocaleAuthenticatedLibraryActivityIndexRoute
   '/$locale/_authenticated/library/bin/': typeof LocaleAuthenticatedLibraryBinIndexRoute
   '/$locale/_authenticated/library/history/': typeof LocaleAuthenticatedLibraryHistoryIndexRoute
-  '/$locale/_authenticated/library/storage/': typeof LocaleAuthenticatedLibraryStorageIndexRoute
   '/$locale/_authenticated/masters/institutions/': typeof LocaleAuthenticatedMastersInstitutionsIndexRoute
   '/$locale/_authenticated/payments/cash/': typeof LocaleAuthenticatedPaymentsCashIndexRoute
   '/$locale/_authenticated/payments/digital-money/': typeof LocaleAuthenticatedPaymentsDigitalMoneyIndexRoute
   '/$locale/_authenticated/payments/transfers-mandates/': typeof LocaleAuthenticatedPaymentsTransfersMandatesIndexRoute
   '/$locale/_authenticated/retirement/pension-schemes/': typeof LocaleAuthenticatedRetirementPensionSchemesIndexRoute
   '/$locale/_authenticated/retirement/provident-funds/': typeof LocaleAuthenticatedRetirementProvidentFundsIndexRoute
-  '/$locale/_authenticated/settings/appearance/': typeof LocaleAuthenticatedSettingsAppearanceIndexRoute
-  '/$locale/_authenticated/settings/language-region/': typeof LocaleAuthenticatedSettingsLanguageRegionIndexRoute
-  '/$locale/_authenticated/account/_personal/activity/$activityId': typeof LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRouteWithChildren
-  '/$locale/_authenticated/account/_personal/activity/': typeof LocaleAuthenticatedAccountPersonalActivityIndexRoute
-  '/$locale/_authenticated/account/_personal/notifications/': typeof LocaleAuthenticatedAccountPersonalNotificationsIndexRoute
-  '/$locale/_authenticated/account/_personal/profile/': typeof LocaleAuthenticatedAccountPersonalProfileIndexRoute
-  '/$locale/_authenticated/account/security/connected-accounts/': typeof LocaleAuthenticatedAccountSecurityConnectedAccountsIndexRoute
-  '/$locale/_authenticated/account/security/device-authorization/': typeof LocaleAuthenticatedAccountSecurityDeviceAuthorizationIndexRoute
-  '/$locale/_authenticated/account/security/password/': typeof LocaleAuthenticatedAccountSecurityPasswordIndexRoute
-  '/$locale/_authenticated/account/security/permissions/': typeof LocaleAuthenticatedAccountSecurityPermissionsIndexRoute
-  '/$locale/_authenticated/account/security/sessions/': typeof LocaleAuthenticatedAccountSecuritySessionsIndexRoute
-  '/$locale/_authenticated/legal-privacy/help-support/overview/': typeof LocaleAuthenticatedLegalPrivacyHelpSupportOverviewIndexRoute
-  '/$locale/_authenticated/legal-privacy/help-support/support-tickets/': typeof LocaleAuthenticatedLegalPrivacyHelpSupportSupportTicketsIndexRoute
-  '/$locale/_authenticated/legal-privacy/privacy-data/account-deletion/': typeof LocaleAuthenticatedLegalPrivacyPrivacyDataAccountDeletionIndexRoute
-  '/$locale/_authenticated/legal-privacy/privacy-data/consents/': typeof LocaleAuthenticatedLegalPrivacyPrivacyDataConsentsIndexRoute
-  '/$locale/_authenticated/legal-privacy/privacy-data/data-export/': typeof LocaleAuthenticatedLegalPrivacyPrivacyDataDataExportIndexRoute
-  '/$locale/_authenticated/legal-privacy/privacy-data/legal-acceptance/': typeof LocaleAuthenticatedLegalPrivacyPrivacyDataLegalAcceptanceIndexRoute
   '/$locale/_authenticated/library/history/$uploadId/': typeof LocaleAuthenticatedLibraryHistoryUploadIdIndexRoute
-  '/$locale/_authenticated/settings/appearance/density/': typeof LocaleAuthenticatedSettingsAppearanceDensityIndexRoute
-  '/$locale/_authenticated/settings/appearance/sidebar/': typeof LocaleAuthenticatedSettingsAppearanceSidebarIndexRoute
-  '/$locale/_authenticated/settings/appearance/theme/': typeof LocaleAuthenticatedSettingsAppearanceThemeIndexRoute
-  '/$locale/_authenticated/settings/appearance/zoom/': typeof LocaleAuthenticatedSettingsAppearanceZoomIndexRoute
-  '/$locale/_authenticated/settings/language-region/currency/': typeof LocaleAuthenticatedSettingsLanguageRegionCurrencyIndexRoute
-  '/$locale/_authenticated/settings/language-region/date-time/': typeof LocaleAuthenticatedSettingsLanguageRegionDateTimeIndexRoute
-  '/$locale/_authenticated/settings/language-region/language/': typeof LocaleAuthenticatedSettingsLanguageRegionLanguageIndexRoute
-  '/$locale/_authenticated/settings/language-region/numbers/': typeof LocaleAuthenticatedSettingsLanguageRegionNumbersIndexRoute
-  '/$locale/_authenticated/settings/language-region/region/': typeof LocaleAuthenticatedSettingsLanguageRegionRegionIndexRoute
-  '/$locale/_authenticated/account/_personal/activity/$activityId/': typeof LocaleAuthenticatedAccountPersonalActivityActivityIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -1294,22 +818,18 @@ export interface FileRouteTypes {
     | '/'
     | '/$locale'
     | '/$locale/$'
-    | '/$locale/account'
     | '/$locale/banking'
     | '/$locale/credit-borrowing'
     | '/$locale/insurance'
     | '/$locale/investments'
-    | '/$locale/legal-privacy'
     | '/$locale/library'
     | '/$locale/masters'
     | '/$locale/overview'
     | '/$locale/payments'
     | '/$locale/retirement'
-    | '/$locale/settings'
     | '/$locale/sign-in'
     | '/$locale/sign-up'
     | '/$locale/'
-    | '/$locale/account/security'
     | '/$locale/banking/bank-accounts'
     | '/$locale/banking/deposits'
     | '/$locale/credit-borrowing/bnpl'
@@ -1328,21 +848,14 @@ export interface FileRouteTypes {
     | '/$locale/investments/mutual-funds'
     | '/$locale/investments/real-estate'
     | '/$locale/investments/trading'
-    | '/$locale/legal-privacy/help-support'
-    | '/$locale/legal-privacy/privacy-data'
-    | '/$locale/library/activity'
     | '/$locale/library/bin'
     | '/$locale/library/history'
-    | '/$locale/library/storage'
     | '/$locale/masters/institutions'
     | '/$locale/payments/cash'
     | '/$locale/payments/digital-money'
     | '/$locale/payments/transfers-mandates'
     | '/$locale/retirement/pension-schemes'
     | '/$locale/retirement/provident-funds'
-    | '/$locale/settings/appearance'
-    | '/$locale/settings/language-region'
-    | '/$locale/account/$'
     | '/$locale/library/$'
     | '/$locale/masters/$'
     | '/$locale/banking/'
@@ -1354,14 +867,9 @@ export interface FileRouteTypes {
     | '/$locale/overview/'
     | '/$locale/payments/'
     | '/$locale/retirement/'
-    | '/$locale/settings/'
     | '/$locale/sign-in/'
     | '/$locale/sign-up/'
-    | '/$locale/account/activity'
-    | '/$locale/account/notifications'
     | '/$locale/library/history/$uploadId'
-    | '/$locale/account/'
-    | '/$locale/account/security/'
     | '/$locale/banking/bank-accounts/'
     | '/$locale/banking/deposits/'
     | '/$locale/credit-borrowing/bnpl/'
@@ -1380,54 +888,20 @@ export interface FileRouteTypes {
     | '/$locale/investments/mutual-funds/'
     | '/$locale/investments/real-estate/'
     | '/$locale/investments/trading/'
-    | '/$locale/legal-privacy/help-support/'
-    | '/$locale/legal-privacy/privacy-data/'
-    | '/$locale/library/activity/'
     | '/$locale/library/bin/'
     | '/$locale/library/history/'
-    | '/$locale/library/storage/'
     | '/$locale/masters/institutions/'
     | '/$locale/payments/cash/'
     | '/$locale/payments/digital-money/'
     | '/$locale/payments/transfers-mandates/'
     | '/$locale/retirement/pension-schemes/'
     | '/$locale/retirement/provident-funds/'
-    | '/$locale/settings/appearance/'
-    | '/$locale/settings/language-region/'
-    | '/$locale/account/activity/$activityId'
-    | '/$locale/account/activity/'
-    | '/$locale/account/notifications/'
-    | '/$locale/account/profile/'
-    | '/$locale/account/security/connected-accounts/'
-    | '/$locale/account/security/device-authorization/'
-    | '/$locale/account/security/password/'
-    | '/$locale/account/security/permissions/'
-    | '/$locale/account/security/sessions/'
-    | '/$locale/legal-privacy/help-support/overview/'
-    | '/$locale/legal-privacy/help-support/support-tickets/'
-    | '/$locale/legal-privacy/privacy-data/account-deletion/'
-    | '/$locale/legal-privacy/privacy-data/consents/'
-    | '/$locale/legal-privacy/privacy-data/data-export/'
-    | '/$locale/legal-privacy/privacy-data/legal-acceptance/'
     | '/$locale/library/history/$uploadId/'
-    | '/$locale/settings/appearance/density/'
-    | '/$locale/settings/appearance/sidebar/'
-    | '/$locale/settings/appearance/theme/'
-    | '/$locale/settings/appearance/zoom/'
-    | '/$locale/settings/language-region/currency/'
-    | '/$locale/settings/language-region/date-time/'
-    | '/$locale/settings/language-region/language/'
-    | '/$locale/settings/language-region/numbers/'
-    | '/$locale/settings/language-region/region/'
-    | '/$locale/account/activity/$activityId/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/$locale'
     | '/$locale/$'
-    | '/$locale/account'
-    | '/$locale/legal-privacy'
-    | '/$locale/account/$'
     | '/$locale/library/$'
     | '/$locale/masters/$'
     | '/$locale/banking'
@@ -1439,10 +913,8 @@ export interface FileRouteTypes {
     | '/$locale/overview'
     | '/$locale/payments'
     | '/$locale/retirement'
-    | '/$locale/settings'
     | '/$locale/sign-in'
     | '/$locale/sign-up'
-    | '/$locale/account/security'
     | '/$locale/banking/bank-accounts'
     | '/$locale/banking/deposits'
     | '/$locale/credit-borrowing/bnpl'
@@ -1461,45 +933,15 @@ export interface FileRouteTypes {
     | '/$locale/investments/mutual-funds'
     | '/$locale/investments/real-estate'
     | '/$locale/investments/trading'
-    | '/$locale/legal-privacy/help-support'
-    | '/$locale/legal-privacy/privacy-data'
-    | '/$locale/library/activity'
     | '/$locale/library/bin'
     | '/$locale/library/history'
-    | '/$locale/library/storage'
     | '/$locale/masters/institutions'
     | '/$locale/payments/cash'
     | '/$locale/payments/digital-money'
     | '/$locale/payments/transfers-mandates'
     | '/$locale/retirement/pension-schemes'
     | '/$locale/retirement/provident-funds'
-    | '/$locale/settings/appearance'
-    | '/$locale/settings/language-region'
-    | '/$locale/account/activity'
-    | '/$locale/account/notifications'
-    | '/$locale/account/profile'
-    | '/$locale/account/security/connected-accounts'
-    | '/$locale/account/security/device-authorization'
-    | '/$locale/account/security/password'
-    | '/$locale/account/security/permissions'
-    | '/$locale/account/security/sessions'
-    | '/$locale/legal-privacy/help-support/overview'
-    | '/$locale/legal-privacy/help-support/support-tickets'
-    | '/$locale/legal-privacy/privacy-data/account-deletion'
-    | '/$locale/legal-privacy/privacy-data/consents'
-    | '/$locale/legal-privacy/privacy-data/data-export'
-    | '/$locale/legal-privacy/privacy-data/legal-acceptance'
     | '/$locale/library/history/$uploadId'
-    | '/$locale/settings/appearance/density'
-    | '/$locale/settings/appearance/sidebar'
-    | '/$locale/settings/appearance/theme'
-    | '/$locale/settings/appearance/zoom'
-    | '/$locale/settings/language-region/currency'
-    | '/$locale/settings/language-region/date-time'
-    | '/$locale/settings/language-region/language'
-    | '/$locale/settings/language-region/numbers'
-    | '/$locale/settings/language-region/region'
-    | '/$locale/account/activity/$activityId'
   id:
     | '__root__'
     | '/'
@@ -1507,23 +949,18 @@ export interface FileRouteTypes {
     | '/$locale/_authenticated'
     | '/$locale/_public'
     | '/$locale/$'
-    | '/$locale/_authenticated/account'
     | '/$locale/_authenticated/banking'
     | '/$locale/_authenticated/credit-borrowing'
     | '/$locale/_authenticated/insurance'
     | '/$locale/_authenticated/investments'
-    | '/$locale/_authenticated/legal-privacy'
     | '/$locale/_authenticated/library'
     | '/$locale/_authenticated/masters'
     | '/$locale/_authenticated/overview'
     | '/$locale/_authenticated/payments'
     | '/$locale/_authenticated/retirement'
-    | '/$locale/_authenticated/settings'
     | '/$locale/_public/sign-in'
     | '/$locale/_public/sign-up'
     | '/$locale/_public/'
-    | '/$locale/_authenticated/account/_personal'
-    | '/$locale/_authenticated/account/security'
     | '/$locale/_authenticated/banking/bank-accounts'
     | '/$locale/_authenticated/banking/deposits'
     | '/$locale/_authenticated/credit-borrowing/bnpl'
@@ -1542,21 +979,14 @@ export interface FileRouteTypes {
     | '/$locale/_authenticated/investments/mutual-funds'
     | '/$locale/_authenticated/investments/real-estate'
     | '/$locale/_authenticated/investments/trading'
-    | '/$locale/_authenticated/legal-privacy/help-support'
-    | '/$locale/_authenticated/legal-privacy/privacy-data'
-    | '/$locale/_authenticated/library/activity'
     | '/$locale/_authenticated/library/bin'
     | '/$locale/_authenticated/library/history'
-    | '/$locale/_authenticated/library/storage'
     | '/$locale/_authenticated/masters/institutions'
     | '/$locale/_authenticated/payments/cash'
     | '/$locale/_authenticated/payments/digital-money'
     | '/$locale/_authenticated/payments/transfers-mandates'
     | '/$locale/_authenticated/retirement/pension-schemes'
     | '/$locale/_authenticated/retirement/provident-funds'
-    | '/$locale/_authenticated/settings/appearance'
-    | '/$locale/_authenticated/settings/language-region'
-    | '/$locale/_authenticated/account/$'
     | '/$locale/_authenticated/library/$'
     | '/$locale/_authenticated/masters/$'
     | '/$locale/_authenticated/banking/'
@@ -1568,14 +998,9 @@ export interface FileRouteTypes {
     | '/$locale/_authenticated/overview/'
     | '/$locale/_authenticated/payments/'
     | '/$locale/_authenticated/retirement/'
-    | '/$locale/_authenticated/settings/'
     | '/$locale/_public/sign-in/'
     | '/$locale/_public/sign-up/'
-    | '/$locale/_authenticated/account/_personal/activity'
-    | '/$locale/_authenticated/account/_personal/notifications'
     | '/$locale/_authenticated/library/history/$uploadId'
-    | '/$locale/_authenticated/account/_personal/'
-    | '/$locale/_authenticated/account/security/'
     | '/$locale/_authenticated/banking/bank-accounts/'
     | '/$locale/_authenticated/banking/deposits/'
     | '/$locale/_authenticated/credit-borrowing/bnpl/'
@@ -1594,46 +1019,15 @@ export interface FileRouteTypes {
     | '/$locale/_authenticated/investments/mutual-funds/'
     | '/$locale/_authenticated/investments/real-estate/'
     | '/$locale/_authenticated/investments/trading/'
-    | '/$locale/_authenticated/legal-privacy/help-support/'
-    | '/$locale/_authenticated/legal-privacy/privacy-data/'
-    | '/$locale/_authenticated/library/activity/'
     | '/$locale/_authenticated/library/bin/'
     | '/$locale/_authenticated/library/history/'
-    | '/$locale/_authenticated/library/storage/'
     | '/$locale/_authenticated/masters/institutions/'
     | '/$locale/_authenticated/payments/cash/'
     | '/$locale/_authenticated/payments/digital-money/'
     | '/$locale/_authenticated/payments/transfers-mandates/'
     | '/$locale/_authenticated/retirement/pension-schemes/'
     | '/$locale/_authenticated/retirement/provident-funds/'
-    | '/$locale/_authenticated/settings/appearance/'
-    | '/$locale/_authenticated/settings/language-region/'
-    | '/$locale/_authenticated/account/_personal/activity/$activityId'
-    | '/$locale/_authenticated/account/_personal/activity/'
-    | '/$locale/_authenticated/account/_personal/notifications/'
-    | '/$locale/_authenticated/account/_personal/profile/'
-    | '/$locale/_authenticated/account/security/connected-accounts/'
-    | '/$locale/_authenticated/account/security/device-authorization/'
-    | '/$locale/_authenticated/account/security/password/'
-    | '/$locale/_authenticated/account/security/permissions/'
-    | '/$locale/_authenticated/account/security/sessions/'
-    | '/$locale/_authenticated/legal-privacy/help-support/overview/'
-    | '/$locale/_authenticated/legal-privacy/help-support/support-tickets/'
-    | '/$locale/_authenticated/legal-privacy/privacy-data/account-deletion/'
-    | '/$locale/_authenticated/legal-privacy/privacy-data/consents/'
-    | '/$locale/_authenticated/legal-privacy/privacy-data/data-export/'
-    | '/$locale/_authenticated/legal-privacy/privacy-data/legal-acceptance/'
     | '/$locale/_authenticated/library/history/$uploadId/'
-    | '/$locale/_authenticated/settings/appearance/density/'
-    | '/$locale/_authenticated/settings/appearance/sidebar/'
-    | '/$locale/_authenticated/settings/appearance/theme/'
-    | '/$locale/_authenticated/settings/appearance/zoom/'
-    | '/$locale/_authenticated/settings/language-region/currency/'
-    | '/$locale/_authenticated/settings/language-region/date-time/'
-    | '/$locale/_authenticated/settings/language-region/language/'
-    | '/$locale/_authenticated/settings/language-region/numbers/'
-    | '/$locale/_authenticated/settings/language-region/region/'
-    | '/$locale/_authenticated/account/_personal/activity/$activityId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -1678,13 +1072,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocalePublicRouteRouteImport
       parentRoute: typeof LocaleRouteRoute
     }
-    '/$locale/_authenticated/account': {
-      id: '/$locale/_authenticated/account'
-      path: '/account'
-      fullPath: '/$locale/account'
-      preLoaderRoute: typeof LocaleAuthenticatedAccountRouteRouteImport
-      parentRoute: typeof LocaleAuthenticatedRouteRoute
-    }
     '/$locale/_authenticated/banking': {
       id: '/$locale/_authenticated/banking'
       path: '/banking'
@@ -1711,13 +1098,6 @@ declare module '@tanstack/react-router' {
       path: '/investments'
       fullPath: '/$locale/investments'
       preLoaderRoute: typeof LocaleAuthenticatedInvestmentsRouteRouteImport
-      parentRoute: typeof LocaleAuthenticatedRouteRoute
-    }
-    '/$locale/_authenticated/legal-privacy': {
-      id: '/$locale/_authenticated/legal-privacy'
-      path: '/legal-privacy'
-      fullPath: '/$locale/legal-privacy'
-      preLoaderRoute: typeof LocaleAuthenticatedLegalPrivacyRouteRouteImport
       parentRoute: typeof LocaleAuthenticatedRouteRoute
     }
     '/$locale/_authenticated/library': {
@@ -1755,13 +1135,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleAuthenticatedRetirementRouteRouteImport
       parentRoute: typeof LocaleAuthenticatedRouteRoute
     }
-    '/$locale/_authenticated/settings': {
-      id: '/$locale/_authenticated/settings'
-      path: '/settings'
-      fullPath: '/$locale/settings'
-      preLoaderRoute: typeof LocaleAuthenticatedSettingsRouteRouteImport
-      parentRoute: typeof LocaleAuthenticatedRouteRoute
-    }
     '/$locale/_public/': {
       id: '/$locale/_public/'
       path: '/'
@@ -1782,27 +1155,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/$locale/sign-up'
       preLoaderRoute: typeof LocalePublicSignUpRouteRouteImport
       parentRoute: typeof LocalePublicRouteRoute
-    }
-    '/$locale/_authenticated/account/$': {
-      id: '/$locale/_authenticated/account/$'
-      path: '/$'
-      fullPath: '/$locale/account/$'
-      preLoaderRoute: typeof LocaleAuthenticatedAccountSplatRouteImport
-      parentRoute: typeof LocaleAuthenticatedAccountRouteRoute
-    }
-    '/$locale/_authenticated/account/_personal': {
-      id: '/$locale/_authenticated/account/_personal'
-      path: ''
-      fullPath: '/$locale/account'
-      preLoaderRoute: typeof LocaleAuthenticatedAccountPersonalRouteRouteImport
-      parentRoute: typeof LocaleAuthenticatedAccountRouteRoute
-    }
-    '/$locale/_authenticated/account/security': {
-      id: '/$locale/_authenticated/account/security'
-      path: '/security'
-      fullPath: '/$locale/account/security'
-      preLoaderRoute: typeof LocaleAuthenticatedAccountSecurityRouteRouteImport
-      parentRoute: typeof LocaleAuthenticatedAccountRouteRoute
     }
     '/$locale/_authenticated/banking/': {
       id: '/$locale/_authenticated/banking/'
@@ -1958,20 +1310,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleAuthenticatedInvestmentsTradingRouteRouteImport
       parentRoute: typeof LocaleAuthenticatedInvestmentsRouteRoute
     }
-    '/$locale/_authenticated/legal-privacy/help-support': {
-      id: '/$locale/_authenticated/legal-privacy/help-support'
-      path: '/help-support'
-      fullPath: '/$locale/legal-privacy/help-support'
-      preLoaderRoute: typeof LocaleAuthenticatedLegalPrivacyHelpSupportRouteRouteImport
-      parentRoute: typeof LocaleAuthenticatedLegalPrivacyRouteRoute
-    }
-    '/$locale/_authenticated/legal-privacy/privacy-data': {
-      id: '/$locale/_authenticated/legal-privacy/privacy-data'
-      path: '/privacy-data'
-      fullPath: '/$locale/legal-privacy/privacy-data'
-      preLoaderRoute: typeof LocaleAuthenticatedLegalPrivacyPrivacyDataRouteRouteImport
-      parentRoute: typeof LocaleAuthenticatedLegalPrivacyRouteRoute
-    }
     '/$locale/_authenticated/library/': {
       id: '/$locale/_authenticated/library/'
       path: '/'
@@ -1986,13 +1324,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleAuthenticatedLibrarySplatRouteImport
       parentRoute: typeof LocaleAuthenticatedLibraryRouteRoute
     }
-    '/$locale/_authenticated/library/activity': {
-      id: '/$locale/_authenticated/library/activity'
-      path: '/activity'
-      fullPath: '/$locale/library/activity'
-      preLoaderRoute: typeof LocaleAuthenticatedLibraryActivityRouteRouteImport
-      parentRoute: typeof LocaleAuthenticatedLibraryRouteRoute
-    }
     '/$locale/_authenticated/library/bin': {
       id: '/$locale/_authenticated/library/bin'
       path: '/bin'
@@ -2005,13 +1336,6 @@ declare module '@tanstack/react-router' {
       path: '/history'
       fullPath: '/$locale/library/history'
       preLoaderRoute: typeof LocaleAuthenticatedLibraryHistoryRouteRouteImport
-      parentRoute: typeof LocaleAuthenticatedLibraryRouteRoute
-    }
-    '/$locale/_authenticated/library/storage': {
-      id: '/$locale/_authenticated/library/storage'
-      path: '/storage'
-      fullPath: '/$locale/library/storage'
-      preLoaderRoute: typeof LocaleAuthenticatedLibraryStorageRouteRouteImport
       parentRoute: typeof LocaleAuthenticatedLibraryRouteRoute
     }
     '/$locale/_authenticated/masters/': {
@@ -2091,27 +1415,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleAuthenticatedRetirementProvidentFundsRouteRouteImport
       parentRoute: typeof LocaleAuthenticatedRetirementRouteRoute
     }
-    '/$locale/_authenticated/settings/': {
-      id: '/$locale/_authenticated/settings/'
-      path: '/'
-      fullPath: '/$locale/settings/'
-      preLoaderRoute: typeof LocaleAuthenticatedSettingsIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedSettingsRouteRoute
-    }
-    '/$locale/_authenticated/settings/appearance': {
-      id: '/$locale/_authenticated/settings/appearance'
-      path: '/appearance'
-      fullPath: '/$locale/settings/appearance'
-      preLoaderRoute: typeof LocaleAuthenticatedSettingsAppearanceRouteRouteImport
-      parentRoute: typeof LocaleAuthenticatedSettingsRouteRoute
-    }
-    '/$locale/_authenticated/settings/language-region': {
-      id: '/$locale/_authenticated/settings/language-region'
-      path: '/language-region'
-      fullPath: '/$locale/settings/language-region'
-      preLoaderRoute: typeof LocaleAuthenticatedSettingsLanguageRegionRouteRouteImport
-      parentRoute: typeof LocaleAuthenticatedSettingsRouteRoute
-    }
     '/$locale/_public/sign-in/': {
       id: '/$locale/_public/sign-in/'
       path: '/'
@@ -2125,34 +1428,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/$locale/sign-up/'
       preLoaderRoute: typeof LocalePublicSignUpIndexRouteImport
       parentRoute: typeof LocalePublicSignUpRouteRoute
-    }
-    '/$locale/_authenticated/account/_personal/': {
-      id: '/$locale/_authenticated/account/_personal/'
-      path: '/'
-      fullPath: '/$locale/account/'
-      preLoaderRoute: typeof LocaleAuthenticatedAccountPersonalIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedAccountPersonalRouteRoute
-    }
-    '/$locale/_authenticated/account/_personal/activity': {
-      id: '/$locale/_authenticated/account/_personal/activity'
-      path: '/activity'
-      fullPath: '/$locale/account/activity'
-      preLoaderRoute: typeof LocaleAuthenticatedAccountPersonalActivityRouteRouteImport
-      parentRoute: typeof LocaleAuthenticatedAccountPersonalRouteRoute
-    }
-    '/$locale/_authenticated/account/_personal/notifications': {
-      id: '/$locale/_authenticated/account/_personal/notifications'
-      path: '/notifications'
-      fullPath: '/$locale/account/notifications'
-      preLoaderRoute: typeof LocaleAuthenticatedAccountPersonalNotificationsRouteRouteImport
-      parentRoute: typeof LocaleAuthenticatedAccountPersonalRouteRoute
-    }
-    '/$locale/_authenticated/account/security/': {
-      id: '/$locale/_authenticated/account/security/'
-      path: '/'
-      fullPath: '/$locale/account/security/'
-      preLoaderRoute: typeof LocaleAuthenticatedAccountSecurityIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedAccountSecurityRouteRoute
     }
     '/$locale/_authenticated/banking/bank-accounts/': {
       id: '/$locale/_authenticated/banking/bank-accounts/'
@@ -2280,27 +1555,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleAuthenticatedInvestmentsTradingIndexRouteImport
       parentRoute: typeof LocaleAuthenticatedInvestmentsTradingRouteRoute
     }
-    '/$locale/_authenticated/legal-privacy/help-support/': {
-      id: '/$locale/_authenticated/legal-privacy/help-support/'
-      path: '/'
-      fullPath: '/$locale/legal-privacy/help-support/'
-      preLoaderRoute: typeof LocaleAuthenticatedLegalPrivacyHelpSupportIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedLegalPrivacyHelpSupportRouteRoute
-    }
-    '/$locale/_authenticated/legal-privacy/privacy-data/': {
-      id: '/$locale/_authenticated/legal-privacy/privacy-data/'
-      path: '/'
-      fullPath: '/$locale/legal-privacy/privacy-data/'
-      preLoaderRoute: typeof LocaleAuthenticatedLegalPrivacyPrivacyDataIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedLegalPrivacyPrivacyDataRouteRoute
-    }
-    '/$locale/_authenticated/library/activity/': {
-      id: '/$locale/_authenticated/library/activity/'
-      path: '/'
-      fullPath: '/$locale/library/activity/'
-      preLoaderRoute: typeof LocaleAuthenticatedLibraryActivityIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedLibraryActivityRouteRoute
-    }
     '/$locale/_authenticated/library/bin/': {
       id: '/$locale/_authenticated/library/bin/'
       path: '/'
@@ -2321,13 +1575,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/$locale/library/history/$uploadId'
       preLoaderRoute: typeof LocaleAuthenticatedLibraryHistoryUploadIdRouteRouteImport
       parentRoute: typeof LocaleAuthenticatedLibraryHistoryRouteRoute
-    }
-    '/$locale/_authenticated/library/storage/': {
-      id: '/$locale/_authenticated/library/storage/'
-      path: '/'
-      fullPath: '/$locale/library/storage/'
-      preLoaderRoute: typeof LocaleAuthenticatedLibraryStorageIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedLibraryStorageRouteRoute
     }
     '/$locale/_authenticated/masters/institutions/': {
       id: '/$locale/_authenticated/masters/institutions/'
@@ -2371,125 +1618,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleAuthenticatedRetirementProvidentFundsIndexRouteImport
       parentRoute: typeof LocaleAuthenticatedRetirementProvidentFundsRouteRoute
     }
-    '/$locale/_authenticated/settings/appearance/': {
-      id: '/$locale/_authenticated/settings/appearance/'
-      path: '/'
-      fullPath: '/$locale/settings/appearance/'
-      preLoaderRoute: typeof LocaleAuthenticatedSettingsAppearanceIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedSettingsAppearanceRouteRoute
-    }
-    '/$locale/_authenticated/settings/language-region/': {
-      id: '/$locale/_authenticated/settings/language-region/'
-      path: '/'
-      fullPath: '/$locale/settings/language-region/'
-      preLoaderRoute: typeof LocaleAuthenticatedSettingsLanguageRegionIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedSettingsLanguageRegionRouteRoute
-    }
-    '/$locale/_authenticated/account/_personal/activity/': {
-      id: '/$locale/_authenticated/account/_personal/activity/'
-      path: '/'
-      fullPath: '/$locale/account/activity/'
-      preLoaderRoute: typeof LocaleAuthenticatedAccountPersonalActivityIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedAccountPersonalActivityRouteRoute
-    }
-    '/$locale/_authenticated/account/_personal/activity/$activityId': {
-      id: '/$locale/_authenticated/account/_personal/activity/$activityId'
-      path: '/$activityId'
-      fullPath: '/$locale/account/activity/$activityId'
-      preLoaderRoute: typeof LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRouteImport
-      parentRoute: typeof LocaleAuthenticatedAccountPersonalActivityRouteRoute
-    }
-    '/$locale/_authenticated/account/_personal/notifications/': {
-      id: '/$locale/_authenticated/account/_personal/notifications/'
-      path: '/'
-      fullPath: '/$locale/account/notifications/'
-      preLoaderRoute: typeof LocaleAuthenticatedAccountPersonalNotificationsIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedAccountPersonalNotificationsRouteRoute
-    }
-    '/$locale/_authenticated/account/_personal/profile/': {
-      id: '/$locale/_authenticated/account/_personal/profile/'
-      path: '/profile'
-      fullPath: '/$locale/account/profile/'
-      preLoaderRoute: typeof LocaleAuthenticatedAccountPersonalProfileIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedAccountPersonalRouteRoute
-    }
-    '/$locale/_authenticated/account/security/connected-accounts/': {
-      id: '/$locale/_authenticated/account/security/connected-accounts/'
-      path: '/connected-accounts'
-      fullPath: '/$locale/account/security/connected-accounts/'
-      preLoaderRoute: typeof LocaleAuthenticatedAccountSecurityConnectedAccountsIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedAccountSecurityRouteRoute
-    }
-    '/$locale/_authenticated/account/security/device-authorization/': {
-      id: '/$locale/_authenticated/account/security/device-authorization/'
-      path: '/device-authorization'
-      fullPath: '/$locale/account/security/device-authorization/'
-      preLoaderRoute: typeof LocaleAuthenticatedAccountSecurityDeviceAuthorizationIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedAccountSecurityRouteRoute
-    }
-    '/$locale/_authenticated/account/security/password/': {
-      id: '/$locale/_authenticated/account/security/password/'
-      path: '/password'
-      fullPath: '/$locale/account/security/password/'
-      preLoaderRoute: typeof LocaleAuthenticatedAccountSecurityPasswordIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedAccountSecurityRouteRoute
-    }
-    '/$locale/_authenticated/account/security/permissions/': {
-      id: '/$locale/_authenticated/account/security/permissions/'
-      path: '/permissions'
-      fullPath: '/$locale/account/security/permissions/'
-      preLoaderRoute: typeof LocaleAuthenticatedAccountSecurityPermissionsIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedAccountSecurityRouteRoute
-    }
-    '/$locale/_authenticated/account/security/sessions/': {
-      id: '/$locale/_authenticated/account/security/sessions/'
-      path: '/sessions'
-      fullPath: '/$locale/account/security/sessions/'
-      preLoaderRoute: typeof LocaleAuthenticatedAccountSecuritySessionsIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedAccountSecurityRouteRoute
-    }
-    '/$locale/_authenticated/legal-privacy/help-support/overview/': {
-      id: '/$locale/_authenticated/legal-privacy/help-support/overview/'
-      path: '/overview'
-      fullPath: '/$locale/legal-privacy/help-support/overview/'
-      preLoaderRoute: typeof LocaleAuthenticatedLegalPrivacyHelpSupportOverviewIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedLegalPrivacyHelpSupportRouteRoute
-    }
-    '/$locale/_authenticated/legal-privacy/help-support/support-tickets/': {
-      id: '/$locale/_authenticated/legal-privacy/help-support/support-tickets/'
-      path: '/support-tickets'
-      fullPath: '/$locale/legal-privacy/help-support/support-tickets/'
-      preLoaderRoute: typeof LocaleAuthenticatedLegalPrivacyHelpSupportSupportTicketsIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedLegalPrivacyHelpSupportRouteRoute
-    }
-    '/$locale/_authenticated/legal-privacy/privacy-data/account-deletion/': {
-      id: '/$locale/_authenticated/legal-privacy/privacy-data/account-deletion/'
-      path: '/account-deletion'
-      fullPath: '/$locale/legal-privacy/privacy-data/account-deletion/'
-      preLoaderRoute: typeof LocaleAuthenticatedLegalPrivacyPrivacyDataAccountDeletionIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedLegalPrivacyPrivacyDataRouteRoute
-    }
-    '/$locale/_authenticated/legal-privacy/privacy-data/consents/': {
-      id: '/$locale/_authenticated/legal-privacy/privacy-data/consents/'
-      path: '/consents'
-      fullPath: '/$locale/legal-privacy/privacy-data/consents/'
-      preLoaderRoute: typeof LocaleAuthenticatedLegalPrivacyPrivacyDataConsentsIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedLegalPrivacyPrivacyDataRouteRoute
-    }
-    '/$locale/_authenticated/legal-privacy/privacy-data/data-export/': {
-      id: '/$locale/_authenticated/legal-privacy/privacy-data/data-export/'
-      path: '/data-export'
-      fullPath: '/$locale/legal-privacy/privacy-data/data-export/'
-      preLoaderRoute: typeof LocaleAuthenticatedLegalPrivacyPrivacyDataDataExportIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedLegalPrivacyPrivacyDataRouteRoute
-    }
-    '/$locale/_authenticated/legal-privacy/privacy-data/legal-acceptance/': {
-      id: '/$locale/_authenticated/legal-privacy/privacy-data/legal-acceptance/'
-      path: '/legal-acceptance'
-      fullPath: '/$locale/legal-privacy/privacy-data/legal-acceptance/'
-      preLoaderRoute: typeof LocaleAuthenticatedLegalPrivacyPrivacyDataLegalAcceptanceIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedLegalPrivacyPrivacyDataRouteRoute
-    }
     '/$locale/_authenticated/library/history/$uploadId/': {
       id: '/$locale/_authenticated/library/history/$uploadId/'
       path: '/'
@@ -2497,200 +1625,8 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleAuthenticatedLibraryHistoryUploadIdIndexRouteImport
       parentRoute: typeof LocaleAuthenticatedLibraryHistoryUploadIdRouteRoute
     }
-    '/$locale/_authenticated/settings/appearance/density/': {
-      id: '/$locale/_authenticated/settings/appearance/density/'
-      path: '/density'
-      fullPath: '/$locale/settings/appearance/density/'
-      preLoaderRoute: typeof LocaleAuthenticatedSettingsAppearanceDensityIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedSettingsAppearanceRouteRoute
-    }
-    '/$locale/_authenticated/settings/appearance/sidebar/': {
-      id: '/$locale/_authenticated/settings/appearance/sidebar/'
-      path: '/sidebar'
-      fullPath: '/$locale/settings/appearance/sidebar/'
-      preLoaderRoute: typeof LocaleAuthenticatedSettingsAppearanceSidebarIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedSettingsAppearanceRouteRoute
-    }
-    '/$locale/_authenticated/settings/appearance/theme/': {
-      id: '/$locale/_authenticated/settings/appearance/theme/'
-      path: '/theme'
-      fullPath: '/$locale/settings/appearance/theme/'
-      preLoaderRoute: typeof LocaleAuthenticatedSettingsAppearanceThemeIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedSettingsAppearanceRouteRoute
-    }
-    '/$locale/_authenticated/settings/appearance/zoom/': {
-      id: '/$locale/_authenticated/settings/appearance/zoom/'
-      path: '/zoom'
-      fullPath: '/$locale/settings/appearance/zoom/'
-      preLoaderRoute: typeof LocaleAuthenticatedSettingsAppearanceZoomIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedSettingsAppearanceRouteRoute
-    }
-    '/$locale/_authenticated/settings/language-region/currency/': {
-      id: '/$locale/_authenticated/settings/language-region/currency/'
-      path: '/currency'
-      fullPath: '/$locale/settings/language-region/currency/'
-      preLoaderRoute: typeof LocaleAuthenticatedSettingsLanguageRegionCurrencyIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedSettingsLanguageRegionRouteRoute
-    }
-    '/$locale/_authenticated/settings/language-region/date-time/': {
-      id: '/$locale/_authenticated/settings/language-region/date-time/'
-      path: '/date-time'
-      fullPath: '/$locale/settings/language-region/date-time/'
-      preLoaderRoute: typeof LocaleAuthenticatedSettingsLanguageRegionDateTimeIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedSettingsLanguageRegionRouteRoute
-    }
-    '/$locale/_authenticated/settings/language-region/language/': {
-      id: '/$locale/_authenticated/settings/language-region/language/'
-      path: '/language'
-      fullPath: '/$locale/settings/language-region/language/'
-      preLoaderRoute: typeof LocaleAuthenticatedSettingsLanguageRegionLanguageIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedSettingsLanguageRegionRouteRoute
-    }
-    '/$locale/_authenticated/settings/language-region/numbers/': {
-      id: '/$locale/_authenticated/settings/language-region/numbers/'
-      path: '/numbers'
-      fullPath: '/$locale/settings/language-region/numbers/'
-      preLoaderRoute: typeof LocaleAuthenticatedSettingsLanguageRegionNumbersIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedSettingsLanguageRegionRouteRoute
-    }
-    '/$locale/_authenticated/settings/language-region/region/': {
-      id: '/$locale/_authenticated/settings/language-region/region/'
-      path: '/region'
-      fullPath: '/$locale/settings/language-region/region/'
-      preLoaderRoute: typeof LocaleAuthenticatedSettingsLanguageRegionRegionIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedSettingsLanguageRegionRouteRoute
-    }
-    '/$locale/_authenticated/account/_personal/activity/$activityId/': {
-      id: '/$locale/_authenticated/account/_personal/activity/$activityId/'
-      path: '/'
-      fullPath: '/$locale/account/activity/$activityId/'
-      preLoaderRoute: typeof LocaleAuthenticatedAccountPersonalActivityActivityIdIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRoute
-    }
   }
 }
-
-interface LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRouteChildren {
-  LocaleAuthenticatedAccountPersonalActivityActivityIdIndexRoute: typeof LocaleAuthenticatedAccountPersonalActivityActivityIdIndexRoute
-}
-
-const LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRouteChildren: LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRouteChildren =
-  {
-    LocaleAuthenticatedAccountPersonalActivityActivityIdIndexRoute:
-      LocaleAuthenticatedAccountPersonalActivityActivityIdIndexRoute,
-  }
-
-const LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRouteWithChildren =
-  LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRoute._addFileChildren(
-    LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRouteChildren,
-  )
-
-interface LocaleAuthenticatedAccountPersonalActivityRouteRouteChildren {
-  LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRoute: typeof LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRouteWithChildren
-  LocaleAuthenticatedAccountPersonalActivityIndexRoute: typeof LocaleAuthenticatedAccountPersonalActivityIndexRoute
-}
-
-const LocaleAuthenticatedAccountPersonalActivityRouteRouteChildren: LocaleAuthenticatedAccountPersonalActivityRouteRouteChildren =
-  {
-    LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRoute:
-      LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRouteWithChildren,
-    LocaleAuthenticatedAccountPersonalActivityIndexRoute:
-      LocaleAuthenticatedAccountPersonalActivityIndexRoute,
-  }
-
-const LocaleAuthenticatedAccountPersonalActivityRouteRouteWithChildren =
-  LocaleAuthenticatedAccountPersonalActivityRouteRoute._addFileChildren(
-    LocaleAuthenticatedAccountPersonalActivityRouteRouteChildren,
-  )
-
-interface LocaleAuthenticatedAccountPersonalNotificationsRouteRouteChildren {
-  LocaleAuthenticatedAccountPersonalNotificationsIndexRoute: typeof LocaleAuthenticatedAccountPersonalNotificationsIndexRoute
-}
-
-const LocaleAuthenticatedAccountPersonalNotificationsRouteRouteChildren: LocaleAuthenticatedAccountPersonalNotificationsRouteRouteChildren =
-  {
-    LocaleAuthenticatedAccountPersonalNotificationsIndexRoute:
-      LocaleAuthenticatedAccountPersonalNotificationsIndexRoute,
-  }
-
-const LocaleAuthenticatedAccountPersonalNotificationsRouteRouteWithChildren =
-  LocaleAuthenticatedAccountPersonalNotificationsRouteRoute._addFileChildren(
-    LocaleAuthenticatedAccountPersonalNotificationsRouteRouteChildren,
-  )
-
-interface LocaleAuthenticatedAccountPersonalRouteRouteChildren {
-  LocaleAuthenticatedAccountPersonalActivityRouteRoute: typeof LocaleAuthenticatedAccountPersonalActivityRouteRouteWithChildren
-  LocaleAuthenticatedAccountPersonalNotificationsRouteRoute: typeof LocaleAuthenticatedAccountPersonalNotificationsRouteRouteWithChildren
-  LocaleAuthenticatedAccountPersonalIndexRoute: typeof LocaleAuthenticatedAccountPersonalIndexRoute
-  LocaleAuthenticatedAccountPersonalProfileIndexRoute: typeof LocaleAuthenticatedAccountPersonalProfileIndexRoute
-}
-
-const LocaleAuthenticatedAccountPersonalRouteRouteChildren: LocaleAuthenticatedAccountPersonalRouteRouteChildren =
-  {
-    LocaleAuthenticatedAccountPersonalActivityRouteRoute:
-      LocaleAuthenticatedAccountPersonalActivityRouteRouteWithChildren,
-    LocaleAuthenticatedAccountPersonalNotificationsRouteRoute:
-      LocaleAuthenticatedAccountPersonalNotificationsRouteRouteWithChildren,
-    LocaleAuthenticatedAccountPersonalIndexRoute:
-      LocaleAuthenticatedAccountPersonalIndexRoute,
-    LocaleAuthenticatedAccountPersonalProfileIndexRoute:
-      LocaleAuthenticatedAccountPersonalProfileIndexRoute,
-  }
-
-const LocaleAuthenticatedAccountPersonalRouteRouteWithChildren =
-  LocaleAuthenticatedAccountPersonalRouteRoute._addFileChildren(
-    LocaleAuthenticatedAccountPersonalRouteRouteChildren,
-  )
-
-interface LocaleAuthenticatedAccountSecurityRouteRouteChildren {
-  LocaleAuthenticatedAccountSecurityIndexRoute: typeof LocaleAuthenticatedAccountSecurityIndexRoute
-  LocaleAuthenticatedAccountSecurityConnectedAccountsIndexRoute: typeof LocaleAuthenticatedAccountSecurityConnectedAccountsIndexRoute
-  LocaleAuthenticatedAccountSecurityDeviceAuthorizationIndexRoute: typeof LocaleAuthenticatedAccountSecurityDeviceAuthorizationIndexRoute
-  LocaleAuthenticatedAccountSecurityPasswordIndexRoute: typeof LocaleAuthenticatedAccountSecurityPasswordIndexRoute
-  LocaleAuthenticatedAccountSecurityPermissionsIndexRoute: typeof LocaleAuthenticatedAccountSecurityPermissionsIndexRoute
-  LocaleAuthenticatedAccountSecuritySessionsIndexRoute: typeof LocaleAuthenticatedAccountSecuritySessionsIndexRoute
-}
-
-const LocaleAuthenticatedAccountSecurityRouteRouteChildren: LocaleAuthenticatedAccountSecurityRouteRouteChildren =
-  {
-    LocaleAuthenticatedAccountSecurityIndexRoute:
-      LocaleAuthenticatedAccountSecurityIndexRoute,
-    LocaleAuthenticatedAccountSecurityConnectedAccountsIndexRoute:
-      LocaleAuthenticatedAccountSecurityConnectedAccountsIndexRoute,
-    LocaleAuthenticatedAccountSecurityDeviceAuthorizationIndexRoute:
-      LocaleAuthenticatedAccountSecurityDeviceAuthorizationIndexRoute,
-    LocaleAuthenticatedAccountSecurityPasswordIndexRoute:
-      LocaleAuthenticatedAccountSecurityPasswordIndexRoute,
-    LocaleAuthenticatedAccountSecurityPermissionsIndexRoute:
-      LocaleAuthenticatedAccountSecurityPermissionsIndexRoute,
-    LocaleAuthenticatedAccountSecuritySessionsIndexRoute:
-      LocaleAuthenticatedAccountSecuritySessionsIndexRoute,
-  }
-
-const LocaleAuthenticatedAccountSecurityRouteRouteWithChildren =
-  LocaleAuthenticatedAccountSecurityRouteRoute._addFileChildren(
-    LocaleAuthenticatedAccountSecurityRouteRouteChildren,
-  )
-
-interface LocaleAuthenticatedAccountRouteRouteChildren {
-  LocaleAuthenticatedAccountPersonalRouteRoute: typeof LocaleAuthenticatedAccountPersonalRouteRouteWithChildren
-  LocaleAuthenticatedAccountSecurityRouteRoute: typeof LocaleAuthenticatedAccountSecurityRouteRouteWithChildren
-  LocaleAuthenticatedAccountSplatRoute: typeof LocaleAuthenticatedAccountSplatRoute
-}
-
-const LocaleAuthenticatedAccountRouteRouteChildren: LocaleAuthenticatedAccountRouteRouteChildren =
-  {
-    LocaleAuthenticatedAccountPersonalRouteRoute:
-      LocaleAuthenticatedAccountPersonalRouteRouteWithChildren,
-    LocaleAuthenticatedAccountSecurityRouteRoute:
-      LocaleAuthenticatedAccountSecurityRouteRouteWithChildren,
-    LocaleAuthenticatedAccountSplatRoute: LocaleAuthenticatedAccountSplatRoute,
-  }
-
-const LocaleAuthenticatedAccountRouteRouteWithChildren =
-  LocaleAuthenticatedAccountRouteRoute._addFileChildren(
-    LocaleAuthenticatedAccountRouteRouteChildren,
-  )
 
 interface LocaleAuthenticatedBankingBankAccountsRouteRouteChildren {
   LocaleAuthenticatedBankingBankAccountsIndexRoute: typeof LocaleAuthenticatedBankingBankAccountsIndexRoute
@@ -3075,87 +2011,6 @@ const LocaleAuthenticatedInvestmentsRouteRouteWithChildren =
     LocaleAuthenticatedInvestmentsRouteRouteChildren,
   )
 
-interface LocaleAuthenticatedLegalPrivacyHelpSupportRouteRouteChildren {
-  LocaleAuthenticatedLegalPrivacyHelpSupportIndexRoute: typeof LocaleAuthenticatedLegalPrivacyHelpSupportIndexRoute
-  LocaleAuthenticatedLegalPrivacyHelpSupportOverviewIndexRoute: typeof LocaleAuthenticatedLegalPrivacyHelpSupportOverviewIndexRoute
-  LocaleAuthenticatedLegalPrivacyHelpSupportSupportTicketsIndexRoute: typeof LocaleAuthenticatedLegalPrivacyHelpSupportSupportTicketsIndexRoute
-}
-
-const LocaleAuthenticatedLegalPrivacyHelpSupportRouteRouteChildren: LocaleAuthenticatedLegalPrivacyHelpSupportRouteRouteChildren =
-  {
-    LocaleAuthenticatedLegalPrivacyHelpSupportIndexRoute:
-      LocaleAuthenticatedLegalPrivacyHelpSupportIndexRoute,
-    LocaleAuthenticatedLegalPrivacyHelpSupportOverviewIndexRoute:
-      LocaleAuthenticatedLegalPrivacyHelpSupportOverviewIndexRoute,
-    LocaleAuthenticatedLegalPrivacyHelpSupportSupportTicketsIndexRoute:
-      LocaleAuthenticatedLegalPrivacyHelpSupportSupportTicketsIndexRoute,
-  }
-
-const LocaleAuthenticatedLegalPrivacyHelpSupportRouteRouteWithChildren =
-  LocaleAuthenticatedLegalPrivacyHelpSupportRouteRoute._addFileChildren(
-    LocaleAuthenticatedLegalPrivacyHelpSupportRouteRouteChildren,
-  )
-
-interface LocaleAuthenticatedLegalPrivacyPrivacyDataRouteRouteChildren {
-  LocaleAuthenticatedLegalPrivacyPrivacyDataIndexRoute: typeof LocaleAuthenticatedLegalPrivacyPrivacyDataIndexRoute
-  LocaleAuthenticatedLegalPrivacyPrivacyDataAccountDeletionIndexRoute: typeof LocaleAuthenticatedLegalPrivacyPrivacyDataAccountDeletionIndexRoute
-  LocaleAuthenticatedLegalPrivacyPrivacyDataConsentsIndexRoute: typeof LocaleAuthenticatedLegalPrivacyPrivacyDataConsentsIndexRoute
-  LocaleAuthenticatedLegalPrivacyPrivacyDataDataExportIndexRoute: typeof LocaleAuthenticatedLegalPrivacyPrivacyDataDataExportIndexRoute
-  LocaleAuthenticatedLegalPrivacyPrivacyDataLegalAcceptanceIndexRoute: typeof LocaleAuthenticatedLegalPrivacyPrivacyDataLegalAcceptanceIndexRoute
-}
-
-const LocaleAuthenticatedLegalPrivacyPrivacyDataRouteRouteChildren: LocaleAuthenticatedLegalPrivacyPrivacyDataRouteRouteChildren =
-  {
-    LocaleAuthenticatedLegalPrivacyPrivacyDataIndexRoute:
-      LocaleAuthenticatedLegalPrivacyPrivacyDataIndexRoute,
-    LocaleAuthenticatedLegalPrivacyPrivacyDataAccountDeletionIndexRoute:
-      LocaleAuthenticatedLegalPrivacyPrivacyDataAccountDeletionIndexRoute,
-    LocaleAuthenticatedLegalPrivacyPrivacyDataConsentsIndexRoute:
-      LocaleAuthenticatedLegalPrivacyPrivacyDataConsentsIndexRoute,
-    LocaleAuthenticatedLegalPrivacyPrivacyDataDataExportIndexRoute:
-      LocaleAuthenticatedLegalPrivacyPrivacyDataDataExportIndexRoute,
-    LocaleAuthenticatedLegalPrivacyPrivacyDataLegalAcceptanceIndexRoute:
-      LocaleAuthenticatedLegalPrivacyPrivacyDataLegalAcceptanceIndexRoute,
-  }
-
-const LocaleAuthenticatedLegalPrivacyPrivacyDataRouteRouteWithChildren =
-  LocaleAuthenticatedLegalPrivacyPrivacyDataRouteRoute._addFileChildren(
-    LocaleAuthenticatedLegalPrivacyPrivacyDataRouteRouteChildren,
-  )
-
-interface LocaleAuthenticatedLegalPrivacyRouteRouteChildren {
-  LocaleAuthenticatedLegalPrivacyHelpSupportRouteRoute: typeof LocaleAuthenticatedLegalPrivacyHelpSupportRouteRouteWithChildren
-  LocaleAuthenticatedLegalPrivacyPrivacyDataRouteRoute: typeof LocaleAuthenticatedLegalPrivacyPrivacyDataRouteRouteWithChildren
-}
-
-const LocaleAuthenticatedLegalPrivacyRouteRouteChildren: LocaleAuthenticatedLegalPrivacyRouteRouteChildren =
-  {
-    LocaleAuthenticatedLegalPrivacyHelpSupportRouteRoute:
-      LocaleAuthenticatedLegalPrivacyHelpSupportRouteRouteWithChildren,
-    LocaleAuthenticatedLegalPrivacyPrivacyDataRouteRoute:
-      LocaleAuthenticatedLegalPrivacyPrivacyDataRouteRouteWithChildren,
-  }
-
-const LocaleAuthenticatedLegalPrivacyRouteRouteWithChildren =
-  LocaleAuthenticatedLegalPrivacyRouteRoute._addFileChildren(
-    LocaleAuthenticatedLegalPrivacyRouteRouteChildren,
-  )
-
-interface LocaleAuthenticatedLibraryActivityRouteRouteChildren {
-  LocaleAuthenticatedLibraryActivityIndexRoute: typeof LocaleAuthenticatedLibraryActivityIndexRoute
-}
-
-const LocaleAuthenticatedLibraryActivityRouteRouteChildren: LocaleAuthenticatedLibraryActivityRouteRouteChildren =
-  {
-    LocaleAuthenticatedLibraryActivityIndexRoute:
-      LocaleAuthenticatedLibraryActivityIndexRoute,
-  }
-
-const LocaleAuthenticatedLibraryActivityRouteRouteWithChildren =
-  LocaleAuthenticatedLibraryActivityRouteRoute._addFileChildren(
-    LocaleAuthenticatedLibraryActivityRouteRouteChildren,
-  )
-
 interface LocaleAuthenticatedLibraryBinRouteRouteChildren {
   LocaleAuthenticatedLibraryBinIndexRoute: typeof LocaleAuthenticatedLibraryBinIndexRoute
 }
@@ -3204,40 +2059,19 @@ const LocaleAuthenticatedLibraryHistoryRouteRouteWithChildren =
     LocaleAuthenticatedLibraryHistoryRouteRouteChildren,
   )
 
-interface LocaleAuthenticatedLibraryStorageRouteRouteChildren {
-  LocaleAuthenticatedLibraryStorageIndexRoute: typeof LocaleAuthenticatedLibraryStorageIndexRoute
-}
-
-const LocaleAuthenticatedLibraryStorageRouteRouteChildren: LocaleAuthenticatedLibraryStorageRouteRouteChildren =
-  {
-    LocaleAuthenticatedLibraryStorageIndexRoute:
-      LocaleAuthenticatedLibraryStorageIndexRoute,
-  }
-
-const LocaleAuthenticatedLibraryStorageRouteRouteWithChildren =
-  LocaleAuthenticatedLibraryStorageRouteRoute._addFileChildren(
-    LocaleAuthenticatedLibraryStorageRouteRouteChildren,
-  )
-
 interface LocaleAuthenticatedLibraryRouteRouteChildren {
-  LocaleAuthenticatedLibraryActivityRouteRoute: typeof LocaleAuthenticatedLibraryActivityRouteRouteWithChildren
   LocaleAuthenticatedLibraryBinRouteRoute: typeof LocaleAuthenticatedLibraryBinRouteRouteWithChildren
   LocaleAuthenticatedLibraryHistoryRouteRoute: typeof LocaleAuthenticatedLibraryHistoryRouteRouteWithChildren
-  LocaleAuthenticatedLibraryStorageRouteRoute: typeof LocaleAuthenticatedLibraryStorageRouteRouteWithChildren
   LocaleAuthenticatedLibrarySplatRoute: typeof LocaleAuthenticatedLibrarySplatRoute
   LocaleAuthenticatedLibraryIndexRoute: typeof LocaleAuthenticatedLibraryIndexRoute
 }
 
 const LocaleAuthenticatedLibraryRouteRouteChildren: LocaleAuthenticatedLibraryRouteRouteChildren =
   {
-    LocaleAuthenticatedLibraryActivityRouteRoute:
-      LocaleAuthenticatedLibraryActivityRouteRouteWithChildren,
     LocaleAuthenticatedLibraryBinRouteRoute:
       LocaleAuthenticatedLibraryBinRouteRouteWithChildren,
     LocaleAuthenticatedLibraryHistoryRouteRoute:
       LocaleAuthenticatedLibraryHistoryRouteRouteWithChildren,
-    LocaleAuthenticatedLibraryStorageRouteRoute:
-      LocaleAuthenticatedLibraryStorageRouteRouteWithChildren,
     LocaleAuthenticatedLibrarySplatRoute: LocaleAuthenticatedLibrarySplatRoute,
     LocaleAuthenticatedLibraryIndexRoute: LocaleAuthenticatedLibraryIndexRoute,
   }
@@ -3416,103 +2250,20 @@ const LocaleAuthenticatedRetirementRouteRouteWithChildren =
     LocaleAuthenticatedRetirementRouteRouteChildren,
   )
 
-interface LocaleAuthenticatedSettingsAppearanceRouteRouteChildren {
-  LocaleAuthenticatedSettingsAppearanceIndexRoute: typeof LocaleAuthenticatedSettingsAppearanceIndexRoute
-  LocaleAuthenticatedSettingsAppearanceDensityIndexRoute: typeof LocaleAuthenticatedSettingsAppearanceDensityIndexRoute
-  LocaleAuthenticatedSettingsAppearanceSidebarIndexRoute: typeof LocaleAuthenticatedSettingsAppearanceSidebarIndexRoute
-  LocaleAuthenticatedSettingsAppearanceThemeIndexRoute: typeof LocaleAuthenticatedSettingsAppearanceThemeIndexRoute
-  LocaleAuthenticatedSettingsAppearanceZoomIndexRoute: typeof LocaleAuthenticatedSettingsAppearanceZoomIndexRoute
-}
-
-const LocaleAuthenticatedSettingsAppearanceRouteRouteChildren: LocaleAuthenticatedSettingsAppearanceRouteRouteChildren =
-  {
-    LocaleAuthenticatedSettingsAppearanceIndexRoute:
-      LocaleAuthenticatedSettingsAppearanceIndexRoute,
-    LocaleAuthenticatedSettingsAppearanceDensityIndexRoute:
-      LocaleAuthenticatedSettingsAppearanceDensityIndexRoute,
-    LocaleAuthenticatedSettingsAppearanceSidebarIndexRoute:
-      LocaleAuthenticatedSettingsAppearanceSidebarIndexRoute,
-    LocaleAuthenticatedSettingsAppearanceThemeIndexRoute:
-      LocaleAuthenticatedSettingsAppearanceThemeIndexRoute,
-    LocaleAuthenticatedSettingsAppearanceZoomIndexRoute:
-      LocaleAuthenticatedSettingsAppearanceZoomIndexRoute,
-  }
-
-const LocaleAuthenticatedSettingsAppearanceRouteRouteWithChildren =
-  LocaleAuthenticatedSettingsAppearanceRouteRoute._addFileChildren(
-    LocaleAuthenticatedSettingsAppearanceRouteRouteChildren,
-  )
-
-interface LocaleAuthenticatedSettingsLanguageRegionRouteRouteChildren {
-  LocaleAuthenticatedSettingsLanguageRegionIndexRoute: typeof LocaleAuthenticatedSettingsLanguageRegionIndexRoute
-  LocaleAuthenticatedSettingsLanguageRegionCurrencyIndexRoute: typeof LocaleAuthenticatedSettingsLanguageRegionCurrencyIndexRoute
-  LocaleAuthenticatedSettingsLanguageRegionDateTimeIndexRoute: typeof LocaleAuthenticatedSettingsLanguageRegionDateTimeIndexRoute
-  LocaleAuthenticatedSettingsLanguageRegionLanguageIndexRoute: typeof LocaleAuthenticatedSettingsLanguageRegionLanguageIndexRoute
-  LocaleAuthenticatedSettingsLanguageRegionNumbersIndexRoute: typeof LocaleAuthenticatedSettingsLanguageRegionNumbersIndexRoute
-  LocaleAuthenticatedSettingsLanguageRegionRegionIndexRoute: typeof LocaleAuthenticatedSettingsLanguageRegionRegionIndexRoute
-}
-
-const LocaleAuthenticatedSettingsLanguageRegionRouteRouteChildren: LocaleAuthenticatedSettingsLanguageRegionRouteRouteChildren =
-  {
-    LocaleAuthenticatedSettingsLanguageRegionIndexRoute:
-      LocaleAuthenticatedSettingsLanguageRegionIndexRoute,
-    LocaleAuthenticatedSettingsLanguageRegionCurrencyIndexRoute:
-      LocaleAuthenticatedSettingsLanguageRegionCurrencyIndexRoute,
-    LocaleAuthenticatedSettingsLanguageRegionDateTimeIndexRoute:
-      LocaleAuthenticatedSettingsLanguageRegionDateTimeIndexRoute,
-    LocaleAuthenticatedSettingsLanguageRegionLanguageIndexRoute:
-      LocaleAuthenticatedSettingsLanguageRegionLanguageIndexRoute,
-    LocaleAuthenticatedSettingsLanguageRegionNumbersIndexRoute:
-      LocaleAuthenticatedSettingsLanguageRegionNumbersIndexRoute,
-    LocaleAuthenticatedSettingsLanguageRegionRegionIndexRoute:
-      LocaleAuthenticatedSettingsLanguageRegionRegionIndexRoute,
-  }
-
-const LocaleAuthenticatedSettingsLanguageRegionRouteRouteWithChildren =
-  LocaleAuthenticatedSettingsLanguageRegionRouteRoute._addFileChildren(
-    LocaleAuthenticatedSettingsLanguageRegionRouteRouteChildren,
-  )
-
-interface LocaleAuthenticatedSettingsRouteRouteChildren {
-  LocaleAuthenticatedSettingsAppearanceRouteRoute: typeof LocaleAuthenticatedSettingsAppearanceRouteRouteWithChildren
-  LocaleAuthenticatedSettingsLanguageRegionRouteRoute: typeof LocaleAuthenticatedSettingsLanguageRegionRouteRouteWithChildren
-  LocaleAuthenticatedSettingsIndexRoute: typeof LocaleAuthenticatedSettingsIndexRoute
-}
-
-const LocaleAuthenticatedSettingsRouteRouteChildren: LocaleAuthenticatedSettingsRouteRouteChildren =
-  {
-    LocaleAuthenticatedSettingsAppearanceRouteRoute:
-      LocaleAuthenticatedSettingsAppearanceRouteRouteWithChildren,
-    LocaleAuthenticatedSettingsLanguageRegionRouteRoute:
-      LocaleAuthenticatedSettingsLanguageRegionRouteRouteWithChildren,
-    LocaleAuthenticatedSettingsIndexRoute:
-      LocaleAuthenticatedSettingsIndexRoute,
-  }
-
-const LocaleAuthenticatedSettingsRouteRouteWithChildren =
-  LocaleAuthenticatedSettingsRouteRoute._addFileChildren(
-    LocaleAuthenticatedSettingsRouteRouteChildren,
-  )
-
 interface LocaleAuthenticatedRouteRouteChildren {
-  LocaleAuthenticatedAccountRouteRoute: typeof LocaleAuthenticatedAccountRouteRouteWithChildren
   LocaleAuthenticatedBankingRouteRoute: typeof LocaleAuthenticatedBankingRouteRouteWithChildren
   LocaleAuthenticatedCreditBorrowingRouteRoute: typeof LocaleAuthenticatedCreditBorrowingRouteRouteWithChildren
   LocaleAuthenticatedInsuranceRouteRoute: typeof LocaleAuthenticatedInsuranceRouteRouteWithChildren
   LocaleAuthenticatedInvestmentsRouteRoute: typeof LocaleAuthenticatedInvestmentsRouteRouteWithChildren
-  LocaleAuthenticatedLegalPrivacyRouteRoute: typeof LocaleAuthenticatedLegalPrivacyRouteRouteWithChildren
   LocaleAuthenticatedLibraryRouteRoute: typeof LocaleAuthenticatedLibraryRouteRouteWithChildren
   LocaleAuthenticatedMastersRouteRoute: typeof LocaleAuthenticatedMastersRouteRouteWithChildren
   LocaleAuthenticatedOverviewRouteRoute: typeof LocaleAuthenticatedOverviewRouteRouteWithChildren
   LocaleAuthenticatedPaymentsRouteRoute: typeof LocaleAuthenticatedPaymentsRouteRouteWithChildren
   LocaleAuthenticatedRetirementRouteRoute: typeof LocaleAuthenticatedRetirementRouteRouteWithChildren
-  LocaleAuthenticatedSettingsRouteRoute: typeof LocaleAuthenticatedSettingsRouteRouteWithChildren
 }
 
 const LocaleAuthenticatedRouteRouteChildren: LocaleAuthenticatedRouteRouteChildren =
   {
-    LocaleAuthenticatedAccountRouteRoute:
-      LocaleAuthenticatedAccountRouteRouteWithChildren,
     LocaleAuthenticatedBankingRouteRoute:
       LocaleAuthenticatedBankingRouteRouteWithChildren,
     LocaleAuthenticatedCreditBorrowingRouteRoute:
@@ -3521,8 +2272,6 @@ const LocaleAuthenticatedRouteRouteChildren: LocaleAuthenticatedRouteRouteChildr
       LocaleAuthenticatedInsuranceRouteRouteWithChildren,
     LocaleAuthenticatedInvestmentsRouteRoute:
       LocaleAuthenticatedInvestmentsRouteRouteWithChildren,
-    LocaleAuthenticatedLegalPrivacyRouteRoute:
-      LocaleAuthenticatedLegalPrivacyRouteRouteWithChildren,
     LocaleAuthenticatedLibraryRouteRoute:
       LocaleAuthenticatedLibraryRouteRouteWithChildren,
     LocaleAuthenticatedMastersRouteRoute:
@@ -3533,8 +2282,6 @@ const LocaleAuthenticatedRouteRouteChildren: LocaleAuthenticatedRouteRouteChildr
       LocaleAuthenticatedPaymentsRouteRouteWithChildren,
     LocaleAuthenticatedRetirementRouteRoute:
       LocaleAuthenticatedRetirementRouteRouteWithChildren,
-    LocaleAuthenticatedSettingsRouteRoute:
-      LocaleAuthenticatedSettingsRouteRouteWithChildren,
   }
 
 const LocaleAuthenticatedRouteRouteWithChildren =

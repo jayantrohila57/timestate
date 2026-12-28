@@ -45,11 +45,43 @@ function railLinks(children: ReactNode) {
   });
 }
 
-export function ShellNavGroup({ label, children }: { label?: string; children: ReactNode }) {
+export function ShellNavGroup({
+  label,
+  children,
+  collapsible = true,
+}: {
+  label?: string;
+  children: ReactNode;
+  collapsible?: boolean;
+}) {
   const [open, setOpen] = useState(true);
   const { compact, open: sidebarOpen } = useShellKit();
   const iconRail = !(compact || sidebarOpen);
 
+  if (!collapsible)
+    return (
+      <section className="shell-nav-group" data-slot="sidebar-group" aria-label={label}>
+        {label && (
+          <div className="shell-nav-group-heading">
+            <div
+              className="shell-nav-group-trigger pointer-events-none"
+              aria-hidden={iconRail || undefined}
+            >
+              <span className="shell-nav-group-label" data-slot="sidebar-group-label">
+                {label}
+              </span>
+            </div>
+            <Separator
+              orientation="horizontal"
+              aria-hidden="true"
+              data-sidebar-separator="group"
+              className="shell-nav-group-separator pointer-events-none"
+            />
+          </div>
+        )}
+        <div className="shell-nav-group-items">{railLinks(children)}</div>
+      </section>
+    );
   return (
     <Collapsible
       render={<section className="shell-nav-group" data-slot="sidebar-group" aria-label={label} />}
@@ -196,7 +228,7 @@ export function PublicHomeFrame({
   title: string;
   description: string;
   highlights?: readonly { icon: LucideIcon; title: string; description: string }[];
-  footer?: { notice: string; security?: string; copyright?: string };
+  footer?: { notice: string; security?: string; copyright?: string; actions?: ReactNode };
   children: ReactNode;
 }) {
   return (
@@ -229,6 +261,9 @@ export function PublicHomeFrame({
             data-public-intro-footer="true"
           >
             <p>{footer.notice}</p>
+            {footer.actions && (
+              <div className="flex flex-wrap items-center gap-2">{footer.actions}</div>
+            )}
             {footer.security && <p>{footer.security}</p>}
             {footer.copyright && <p>{footer.copyright}</p>}
           </footer>
