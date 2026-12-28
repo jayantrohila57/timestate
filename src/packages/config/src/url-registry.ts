@@ -71,6 +71,8 @@ export type RouteBadge = {
 export type RouteDefinition = {
   path: string;
   labelKey: string;
+  /** Optional breadcrumb label when this destination is an ancestor, not the current page. */
+  ancestorLabelKey?: string;
   titleKey: string;
   descriptionKey?: string;
   icon?: RouteIcon;
@@ -656,6 +658,7 @@ export const urlRegistry = {
     account: {
       path: "/$locale/account",
       labelKey: "AuthSections.overview",
+      ancestorLabelKey: "Web.nav.account",
       titleKey: "AuthSections.overview",
       descriptionKey: "AuthSections.overviewDescription",
       access: "session",

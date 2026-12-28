@@ -189,6 +189,10 @@ export function RegistryBreadcrumbs({
     const view = views[index];
     const count = view?.count;
     const badge = view?.badge;
+    const destinationLabel = t(view?.labelKey ?? route.labelKey);
+    const ancestorLabel =
+      index < trail.length - 1 && route.ancestorLabelKey ? t(route.ancestorLabelKey) : undefined;
+    const breadcrumbLabel = ancestorLabel ?? destinationLabel;
     const children = childEntries.flatMap((entry, childIndex) => {
       if (entry.route.parent !== id) return [];
       const Icon = entry.route.icon ? icons[entry.route.icon] : undefined;
@@ -209,11 +213,12 @@ export function RegistryBreadcrumbs({
         ? {
             children,
             childrenLabel: t("Shell.breadcrumbChildren", {
-              label: t(view?.labelKey ?? route.labelKey),
+              label: breadcrumbLabel,
             }),
           }
         : {}),
-      label: t(view?.labelKey ?? route.labelKey),
+      label: breadcrumbLabel,
+      ...(ancestorLabel ? { parentLinkLabel: destinationLabel } : {}),
       ...(index < trail.length - 1 && !route.sidebarDisclosure ? { href: mountedHref(href) } : {}),
       ...(count !== undefined
         ? {

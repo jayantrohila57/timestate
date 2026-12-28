@@ -176,6 +176,7 @@ export function UploaderLayout({
   const minimizeTip = useId();
   const closeTip = useId();
   const [mounted, setMounted] = useState(false);
+  const [nativeReady, setNativeReady] = useState(() => visibility !== "open");
   const [morph, setMorph] = useState<Morph | null>(null);
   const [settledVisibility, setSettledVisibility] = useState<UploaderVisibility>("closed");
   const focusAfterMorph = useRef<Morph | null>(null);
@@ -201,6 +202,24 @@ export function UploaderLayout({
   useEffect(() => {
     setMounted(true);
   }, []);
+  useEffect(() => {
+    if (nativeReady) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setNativeReady(true);
+      return;
+    }
+    // A lazy-mounted layout can receive an already-open store. Give the native Sheet a
+    // genuinely painted closed mount before its open state changes. StrictMode cleanup
+    // cancels either frame and its re-run schedules the entrance again.
+    let second = 0;
+    const first = requestAnimationFrame(() => {
+      second = requestAnimationFrame(() => setNativeReady(true));
+    });
+    return () => {
+      cancelAnimationFrame(first);
+      cancelAnimationFrame(second);
+    };
+  }, [nativeReady]);
   useLayoutEffect(() => {
     const from = previous.current;
     previous.current = visibility;
@@ -383,8 +402,9 @@ export function UploaderLayout({
     <>
       <Sheet
         open={
-          visibility === "open" ||
-          (visibility === "minimized" && (settledVisibility === "open" || morph === "minimize"))
+          nativeReady &&
+          (visibility === "open" ||
+            (visibility === "minimized" && (settledVisibility === "open" || morph === "minimize")))
         }
         onOpenChange={(next) => {
           if (next) open();

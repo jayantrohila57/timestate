@@ -4,6 +4,13 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.41.0-alpha.4 - 2026-12-28
+
+### Fixed
+
+- Breadcrumb parent popovers open on click rather than hover; actual parent destinations and nested links remain accessible, and Auth account descendants use the localized Account ancestor while the root page keeps Overview.
+- The lazy Uploader Layout paints the initial native sheet closed before opening, restoring consistent cold first-click and warm open motion without changing the host geometry, minimized state or 420 ms morph.
+
 ## 0.41.0-alpha.3 - 2026-12-28
 
 ### Changed

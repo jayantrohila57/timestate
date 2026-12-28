@@ -1,15 +1,7 @@
 "use client";
 
 import { Home, MoreHorizontal, Slash } from "lucide-react";
-import {
-  Fragment,
-  type KeyboardEvent,
-  type MouseEvent,
-  type ReactNode,
-  useCallback,
-  useRef,
-  useState,
-} from "react";
+import { Fragment, type MouseEvent, type ReactNode, useState } from "react";
 
 import { Badge } from "@timestate/packages-ui/components/badge";
 import {
@@ -28,12 +20,7 @@ import {
   DropdownMenuLinkItem,
   DropdownMenuTrigger,
 } from "@timestate/packages-ui/components/dropdown-menu";
-import { Popover, PopoverPopup } from "@timestate/packages-ui/components/popover";
-import {
-  PreviewCard,
-  PreviewCardPopup,
-  PreviewCardTrigger,
-} from "@timestate/packages-ui/components/preview-card";
+import { Popover, PopoverPopup, PopoverTrigger } from "@timestate/packages-ui/components/popover";
 
 export type BreadcrumbChild = {
   id: string;
@@ -51,6 +38,7 @@ export type BreadcrumbEntry = {
   iconOnly?: boolean;
   children?: readonly BreadcrumbChild[];
   childrenLabel?: string;
+  parentLinkLabel?: string;
   count?: number;
   countLabel?: string;
   badge?: {
@@ -119,30 +107,46 @@ function EntryLabel({ item }: { item: BreadcrumbEntry }) {
 
 function ChildLinks({
   item,
+  parentHref,
   onNavigate,
 }: {
   item: BreadcrumbEntry;
+  parentHref?: string | undefined;
   onNavigate?: BreadcrumbsProps["onNavigate"];
 }) {
+  const rowClass =
+    "flex min-w-0 items-center gap-2 rounded-md px-2 py-1.5 text-xs hover:underline focus-visible:underline hover:bg-accent hover:text-accent-foreground aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground focus-visible:outline-2 focus-visible:outline-ring";
   return (
     <div className="flex min-w-0 flex-col gap-0.5">
-      <p className="px-2 py-1 font-medium text-muted-foreground text-xs">{item.label}</p>
-      {item.children?.map((child) => (
+      {parentHref ? (
         <a
-          key={child.id}
-          href={child.href}
-          onClick={(event) => navigate(event, child.href, onNavigate)}
-          aria-current={child.active ? "page" : undefined}
-          className="flex min-w-0 items-center gap-2 rounded-md px-2 py-1.5 text-xs hover:bg-accent hover:text-accent-foreground aria-[current=page]:bg-accent aria-[current=page]:text-accent-foreground focus-visible:outline-2 focus-visible:outline-ring"
+          href={parentHref}
+          onClick={(event) => navigate(event, parentHref, onNavigate)}
+          className={`${rowClass} font-medium`}
         >
-          {child.icon && (
-            <span className="shrink-0 [&>svg]:size-3.5" aria-hidden>
-              {child.icon}
-            </span>
-          )}
-          <span>{child.label}</span>
+          {item.parentLinkLabel ?? item.label}
         </a>
-      ))}
+      ) : (
+        <p className="px-2 py-1 font-medium text-muted-foreground text-xs">{item.label}</p>
+      )}
+      {item.children
+        ?.filter((child) => child.href !== parentHref)
+        .map((child) => (
+          <a
+            key={child.id}
+            href={child.href}
+            onClick={(event) => navigate(event, child.href, onNavigate)}
+            aria-current={child.active ? "page" : undefined}
+            className={rowClass}
+          >
+            {child.icon && (
+              <span className="shrink-0 [&>svg]:size-3.5" aria-hidden>
+                {child.icon}
+              </span>
+            )}
+            <span>{child.label}</span>
+          </a>
+        ))}
     </div>
   );
 }
@@ -156,111 +160,65 @@ function RelatedCrumb({
   current: boolean;
   onNavigate?: BreadcrumbsProps["onNavigate"];
 }) {
-  const [previewOpen, setPreviewOpen] = useState(false);
-  const [keyboardOpen, setKeyboardOpen] = useState(false);
-  const anchor = useRef<HTMLElement>(null);
-  const bindAnchor = useCallback((node: HTMLAnchorElement | null) => {
-    anchor.current = node;
-  }, []);
+  const [open, setOpen] = useState(false);
   const label = <EntryLabel item={item} />;
-  const clickable = !current && Boolean(item.href);
   const hasChildren = Boolean(item.children?.length);
   const style =
     "inline-flex min-w-0 items-center gap-1 rounded-sm focus-visible:ring-2 focus-visible:ring-ring";
   const linkStyle = `${style} cursor-pointer hover:underline focus-visible:underline`;
   const staticStyle = `${style} cursor-default no-underline`;
-  const reveal = () => {
-    setPreviewOpen(false);
-    setKeyboardOpen(true);
-  };
-
-  function activate(event: KeyboardEvent<HTMLElement>) {
-    if (event.key === "ArrowDown" || event.key === " " || (!clickable && event.key === "Enter")) {
-      event.preventDefault();
-      reveal();
-    }
-  }
 
   function childNavigation(href: string) {
-    setPreviewOpen(false);
-    setKeyboardOpen(false);
+    setOpen(false);
     if (onNavigate) onNavigate(href);
     else window.location.assign(href);
-  }
-
-  function parentNavigation(event: MouseEvent<HTMLAnchorElement>) {
-    setPreviewOpen(false);
-    setKeyboardOpen(false);
-    navigate(event, item.href ?? "", onNavigate);
   }
 
   if (!hasChildren) {
     if (current) return <BreadcrumbPage className={staticStyle}>{label}</BreadcrumbPage>;
     if (item.href)
       return (
-        <BreadcrumbLink href={item.href} className={linkStyle} onClick={parentNavigation}>
+        <BreadcrumbLink
+          href={item.href}
+          className={linkStyle}
+          onClick={(event) => navigate(event, item.href ?? "", onNavigate)}
+        >
           {label}
         </BreadcrumbLink>
       );
     return <span className={staticStyle}>{label}</span>;
   }
 
-  const shared = {
-    title: item.childrenLabel ?? item.label,
-    "aria-haspopup": "dialog" as const,
-    "aria-expanded": keyboardOpen,
-    onKeyDown: activate,
-    onFocus: () => setPreviewOpen(true),
-    onBlur: () => setPreviewOpen(false),
-  };
-  const content = clickable ? (
-    <BreadcrumbLink {...shared} href={item.href} onClick={parentNavigation} className={linkStyle}>
-      {label}
-    </BreadcrumbLink>
-  ) : (
-    <Button
-      {...shared}
-      type="button"
-      variant="ghost"
-      size="xs"
-      aria-current={current ? "page" : undefined}
-      onClick={reveal}
-      className={`${staticStyle} h-auto min-h-0 border-0 bg-transparent p-0 font-normal text-xs hover:bg-transparent hover:text-current`}
-    >
-      {label}
-    </Button>
-  );
-
   return (
-    <>
-      <PreviewCard
-        open={previewOpen && !keyboardOpen}
-        onOpenChange={(open) => setPreviewOpen(open && !keyboardOpen)}
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger
+        render={
+          <Button
+            type="button"
+            variant="ghost"
+            size="xs"
+            aria-label={item.childrenLabel ?? item.label}
+            aria-current={current ? "page" : undefined}
+            className={`${linkStyle} h-auto min-h-0 border-0 bg-transparent p-0 font-normal text-xs hover:bg-transparent hover:text-current`}
+          />
+        }
       >
-        <PreviewCardTrigger ref={bindAnchor} render={content} delay={250} closeDelay={250} />
-        <PreviewCardPopup
-          anchor={anchor}
-          align="start"
-          sideOffset={4}
-          className="w-max max-w-[calc(100vw-1rem)] p-1"
-        >
-          <ChildLinks item={item} onNavigate={childNavigation} />
-        </PreviewCardPopup>
-      </PreviewCard>
-      <Popover open={keyboardOpen} onOpenChange={setKeyboardOpen}>
-        <PopoverPopup
-          anchor={anchor}
-          align="start"
-          sideOffset={4}
-          tooltipStyle
-          className="w-max max-w-[calc(100vw-1rem)]"
-          aria-label={item.childrenLabel ?? item.label}
-          finalFocus={anchor}
-        >
-          <ChildLinks item={item} onNavigate={childNavigation} />
-        </PopoverPopup>
-      </Popover>
-    </>
+        {label}
+      </PopoverTrigger>
+      <PopoverPopup
+        align="start"
+        sideOffset={4}
+        tooltipStyle
+        className="w-max max-w-[calc(100vw-1rem)]"
+        aria-label={item.childrenLabel ?? item.label}
+      >
+        <ChildLinks
+          item={item}
+          parentHref={!current ? item.href : undefined}
+          onNavigate={childNavigation}
+        />
+      </PopoverPopup>
+    </Popover>
   );
 }
 

@@ -1,6 +1,6 @@
 {
-  "registryUrl": "http://localhost:3021/r/uploader-kit-workspace.json",
-  "registrySha256": "20a901f528d49beb0854c7dbb60a81464176d36de63803621c1e5b1735f83781",
+  "registryUrl": "http://localhost:3022/r/uploader-kit-workspace.json",
+  "registrySha256": "8ba23a5b443663e9fa68a6111c724942c84a050b146ae6e5d0c198cb54926daa",
   "files": [
     {
       "source": "features/uploader-kit/src/uploader.store.ts",
@@ -17,8 +17,8 @@
     {
       "source": "features/uploader-kit/src/uploader-layout.tsx",
       "target": "src/uploader-layout.tsx",
-      "upstreamSha256": "8b49e555356351dd8379e9bedbced096c9f856b9c6a54b49a1ad2e6fc1d908eb",
-      "mappedSha256": "99ae76675322b797ba3fdadf367ddba6e65bf35bc5fa3670bdec77fddec2d462"
+      "upstreamSha256": "0140f7ea5af3a528049ed3c546ace90128a54d0aacc278510321c459ea1547ac",
+      "mappedSha256": "2bc6e19c93ce0f739cccff2c254b15f9b6d1dd8054ec8117183aec592b8d54c3"
     },
     {
       "source": "features/uploader-kit/src/index.ts",
