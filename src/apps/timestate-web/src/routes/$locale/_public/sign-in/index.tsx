@@ -84,6 +84,13 @@ function SignInPage() {
       mode="sign-in"
       locale={locale}
       sectionLabel={t("credentialsSection")}
+      socialLabels={{
+        google: t("googleSignIn"),
+        github: t("githubSignIn"),
+        googleUnavailable: t("googleUnavailable"),
+        githubUnavailable: t("githubUnavailable"),
+        emailSeparator: t("emailSeparator"),
+      }}
       submittingLabel={t("signInPending")}
       validation={{
         email: t("invalidEmail"),
@@ -93,6 +100,7 @@ function SignInPage() {
         name: t("requiredName"),
       }}
       title={t("signIn")}
+      description={t("signInDescription")}
       emailLabel={t("email")}
       passwordLabel={t("password")}
       showPasswordLabel={t("showPassword")}

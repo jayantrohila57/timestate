@@ -11,6 +11,19 @@
   },
   "overrides": [
     {
+      "includes": [
+        "src/module/auth/assets/github-black.svg",
+        "src/module/auth/assets/github-white.svg"
+      ],
+      "linter": {
+        "rules": {
+          "a11y": {
+            "noSvgWithoutTitle": "off"
+          }
+        }
+      }
+    },
+    {
       "includes": ["src/apps/**/src/**"],
       "linter": {
         "rules": {

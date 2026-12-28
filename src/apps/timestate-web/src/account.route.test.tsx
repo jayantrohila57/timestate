@@ -2,9 +2,19 @@ import type { SessionUser } from "@/lib/auth-api";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createMemoryHistory, RouterProvider } from "@tanstack/react-router";
-import { act, cleanup, render, renderHook, screen, waitFor, within } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  renderHook,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { MutationFeedbackProvider } from "@timestate/feature-query-kit";
 import { useNavAccordion } from "@timestate/feature-shell-kit";
 import {
   routeEntries,
@@ -36,7 +46,9 @@ function renderAt(path: string) {
     router,
     view: render(
       <QueryClientProvider client={queryClient}>
-        <RouterProvider router={router} />
+        <MutationFeedbackProvider>
+          <RouterProvider router={router} />
+        </MutationFeedbackProvider>
       </QueryClientProvider>,
     ),
   };
@@ -222,4 +234,20 @@ describe("single Web SPA route migration", () => {
     expect(view.container.querySelector("[data-public-intro]")).toBe(intro);
     expect(view.container.querySelector(".app-public-shell")).toBe(shell);
   });
+  it.each(["sign-in", "sign-up"])(
+    "shows informative provider toasts without redirect on %s",
+    async (mode) => {
+      vi.mocked(fetchAuthSession).mockResolvedValue(null);
+      const { view, router } = renderAt(`/en-IN/${mode}`);
+      const google = await view.findByRole("button", { name: "Continue with Google" });
+      const github = view.getByRole("button", { name: "Continue with GitHub" });
+      fireEvent.click(google);
+      expect(await screen.findByText("Google sign-in is not configured yet.")).toBeTruthy();
+      fireEvent.click(github);
+      expect(await screen.findByText("GitHub sign-in is not configured yet.")).toBeTruthy();
+      expect(router.state.location.pathname).toBe(`/en-IN/${mode}`);
+      const viewport = document.querySelector('[data-slot="toast-viewport"]');
+      expect(viewport?.getAttribute("data-position")).toBe("top-center");
+    },
+  );
 });

@@ -150,6 +150,7 @@ export function PublicFrame({
         <ShellKit.Inset className="app-shell-inset app-public-inset" data-variant="inset">
           <ShellKit.Header
             showTrigger={false}
+            className="border-b-0 bg-transparent shadow-none"
             breadcrumbs={
               <div className="app-public-brand flex min-w-0 items-center gap-2 text-sm font-semibold">
                 <span className="app-shell-brand-icon" aria-hidden="true">
@@ -159,7 +160,14 @@ export function PublicFrame({
               </div>
             }
             actions={<PublicThemeAction labels={themeLabels} />}
-          />
+          >
+            <Separator
+              orientation="vertical"
+              aria-hidden="true"
+              data-public-header-divider="true"
+              className="hidden md:block"
+            />
+          </ShellKit.Header>
           <div className="app-public-content">{children}</div>
         </ShellKit.Inset>
       </ShellKit.Provider>
@@ -181,26 +189,64 @@ export function PublicFrame({
 export function PublicHomeFrame({
   title,
   description,
+  highlights = [],
+  footer,
   children,
 }: {
   title: string;
   description: string;
+  highlights?: readonly { icon: LucideIcon; title: string; description: string }[];
+  footer?: { notice: string; security?: string; copyright?: string };
   children: ReactNode;
 }) {
   return (
-    <section className="grid w-full max-w-4xl grid-cols-1 items-center gap-6 md:grid-cols-[minmax(0,1fr)_1px_minmax(0,1fr)] md:gap-8">
-      <div className="space-y-2" data-public-intro="true">
-        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
-        <p className="text-sm text-muted-foreground">{description}</p>
+    <section className="app-public-split grid min-h-0 w-full flex-1 grid-cols-1 grid-rows-[auto_1px_minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_1px_minmax(0,1fr)] md:grid-rows-1">
+      <div className="grid min-w-0 grid-rows-[minmax(0,1fr)_auto] items-center justify-items-start gap-6 bg-background p-6 text-start md:p-10">
+        <div className="w-full max-w-md space-y-6" data-public-intro="true">
+          <div className="space-y-2">
+            <h1 className="text-4xl font-semibold tracking-tight">{title}</h1>
+            <p className="text-sm leading-relaxed text-muted-foreground">{description}</p>
+          </div>
+          {highlights.length > 0 && (
+            <ul className="space-y-4">
+              {highlights.map(({ icon: Icon, title, description }) => (
+                <li key={title} className="flex items-start gap-3">
+                  <div className="flex size-8 shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground">
+                    <Icon size={16} strokeWidth={1.5} aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0 space-y-1">
+                    <h2 className="text-sm font-medium">{title}</h2>
+                    <p className="text-xs leading-relaxed text-muted-foreground">{description}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        {footer && (
+          <footer
+            className="w-full max-w-md space-y-1 text-xs leading-relaxed text-muted-foreground"
+            data-public-intro-footer="true"
+          >
+            <p>{footer.notice}</p>
+            {footer.security && <p>{footer.security}</p>}
+            {footer.copyright && <p>{footer.copyright}</p>}
+          </footer>
+        )}
       </div>
       <Separator
         orientation="vertical"
-        className="hidden h-full min-h-32 md:block"
+        className="hidden self-stretch md:block"
         aria-hidden="true"
       />
       <Separator orientation="horizontal" className="md:hidden" aria-hidden="true" />
-      <div data-public-route-outlet="true" className="grid min-w-0 place-items-center">
-        {children}
+      <div
+        className="grid min-h-0 min-w-0 place-items-center bg-sidebar p-6 md:p-8"
+        data-public-right-surface="sidebar"
+      >
+        <div data-public-route-outlet="true" className="w-full min-w-0 max-w-[22.5rem]">
+          {children}
+        </div>
       </div>
     </section>
   );
@@ -215,7 +261,7 @@ export function PublicHomeActions({
   localeNavigation: ReactNode;
 }) {
   return (
-    <div className="flex w-full flex-col items-start gap-3">
+    <div className="flex w-full flex-col items-center gap-3 text-center">
       {primaryAction}
       <div className="app-public-links text-xs">{navigation}</div>
       <div className="app-public-locales text-xs">{localeNavigation}</div>

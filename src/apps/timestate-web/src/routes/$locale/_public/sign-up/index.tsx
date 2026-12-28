@@ -79,6 +79,13 @@ function SignUpPage() {
       mode="sign-up"
       locale={locale}
       sectionLabel={t("credentialsSection")}
+      socialLabels={{
+        google: t("googleSignIn"),
+        github: t("githubSignIn"),
+        googleUnavailable: t("googleUnavailable"),
+        githubUnavailable: t("githubUnavailable"),
+        emailSeparator: t("emailSeparator"),
+      }}
       submittingLabel={t("signUpPending")}
       validation={{
         email: t("invalidEmail"),
@@ -88,6 +95,7 @@ function SignUpPage() {
         name: t("requiredName"),
       }}
       title={t("signUp")}
+      description={t("signUpDescription")}
       nameLabel={t("name")}
       confirmPasswordLabel={t("confirmPassword")}
       emailLabel={t("email")}

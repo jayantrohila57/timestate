@@ -4,6 +4,14 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.41.0-alpha.8 - 2026-12-28
+
+### Changed
+
+- Refine the shared public Web layout into an inset, full-height two-column surface with a transparent borderless header, static left hero and footer, and a 360px centered routed form/CTA area. Reuse the Explorer sidebar color token on the right.
+- Refine sign-in and sign-up Form Kit composition: concise descriptions, full-width primary submission, stacked outline Google/GitHub placeholder actions using locally bundled official brand marks and informative COSS toasts. No OAuth provider is configured or invoked.
+- Add localized financial-record highlights, a pending terms/privacy notice, HTTPS-only connection assurance and a dynamic copyright line.
+
 ## 0.41.0-alpha.7 - 2026-12-28
 
 ### Changed

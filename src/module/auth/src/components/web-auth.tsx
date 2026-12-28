@@ -13,6 +13,8 @@ import {
 } from "@timestate/feature-form-kit/layout";
 import { Button } from "@timestate/packages-ui/components/button";
 
+import { SocialAuthButtons, type SocialAuthLabels } from "./social-auth.js";
+
 type AuthValidation = {
   email: string;
   password: string;
@@ -26,6 +28,8 @@ export type SessionUser = { readonly id: string; readonly roles: readonly string
 
 type WebAuthProps = {
   title: string;
+  description: string;
+  socialLabels: SocialAuthLabels;
   sectionLabel: string;
   emailLabel: string;
   passwordLabel: string;
@@ -107,7 +111,7 @@ export function WebAuthForm(props: WebAuthProps) {
 
   return (
     <FormShell className="mx-auto w-full max-w-md gap-4">
-      <FormHeader heading="h1" title={props.title} />
+      <FormHeader heading="h1" title={props.title} description={props.description} />
       <FormKit
         key={props.mode}
         schema={schema}
@@ -125,7 +129,11 @@ export function WebAuthForm(props: WebAuthProps) {
         {({ control }) => (
           <>
             <FormBody className="gap-3">
-              <FormSection heading="h2" title={props.sectionLabel}>
+              <FormSection
+                heading="h2"
+                title={<span className="sr-only">{props.sectionLabel}</span>}
+                className="gap-0"
+              >
                 {fields.map(({ name, label, type, autoComplete }) => (
                   <FormKit.Field
                     key={name}
@@ -169,7 +177,8 @@ export function WebAuthForm(props: WebAuthProps) {
           </>
         )}
       </FormKit>
-      <p className="text-sm text-muted-foreground">
+      <SocialAuthButtons labels={props.socialLabels} disabled={props.pending} />
+      <p className="text-center text-sm text-muted-foreground">
         {props.footerLabel} {props.renderFooterLink({ className: "underline" })}
       </p>
     </FormShell>

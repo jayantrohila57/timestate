@@ -33,7 +33,8 @@ const startupStyle = `<style id="timestate-startup-css">
   ${shellViewTransitionCss}
   html[data-ts-startup-layout=public] .ts-startup-sidebar{display:none}
   html[data-ts-startup-layout=public] .ts-startup-inset{margin:6px}
-  html[data-ts-startup-layout=public] .ts-startup-header{border-bottom-color:transparent}
+  html[data-ts-startup-layout=public] .ts-startup-header{border-bottom:0;background:transparent;box-shadow:none}
+  @media(min-width:768px){html[data-ts-startup-layout=public] .ts-startup-inset{position:relative;isolation:isolate}html[data-ts-startup-layout=public] .ts-startup-inset::before{content:"";position:absolute;inset-block:0;inset-inline-start:calc((100% - 1px)/2);inset-inline-end:0;background:var(--startup-sidebar);border-inline-start:1px solid var(--startup-border);z-index:-1}html[data-ts-startup-layout=public] .ts-startup-status{position:relative;justify-self:center;margin-inline-start:50%}}
     @media(max-width:767px){.ts-startup-sidebar{display:none}.ts-startup-inset,html[data-ts-startup-layout=public] .ts-startup-inset{margin:0;border:0;border-radius:0}.ts-startup-header{height:45px}}
   @media(prefers-reduced-motion:reduce){
     .ts-startup-spinner{animation:none}
