@@ -1,0 +1,67 @@
+import { shellViewTransitionCss } from "./view-transition.js";
+
+/** Static pre-React presentation; no session assumptions, data, or interactive links. */
+export type StartupApp = "web" | "auth" | "console";
+
+const startupStyle = `<style id="timestate-startup-css">
+  body:has(#timestate-startup){margin:0;background:#fafafa}
+  .dark body:has(#timestate-startup){background:#111}
+  #timestate-startup{--startup-bg:#fff;--startup-sidebar:#fafafa;--startup-border:#e5e5e5;--startup-muted:#ececec;--startup-fg:#525252;box-sizing:border-box;display:flex;min-height:100svh;background:var(--startup-sidebar);color:var(--startup-fg);font:13px/1.4 system-ui,sans-serif}
+  .dark #timestate-startup{--startup-bg:#171717;--startup-sidebar:#111;--startup-border:#303030;--startup-muted:#2c2c2c;--startup-fg:#a3a3a3}
+  #timestate-startup *{box-sizing:border-box}
+  .ts-startup-sidebar{width:224px;flex-shrink:0;padding-inline:8px;overflow:hidden;display:flex;flex-direction:column}
+  .ts-startup-brand{height:52px;display:flex;align-items:center;gap:8px;padding-inline:8px}
+  .ts-startup-mark{width:24px;height:24px;border-radius:6px;background:var(--startup-muted);flex-shrink:0}
+  .ts-startup-title{width:96px;height:11px;border-radius:3px;background:var(--startup-muted)}
+  .ts-startup-rule{height:1px;background:var(--startup-border);margin:0 0 8px}
+  .ts-startup-row{height:28px;display:flex;gap:8px;align-items:center;padding-inline:8px}
+  .ts-startup-icon{width:14px;height:14px;border-radius:3px;background:var(--startup-muted)}
+  .ts-startup-footer{margin-block-start:auto;padding-block-end:6px}
+  html:not([data-ts-startup-app=web]) .ts-startup-footer{display:none}
+  .ts-startup-line{height:9px;width:78px;border-radius:3px;background:var(--startup-muted)}
+  .ts-startup-inset{min-width:0;flex:1;display:flex;flex-direction:column;margin:6px;margin-inline-start:0;border:1px solid var(--startup-border);border-radius:9px;background:var(--startup-bg);overflow:hidden}
+  .ts-startup-header{height:44px;flex-shrink:0;border-bottom:1px solid var(--startup-border);padding:0 12px;display:flex;gap:12px;align-items:center}
+  .ts-startup-breadcrumb{width:104px;height:10px;border-radius:3px;background:var(--startup-muted)}
+  .ts-startup-actions{margin-inline-start:auto;display:flex;align-items:center;gap:10px}
+  .ts-startup-content{flex:1;min-height:180px;display:grid;place-items:center}
+  .ts-startup-status{display:flex;align-items:center;gap:8px}
+  .ts-startup-spinner{width:14px;height:14px;border:2px solid var(--startup-muted);border-block-start-color:var(--startup-fg);border-radius:50%;animation:ts-startup-spin .75s linear infinite}
+  @keyframes ts-startup-spin{to{transform:rotate(360deg)}}
+  ${shellViewTransitionCss}
+  html[data-ts-startup-layout=public] .ts-startup-sidebar{display:none}
+  html[data-ts-startup-layout=public] .ts-startup-inset{margin:6px}
+    @media(max-width:767px){.ts-startup-sidebar{display:none}.ts-startup-inset,html[data-ts-startup-layout=public] .ts-startup-inset{margin:0;border:0;border-radius:0}.ts-startup-header{height:45px}}
+  @media(prefers-reduced-motion:reduce){
+    .ts-startup-spinner{animation:none}
+  }
+</style>`;
+
+const startupMarkup = `<div id="timestate-startup" aria-busy="true">
+  <aside class="ts-startup-sidebar" aria-hidden="true">
+    <div class="ts-startup-brand"><span class="ts-startup-mark"></span><span class="ts-startup-title"></span></div>
+    <div class="ts-startup-rule"></div>
+    ${Array.from({ length: 5 }, () => '<div class="ts-startup-row"><span class="ts-startup-icon"></span><span class="ts-startup-line"></span></div>').join("")}
+    <div class="ts-startup-footer"><div class="ts-startup-rule"></div><div class="ts-startup-row"><span class="ts-startup-icon"></span><span class="ts-startup-line"></span></div></div>
+  </aside>
+  <main class="ts-startup-inset">
+    <header class="ts-startup-header" aria-hidden="true"><span class="ts-startup-icon"></span><span class="ts-startup-breadcrumb"></span><span class="ts-startup-actions"><span class="ts-startup-icon"></span><span class="ts-startup-mark"></span></span></header>
+    <div class="ts-startup-content"><div class="ts-startup-status" role="status" aria-live="polite"><span class="ts-startup-spinner" aria-hidden="true"></span><span id="ts-startup-message">Loading…</span></div></div>
+  </main>
+</div><script>;(function(){var m=document.getElementById("ts-startup-message");if(m){var l=document.documentElement.lang;m.textContent=l==="hi-IN"?"लोड हो रहा है…":l==="ur-IN"?"لوڈ ہو رہا ہے…":"Loading…"}})();</script>`;
+
+function startupHead(app: StartupApp) {
+  // This inline script runs before any module requests, without fetching data or persisting settings.
+  return `<script>;(function(){try{var parts=location.pathname.split('/').filter(Boolean);var locale=parts.find(function(p){return ['en-IN','en-US','ur-IN','hi-IN'].includes(p)})||'en-IN';var root=document.documentElement;root.lang=locale;root.dir=locale==='ur-IN'?'rtl':'ltr';var app=${JSON.stringify(app)};root.dataset.tsStartupApp=app;var publicRoute=(app==='auth'&&!parts.includes('account'))||(app==='console'&&parts.includes('forbidden'));root.dataset.tsStartupLayout=publicRoute?'public':'protected';var cookie=document.cookie.split(';').map(function(x){return x.trim()}).find(function(x){return x.startsWith('timestate.theme=')});var mode=cookie?cookie.slice('timestate.theme='.length):null;if(!cookie){try{mode=localStorage.getItem('timestate.theme')||localStorage.getItem('timestate.workspace.theme')}catch(_){}}root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(_){}})();</script>`;
+}
+
+/** Used by Vite in all three SPAs. React replaces the static root contents at first render. */
+export function startupShellPlugin(app: StartupApp) {
+  return {
+    name: "timestate-startup-shell",
+    transformIndexHtml(html: string) {
+      return html
+        .replace("</head>", `${startupStyle}${startupHead(app)}</head>`)
+        .replace('<div id="root"></div>', `<div id="root">${startupMarkup}</div>`);
+    },
+  };
+}

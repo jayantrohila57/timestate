@@ -4,9 +4,12 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
 import { MutationFeedbackProvider } from "@timestate/feature-query-kit";
+import { initializeShellTheme } from "@timestate/feature-shell-kit";
 
 import { createAppRouter } from "@/router";
 import "@/styles/globals.css";
+
+initializeShellTheme();
 
 const queryClient = new QueryClient();
 const router = createAppRouter({ queryClient });

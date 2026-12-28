@@ -1,4 +1,5 @@
 import { defineModuleActions } from "@timestate/feature-actions";
+
 export const uploadActions = defineModuleActions("upload", [
   {
     id: "initiate.upload",
@@ -84,5 +85,14 @@ export const uploadActions = defineModuleActions("upload", [
       rpcPath: ["privateFiles", "uploadList"],
     },
   },
+  {
+    id: "stats.uploads",
+    name: "Uploads stats",
+    description: "Authenticated uploads statistics",
+    resource: "uploads",
+    operation: "stats",
+    audit: false,
+    mcp: { enabled: true, name: "stats_uploads", readOnly: true, rpcPath: ["stats", "uploads"] },
+  },
 ]);
-export const uploadReadActions = ["get.upload", "list.upload"] as const;
+export const uploadReadActions = ["get.upload", "list.upload", "stats.uploads"] as const;

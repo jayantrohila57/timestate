@@ -22,7 +22,9 @@ Keep each guide focused on one topic. Capture only what someone needs to underst
 | End-to-end app integration status                                   | [Integration](integration.md)                                                         |
 | Run or change the Timestate API (`timestate-api`)                   | [Timestate API](timestate-api.md)                                                     |
 | Run or change the web SPA (`@timestate/timestate-web`)              | [Web app](web-app.md)                                                                 |
+| Run or change the central browser authentication SPA                | [Auth app](auth-app.md)                                                               |
 | Run or change the admin console (`@timestate/timestate-console`)    | [Console app](console-app.md)                                                         |
+| Shared UI tokens, COSS/Base UI and Shell Kit                        | [UI shell](ui-shell.md)                                                               |
 | Add a runnable app (worker, UI, …)                                  | [Apps](apps.md), [Worker app](worker.md)                                              |
 | Create a domain module, feature, or infrastructure library          | [Libraries](libraries.md)                                                             |
 | Change aliases, TypeScript settings, or imports                     | [TypeScript](typescript.md)                                                           |
@@ -54,6 +56,10 @@ Keep each guide focused on one topic. Capture only what someone needs to underst
 | Run, test, build, or verify a change                                | [Verification](verification.md)                                                       |
 | Commit changes, choose a version, or create a tag                   | [Semantic versioning](versioning.md)                                                  |
 | Find AI and Cursor instructions                                     | [AGENTS.md](../AGENTS.md) and [Cursor rules](../.cursor/rules/)                       |
+
+- [Dynamic URL presentation](url-presentation.md) — scoped navigation counts, badges and presentation overrides.
+
+- [Local Font Kit](font-kit.md) — shared offline Instrument Sans and script fallbacks.
 
 - [Infrastructure capabilities](infrastructure-capabilities.md) — platform contracts, verification snapshot and remaining work.
 

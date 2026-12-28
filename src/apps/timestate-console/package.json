@@ -20,7 +20,14 @@
     "react-dom": "catalog:",
     "zod": "catalog:",
     "@timestate/feature-query-kit": "workspace:*",
-    "@timestate/module-auth": "workspace:*"
+    "@timestate/module-auth": "workspace:*",
+    "@timestate/packages-ui": "workspace:*",
+    "@timestate/feature-shell-kit": "workspace:*",
+    "use-intl": "catalog:",
+    "@timestate/feature-font-kit": "workspace:*",
+    "lucide-react": "1.96.0",
+    "@timestate/feature-url-registry": "workspace:*",
+    "zustand": "catalog:"
   },
   "devDependencies": {
     "@tailwindcss/vite": "catalog:",

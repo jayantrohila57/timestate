@@ -40,6 +40,23 @@
     "unexpected": "کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔"
   },
   "Auth": {
+    "confirmPassword": "پاس ورڈ کی تصدیق کریں",
+    "passwordMismatch": "پاس ورڈ مماثل نہیں ہیں۔",
+    "signInPending": "سائن ان ہو رہا ہے…",
+    "signInSuccess": "کامیابی سے سائن ان ہو گیا۔",
+    "signUpPending": "اکاؤنٹ بنایا جا رہا ہے…",
+    "signUpSuccess": "اکاؤنٹ کامیابی سے بن گیا۔",
+    "signUpRejected": "اکاؤنٹ نہیں بن سکا۔ تفصیلات چیک کریں یا سائن ان کریں۔",
+
+    "showPassword": "پاس ورڈ دکھائیں",
+    "hidePassword": "پاس ورڈ چھپائیں",
+    "credentialsSection": "اکاؤنٹ کی تفصیلات",
+    "invalidEmail": "درست ای میل پتہ درج کریں۔",
+    "requiredPassword": "اپنا پاس ورڈ درج کریں۔",
+    "passwordLength": "8–128 حروف کا پاس ورڈ منتخب کریں۔",
+    "requiredName": "اپنا نام درج کریں۔",
+    "submitting": "جمع ہو رہا ہے…",
+
     "signIn": "سائن ان",
     "signUp": "اکاؤنٹ بنائیں",
     "signOut": "سائن آؤٹ",
@@ -53,5 +70,255 @@
     "submitSignIn": "سائن ان",
     "submitSignUp": "اکاؤنٹ بنائیں",
     "protectedRedirect": "یہ صفحہ دیکھنے کے لیے سائن ان کریں۔"
+  },
+  "Shell": {
+    "loadingNavigation": "لوڈ ہو رہا ہے…",
+    "backToWorkspace": "ورک اسپیس پر واپس جائیں",
+    "webBrandDescription": "آپ کی ورک اسپیس",
+    "authBrandDescription": "اکاؤنٹ کا انتظام",
+    "consoleBrandDescription": "انتظامیہ",
+    "systemTheme": "سسٹم",
+    "headerActions": "ہیڈر کے اعمال",
+    "accountMenu": "اکاؤنٹ مینو",
+    "roleSummary": "کردار: {roles}",
+    "themeError": "تھیم تبدیل نہیں ہو سکی۔ دوبارہ کوشش کریں۔",
+    "signOutError": "سائن آؤٹ نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
+    "breadcrumbLabel": "بریڈ کرمب",
+    "breadcrumbHome": "ہوم",
+    "breadcrumbOverflow": "مزید سابقہ صفحات",
+    "itemCount": "{count, plural, one {# آئٹم} other {# آئٹمز}}",
+    "unreadCount": "{count, plural, one {# غیر پڑھی} other {# غیر پڑھی}}",
+    "newBadge": "نیا",
+    "betaBadge": "بیٹا",
+    "navigation": "نیویگیشن",
+    "toggleNavigation": "نیویگیشن دکھائیں یا چھپائیں",
+    "collapseNavigation": "نیویگیشن چھپائیں",
+    "expandNavigation": "نیویگیشن دکھائیں",
+    "goBack": "واپس جائیں",
+    "toggleTheme": "رنگ کی تھیم تبدیل کریں",
+    "lightTheme": "ہلکی",
+    "darkTheme": "گہری",
+    "signOut": "سائن آؤٹ",
+    "signingOut": "سائن آؤٹ ہو رہا ہے…"
+  },
+  "Console": {
+    "brand": "Timestate کنسول",
+    "operatorTools": "آپریٹر کے اوزار",
+    "dashboard": "ڈیش بورڈ",
+    "users": "صارفین",
+    "userDetail": "صارف کی تفصیلات",
+    "roles": "کردار",
+    "sessions": "سیشنز",
+    "audits": "آڈٹ",
+    "health": "صحت کی صورتحال",
+    "stats": "اعداد و شمار",
+    "mcpClients": "MCP کلائنٹس",
+    "dashboardDescription": "انفراسٹرکچر، رسائی کے انتظام اور پلیٹ فارم کی سرگرمی کا جائزہ۔",
+    "usersDescription": "رجسٹرڈ صارفین، ان کے کردار، حیثیت اور انتظامی رسائی کا جائزہ لیں۔",
+    "userDetailDescription": "منتخب صارف، مقررہ کردار، معطلی کی حیثیت اور فعال سیشنز کا جائزہ لیں۔",
+    "rolesDescription": "پلیٹ فارم کے معیاری کردار اور دی گئی اجازتیں دیکھیں۔",
+    "sessionsDescription": "منتخب صارف کے فعال سیشنز کا جائزہ لیں اور انہیں منسوخ کریں۔",
+    "auditsDescription": "ریکارڈ شدہ انتظامی اقدامات اور ان کے نتائج کا جائزہ لیں۔",
+    "healthDescription": "API اور انفراسٹرکچر کی منحصر خدمات کی صورتحال دیکھیں۔",
+    "statsDescription": "آپریشنل گنتی، سرگرمی اور آڈٹ کے اعداد و شمار دیکھیں۔",
+    "mcpClientsDescription": "رجسٹرڈ MCP کلائنٹس اور ان کی رسائی کی ترتیبات دیکھیں۔",
+    "checkingSession": "سیشن کی جانچ",
+    "checkingSessionDescription": "آپریٹر کی رسائی کی تصدیق ہو رہی ہے۔",
+    "backToSignIn": "سائن ان پر واپس جائیں",
+    "signInMissingSession": "سائن ان ہو گیا مگر سیشن نہیں ملا۔ دوبارہ کوشش کریں۔",
+    "notFoundTitle": "صفحہ نہیں ملا",
+    "notFoundDescription": "یہ پتہ دستیاب نہیں ہے۔",
+    "goHome": "ہوم پر جائیں",
+    "groups": {
+      "management": "انتظام",
+      "system": "سسٹم"
+    },
+    "userRolesDescription": "منتخب صارف کے معیاری کرداروں کا جائزہ لیں اور انہیں تبدیل کریں۔",
+    "userStatusDescription": "منتخب صارف کی رسائی معطل یا دوبارہ فعال کریں۔",
+    "userSessionsDescription": "منتخب صارف کے سیشنز کا جائزہ لیں اور انہیں منسوخ کریں۔",
+    "roleDetailDescription": "منتخب معیاری کردار اور اس کی اجازتیں دیکھیں۔",
+    "auditDetailDescription": "منتخب انتظامی آڈٹ واقعے اور اس کے نتیجے کا جائزہ لیں۔",
+    "userRoles": "صارف کے کردار میں ترمیم",
+    "userStatus": "صارف کی حیثیت",
+    "userSessions": "صارف کے سیشنز",
+    "roleDetail": "کردار کی تفصیلات",
+    "auditDetail": "آڈٹ واقعے کی تفصیلات",
+    "managementTitle": "انتظام",
+    "managementDescription": "پلیٹ فارم کے صارفین، کردار اور سیشنز منظم کریں۔",
+    "systemTitle": "سسٹم",
+    "systemDescription": "انفراسٹرکچر کی صحت، آڈٹ سرگرمی اور پلیٹ فارم کے اعداد و شمار دیکھیں۔"
+  },
+  "Web": {
+    "workspace": "ورک اسپیس",
+    "homeDescription": "اپنی دستاویزات نجی ورک اسپیس میں منظم کریں۔",
+    "getStarted": "شروع کریں",
+    "notFoundTitle": "صفحہ نہیں ملا",
+    "notFoundDescription": "یہ پتہ دستیاب نہیں ہے۔",
+    "goHome": "ہوم پر جائیں",
+    "rolesLabel": "کردار",
+    "nav": {
+      "files": "فائلیں",
+      "uploads": "اپ لوڈز",
+      "categories": "زمرے",
+      "tags": "ٹیگز",
+      "notifications": "اطلاعات",
+      "activity": "سرگرمی",
+      "stats": "اعداد و شمار",
+      "account": "اکاؤنٹ",
+      "folders": "فولڈرز",
+      "bin": "بن",
+      "settings": "ترتیبات",
+      "history": "تاریخچہ",
+      "overview": "جائزہ",
+      "storage": "اسٹوریج",
+      "toggleLibrary": "لائبریری نیویگیشن کھولیں یا بند کریں",
+      "library": "لائبریری",
+      "resourcesGroup": "وسائل",
+      "mainGroup": "مرکزی",
+      "settingsGroup": "ترجیحات"
+    },
+    "pages": {
+      "uploads": {
+        "title": "تاریخچہ",
+        "description": "اپ لوڈ کی تاریخ اور پروسیسنگ کی حالت دیکھیں۔"
+      },
+      "categories": {
+        "title": "زمرے",
+        "description": "انٹرفیس منسلک ہونے پر دستاویزات کے زمرے یہاں منظم کریں۔"
+      },
+      "tags": {
+        "title": "ٹیگز",
+        "description": "انٹرفیس منسلک ہونے پر فائلوں کے لیبل یہاں منظم کریں۔"
+      },
+      "notifications": {
+        "title": "اطلاعات",
+        "description": "اطلاعات کا ان باکس یہاں منسلک کیا جائے گا۔"
+      },
+      "activity": {
+        "title": "سرگرمی",
+        "description": "انٹرفیس منسلک ہونے پر اکاؤنٹ کی سرگرمی یہاں دیکھیں۔"
+      },
+      "stats": {
+        "title": "اعداد و شمار",
+        "description": "ورک اسپیس کے گراف اور اعداد و شمار یہاں منسلک ہوں گے۔"
+      },
+      "fileDetail": {
+        "title": "فائل کی تفصیلات",
+        "description": "فائل کی معلومات، میٹا ڈیٹا کی جانچ اور ڈاؤن لوڈ کی تفصیلات یہاں منسلک ہوں گی۔"
+      },
+      "fileCreate": {
+        "title": "فائل اپ لوڈ",
+        "description": "اپ لوڈ انٹرفیس منسلک ہونے پر نئی دستاویز اپ لوڈ کریں۔"
+      },
+      "fileEdit": {
+        "title": "فائل میں ترمیم",
+        "description": "ایڈیٹر منسلک ہونے پر منتخب فائل کا نام یا مقام تبدیل کریں۔"
+      },
+      "fileMetadata": {
+        "title": "فائل میٹا ڈیٹا",
+        "description": "منتخب فائل کے میٹا ڈیٹا کی جانچ کا جائزہ لیں اور ضرورت پڑنے پر دوبارہ کوشش کریں۔"
+      },
+      "fileCategory": {
+        "title": "فائل کا زمرہ",
+        "description": "منتخب فائل کا زمرہ دیکھیں یا تبدیل کریں۔"
+      },
+      "fileTags": {
+        "title": "فائل کے ٹیگز",
+        "description": "منتخب فائل کے لیبل دیکھیں اور منظم کریں۔"
+      },
+      "folders": {
+        "title": "فولڈرز",
+        "description": "فہرست منسلک ہونے پر ورک اسپیس کے فولڈرز دیکھیں اور منظم کریں۔"
+      },
+      "folderCreate": {
+        "title": "فولڈر بنائیں",
+        "description": "انٹرفیس منسلک ہونے پر فولڈر بنائیں۔"
+      },
+      "folderDetail": {
+        "title": "فولڈر کی تفصیلات",
+        "description": "منتخب فولڈر کی معلومات دیکھیں۔"
+      },
+      "folderEdit": {
+        "title": "فولڈر میں ترمیم",
+        "description": "ایڈیٹر منسلک ہونے پر منتخب فولڈر کا نام یا مقام تبدیل کریں۔"
+      },
+      "uploadDetail": {
+        "title": "اپ لوڈ کی تفصیلات",
+        "description": "منتخب اپ لوڈ کی صورتحال اور پیش رفت دیکھیں۔"
+      },
+      "tagCreate": {
+        "title": "ٹیگ بنائیں",
+        "description": "انٹرفیس منسلک ہونے پر دوبارہ قابل استعمال ٹیگ بنائیں۔"
+      },
+      "tagDetail": {
+        "title": "ٹیگ کی تفصیلات",
+        "description": "دستیاب ٹیگ فہرست سے منتخب ٹیگ دیکھیں۔"
+      },
+      "tagEdit": {
+        "title": "ٹیگ میں ترمیم",
+        "description": "ایڈیٹر منسلک ہونے پر منتخب ٹیگ کو اپ ڈیٹ کریں۔"
+      },
+      "activityDetail": {
+        "title": "سرگرمی کی تفصیلات",
+        "description": "منتخب سرگرمی اور اس کے نتیجے کا جائزہ لیں۔"
+      },
+      "bin": {
+        "title": "بن",
+        "description": "حذف شدہ آئٹمز کے لیے یہ جگہ مخصوص ہے۔ بن کی فہرست اور بحالی کی سہولت ابھی منسلک نہیں ہے۔"
+      }
+    },
+    "groups": {
+      "workspace": "ورک اسپیس",
+      "personal": "ذاتی"
+    },
+    "sections": {
+      "workspaceTitle": "ورک اسپیس",
+      "workspaceDescription": "اپنی فائلیں، فولڈرز، اپ لوڈز اور دستاویزات کی تنظیم منظم کریں۔",
+      "personalTitle": "ذاتی",
+      "personalDescription": "اپنے اکاؤنٹ، سرگرمی اور اطلاعات کو منظم کریں۔",
+      "libraryTitle": "لائبریری",
+      "libraryDescription": "اپنی فائلیں، فولڈرز، اپ لوڈز، زمرے اور ٹیگز منظم کریں۔",
+      "settingsTitle": "ترتیبات",
+      "settingsDescription": "زمرے اور ٹیگز کے انتظام کی سہولت یہاں منسلک ہو گی۔",
+      "overviewTitle": "جائزہ",
+      "overviewDescription": "آپ کی ورک اسپیس کا جائزہ۔",
+      "storageTitle": "اسٹوریج",
+      "storageDescription": "ورک اسپیس اسٹوریج اور استعمال۔",
+      "appSettingsTitle": "ترتیبات",
+      "appSettingsDescription": "ورک اسپیس ایپ کی ترتیبات۔"
+    },
+    "actions": {
+      "upload": "اپ لوڈ کریں"
+    },
+    "uploadSheet": {
+      "title": "فائلیں اپ لوڈ کریں",
+      "description": "اپ لوڈ کا عمل یہاں منسلک کیا جائے گا۔",
+      "close": "بند کریں"
+    }
+  },
+  "RouteStates": {
+    "pending": {
+      "title": "صفحہ لوڈ ہو رہا ہے",
+      "description": "صفحہ تیار ہونے تک براہ کرم انتظار کریں۔"
+    },
+    "error": {
+      "title": "یہ صفحہ لوڈ نہیں ہو سکا",
+      "description": "کچھ غلط ہو گیا۔ دوبارہ کوشش کریں یا کسی محفوظ صفحے پر واپس جائیں۔"
+    },
+    "notFound": {
+      "title": "صفحہ نہیں ملا",
+      "description": "یہ صفحہ موجود نہیں ہے یا اب دستیاب نہیں ہے۔"
+    },
+    "forbidden": {
+      "title": "رسائی مسترد کر دی گئی",
+      "description": "آپ کے موجودہ اکاؤنٹ کو یہ صفحہ دیکھنے کی اجازت نہیں ہے۔"
+    },
+    "empty": {
+      "title": "ابھی یہاں کچھ نہیں ہے",
+      "description": "دکھانے کے لیے کوئی مواد نہیں ہے۔"
+    },
+    "retry": "دوبارہ کوشش کریں",
+    "home": "ہوم پر جائیں",
+    "back": "سیکشن پر واپس جائیں"
   }
 }

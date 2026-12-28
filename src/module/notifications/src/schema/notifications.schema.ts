@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { rpcProcedureInput } from "@timestate/packages-errors";
+
 export const notificationKinds = [
   "upload.initiated",
   "upload.staged",

@@ -27,3 +27,5 @@ List variables that affect Turbo caching in [turbo.json](../turbo.json) `globalE
 ## Infra Compose
 
 See [Local services](local-services.md). Compose reads `src/infra/compose/.env` via `env_file` / interpolation — plain key/value, no application code involved.
+
+Central browser Auth SPA: API `TIMESTATE_AUTH_ORIGIN` (default `http://localhost:4008`) joins Web and Console in CORS and Better Auth trusted origins. Browser config always validates `VITE_AUTH_ORIGIN`, `VITE_WEB_ORIGIN`, `VITE_CONSOLE_ORIGIN` and `VITE_API_ORIGIN`; local values use the same `localhost` hostname. See [Auth app](auth-app.md).

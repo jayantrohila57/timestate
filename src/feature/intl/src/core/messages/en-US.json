@@ -40,6 +40,23 @@
     }
   },
   "Auth": {
+    "confirmPassword": "Confirm password",
+    "passwordMismatch": "Passwords do not match.",
+    "signInPending": "Signing in…",
+    "signInSuccess": "Signed in successfully.",
+    "signUpPending": "Creating your account…",
+    "signUpSuccess": "Account created successfully.",
+    "signUpRejected": "Could not create account. Check the details or sign in.",
+
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "credentialsSection": "Account details",
+    "invalidEmail": "Enter a valid email address.",
+    "requiredPassword": "Enter your password.",
+    "passwordLength": "Choose a password of 8–128 characters.",
+    "requiredName": "Enter your name.",
+    "submitting": "Submitting…",
+
     "signIn": "Sign in",
     "signUp": "Create account",
     "signOut": "Sign out",
@@ -53,5 +70,255 @@
     "submitSignIn": "Sign in",
     "submitSignUp": "Create account",
     "protectedRedirect": "Sign in to view this page."
+  },
+  "Shell": {
+    "loadingNavigation": "Loading…",
+    "backToWorkspace": "Back to workspace",
+    "webBrandDescription": "Your workspace",
+    "authBrandDescription": "Account management",
+    "consoleBrandDescription": "Administration",
+    "systemTheme": "System",
+    "headerActions": "Header actions",
+    "accountMenu": "Account menu",
+    "roleSummary": "Roles: {roles}",
+    "themeError": "Could not change theme. Try again.",
+    "signOutError": "Could not sign out. Try again.",
+    "breadcrumbLabel": "Breadcrumb",
+    "breadcrumbHome": "Home",
+    "breadcrumbOverflow": "More ancestors",
+    "itemCount": "{count, plural, one {# item} other {# items}}",
+    "unreadCount": "{count, plural, one {# unread} other {# unread}}",
+    "newBadge": "New",
+    "betaBadge": "Beta",
+    "navigation": "Navigation",
+    "toggleNavigation": "Toggle navigation",
+    "collapseNavigation": "Collapse navigation",
+    "expandNavigation": "Expand navigation",
+    "goBack": "Go back",
+    "toggleTheme": "Toggle color theme",
+    "lightTheme": "Light",
+    "darkTheme": "Dark",
+    "signOut": "Sign out",
+    "signingOut": "Signing out…"
+  },
+  "Console": {
+    "brand": "Timestate Console",
+    "operatorTools": "Operator tools",
+    "dashboard": "Dashboard",
+    "users": "Users",
+    "userDetail": "User details",
+    "roles": "Roles",
+    "sessions": "Sessions",
+    "audits": "Audits",
+    "health": "Health",
+    "stats": "Statistics",
+    "mcpClients": "MCP clients",
+    "dashboardDescription": "Operator overview for infrastructure, access management and platform activity.",
+    "usersDescription": "Review registered users, their roles, status and administrative access.",
+    "userDetailDescription": "Review the selected user, assigned roles, suspension status and active sessions.",
+    "rolesDescription": "Inspect the platform’s canonical roles and granted permissions.",
+    "sessionsDescription": "Review and revoke active sessions for a selected user.",
+    "auditsDescription": "Inspect recorded administrative actions and their outcomes.",
+    "healthDescription": "Review API and infrastructure dependency health.",
+    "statsDescription": "Review operational counts, activity and audit statistics.",
+    "mcpClientsDescription": "Review registered MCP clients and their access settings.",
+    "checkingSession": "Checking session",
+    "checkingSessionDescription": "Verifying operator access.",
+    "backToSignIn": "Back to sign-in",
+    "signInMissingSession": "Signed in but session was not found. Try again.",
+    "notFoundTitle": "Page not found",
+    "notFoundDescription": "This address is not available.",
+    "goHome": "Go to home",
+    "groups": {
+      "management": "Management",
+      "system": "System"
+    },
+    "userRolesDescription": "Review and replace the selected user’s canonical role assignments.",
+    "userStatusDescription": "Suspend or reactivate the selected user’s access.",
+    "userSessionsDescription": "Review and revoke sessions belonging to the selected user.",
+    "roleDetailDescription": "Inspect the selected canonical role and its granted permissions.",
+    "auditDetailDescription": "Inspect the selected administrative audit event and its recorded outcome.",
+    "userRoles": "Edit user roles",
+    "userStatus": "User status",
+    "userSessions": "User sessions",
+    "roleDetail": "Role details",
+    "auditDetail": "Audit event details",
+    "managementTitle": "Management",
+    "managementDescription": "Manage platform users, roles and sessions.",
+    "systemTitle": "System",
+    "systemDescription": "Monitor infrastructure health, audit activity and platform statistics."
+  },
+  "Web": {
+    "workspace": "Workspace",
+    "homeDescription": "Organize your documents in a private workspace.",
+    "getStarted": "Get started",
+    "notFoundTitle": "Page not found",
+    "notFoundDescription": "This address is not available.",
+    "goHome": "Go to home",
+    "rolesLabel": "Roles",
+    "nav": {
+      "files": "Files",
+      "uploads": "Uploads",
+      "categories": "Categories",
+      "tags": "Tags",
+      "notifications": "Notifications",
+      "activity": "Activity",
+      "stats": "Statistics",
+      "account": "Account",
+      "folders": "Folders",
+      "bin": "Bin",
+      "settings": "Settings",
+      "history": "History",
+      "overview": "Overview",
+      "storage": "Storage",
+      "toggleLibrary": "Toggle Library navigation",
+      "library": "Library",
+      "resourcesGroup": "Resources",
+      "mainGroup": "Main",
+      "settingsGroup": "Preferences"
+    },
+    "pages": {
+      "uploads": {
+        "title": "History",
+        "description": "Review upload history and processing status."
+      },
+      "categories": {
+        "title": "Categories",
+        "description": "Manage document classifications here when the interface is connected."
+      },
+      "tags": {
+        "title": "Tags",
+        "description": "Manage reusable file labels here when the interface is connected."
+      },
+      "notifications": {
+        "title": "Notifications",
+        "description": "The notification inbox will be connected here."
+      },
+      "activity": {
+        "title": "Activity",
+        "description": "Browse account activity here when the interface is connected."
+      },
+      "stats": {
+        "title": "Statistics",
+        "description": "Workspace metrics and graph-ready statistics will be connected here."
+      },
+      "fileDetail": {
+        "title": "File details",
+        "description": "File information, metadata inspection and download details will be connected here."
+      },
+      "fileCreate": {
+        "title": "File upload",
+        "description": "Upload a new document when the upload interface is connected."
+      },
+      "fileEdit": {
+        "title": "Edit file",
+        "description": "Rename or move the selected file when the editor is connected."
+      },
+      "fileMetadata": {
+        "title": "File metadata",
+        "description": "Review the selected file’s metadata inspection and retry when necessary."
+      },
+      "fileCategory": {
+        "title": "File category",
+        "description": "Review or change the selected file’s classification."
+      },
+      "fileTags": {
+        "title": "File tags",
+        "description": "Review and manage the selected file’s labels."
+      },
+      "folders": {
+        "title": "Folders",
+        "description": "Browse and manage workspace folders when the listing is connected."
+      },
+      "folderCreate": {
+        "title": "Create folder",
+        "description": "Create a folder when the interface is connected."
+      },
+      "folderDetail": {
+        "title": "Folder details",
+        "description": "Review information about the selected folder."
+      },
+      "folderEdit": {
+        "title": "Edit folder",
+        "description": "Rename or move the selected folder when the editor is connected."
+      },
+      "uploadDetail": {
+        "title": "Upload details",
+        "description": "Review the selected upload’s status and progress."
+      },
+      "tagCreate": {
+        "title": "Create tag",
+        "description": "Create a reusable tag when the interface is connected."
+      },
+      "tagDetail": {
+        "title": "Tag details",
+        "description": "Review the selected tag using the available tag listing."
+      },
+      "tagEdit": {
+        "title": "Edit tag",
+        "description": "Update the selected tag when the editor is connected."
+      },
+      "activityDetail": {
+        "title": "Activity details",
+        "description": "Review the selected activity and its outcome."
+      },
+      "bin": {
+        "title": "Bin",
+        "description": "Deleted-item navigation is reserved here. A trash listing and restore workflow are not connected yet."
+      }
+    },
+    "groups": {
+      "workspace": "Workspace",
+      "personal": "Personal"
+    },
+    "sections": {
+      "workspaceTitle": "Workspace",
+      "workspaceDescription": "Manage your files, folders, uploads and document organization.",
+      "personalTitle": "Personal",
+      "personalDescription": "Manage your account, activity and notifications.",
+      "libraryTitle": "Library",
+      "libraryDescription": "Manage your files, folders, uploads, categories and tags.",
+      "settingsTitle": "Settings",
+      "settingsDescription": "Category and tag management will be connected here.",
+      "overviewTitle": "Overview",
+      "overviewDescription": "Your workspace overview.",
+      "storageTitle": "Storage",
+      "storageDescription": "Workspace storage and usage.",
+      "appSettingsTitle": "Settings",
+      "appSettingsDescription": "Workspace application settings."
+    },
+    "actions": {
+      "upload": "Upload"
+    },
+    "uploadSheet": {
+      "title": "Upload files",
+      "description": "The upload workflow will be connected here.",
+      "close": "Close"
+    }
+  },
+  "RouteStates": {
+    "pending": {
+      "title": "Loading page",
+      "description": "Please wait while the page is prepared."
+    },
+    "error": {
+      "title": "Unable to load this page",
+      "description": "Something went wrong. Try again or return to a safe page."
+    },
+    "notFound": {
+      "title": "Page not found",
+      "description": "This page does not exist or is no longer available."
+    },
+    "forbidden": {
+      "title": "Access denied",
+      "description": "Your current account does not have permission to view this page."
+    },
+    "empty": {
+      "title": "Nothing here yet",
+      "description": "There is no content to display."
+    },
+    "retry": "Try again",
+    "home": "Go home",
+    "back": "Back to section"
   }
 }

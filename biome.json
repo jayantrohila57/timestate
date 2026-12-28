@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "$schema": "./.vscode/schemas/biome.schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -49,7 +49,8 @@
         "src/apps/timestate-web/src/routeTree.gen.ts",
         "src/apps/timestate-console/src/routeTree.gen.ts",
         "src/feature/intl/src/core/intl.profile.test.ts",
-        "src/feature/intl/src/core/intl.preferences.test.ts"
+        "src/feature/intl/src/core/intl.preferences.test.ts",
+        "src/apps/timestate-auth/src/routeTree.gen.ts"
       ],
       "linter": {
         "enabled": false
@@ -149,5 +150,11 @@
       "quoteStyle": "double",
       "semicolons": "always"
     }
-  }
+  },
+  "plugins": [
+    {
+      "path": "./scripts/biome/import-block-spacing.js",
+      "includes": ["**/*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}", "!**/routeTree.gen.ts"]
+    }
+  ]
 }

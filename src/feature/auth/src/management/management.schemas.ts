@@ -1,4 +1,5 @@
 import { z } from "zod";
+
 export const managedRoles = ["admin", "user", "viewer"] as const;
 export const managedRole = z.enum(managedRoles);
 export type ManagedRole = z.infer<typeof managedRole>;

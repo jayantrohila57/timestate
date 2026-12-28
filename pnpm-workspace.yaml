@@ -40,6 +40,7 @@ catalog:
   "@modelcontextprotocol/server": ^2.4.0
   better-auth: ^1.2.9
   react: ^19.2.0
+  zustand: 5.1.1
   react-dom: ^19.2.0
   "@types/react": ^19.2.0
   "@types/react-dom": ^19.2.0

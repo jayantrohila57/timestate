@@ -37,7 +37,8 @@
     "pdfjs-dist": "5.4.149",
     "@timestate/feature-query-kit": "workspace:*",
     "react": "catalog:",
-    "@tanstack/react-query": "catalog:"
+    "@tanstack/react-query": "catalog:",
+    "@timestate/feature-metrics": "workspace:*"
   },
   "devDependencies": {
     "@timestate/packages-typescript-config": "workspace:*",

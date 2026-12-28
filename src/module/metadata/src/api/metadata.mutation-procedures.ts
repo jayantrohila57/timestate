@@ -13,8 +13,8 @@ export function metadataMutationProcedures() {
       .meta(
         restRoute(
           "POST",
-          "/files/{id}/metadata/inspect",
-          "Metadata",
+          "/library/files/{id}/metadata/inspect",
+          "Library · Metadata",
           routeDocs(
             "Inspect or retry file metadata",
             {
@@ -34,7 +34,7 @@ export function metadataMutationProcedures() {
       .handler(({ context, input }) =>
         runEnvelope(
           context,
-          { procedure: "privateFiles.metadataInspect" },
+          { procedure: "library.metadataInspect" },
           metadataInput,
           input,
           (req) =>

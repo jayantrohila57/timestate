@@ -26,7 +26,13 @@
     "zod": "catalog:",
     "@timestate/feature-query-kit": "workspace:*",
     "react": "catalog:",
-    "@tanstack/react-query": "catalog:"
+    "@tanstack/react-query": "catalog:",
+    "@timestate/feature-metrics": "workspace:*",
+    "@timestate/packages-db": "workspace:*",
+    "drizzle-orm": "catalog:",
+    "@timestate/feature-form-kit": "workspace:*",
+    "@timestate/packages-ui": "workspace:*",
+    "@timestate/feature-field-kit": "workspace:*"
   },
   "devDependencies": {
     "@timestate/packages-typescript-config": "workspace:*",

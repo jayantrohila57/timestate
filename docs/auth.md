@@ -29,12 +29,13 @@ See [Environment](environment.md). The host app’s `.env.example` should docume
 
 ```ts
 import { createTimestateAuth } from "@timestate/feature/auth";
+import { timestateApiBrowserOrigins } from "@timestate/packages-config";
 
 const auth = createTimestateAuth({
   db: database.db,
   secret: env.BETTER_AUTH_SECRET,
   baseURL: env.BETTER_AUTH_URL,
-  trustedOrigins: [env.BETTER_AUTH_URL],
+  trustedOrigins: [env.BETTER_AUTH_URL, ...timestateApiBrowserOrigins(env)],
 });
 ```
 
@@ -53,18 +54,20 @@ The auth feature delegates credential operations to Better Auth's HTTP handler s
 
 ### Browser SPA (cross-origin)
 
-`@timestate/timestate-web` runs on **port 4000** and calls the API on **4001**. Configure:
+The dedicated [Auth app](auth-app.md) on port **4008** owns browser sign-in, sign-up and personal account. Web (4000) and Console (4007) redirect protected destinations there; the central API remains on 4001. Configure:
 
-| Variable (API host)    | Role                                                                 |
-| ---------------------- | -------------------------------------------------------------------- |
-| `BETTER_AUTH_URL`      | Public API base (e.g. `http://localhost:4001`)                       |
-| `TIMESTATE_WEB_ORIGIN` | SPA origin for CORS + Better Auth `trustedOrigins` (default `:4000`) |
+| Variable (API host)        | Role                                                          |
+| -------------------------- | ------------------------------------------------------------- |
+| `BETTER_AUTH_URL`          | Public API base (`http://localhost:4001`)                     |
+| `TIMESTATE_WEB_ORIGIN`     | Web CORS/trusted origin (default `http://localhost:4000`)     |
+| `TIMESTATE_CONSOLE_ORIGIN` | Console CORS/trusted origin (default `http://localhost:4007`) |
+| `TIMESTATE_AUTH_ORIGIN`    | Auth CORS/trusted origin (default `http://localhost:4008`)    |
 
-The API reflects `TIMESTATE_WEB_ORIGIN` in CORS (`registerTimestateBrowserCors`) and passes it to `createAuthRpcRouter` `clientOrigins`. Auth mutations reject `Origin` values outside `{ BETTER_AUTH_URL origin, TIMESTATE_WEB_ORIGIN }`.
+All three browser origins are explicitly validated and passed to CORS and Better Auth. RPC auth mutations reject untrusted origins; the browser uses credentialed fetch. Use a consistent `localhost` hostname so the existing HTTP-only API session is shared. Auth return targets are validated absolute URLs for configured app origins and protected paths, not arbitrary redirects. Sign-out revokes the central session; each app revalidates its own guard and cached identity. MCP OAuth uses its existing separate protected API consent flow.
 
-The browser client uses **`fetch(..., { credentials: "include" })`** so session cookies set by the API are stored for the API origin and sent on subsequent `/api/rpc` calls. See [Web app](web-app.md#browser-verification-auth).
+### Optional loopback Nginx gateway
 
-**Admin console** (`@timestate/timestate-console`, port **4007**): set **`TIMESTATE_CONSOLE_ORIGIN`** on the API (default `http://localhost:4007`) with the same CORS and `trustedOrigins` rules. See [Console app](console-app.md).
+Set `TIMESTATE_GATEWAY_ORIGIN=http://timestate.localhost` (or `https://timestate.localhost` for the trusted local TLS listener) on the API only when using the dedicated local Nginx gateway. Only one exact gateway origin is selected at a time. This exact origin joins the existing three direct browser origins for credentialed CORS, oRPC origin checks and Better Auth trusted origins. Do not use wildcard hosts or trust arbitrary forwarded headers. Keep `BETTER_AUTH_URL=http://localhost:4001` and the API loopback listener unchanged: browser cookies are host-only and sessions on the two hostnames must authenticate separately. The TLS gateway applies the Secure cookie flag without changing the native HTTP API cookie or direct OAuth issuer. The gateway does not expose MCP, MCP OAuth or discovery routes; existing local MCP clients continue using their original issuer/resource unchanged. See [MCP](mcp.md).
 
 Supply an explicit `BETTER_AUTH_SECRET` in production, including when starting the Compose API profile. The built-in secret is for local development and tests.
 

@@ -1,19 +1,21 @@
 import { z } from "zod";
 
-/** Vite client env for `@timestate/timestate-console` — validated from `import.meta.env` at startup. */
-export const consoleClientEnvSchema = z.object({
+import { authAppOriginsSchema, withGatewayOrigins } from "../auth-redirect.js";
+
+/** Browser-only Vite environment for @timestate/timestate-console. */
+export const consoleClientEnvSchema = authAppOriginsSchema.extend({
   MODE: z.enum(["development", "production", "test"]),
-  VITE_API_ORIGIN: z.url().default("http://localhost:4001"),
 });
 
 export type ConsoleClientEnv = z.infer<typeof consoleClientEnvSchema>;
 
 export function parseConsoleClientEnv(raw: {
   MODE?: string;
+  VITE_GATEWAY_ORIGIN?: string;
   VITE_API_ORIGIN?: string;
+  VITE_AUTH_ORIGIN?: string;
+  VITE_WEB_ORIGIN?: string;
+  VITE_CONSOLE_ORIGIN?: string;
 }): ConsoleClientEnv {
-  return consoleClientEnvSchema.parse({
-    MODE: raw.MODE,
-    VITE_API_ORIGIN: raw.VITE_API_ORIGIN,
-  });
+  return withGatewayOrigins(consoleClientEnvSchema.parse(raw));
 }

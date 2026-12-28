@@ -16,3 +16,5 @@ export const useNotificationList = (...args: Parameters<typeof list.query>) =>
 export const callNotificationUnreadCount = unreadCount.callEnvelope;
 export const useNotificationUnreadCount = (...args: Parameters<typeof unreadCount.query>) =>
   useQuery(unreadCount.query(...args));
+
+export * from "./notifications.stats.query.js";

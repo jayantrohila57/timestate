@@ -15,3 +15,5 @@ export const useAuditList = (...args: Parameters<typeof auditList.query>) =>
 export const callAuditGet = auditGet.callEnvelope;
 export const useAuditGet = (...args: Parameters<typeof auditGet.query>) =>
   useQuery(auditGet.query(...args));
+
+export * from "./audit.stats.query.js";

@@ -12,10 +12,25 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LocaleRouteRouteImport } from './routes/$locale/route'
 import { Route as LocaleIndexRouteImport } from './routes/$locale/index'
-import { Route as LocaleAccountRouteImport } from './routes/$locale/account'
-import { Route as LocaleSignInRouteImport } from './routes/$locale/sign-in'
-import { Route as LocaleSignUpRouteImport } from './routes/$locale/sign-up'
-import { Route as LocaleWorkspaceRouteImport } from './routes/$locale/workspace'
+import { Route as LocaleSplatRouteImport } from './routes/$locale/$'
+import { Route as LocaleAuthenticatedRouteRouteImport } from './routes/$locale/_authenticated/route'
+import { Route as LocaleAuthenticatedLibraryRouteRouteImport } from './routes/$locale/_authenticated/library/route'
+import { Route as LocaleAuthenticatedOverviewRouteRouteImport } from './routes/$locale/_authenticated/overview/route'
+import { Route as LocaleAuthenticatedSettingsRouteRouteImport } from './routes/$locale/_authenticated/settings/route'
+import { Route as LocaleAuthenticatedLibraryIndexRouteImport } from './routes/$locale/_authenticated/library/index'
+import { Route as LocaleAuthenticatedLibrarySplatRouteImport } from './routes/$locale/_authenticated/library/$'
+import { Route as LocaleAuthenticatedLibraryActivityRouteRouteImport } from './routes/$locale/_authenticated/library/activity/route'
+import { Route as LocaleAuthenticatedLibraryBinRouteRouteImport } from './routes/$locale/_authenticated/library/bin/route'
+import { Route as LocaleAuthenticatedLibraryHistoryRouteRouteImport } from './routes/$locale/_authenticated/library/history/route'
+import { Route as LocaleAuthenticatedLibraryStorageRouteRouteImport } from './routes/$locale/_authenticated/library/storage/route'
+import { Route as LocaleAuthenticatedOverviewIndexRouteImport } from './routes/$locale/_authenticated/overview/index'
+import { Route as LocaleAuthenticatedSettingsIndexRouteImport } from './routes/$locale/_authenticated/settings/index'
+import { Route as LocaleAuthenticatedLibraryActivityIndexRouteImport } from './routes/$locale/_authenticated/library/activity/index'
+import { Route as LocaleAuthenticatedLibraryBinIndexRouteImport } from './routes/$locale/_authenticated/library/bin/index'
+import { Route as LocaleAuthenticatedLibraryHistoryIndexRouteImport } from './routes/$locale/_authenticated/library/history/index'
+import { Route as LocaleAuthenticatedLibraryHistoryUploadIdRouteRouteImport } from './routes/$locale/_authenticated/library/history/$uploadId/route'
+import { Route as LocaleAuthenticatedLibraryStorageIndexRouteImport } from './routes/$locale/_authenticated/library/storage/index'
+import { Route as LocaleAuthenticatedLibraryHistoryUploadIdIndexRouteImport } from './routes/$locale/_authenticated/library/history/$uploadId/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -32,81 +47,243 @@ const LocaleIndexRoute = LocaleIndexRouteImport.update({
   path: '/',
   getParentRoute: () => LocaleRouteRoute,
 } as any)
-const LocaleAccountRoute = LocaleAccountRouteImport.update({
-  id: '/account',
-  path: '/account',
+const LocaleSplatRoute = LocaleSplatRouteImport.update({
+  id: '/$',
+  path: '/$',
   getParentRoute: () => LocaleRouteRoute,
 } as any)
-const LocaleSignInRoute = LocaleSignInRouteImport.update({
-  id: '/sign-in',
-  path: '/sign-in',
-  getParentRoute: () => LocaleRouteRoute,
-} as any)
-const LocaleSignUpRoute = LocaleSignUpRouteImport.update({
-  id: '/sign-up',
-  path: '/sign-up',
-  getParentRoute: () => LocaleRouteRoute,
-} as any)
-const LocaleWorkspaceRoute = LocaleWorkspaceRouteImport.update({
-  id: '/workspace',
-  path: '/workspace',
-  getParentRoute: () => LocaleRouteRoute,
-} as any)
+const LocaleAuthenticatedRouteRoute =
+  LocaleAuthenticatedRouteRouteImport.update({
+    id: '/_authenticated',
+    getParentRoute: () => LocaleRouteRoute,
+  } as any)
+const LocaleAuthenticatedLibraryRouteRoute =
+  LocaleAuthenticatedLibraryRouteRouteImport.update({
+    id: '/library',
+    path: '/library',
+    getParentRoute: () => LocaleAuthenticatedRouteRoute,
+  } as any)
+const LocaleAuthenticatedOverviewRouteRoute =
+  LocaleAuthenticatedOverviewRouteRouteImport.update({
+    id: '/overview',
+    path: '/overview',
+    getParentRoute: () => LocaleAuthenticatedRouteRoute,
+  } as any)
+const LocaleAuthenticatedSettingsRouteRoute =
+  LocaleAuthenticatedSettingsRouteRouteImport.update({
+    id: '/settings',
+    path: '/settings',
+    getParentRoute: () => LocaleAuthenticatedRouteRoute,
+  } as any)
+const LocaleAuthenticatedLibraryIndexRoute =
+  LocaleAuthenticatedLibraryIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => LocaleAuthenticatedLibraryRouteRoute,
+  } as any)
+const LocaleAuthenticatedLibrarySplatRoute =
+  LocaleAuthenticatedLibrarySplatRouteImport.update({
+    id: '/$',
+    path: '/$',
+    getParentRoute: () => LocaleAuthenticatedLibraryRouteRoute,
+  } as any)
+const LocaleAuthenticatedLibraryActivityRouteRoute =
+  LocaleAuthenticatedLibraryActivityRouteRouteImport.update({
+    id: '/activity',
+    path: '/activity',
+    getParentRoute: () => LocaleAuthenticatedLibraryRouteRoute,
+  } as any)
+const LocaleAuthenticatedLibraryBinRouteRoute =
+  LocaleAuthenticatedLibraryBinRouteRouteImport.update({
+    id: '/bin',
+    path: '/bin',
+    getParentRoute: () => LocaleAuthenticatedLibraryRouteRoute,
+  } as any)
+const LocaleAuthenticatedLibraryHistoryRouteRoute =
+  LocaleAuthenticatedLibraryHistoryRouteRouteImport.update({
+    id: '/history',
+    path: '/history',
+    getParentRoute: () => LocaleAuthenticatedLibraryRouteRoute,
+  } as any)
+const LocaleAuthenticatedLibraryStorageRouteRoute =
+  LocaleAuthenticatedLibraryStorageRouteRouteImport.update({
+    id: '/storage',
+    path: '/storage',
+    getParentRoute: () => LocaleAuthenticatedLibraryRouteRoute,
+  } as any)
+const LocaleAuthenticatedOverviewIndexRoute =
+  LocaleAuthenticatedOverviewIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => LocaleAuthenticatedOverviewRouteRoute,
+  } as any)
+const LocaleAuthenticatedSettingsIndexRoute =
+  LocaleAuthenticatedSettingsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => LocaleAuthenticatedSettingsRouteRoute,
+  } as any)
+const LocaleAuthenticatedLibraryActivityIndexRoute =
+  LocaleAuthenticatedLibraryActivityIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => LocaleAuthenticatedLibraryActivityRouteRoute,
+  } as any)
+const LocaleAuthenticatedLibraryBinIndexRoute =
+  LocaleAuthenticatedLibraryBinIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => LocaleAuthenticatedLibraryBinRouteRoute,
+  } as any)
+const LocaleAuthenticatedLibraryHistoryIndexRoute =
+  LocaleAuthenticatedLibraryHistoryIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => LocaleAuthenticatedLibraryHistoryRouteRoute,
+  } as any)
+const LocaleAuthenticatedLibraryHistoryUploadIdRouteRoute =
+  LocaleAuthenticatedLibraryHistoryUploadIdRouteRouteImport.update({
+    id: '/$uploadId',
+    path: '/$uploadId',
+    getParentRoute: () => LocaleAuthenticatedLibraryHistoryRouteRoute,
+  } as any)
+const LocaleAuthenticatedLibraryStorageIndexRoute =
+  LocaleAuthenticatedLibraryStorageIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => LocaleAuthenticatedLibraryStorageRouteRoute,
+  } as any)
+const LocaleAuthenticatedLibraryHistoryUploadIdIndexRoute =
+  LocaleAuthenticatedLibraryHistoryUploadIdIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => LocaleAuthenticatedLibraryHistoryUploadIdRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$locale': typeof LocaleRouteRouteWithChildren
-  '/$locale/account': typeof LocaleAccountRoute
-  '/$locale/sign-in': typeof LocaleSignInRoute
-  '/$locale/sign-up': typeof LocaleSignUpRoute
-  '/$locale/workspace': typeof LocaleWorkspaceRoute
+  '/$locale/$': typeof LocaleSplatRoute
   '/$locale/': typeof LocaleIndexRoute
+  '/$locale/library': typeof LocaleAuthenticatedLibraryRouteRouteWithChildren
+  '/$locale/overview': typeof LocaleAuthenticatedOverviewRouteRouteWithChildren
+  '/$locale/settings': typeof LocaleAuthenticatedSettingsRouteRouteWithChildren
+  '/$locale/library/activity': typeof LocaleAuthenticatedLibraryActivityRouteRouteWithChildren
+  '/$locale/library/bin': typeof LocaleAuthenticatedLibraryBinRouteRouteWithChildren
+  '/$locale/library/history': typeof LocaleAuthenticatedLibraryHistoryRouteRouteWithChildren
+  '/$locale/library/storage': typeof LocaleAuthenticatedLibraryStorageRouteRouteWithChildren
+  '/$locale/library/$': typeof LocaleAuthenticatedLibrarySplatRoute
+  '/$locale/library/': typeof LocaleAuthenticatedLibraryIndexRoute
+  '/$locale/overview/': typeof LocaleAuthenticatedOverviewIndexRoute
+  '/$locale/settings/': typeof LocaleAuthenticatedSettingsIndexRoute
+  '/$locale/library/history/$uploadId': typeof LocaleAuthenticatedLibraryHistoryUploadIdRouteRouteWithChildren
+  '/$locale/library/activity/': typeof LocaleAuthenticatedLibraryActivityIndexRoute
+  '/$locale/library/bin/': typeof LocaleAuthenticatedLibraryBinIndexRoute
+  '/$locale/library/history/': typeof LocaleAuthenticatedLibraryHistoryIndexRoute
+  '/$locale/library/storage/': typeof LocaleAuthenticatedLibraryStorageIndexRoute
+  '/$locale/library/history/$uploadId/': typeof LocaleAuthenticatedLibraryHistoryUploadIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/$locale/account': typeof LocaleAccountRoute
-  '/$locale/sign-in': typeof LocaleSignInRoute
-  '/$locale/sign-up': typeof LocaleSignUpRoute
-  '/$locale/workspace': typeof LocaleWorkspaceRoute
   '/$locale': typeof LocaleIndexRoute
+  '/$locale/$': typeof LocaleSplatRoute
+  '/$locale/library/$': typeof LocaleAuthenticatedLibrarySplatRoute
+  '/$locale/library': typeof LocaleAuthenticatedLibraryIndexRoute
+  '/$locale/overview': typeof LocaleAuthenticatedOverviewIndexRoute
+  '/$locale/settings': typeof LocaleAuthenticatedSettingsIndexRoute
+  '/$locale/library/activity': typeof LocaleAuthenticatedLibraryActivityIndexRoute
+  '/$locale/library/bin': typeof LocaleAuthenticatedLibraryBinIndexRoute
+  '/$locale/library/history': typeof LocaleAuthenticatedLibraryHistoryIndexRoute
+  '/$locale/library/storage': typeof LocaleAuthenticatedLibraryStorageIndexRoute
+  '/$locale/library/history/$uploadId': typeof LocaleAuthenticatedLibraryHistoryUploadIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$locale': typeof LocaleRouteRouteWithChildren
-  '/$locale/account': typeof LocaleAccountRoute
-  '/$locale/sign-in': typeof LocaleSignInRoute
-  '/$locale/sign-up': typeof LocaleSignUpRoute
-  '/$locale/workspace': typeof LocaleWorkspaceRoute
+  '/$locale/_authenticated': typeof LocaleAuthenticatedRouteRouteWithChildren
+  '/$locale/$': typeof LocaleSplatRoute
   '/$locale/': typeof LocaleIndexRoute
+  '/$locale/_authenticated/library': typeof LocaleAuthenticatedLibraryRouteRouteWithChildren
+  '/$locale/_authenticated/overview': typeof LocaleAuthenticatedOverviewRouteRouteWithChildren
+  '/$locale/_authenticated/settings': typeof LocaleAuthenticatedSettingsRouteRouteWithChildren
+  '/$locale/_authenticated/library/activity': typeof LocaleAuthenticatedLibraryActivityRouteRouteWithChildren
+  '/$locale/_authenticated/library/bin': typeof LocaleAuthenticatedLibraryBinRouteRouteWithChildren
+  '/$locale/_authenticated/library/history': typeof LocaleAuthenticatedLibraryHistoryRouteRouteWithChildren
+  '/$locale/_authenticated/library/storage': typeof LocaleAuthenticatedLibraryStorageRouteRouteWithChildren
+  '/$locale/_authenticated/library/$': typeof LocaleAuthenticatedLibrarySplatRoute
+  '/$locale/_authenticated/library/': typeof LocaleAuthenticatedLibraryIndexRoute
+  '/$locale/_authenticated/overview/': typeof LocaleAuthenticatedOverviewIndexRoute
+  '/$locale/_authenticated/settings/': typeof LocaleAuthenticatedSettingsIndexRoute
+  '/$locale/_authenticated/library/history/$uploadId': typeof LocaleAuthenticatedLibraryHistoryUploadIdRouteRouteWithChildren
+  '/$locale/_authenticated/library/activity/': typeof LocaleAuthenticatedLibraryActivityIndexRoute
+  '/$locale/_authenticated/library/bin/': typeof LocaleAuthenticatedLibraryBinIndexRoute
+  '/$locale/_authenticated/library/history/': typeof LocaleAuthenticatedLibraryHistoryIndexRoute
+  '/$locale/_authenticated/library/storage/': typeof LocaleAuthenticatedLibraryStorageIndexRoute
+  '/$locale/_authenticated/library/history/$uploadId/': typeof LocaleAuthenticatedLibraryHistoryUploadIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/$locale'
-    | '/$locale/account'
-    | '/$locale/sign-in'
-    | '/$locale/sign-up'
-    | '/$locale/workspace'
+    | '/$locale/$'
     | '/$locale/'
+    | '/$locale/library'
+    | '/$locale/overview'
+    | '/$locale/settings'
+    | '/$locale/library/activity'
+    | '/$locale/library/bin'
+    | '/$locale/library/history'
+    | '/$locale/library/storage'
+    | '/$locale/library/$'
+    | '/$locale/library/'
+    | '/$locale/overview/'
+    | '/$locale/settings/'
+    | '/$locale/library/history/$uploadId'
+    | '/$locale/library/activity/'
+    | '/$locale/library/bin/'
+    | '/$locale/library/history/'
+    | '/$locale/library/storage/'
+    | '/$locale/library/history/$uploadId/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/$locale/account'
-    | '/$locale/sign-in'
-    | '/$locale/sign-up'
-    | '/$locale/workspace'
     | '/$locale'
+    | '/$locale/$'
+    | '/$locale/library/$'
+    | '/$locale/library'
+    | '/$locale/overview'
+    | '/$locale/settings'
+    | '/$locale/library/activity'
+    | '/$locale/library/bin'
+    | '/$locale/library/history'
+    | '/$locale/library/storage'
+    | '/$locale/library/history/$uploadId'
   id:
     | '__root__'
     | '/'
     | '/$locale'
-    | '/$locale/account'
-    | '/$locale/sign-in'
-    | '/$locale/sign-up'
-    | '/$locale/workspace'
+    | '/$locale/_authenticated'
+    | '/$locale/$'
     | '/$locale/'
+    | '/$locale/_authenticated/library'
+    | '/$locale/_authenticated/overview'
+    | '/$locale/_authenticated/settings'
+    | '/$locale/_authenticated/library/activity'
+    | '/$locale/_authenticated/library/bin'
+    | '/$locale/_authenticated/library/history'
+    | '/$locale/_authenticated/library/storage'
+    | '/$locale/_authenticated/library/$'
+    | '/$locale/_authenticated/library/'
+    | '/$locale/_authenticated/overview/'
+    | '/$locale/_authenticated/settings/'
+    | '/$locale/_authenticated/library/history/$uploadId'
+    | '/$locale/_authenticated/library/activity/'
+    | '/$locale/_authenticated/library/bin/'
+    | '/$locale/_authenticated/library/history/'
+    | '/$locale/_authenticated/library/storage/'
+    | '/$locale/_authenticated/library/history/$uploadId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -137,50 +314,308 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleIndexRouteImport
       parentRoute: typeof LocaleRouteRoute
     }
-    '/$locale/account': {
-      id: '/$locale/account'
-      path: '/account'
-      fullPath: '/$locale/account'
-      preLoaderRoute: typeof LocaleAccountRouteImport
+    '/$locale/$': {
+      id: '/$locale/$'
+      path: '/$'
+      fullPath: '/$locale/$'
+      preLoaderRoute: typeof LocaleSplatRouteImport
       parentRoute: typeof LocaleRouteRoute
     }
-    '/$locale/sign-in': {
-      id: '/$locale/sign-in'
-      path: '/sign-in'
-      fullPath: '/$locale/sign-in'
-      preLoaderRoute: typeof LocaleSignInRouteImport
+    '/$locale/_authenticated': {
+      id: '/$locale/_authenticated'
+      path: ''
+      fullPath: '/$locale'
+      preLoaderRoute: typeof LocaleAuthenticatedRouteRouteImport
       parentRoute: typeof LocaleRouteRoute
     }
-    '/$locale/sign-up': {
-      id: '/$locale/sign-up'
-      path: '/sign-up'
-      fullPath: '/$locale/sign-up'
-      preLoaderRoute: typeof LocaleSignUpRouteImport
-      parentRoute: typeof LocaleRouteRoute
+    '/$locale/_authenticated/library': {
+      id: '/$locale/_authenticated/library'
+      path: '/library'
+      fullPath: '/$locale/library'
+      preLoaderRoute: typeof LocaleAuthenticatedLibraryRouteRouteImport
+      parentRoute: typeof LocaleAuthenticatedRouteRoute
     }
-    '/$locale/workspace': {
-      id: '/$locale/workspace'
-      path: '/workspace'
-      fullPath: '/$locale/workspace'
-      preLoaderRoute: typeof LocaleWorkspaceRouteImport
-      parentRoute: typeof LocaleRouteRoute
+    '/$locale/_authenticated/overview': {
+      id: '/$locale/_authenticated/overview'
+      path: '/overview'
+      fullPath: '/$locale/overview'
+      preLoaderRoute: typeof LocaleAuthenticatedOverviewRouteRouteImport
+      parentRoute: typeof LocaleAuthenticatedRouteRoute
+    }
+    '/$locale/_authenticated/settings': {
+      id: '/$locale/_authenticated/settings'
+      path: '/settings'
+      fullPath: '/$locale/settings'
+      preLoaderRoute: typeof LocaleAuthenticatedSettingsRouteRouteImport
+      parentRoute: typeof LocaleAuthenticatedRouteRoute
+    }
+    '/$locale/_authenticated/library/': {
+      id: '/$locale/_authenticated/library/'
+      path: '/'
+      fullPath: '/$locale/library/'
+      preLoaderRoute: typeof LocaleAuthenticatedLibraryIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedLibraryRouteRoute
+    }
+    '/$locale/_authenticated/library/$': {
+      id: '/$locale/_authenticated/library/$'
+      path: '/$'
+      fullPath: '/$locale/library/$'
+      preLoaderRoute: typeof LocaleAuthenticatedLibrarySplatRouteImport
+      parentRoute: typeof LocaleAuthenticatedLibraryRouteRoute
+    }
+    '/$locale/_authenticated/library/activity': {
+      id: '/$locale/_authenticated/library/activity'
+      path: '/activity'
+      fullPath: '/$locale/library/activity'
+      preLoaderRoute: typeof LocaleAuthenticatedLibraryActivityRouteRouteImport
+      parentRoute: typeof LocaleAuthenticatedLibraryRouteRoute
+    }
+    '/$locale/_authenticated/library/bin': {
+      id: '/$locale/_authenticated/library/bin'
+      path: '/bin'
+      fullPath: '/$locale/library/bin'
+      preLoaderRoute: typeof LocaleAuthenticatedLibraryBinRouteRouteImport
+      parentRoute: typeof LocaleAuthenticatedLibraryRouteRoute
+    }
+    '/$locale/_authenticated/library/history': {
+      id: '/$locale/_authenticated/library/history'
+      path: '/history'
+      fullPath: '/$locale/library/history'
+      preLoaderRoute: typeof LocaleAuthenticatedLibraryHistoryRouteRouteImport
+      parentRoute: typeof LocaleAuthenticatedLibraryRouteRoute
+    }
+    '/$locale/_authenticated/library/storage': {
+      id: '/$locale/_authenticated/library/storage'
+      path: '/storage'
+      fullPath: '/$locale/library/storage'
+      preLoaderRoute: typeof LocaleAuthenticatedLibraryStorageRouteRouteImport
+      parentRoute: typeof LocaleAuthenticatedLibraryRouteRoute
+    }
+    '/$locale/_authenticated/overview/': {
+      id: '/$locale/_authenticated/overview/'
+      path: '/'
+      fullPath: '/$locale/overview/'
+      preLoaderRoute: typeof LocaleAuthenticatedOverviewIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedOverviewRouteRoute
+    }
+    '/$locale/_authenticated/settings/': {
+      id: '/$locale/_authenticated/settings/'
+      path: '/'
+      fullPath: '/$locale/settings/'
+      preLoaderRoute: typeof LocaleAuthenticatedSettingsIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedSettingsRouteRoute
+    }
+    '/$locale/_authenticated/library/activity/': {
+      id: '/$locale/_authenticated/library/activity/'
+      path: '/'
+      fullPath: '/$locale/library/activity/'
+      preLoaderRoute: typeof LocaleAuthenticatedLibraryActivityIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedLibraryActivityRouteRoute
+    }
+    '/$locale/_authenticated/library/bin/': {
+      id: '/$locale/_authenticated/library/bin/'
+      path: '/'
+      fullPath: '/$locale/library/bin/'
+      preLoaderRoute: typeof LocaleAuthenticatedLibraryBinIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedLibraryBinRouteRoute
+    }
+    '/$locale/_authenticated/library/history/': {
+      id: '/$locale/_authenticated/library/history/'
+      path: '/'
+      fullPath: '/$locale/library/history/'
+      preLoaderRoute: typeof LocaleAuthenticatedLibraryHistoryIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedLibraryHistoryRouteRoute
+    }
+    '/$locale/_authenticated/library/history/$uploadId': {
+      id: '/$locale/_authenticated/library/history/$uploadId'
+      path: '/$uploadId'
+      fullPath: '/$locale/library/history/$uploadId'
+      preLoaderRoute: typeof LocaleAuthenticatedLibraryHistoryUploadIdRouteRouteImport
+      parentRoute: typeof LocaleAuthenticatedLibraryHistoryRouteRoute
+    }
+    '/$locale/_authenticated/library/storage/': {
+      id: '/$locale/_authenticated/library/storage/'
+      path: '/'
+      fullPath: '/$locale/library/storage/'
+      preLoaderRoute: typeof LocaleAuthenticatedLibraryStorageIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedLibraryStorageRouteRoute
+    }
+    '/$locale/_authenticated/library/history/$uploadId/': {
+      id: '/$locale/_authenticated/library/history/$uploadId/'
+      path: '/'
+      fullPath: '/$locale/library/history/$uploadId/'
+      preLoaderRoute: typeof LocaleAuthenticatedLibraryHistoryUploadIdIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedLibraryHistoryUploadIdRouteRoute
     }
   }
 }
 
+interface LocaleAuthenticatedLibraryActivityRouteRouteChildren {
+  LocaleAuthenticatedLibraryActivityIndexRoute: typeof LocaleAuthenticatedLibraryActivityIndexRoute
+}
+
+const LocaleAuthenticatedLibraryActivityRouteRouteChildren: LocaleAuthenticatedLibraryActivityRouteRouteChildren =
+  {
+    LocaleAuthenticatedLibraryActivityIndexRoute:
+      LocaleAuthenticatedLibraryActivityIndexRoute,
+  }
+
+const LocaleAuthenticatedLibraryActivityRouteRouteWithChildren =
+  LocaleAuthenticatedLibraryActivityRouteRoute._addFileChildren(
+    LocaleAuthenticatedLibraryActivityRouteRouteChildren,
+  )
+
+interface LocaleAuthenticatedLibraryBinRouteRouteChildren {
+  LocaleAuthenticatedLibraryBinIndexRoute: typeof LocaleAuthenticatedLibraryBinIndexRoute
+}
+
+const LocaleAuthenticatedLibraryBinRouteRouteChildren: LocaleAuthenticatedLibraryBinRouteRouteChildren =
+  {
+    LocaleAuthenticatedLibraryBinIndexRoute:
+      LocaleAuthenticatedLibraryBinIndexRoute,
+  }
+
+const LocaleAuthenticatedLibraryBinRouteRouteWithChildren =
+  LocaleAuthenticatedLibraryBinRouteRoute._addFileChildren(
+    LocaleAuthenticatedLibraryBinRouteRouteChildren,
+  )
+
+interface LocaleAuthenticatedLibraryHistoryUploadIdRouteRouteChildren {
+  LocaleAuthenticatedLibraryHistoryUploadIdIndexRoute: typeof LocaleAuthenticatedLibraryHistoryUploadIdIndexRoute
+}
+
+const LocaleAuthenticatedLibraryHistoryUploadIdRouteRouteChildren: LocaleAuthenticatedLibraryHistoryUploadIdRouteRouteChildren =
+  {
+    LocaleAuthenticatedLibraryHistoryUploadIdIndexRoute:
+      LocaleAuthenticatedLibraryHistoryUploadIdIndexRoute,
+  }
+
+const LocaleAuthenticatedLibraryHistoryUploadIdRouteRouteWithChildren =
+  LocaleAuthenticatedLibraryHistoryUploadIdRouteRoute._addFileChildren(
+    LocaleAuthenticatedLibraryHistoryUploadIdRouteRouteChildren,
+  )
+
+interface LocaleAuthenticatedLibraryHistoryRouteRouteChildren {
+  LocaleAuthenticatedLibraryHistoryUploadIdRouteRoute: typeof LocaleAuthenticatedLibraryHistoryUploadIdRouteRouteWithChildren
+  LocaleAuthenticatedLibraryHistoryIndexRoute: typeof LocaleAuthenticatedLibraryHistoryIndexRoute
+}
+
+const LocaleAuthenticatedLibraryHistoryRouteRouteChildren: LocaleAuthenticatedLibraryHistoryRouteRouteChildren =
+  {
+    LocaleAuthenticatedLibraryHistoryUploadIdRouteRoute:
+      LocaleAuthenticatedLibraryHistoryUploadIdRouteRouteWithChildren,
+    LocaleAuthenticatedLibraryHistoryIndexRoute:
+      LocaleAuthenticatedLibraryHistoryIndexRoute,
+  }
+
+const LocaleAuthenticatedLibraryHistoryRouteRouteWithChildren =
+  LocaleAuthenticatedLibraryHistoryRouteRoute._addFileChildren(
+    LocaleAuthenticatedLibraryHistoryRouteRouteChildren,
+  )
+
+interface LocaleAuthenticatedLibraryStorageRouteRouteChildren {
+  LocaleAuthenticatedLibraryStorageIndexRoute: typeof LocaleAuthenticatedLibraryStorageIndexRoute
+}
+
+const LocaleAuthenticatedLibraryStorageRouteRouteChildren: LocaleAuthenticatedLibraryStorageRouteRouteChildren =
+  {
+    LocaleAuthenticatedLibraryStorageIndexRoute:
+      LocaleAuthenticatedLibraryStorageIndexRoute,
+  }
+
+const LocaleAuthenticatedLibraryStorageRouteRouteWithChildren =
+  LocaleAuthenticatedLibraryStorageRouteRoute._addFileChildren(
+    LocaleAuthenticatedLibraryStorageRouteRouteChildren,
+  )
+
+interface LocaleAuthenticatedLibraryRouteRouteChildren {
+  LocaleAuthenticatedLibraryActivityRouteRoute: typeof LocaleAuthenticatedLibraryActivityRouteRouteWithChildren
+  LocaleAuthenticatedLibraryBinRouteRoute: typeof LocaleAuthenticatedLibraryBinRouteRouteWithChildren
+  LocaleAuthenticatedLibraryHistoryRouteRoute: typeof LocaleAuthenticatedLibraryHistoryRouteRouteWithChildren
+  LocaleAuthenticatedLibraryStorageRouteRoute: typeof LocaleAuthenticatedLibraryStorageRouteRouteWithChildren
+  LocaleAuthenticatedLibrarySplatRoute: typeof LocaleAuthenticatedLibrarySplatRoute
+  LocaleAuthenticatedLibraryIndexRoute: typeof LocaleAuthenticatedLibraryIndexRoute
+}
+
+const LocaleAuthenticatedLibraryRouteRouteChildren: LocaleAuthenticatedLibraryRouteRouteChildren =
+  {
+    LocaleAuthenticatedLibraryActivityRouteRoute:
+      LocaleAuthenticatedLibraryActivityRouteRouteWithChildren,
+    LocaleAuthenticatedLibraryBinRouteRoute:
+      LocaleAuthenticatedLibraryBinRouteRouteWithChildren,
+    LocaleAuthenticatedLibraryHistoryRouteRoute:
+      LocaleAuthenticatedLibraryHistoryRouteRouteWithChildren,
+    LocaleAuthenticatedLibraryStorageRouteRoute:
+      LocaleAuthenticatedLibraryStorageRouteRouteWithChildren,
+    LocaleAuthenticatedLibrarySplatRoute: LocaleAuthenticatedLibrarySplatRoute,
+    LocaleAuthenticatedLibraryIndexRoute: LocaleAuthenticatedLibraryIndexRoute,
+  }
+
+const LocaleAuthenticatedLibraryRouteRouteWithChildren =
+  LocaleAuthenticatedLibraryRouteRoute._addFileChildren(
+    LocaleAuthenticatedLibraryRouteRouteChildren,
+  )
+
+interface LocaleAuthenticatedOverviewRouteRouteChildren {
+  LocaleAuthenticatedOverviewIndexRoute: typeof LocaleAuthenticatedOverviewIndexRoute
+}
+
+const LocaleAuthenticatedOverviewRouteRouteChildren: LocaleAuthenticatedOverviewRouteRouteChildren =
+  {
+    LocaleAuthenticatedOverviewIndexRoute:
+      LocaleAuthenticatedOverviewIndexRoute,
+  }
+
+const LocaleAuthenticatedOverviewRouteRouteWithChildren =
+  LocaleAuthenticatedOverviewRouteRoute._addFileChildren(
+    LocaleAuthenticatedOverviewRouteRouteChildren,
+  )
+
+interface LocaleAuthenticatedSettingsRouteRouteChildren {
+  LocaleAuthenticatedSettingsIndexRoute: typeof LocaleAuthenticatedSettingsIndexRoute
+}
+
+const LocaleAuthenticatedSettingsRouteRouteChildren: LocaleAuthenticatedSettingsRouteRouteChildren =
+  {
+    LocaleAuthenticatedSettingsIndexRoute:
+      LocaleAuthenticatedSettingsIndexRoute,
+  }
+
+const LocaleAuthenticatedSettingsRouteRouteWithChildren =
+  LocaleAuthenticatedSettingsRouteRoute._addFileChildren(
+    LocaleAuthenticatedSettingsRouteRouteChildren,
+  )
+
+interface LocaleAuthenticatedRouteRouteChildren {
+  LocaleAuthenticatedLibraryRouteRoute: typeof LocaleAuthenticatedLibraryRouteRouteWithChildren
+  LocaleAuthenticatedOverviewRouteRoute: typeof LocaleAuthenticatedOverviewRouteRouteWithChildren
+  LocaleAuthenticatedSettingsRouteRoute: typeof LocaleAuthenticatedSettingsRouteRouteWithChildren
+}
+
+const LocaleAuthenticatedRouteRouteChildren: LocaleAuthenticatedRouteRouteChildren =
+  {
+    LocaleAuthenticatedLibraryRouteRoute:
+      LocaleAuthenticatedLibraryRouteRouteWithChildren,
+    LocaleAuthenticatedOverviewRouteRoute:
+      LocaleAuthenticatedOverviewRouteRouteWithChildren,
+    LocaleAuthenticatedSettingsRouteRoute:
+      LocaleAuthenticatedSettingsRouteRouteWithChildren,
+  }
+
+const LocaleAuthenticatedRouteRouteWithChildren =
+  LocaleAuthenticatedRouteRoute._addFileChildren(
+    LocaleAuthenticatedRouteRouteChildren,
+  )
+
 interface LocaleRouteRouteChildren {
-  LocaleAccountRoute: typeof LocaleAccountRoute
-  LocaleSignInRoute: typeof LocaleSignInRoute
-  LocaleSignUpRoute: typeof LocaleSignUpRoute
-  LocaleWorkspaceRoute: typeof LocaleWorkspaceRoute
+  LocaleAuthenticatedRouteRoute: typeof LocaleAuthenticatedRouteRouteWithChildren
+  LocaleSplatRoute: typeof LocaleSplatRoute
   LocaleIndexRoute: typeof LocaleIndexRoute
 }
 
 const LocaleRouteRouteChildren: LocaleRouteRouteChildren = {
-  LocaleAccountRoute: LocaleAccountRoute,
-  LocaleSignInRoute: LocaleSignInRoute,
-  LocaleSignUpRoute: LocaleSignUpRoute,
-  LocaleWorkspaceRoute: LocaleWorkspaceRoute,
+  LocaleAuthenticatedRouteRoute: LocaleAuthenticatedRouteRouteWithChildren,
+  LocaleSplatRoute: LocaleSplatRoute,
   LocaleIndexRoute: LocaleIndexRoute,
 }
 

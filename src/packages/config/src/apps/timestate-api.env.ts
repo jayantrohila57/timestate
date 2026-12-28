@@ -5,6 +5,7 @@ import { logLevelSchema } from "@timestate/packages-logger";
 import { ollamaBaseUrlSchema } from "@timestate/packages-ollama";
 import { s3BucketSchema, s3ClientConfigSchema } from "@timestate/packages-storage";
 
+import { browserOriginSchema } from "../auth-redirect.js";
 import { defineAppEnv } from "../env.manager.js";
 
 /** Shared with `@timestate/feature/auth` (Better Auth env). */
@@ -36,9 +37,15 @@ export const timestateApiEnvSchema = z
     BETTER_AUTH_SECRET: betterAuthSecretSchema.default(developmentAuthSecret),
     BETTER_AUTH_URL: betterAuthUrlSchema.default("http://localhost:4001"),
     /** Browser SPA origin (`@timestate/timestate-web`) — CORS and Better Auth trustedOrigins. */
-    TIMESTATE_WEB_ORIGIN: z.url().default("http://localhost:4000"),
+    TIMESTATE_WEB_ORIGIN: browserOriginSchema.default("http://localhost:4000"),
     /** Admin console origin (`@timestate/timestate-console`). */
-    TIMESTATE_CONSOLE_ORIGIN: z.url().default("http://localhost:4007"),
+    TIMESTATE_CONSOLE_ORIGIN: browserOriginSchema.default("http://localhost:4007"),
+    /** Central sign-in and account browser origin. */
+    TIMESTATE_AUTH_ORIGIN: browserOriginSchema.default("http://localhost:4008"),
+    /** Optional exact local browser gateway; never an alternate MCP issuer. */
+    TIMESTATE_GATEWAY_ORIGIN: z
+      .enum(["http://timestate.localhost", "https://timestate.localhost"])
+      .optional(),
   })
   .refine(
     (env) => env.NODE_ENV !== "production" || env.BETTER_AUTH_SECRET !== developmentAuthSecret,
@@ -50,8 +57,27 @@ export type TimestateApiEnv = z.infer<typeof timestateApiEnvSchema>;
 export const timestateApiEnv = defineAppEnv(timestateApiEnvSchema);
 
 /** Product SPA origins for CORS and Better Auth (not the API base URL). */
-export function timestateApiBrowserOrigins(
-  env: Pick<TimestateApiEnv, "TIMESTATE_WEB_ORIGIN" | "TIMESTATE_CONSOLE_ORIGIN">,
+export function timestateApiDirectBrowserOrigins(
+  env: Pick<
+    TimestateApiEnv,
+    "TIMESTATE_WEB_ORIGIN" | "TIMESTATE_CONSOLE_ORIGIN" | "TIMESTATE_AUTH_ORIGIN"
+  >,
 ): readonly string[] {
-  return [env.TIMESTATE_WEB_ORIGIN, env.TIMESTATE_CONSOLE_ORIGIN];
+  return [env.TIMESTATE_WEB_ORIGIN, env.TIMESTATE_CONSOLE_ORIGIN, env.TIMESTATE_AUTH_ORIGIN];
+}
+
+/** Browser-only gateway adds one exact origin without changing direct MCP authorization. */
+export function timestateApiBrowserOrigins(
+  env: Pick<
+    TimestateApiEnv,
+    | "TIMESTATE_WEB_ORIGIN"
+    | "TIMESTATE_CONSOLE_ORIGIN"
+    | "TIMESTATE_AUTH_ORIGIN"
+    | "TIMESTATE_GATEWAY_ORIGIN"
+  >,
+): readonly string[] {
+  const direct = timestateApiDirectBrowserOrigins(env);
+  return env.TIMESTATE_GATEWAY_ORIGIN
+    ? [...new Set([...direct, env.TIMESTATE_GATEWAY_ORIGIN])]
+    : direct;
 }

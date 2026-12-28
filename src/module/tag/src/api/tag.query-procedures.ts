@@ -11,14 +11,19 @@ export function tagQueryProcedures() {
   return {
     tagsList: authenticatedProcedure
       .meta(
-        restRoute("GET", "/tags", "Tags", routeDocs("List tags", examples.listTagsRecord, false)),
+        restRoute(
+          "GET",
+          "/library/tags",
+          "Library · Tags",
+          routeDocs("List tags", examples.listTagsRecord, false),
+        ),
       )
       .input(taxonomyInputs.tagsList.clientSchema)
       .output(timestateResponseSchema(listTagsRecord))
       .handler(({ context, input }) =>
         runEnvelope(
           context,
-          { procedure: "privateFiles.tagsList" },
+          { procedure: "library.tagsList" },
           taxonomyInputs.tagsList,
           input,
           () =>
@@ -31,8 +36,8 @@ export function tagQueryProcedures() {
       .meta(
         restRoute(
           "GET",
-          "/files/{id}/tags",
-          "Tags",
+          "/library/files/{id}/tags",
+          "Library · Tags",
           routeDocs("Get file tags", examples.fileTagsRecord, false),
         ),
       )
@@ -41,7 +46,7 @@ export function tagQueryProcedures() {
       .handler(({ context, input }) =>
         runEnvelope(
           context,
-          { procedure: "privateFiles.fileTagsGet" },
+          { procedure: "library.fileTagsGet" },
           taxonomyInputs.fileTagsGet,
           input,
           (req) =>

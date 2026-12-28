@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { defineModuleEvents } from "@timestate/feature-events";
+
 export const metadataEvents = defineModuleEvents("metadata", [
   {
     id: "metadata.requested",

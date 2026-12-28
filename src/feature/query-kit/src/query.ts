@@ -20,6 +20,11 @@ export type QueryScope = {
   actorId: string | null;
   preferences: DisplayPreferences;
   config?: TimestateClientConfig;
+  mutationFeedback?: {
+    pending: string;
+    success: string;
+    failure: (error: unknown) => string;
+  };
 };
 export class ApiFailure extends Error {
   constructor(
@@ -144,6 +149,7 @@ export function useKitMutation<I, D, C = D>(
           .split("/")
           .at(-1)
           ?.replace(/([a-z])([A-Z])/g, "$1 $2") ?? "Request",
+        scope.mutationFeedback?.pending,
       );
       if (!optimistic) return { toastId };
       const key = optimistic.key(input);
@@ -155,7 +161,12 @@ export function useKitMutation<I, D, C = D>(
       return { toastId, key, previous, next: client.getQueryData<C>(key) };
     },
     onSuccess: (response, _input, state) => {
-      if (state) feedback.finish(state.toastId, "success", response.message);
+      if (state)
+        feedback.finish(
+          state.toastId,
+          "success",
+          scope.mutationFeedback?.success ?? response.message,
+        );
     },
     onError: (cause, _input, state) => {
       if (state?.key && client.getQueryData(state.key) === state.next) {
@@ -167,7 +178,7 @@ export function useKitMutation<I, D, C = D>(
         feedback.finish(
           state.toastId,
           cause instanceof ApiFailure ? cause.status : "error",
-          cause.message,
+          scope.mutationFeedback?.failure(cause) ?? cause.message,
         );
     },
     onSettled: () => invalidateDomains(client, scope, domains),

@@ -4,7 +4,7 @@ import { metadataInput, metadataRecord } from "../schema/metadata.schema.js";
 
 export const metadataGet = defineQueryProcedure(
   "metadata",
-  "privateFiles/metadataGet",
+  "library/metadataGet",
   metadataInput,
   metadataRecord,
 );

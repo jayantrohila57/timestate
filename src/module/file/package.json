@@ -43,8 +43,9 @@
     "@timestate/module-category": "workspace:*",
     "@timestate/module-folder": "workspace:*",
     "@timestate/module-metadata": "workspace:*",
-    "@timestate/module-upload": "workspace:*",
-    "@tanstack/react-query": "catalog:"
+    "@tanstack/react-query": "catalog:",
+    "@timestate/feature-metrics": "workspace:*",
+    "@timestate/module-upload": "workspace:*"
   },
   "devDependencies": {
     "@timestate/packages-typescript-config": "workspace:*",

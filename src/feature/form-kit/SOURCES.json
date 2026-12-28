@@ -1,0 +1,50 @@
+[
+  {
+    "registry": "form-kit-workspace",
+    "registrySha256": "15178a5d9456f07d0dfda9ee311bfd6f1efaf114c597cac977982fe3570c2bf6",
+    "files": [
+      {
+        "source": "features/form-kit/src/index.ts",
+        "target": "src/index.ts",
+        "upstreamSha256": "b765455075557e74f0720642f7a9343f96618e7588573364cf42ed82f4e9afe5",
+        "mappedSha256": "07a21a6be5fcfced14640e724ad1c554fa4f48daeb7595d8a274327a7cf09528"
+      },
+      {
+        "source": "features/form-kit/src/form-kit.types.ts",
+        "target": "src/form-kit.types.ts",
+        "upstreamSha256": "b1338b1bc92714d5555ebd818c194d04a918e85c64aa667b04e777af80f8b57c",
+        "mappedSha256": "7a55ed2339ab8ffb8da12a03ec2c7be5b1250a4c3a13950137fe31d61533ff37"
+      },
+      {
+        "source": "features/form-kit/src/form-kit.errors.ts",
+        "target": "src/form-kit.errors.ts",
+        "upstreamSha256": "55724db250f8c30997345600730d4be696210b59d18e399918857ac3cc6cde26",
+        "mappedSha256": "55724db250f8c30997345600730d4be696210b59d18e399918857ac3cc6cde26"
+      },
+      {
+        "source": "features/form-kit/src/form-kit.tsx",
+        "target": "src/form-kit.tsx",
+        "upstreamSha256": "90c3da673c6beaa89c85e36ad2002ad4f4ae38490fe35679f95bedaf0ff8f2a2",
+        "mappedSha256": "39db5373f91c6495d89253c788f23bf9f3a6eda1bf3ed5711ba0cb6f07ace553"
+      },
+      {
+        "source": "features/form-kit/src/form-kit.localization.tsx",
+        "target": "src/form-kit.localization.tsx",
+        "upstreamSha256": "58c95041758716783fb2e41f83158b6c7828d0e39ebd8ec1761144f7abd4db92",
+        "mappedSha256": "58c95041758716783fb2e41f83158b6c7828d0e39ebd8ec1761144f7abd4db92"
+      }
+    ]
+  },
+  {
+    "registry": "form-kit-layout-workspace",
+    "registrySha256": "eaca6b59f080596af2e0e477a7699656cb4f470d748b2aae20f3f1f5bd9851b0",
+    "files": [
+      {
+        "source": "features/form-kit/src/form-layout.tsx",
+        "target": "src/form-layout.tsx",
+        "upstreamSha256": "6ac935a2f4d9077cb57c3880caae2006691288a3cac7f7709317b5d9a3ced6c2",
+        "mappedSha256": "8e91a02c161c0c52c66f8cf081298f03ae8563c962d95763cf9c40168539c0e4"
+      }
+    ]
+  }
+]

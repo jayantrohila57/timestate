@@ -4,14 +4,14 @@ import { folderListSchema, folderRecordSchema, inputs } from "../schema/folder.s
 
 export const folderList = defineQueryProcedure(
   "folder",
-  "privateFiles/folderList",
+  "library/folderList",
   inputs.folderList,
   folderListSchema,
 );
 
 export const folderGet = defineQueryProcedure(
   "folder",
-  "privateFiles/folderGet",
+  "library/folderGet",
   inputs.folderGet,
   folderRecordSchema,
 );

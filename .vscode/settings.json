@@ -2,19 +2,19 @@
   "json.schemas": [
     {
       "fileMatch": ["package.json", "**/package.json"],
-      "url": "./schemas/package.schema.json"
+      "url": "./.vscode/schemas/package.schema.json"
     },
     {
       "fileMatch": ["tsconfig.json", "**/tsconfig.json"],
-      "url": "./schemas/tsconfig.schema.json"
+      "url": "./.vscode/schemas/tsconfig.schema.json"
     },
     {
       "fileMatch": ["biome.json", "**/biome.json"],
-      "url": "./schemas/biome.schema.json"
+      "url": "./.vscode/schemas/biome.schema.json"
     },
     {
       "fileMatch": ["turbo.json", "**/turbo.json"],
-      "url": "./schemas/turbo.schema.json"
+      "url": "./.vscode/schemas/turbo.schema.json"
     }
   ],
   "editor.formatOnSave": true,

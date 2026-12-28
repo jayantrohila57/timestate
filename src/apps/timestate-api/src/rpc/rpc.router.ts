@@ -10,11 +10,12 @@ import { folderRoutes } from "@timestate/module/folder";
 import { healthRouter } from "@timestate/module/health";
 import { metadataRoutes } from "@timestate/module/metadata";
 import { createNotificationsRouter } from "@timestate/module/notifications";
-import { createStatsRouter } from "@timestate/module/stats";
 import { tagRoutes } from "@timestate/module/tag";
 import { uploadRoutes } from "@timestate/module/upload";
 import { timestateApiBrowserOrigins } from "@timestate/packages/config";
 import { rpcBase } from "@timestate/packages/rpc";
+
+import { createLibraryStatsRouter, createStatsRouter } from "./rpc.stats-router.js";
 
 export function createAppRouter(runtime: TimestateApiRuntime) {
   return rpcBase.router({
@@ -22,13 +23,14 @@ export function createAppRouter(runtime: TimestateApiRuntime) {
       clientOrigins: timestateApiBrowserOrigins(runtime.env),
     }),
     health: healthRouter,
-    privateFiles: rpcBase.router({
+    library: rpcBase.router({
       ...fileRoutes(),
       ...folderRoutes(),
       ...uploadRoutes(),
       ...metadataRoutes(),
       ...categoryRoutes(),
       ...tagRoutes(),
+      stats: createLibraryStatsRouter(),
     }),
     activity: rpcBase.router({ ...activityRoutes(), ...auditRoutes() }),
     notifications: createNotificationsRouter(),
@@ -38,3 +40,14 @@ export function createAppRouter(runtime: TimestateApiRuntime) {
 }
 
 export type AppRouter = ReturnType<typeof createAppRouter>;
+
+/** Keep established MCP wire names while using the exact canonical domain procedures. */
+export function createMcpCompatibilityRouter(router: AppRouter) {
+  const { stats: libraryStats, ...libraryProcedures } = router.library;
+  const { library: _library, stats, ...other } = router;
+  return rpcBase.router({
+    ...other,
+    privateFiles: rpcBase.router(libraryProcedures),
+    stats: rpcBase.router({ ...stats, ...libraryStats }),
+  });
+}

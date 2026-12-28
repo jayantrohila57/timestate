@@ -20,6 +20,14 @@
     "./components": {
       "types": "./dist/components/index.d.ts",
       "default": "./dist/components/index.js"
+    },
+    "./trigger": {
+      "types": "./dist/components/upload-header-action.d.ts",
+      "default": "./dist/components/upload-header-action.js"
+    },
+    "./sheet": {
+      "types": "./dist/components/upload-sheet.d.ts",
+      "default": "./dist/components/upload-sheet.js"
     }
   },
   "scripts": {
@@ -41,7 +49,10 @@
     "@timestate/module-notifications": "workspace:*",
     "@timestate/feature-query-kit": "workspace:*",
     "react": "catalog:",
-    "@tanstack/react-query": "catalog:"
+    "@tanstack/react-query": "catalog:",
+    "@timestate/feature-metrics": "workspace:*",
+    "@timestate/packages-ui": "workspace:*",
+    "lucide-react": "1.96.0"
   },
   "devDependencies": {
     "@timestate/packages-typescript-config": "workspace:*",

@@ -17,6 +17,7 @@
     "@tanstack/react-query": "catalog:",
     "@timestate/feature-intl": "workspace:*",
     "@timestate/packages-errors": "workspace:*",
+    "@timestate/packages-ui": "workspace:*",
     "react": "catalog:",
     "zod": "catalog:"
   },

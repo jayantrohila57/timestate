@@ -12,8 +12,8 @@ export function folderMutationProcedures() {
       .meta(
         restRoute(
           "POST",
-          "/folders",
-          "Folders",
+          "/library/folders",
+          "Library · Folders",
           routeDocs("Create folder", examples.folderRecordSchema, true),
         ),
       )
@@ -22,7 +22,7 @@ export function folderMutationProcedures() {
       .handler(({ context, input }) =>
         runEnvelope(
           context,
-          { procedure: "privateFiles.folderCreate" },
+          { procedure: "library.folderCreate" },
           inputs.folderCreate,
           input,
           (req) =>
@@ -35,8 +35,8 @@ export function folderMutationProcedures() {
       .meta(
         restRoute(
           "PATCH",
-          "/folders/{id}",
-          "Folders",
+          "/library/folders/{id}",
+          "Library · Folders",
           routeDocs("Update folder", examples.folderRecordSchema, false),
         ),
       )
@@ -45,7 +45,7 @@ export function folderMutationProcedures() {
       .handler(({ context, input }) =>
         runEnvelope(
           context,
-          { procedure: "privateFiles.folderUpdate" },
+          { procedure: "library.folderUpdate" },
           inputs.folderUpdate,
           input,
           (req) =>
@@ -58,8 +58,8 @@ export function folderMutationProcedures() {
       .meta(
         restRoute(
           "DELETE",
-          "/folders/{id}",
-          "Folders",
+          "/library/folders/{id}",
+          "Library · Folders",
           routeDocs("Delete empty folder", examples.deletedSchema, false),
         ),
       )
@@ -68,7 +68,7 @@ export function folderMutationProcedures() {
       .handler(({ context, input }) =>
         runEnvelope(
           context,
-          { procedure: "privateFiles.folderDelete" },
+          { procedure: "library.folderDelete" },
           inputs.folderDelete,
           input,
           (req) =>

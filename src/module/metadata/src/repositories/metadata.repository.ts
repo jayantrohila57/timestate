@@ -3,6 +3,7 @@ import type { MetadataResult } from "../schema/metadata.schema.js";
 import { and, eq } from "drizzle-orm";
 
 import { type Db, privateFileMetadata } from "@timestate/packages-db";
+
 export const metadataRepository = {
   async get(db: Db, id: string) {
     return (

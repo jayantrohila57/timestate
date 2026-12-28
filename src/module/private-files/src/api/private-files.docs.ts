@@ -1,4 +1,5 @@
 import { failed, success } from "@timestate/packages-errors";
+
 export function routeDocs(summary: string, sample: unknown, created: boolean) {
   return {
     summary,

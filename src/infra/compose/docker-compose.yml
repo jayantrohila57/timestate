@@ -14,3 +14,4 @@ include:
   - path: services/timestate-api/compose.yml
   - path: services/timestate-web/compose.yml
   - path: services/timestate-worker/compose.yml
+  - path: services/gateway/compose.yml

@@ -32,3 +32,5 @@ export * from "./contracts.js";
 export const callAuthSession = session.callEnvelope;
 export const useAuthSession = (...args: Parameters<typeof session.query>) =>
   useQuery(session.query(...args));
+
+export * from "./auth.stats.query.js";

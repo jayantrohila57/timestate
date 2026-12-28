@@ -15,3 +15,5 @@ export const useActivityList = (...args: Parameters<typeof activityList.query>) 
 export const callActivityGet = activityGet.callEnvelope;
 export const useActivityGet = (...args: Parameters<typeof activityGet.query>) =>
   useQuery(activityGet.query(...args));
+
+export * from "./activity.stats.query.js";

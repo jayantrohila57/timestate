@@ -75,16 +75,16 @@ const requestExamples: Record<string, object> = {
     password: "Example-only-123!",
   },
   "POST /auth/sign-in": { email: "user@example.com", password: "Example-only-123!" },
-  "POST /files/upload": {
+  "POST /library/files/upload": {
     fileName: "sample.txt",
     mimeType: "text/plain",
     folderId: null,
     contentBase64: "YWJj",
   },
-  "PATCH /files/{id}": { fileName: "renamed.txt" },
-  "POST /folders": { name: "Example folder", parentId: null },
-  "PATCH /folders/{id}": { name: "Renamed folder" },
-  "POST /uploads": {
+  "PATCH /library/files/{id}": { fileName: "renamed.txt" },
+  "POST /library/folders": { name: "Example folder", parentId: null },
+  "PATCH /library/folders/{id}": { name: "Renamed folder" },
+  "POST /library/uploads": {
     idempotencyKey: "example-upload-key",
     fileName: "sample.txt",
     mimeType: "text/plain",
@@ -92,11 +92,15 @@ const requestExamples: Record<string, object> = {
     sha256Hex: sampleSha256,
     folderId: null,
   },
-  "POST /uploads/{id}/chunks": { offset: 0, sha256Hex: sampleSha256, contentBase64: "YWJj" },
-  "PUT /files/{id}/category": { category: "bank_statement" },
-  "POST /tags": { name: "Example tag" },
-  "PATCH /tags/{id}": { name: "Renamed tag" },
-  "PUT /files/{id}/tags": { tagIds: [sampleId] },
+  "POST /library/uploads/{id}/chunks": {
+    offset: 0,
+    sha256Hex: sampleSha256,
+    contentBase64: "YWJj",
+  },
+  "PUT /library/files/{id}/category": { category: "bank_statement" },
+  "POST /library/tags": { name: "Example tag" },
+  "PATCH /library/tags/{id}": { name: "Renamed tag" },
+  "PUT /library/files/{id}/tags": { tagIds: [sampleId] },
   "POST /admin/users/{id}/suspend": { reason: "Synthetic example suspension" },
   "PUT /admin/users/{id}/roles": { roles: ["viewer"] },
 };

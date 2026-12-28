@@ -1,0 +1,23 @@
+[
+  {
+    "package": "@fontsource-variable/instrument-sans",
+    "version": "6.0.0",
+    "tarballIntegrity": "sha512-UJWJYFz3JCywONO20dGkJZKIUUgQqQ0RmjMrI57pbz+YbujPUWU1bwyvLo+/mNy/e0Hi6H7qJwVdtkD0zrQn2A==",
+    "source": "https://registry.npmjs.org/@fontsource-variable/instrument-sans/-/fontsource-variable-instrument-sans-6.0.0.tgz",
+    "license": "OFL-1.1"
+  },
+  {
+    "package": "@fontsource-variable/noto-sans-devanagari",
+    "version": "6.0.0",
+    "tarballIntegrity": "sha512-ZgVYToePGzej738QPvGWi34KOgtLPZtesVpfAKHJ3wNxh/ncQsxXll0Vve0nusRaww7+o5QD3Rr09l8dywBhuA==",
+    "source": "https://registry.npmjs.org/@fontsource-variable/noto-sans-devanagari/-/fontsource-variable-noto-sans-devanagari-6.0.0.tgz",
+    "license": "OFL-1.1"
+  },
+  {
+    "package": "@fontsource-variable/noto-sans-arabic",
+    "version": "6.0.0",
+    "tarballIntegrity": "sha512-hcKBV9zNxmJ0yM8d9OO9QouFynbXTTl0iT/exv2dJfMDiv7Ar9qffK6kVdukeItOyduLOE/qclTNNltMFzfL5Q==",
+    "source": "https://registry.npmjs.org/@fontsource-variable/noto-sans-arabic/-/fontsource-variable-noto-sans-arabic-6.0.0.tgz",
+    "license": "OFL-1.1"
+  }
+]

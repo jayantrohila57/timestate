@@ -8,7 +8,10 @@ function pathnameFromUrl(url: string): string {
 
 /** Baseline Fastify instance (`logger: false`); optional structured request logging via Pino. */
 export function createFastifyServer(options?: CreateFastifyServerOptions): FastifyInstance {
-  const server = Fastify({ logger: false });
+  const server = Fastify({
+    logger: false,
+    ...(options?.rewriteUrl ? { rewriteUrl: options.rewriteUrl } : {}),
+  });
 
   const logger = options?.logger;
   if (logger !== undefined) {

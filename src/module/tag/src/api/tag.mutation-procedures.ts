@@ -10,13 +10,20 @@ import { examples, withEvent } from "./tag.route-support.js";
 export function tagMutationProcedures() {
   return {
     tagsCreate: authenticatedProcedure
-      .meta(restRoute("POST", "/tags", "Tags", routeDocs("Create tag", examples.tagRecord, true)))
+      .meta(
+        restRoute(
+          "POST",
+          "/library/tags",
+          "Library · Tags",
+          routeDocs("Create tag", examples.tagRecord, true),
+        ),
+      )
       .input(taxonomyInputs.tagsCreate.clientSchema)
       .output(timestateResponseSchema(tagRecord))
       .handler(({ context, input }) =>
         runEnvelope(
           context,
-          { procedure: "privateFiles.tagsCreate" },
+          { procedure: "library.tagsCreate" },
           taxonomyInputs.tagsCreate,
           input,
           (req) =>
@@ -29,8 +36,8 @@ export function tagMutationProcedures() {
       .meta(
         restRoute(
           "PATCH",
-          "/tags/{id}",
-          "Tags",
+          "/library/tags/{id}",
+          "Library · Tags",
           routeDocs("Update tag", examples.tagRecord, false),
         ),
       )
@@ -39,7 +46,7 @@ export function tagMutationProcedures() {
       .handler(({ context, input }) =>
         runEnvelope(
           context,
-          { procedure: "privateFiles.tagsUpdate" },
+          { procedure: "library.tagsUpdate" },
           taxonomyInputs.tagsUpdate,
           input,
           (req) =>
@@ -52,8 +59,8 @@ export function tagMutationProcedures() {
       .meta(
         restRoute(
           "DELETE",
-          "/tags/{id}",
-          "Tags",
+          "/library/tags/{id}",
+          "Library · Tags",
           routeDocs("Delete tag and assignments", examples.deletedSchema, false),
         ),
       )
@@ -62,7 +69,7 @@ export function tagMutationProcedures() {
       .handler(({ context, input }) =>
         runEnvelope(
           context,
-          { procedure: "privateFiles.tagsDelete" },
+          { procedure: "library.tagsDelete" },
           taxonomyInputs.tagsDelete,
           input,
           (req) =>
@@ -75,8 +82,8 @@ export function tagMutationProcedures() {
       .meta(
         restRoute(
           "PUT",
-          "/files/{id}/tags",
-          "Tags",
+          "/library/files/{id}/tags",
+          "Library · Tags",
           routeDocs("Replace file tags", examples.fileTagsRecord, false),
         ),
       )
@@ -85,7 +92,7 @@ export function tagMutationProcedures() {
       .handler(({ context, input }) =>
         runEnvelope(
           context,
-          { procedure: "privateFiles.fileTagsSet" },
+          { procedure: "library.fileTagsSet" },
           taxonomyInputs.fileTagsSet,
           input,
           (req) =>

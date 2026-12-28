@@ -1,4 +1,5 @@
 import { z } from "zod";
+
 /** Permit only these fields in security-sensitive administration before/after snapshots. */
 export const safeAdminSnapshot = z.object({
   roles: z.array(z.string()),

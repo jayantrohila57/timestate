@@ -15,3 +15,5 @@ export const useFolderList = (...args: Parameters<typeof folderList.query>) =>
 export const callFolderGet = folderGet.callEnvelope;
 export const useFolderGet = (...args: Parameters<typeof folderGet.query>) =>
   useQuery(folderGet.query(...args));
+
+export * from "./folder.stats.query.js";

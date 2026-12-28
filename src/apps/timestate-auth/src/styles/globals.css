@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@import "@timestate/feature-font-kit/globals.css";
+@import "@timestate/packages-ui/globals.css";
+@source "../../../../feature/shell-kit/src";
+@source "../../../../feature/url-registry/src";
+@source "../../../../feature/breadcrumbs-kit/src";
+@source "../../../../feature/action-kit/src";
+@source "../../../../feature/form-kit/src";
+@source "../../../../feature/field-kit/src";
+@source "../../../../packages/ui/src/components";
+@source "../../../../module/auth/src/components";

@@ -1,4 +1,5 @@
 import { defineModuleActions } from "@timestate/feature-actions";
+
 export const categoryActions = defineModuleActions("category", [
   {
     id: "list.category",
@@ -42,5 +43,19 @@ export const categoryActions = defineModuleActions("category", [
       rpcPath: ["privateFiles", "categorySet"],
     },
   },
+  {
+    id: "stats.categories",
+    name: "Categories stats",
+    description: "Authenticated categories statistics",
+    resource: "categories",
+    operation: "stats",
+    audit: false,
+    mcp: {
+      enabled: true,
+      name: "stats_categories",
+      readOnly: true,
+      rpcPath: ["stats", "categories"],
+    },
+  },
 ]);
-export const categoryReadActions = ["list.category", "get.category"] as const;
+export const categoryReadActions = ["list.category", "get.category", "stats.categories"] as const;

@@ -1,0 +1,790 @@
+@custom-variant dark (&:is(.dark *));
+@source "../components";
+
+@theme inline {
+  --font-sans: var(
+    --timestate-font-sans,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif
+  );
+  --font-heading: var(--timestate-font-heading, var(--font-sans));
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+@theme {
+  --animate-skeleton: skeleton 2s -1s infinite linear;
+  --animate-toast-success-odd: toast-success-odd 0.32s cubic-bezier(0.5, 1, 0.89, 1);
+  --animate-toast-success-even: toast-success-even 0.32s cubic-bezier(0.5, 1, 0.89, 1);
+  --animate-toast-error-odd: toast-error-odd 0.28s cubic-bezier(0.5, 1, 0.89, 1);
+  --animate-toast-error-even: toast-error-even 0.28s cubic-bezier(0.5, 1, 0.89, 1);
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 0.875rem;
+  --text-base--line-height: 1.375rem;
+}
+:root {
+  --radius: 0.55rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.19 0 0);
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --popover: var(--background);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.25 0 0);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.96 0 0);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.96 0 0);
+  --muted-foreground: oklch(0.48 0 0);
+  --accent: oklch(0.95 0 0);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.55 0.22 27);
+  --destructive-foreground: var(--destructive);
+  --border: oklch(0.9 0 0);
+  --input: oklch(0.86 0 0);
+  --ring: oklch(0.54 0 0);
+  --sidebar: oklch(0.98 0 0);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-ring: var(--ring);
+  color-scheme: light;
+}
+.dark {
+  --background: oklch(0.17 0 0);
+  --foreground: oklch(0.94 0 0);
+  --primary: oklch(0.96 0 0);
+  --primary-foreground: oklch(0.22 0 0);
+  --secondary: oklch(0.24 0 0);
+  --muted: oklch(0.24 0 0);
+  --muted-foreground: oklch(0.68 0 0);
+  --accent: oklch(0.27 0 0);
+  --destructive: oklch(0.7 0.18 25);
+  --border: oklch(0.27 0 0);
+  --input: oklch(0.32 0 0);
+  --ring: oklch(0.65 0 0);
+  --sidebar: oklch(0.145 0 0);
+  color-scheme: dark;
+}
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans text-sm;
+    margin: 0;
+  }
+}
+/* Inset shell: sidebar and main remain siblings, header/content inside main. */
+.app-shell {
+  background: var(--sidebar);
+  min-height: 100svh;
+}
+.app-shell-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0.25rem 0.5rem;
+}
+/* Protected sidebar uses a real COSS ghost collapse control, not a decorative logo. */
+.app-shell-collapse-toggle {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--sidebar-foreground);
+}
+.app-shell-brand-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 0.125rem;
+}
+.app-shell-brand-title,
+.app-shell-brand-description {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.app-shell-brand-title {
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1rem;
+}
+.app-shell-brand-description {
+  color: var(--muted-foreground);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  line-height: 0.875rem;
+}
+.app-shell-brand-icon {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--radius-md);
+  background: var(--sidebar-primary);
+  color: var(--sidebar-primary-foreground);
+  flex-shrink: 0;
+}
+button.app-shell-brand-icon {
+  cursor: pointer;
+}
+button.app-shell-brand-icon:hover {
+  opacity: 0.85;
+}
+button.app-shell-brand-icon:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.app-shell-inset {
+  margin: 0.375rem;
+  margin-inline-start: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.app-shell-inset [data-slot="shell-header"] {
+  min-height: 2.75rem;
+  flex-wrap: nowrap;
+  column-gap: 0.5rem;
+}
+[data-slot="shell-header-actions"],
+[data-slot="shell-header-actions"] > fieldset {
+  flex-wrap: nowrap;
+  column-gap: 0.5rem;
+}
+[data-slot="shell-header"] [data-header-separator] {
+  flex: none;
+  width: 1px;
+  height: 1rem;
+  margin-inline: 0;
+  align-self: center;
+}
+[data-slot="shell-header-context"] [data-slot="breadcrumb"] {
+  min-width: 0;
+  overflow: hidden;
+}
+[data-slot="shell-header-context"] [data-slot="breadcrumb-list"] {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+.app-shell-content {
+  min-width: 0;
+  padding: 1rem;
+}
+.app-shell-document-pending {
+  display: grid;
+  flex: 1 1 auto;
+  place-items: center;
+  min-block-size: 0;
+}
+/* Domain-owned navigation groups keep related routes together. */
+.shell-nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  margin-block-end: 0.375rem;
+}
+.shell-nav-group-label {
+  padding: 0.25rem 0.5rem 0.125rem;
+  font-size: 0.6875rem;
+  line-height: 0.875rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+:where(.shell-nav-link, .shell-nav-group > a, .shell-nav-single > a) {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 1.75rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: calc(var(--radius) * 0.8);
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  text-decoration: none;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+:where(.shell-nav-link, .shell-nav-group > a, .shell-nav-single > a):where(
+  :hover,
+  [aria-current="page"],
+  [data-status="active"]
+) {
+  background: var(--sidebar-accent);
+  color: var(--sidebar-accent-foreground);
+}
+:where(.shell-nav-link, .shell-nav-group > a, .shell-nav-single > a):where([aria-current="page"]) {
+  font-weight: 600;
+}
+:where(.shell-nav-link, .shell-nav-group > a, .shell-nav-single > a):where(:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}
+.app-route-heading {
+  padding: 0.25rem 0 1rem;
+}
+.app-route-heading h1 {
+  font-size: 1.375rem;
+  line-height: 1.75rem;
+  font-weight: 650;
+}
+.app-route-heading p {
+  margin-top: 0.25rem;
+  color: var(--muted-foreground);
+  max-width: 55ch;
+}
+@media (max-width: 767px) {
+  .app-shell-inset {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  .app-shell-content {
+    padding: 0.75rem;
+  }
+}
+
+/* Shared public frame, with app-owned links and copy supplied by route composition. */
+.app-public-frame {
+  min-height: 100svh;
+}
+.app-public-shell {
+  min-height: 100svh;
+}
+.app-public-inset {
+  margin-inline-start: 0.375rem;
+}
+@media (max-width: 767px) {
+  .app-public-inset {
+    margin-inline-start: 0;
+  }
+}
+.app-public-frame[data-dark="true"] {
+  background: oklch(0.145 0 0);
+  color: oklch(0.96 0 0);
+}
+.app-public-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid oklch(0.28 0 0);
+}
+/* Public authentication header shares the compact mark and theme action, without a sidebar. */
+.app-public-header[data-public-theme="true"] {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border-color: var(--border);
+}
+.app-public-header[data-public-theme="true"] > .app-public-brand {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+.app-public-header > div {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.app-public-header > p {
+  color: oklch(0.65 0 0);
+}
+.app-public-content {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: 2rem;
+}
+/* Keep authentication forms centered in the remaining viewport; tall forms scroll naturally. */
+.app-public-frame[data-center-content="true"] {
+  display: flex;
+  flex-direction: column;
+}
+.app-public-frame[data-center-content="true"] .app-public-header {
+  flex-shrink: 0;
+}
+.app-public-frame[data-center-content="true"] .app-public-content {
+  display: grid;
+  flex: 1 0 auto;
+  inline-size: 100%;
+  place-items: center;
+}
+.app-public-frame[data-center-content="true"] .app-public-content > * {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+.app-public-frame[data-dark="true"] .app-public-content {
+  max-width: 56rem;
+  padding: 1.5rem;
+}
+.app-public-home {
+  max-width: 32rem;
+  margin-inline: auto;
+  display: grid;
+  gap: 1rem;
+}
+.app-public-home h1 {
+  font-size: 1.875rem;
+  font-weight: 650;
+  line-height: 2.25rem;
+}
+.app-public-home > p {
+  color: var(--muted-foreground);
+}
+.app-public-primary a {
+  display: inline-flex;
+  border-radius: calc(var(--radius) * 0.8);
+  color: var(--primary-foreground);
+  background: var(--primary);
+  font-weight: 500;
+  padding: 0.5rem 0.75rem;
+}
+.app-public-links nav,
+.app-public-locales nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.app-public-links a {
+  text-decoration: underline;
+}
+.app-public-locales a {
+  border-radius: calc(var(--radius) * 0.8);
+  background: var(--muted);
+  color: var(--foreground);
+  padding: 0.25rem 0.5rem;
+}
+.app-public-locales a[aria-current="page"],
+.app-public-locales a[data-status="active"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+@media (max-width: 767px) {
+  .app-public-content {
+    padding: 1rem;
+  }
+}
+
+/* Section title and route tabs under the shared inset header. */
+.app-section-panel {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.app-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: 0 1rem;
+}
+.app-section-heading-text {
+  min-width: 0;
+  display: grid;
+  gap: 0.125rem;
+}
+.app-section-heading-actions {
+  align-self: center;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+.app-section-heading :is(h1, h2) {
+  font-size: 1.25rem;
+  line-height: 1.625rem;
+  font-weight: 650;
+}
+.app-section-heading p {
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+.app-section-tabs {
+  gap: 0;
+  min-width: 0;
+}
+.app-section-tab-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  min-width: 0;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  border-bottom: 1px solid var(--border);
+}
+.app-section-tab-scroll::-webkit-scrollbar {
+  display: none;
+}
+.app-section-tab-list {
+  justify-content: flex-start;
+  min-width: max-content;
+  padding: 0;
+}
+.app-section-tab-content {
+  padding-block: 1rem;
+  min-width: 0;
+}
+
+/* A route state fills the available canvas, not a fixed box at the top of the shell.
+ * Scope flex growth to recovery outlets; normal page layout stays unchanged. */
+.app-shell-content:has(.app-route-state),
+.app-section-panel:has(.app-route-state),
+.app-section-tabs:has(.app-route-state),
+.app-section-tab-content:has(.app-route-state),
+.app-public-frame:has(.app-route-state) .app-public-content:has(.app-route-state) {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-block-size: 0;
+}
+.app-public-frame:has(.app-route-state) {
+  display: flex;
+  flex-direction: column;
+}
+.app-public-frame:has(.app-route-state) .app-public-content:has(.app-route-state) {
+  inline-size: 100%;
+}
+
+/* A single reserved recovery region for route-level pending and failure states. */
+.app-route-state {
+  display: grid;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-block-size: 16rem;
+  place-items: center;
+  padding: 1.5rem 1rem;
+}
+.app-route-state-content {
+  display: flex;
+  max-width: min(28rem, 100%);
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.app-route-state-icon {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: calc(var(--radius) * 1.4);
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+.app-route-state-icon svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+.app-route-state[data-route-state="error"] .app-route-state-icon {
+  color: var(--destructive);
+}
+.app-route-state-text h2 {
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.375rem;
+}
+.app-route-state-text p {
+  margin-top: 0.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+.app-route-state-actions :is(a, button) {
+  max-inline-size: 100%;
+  white-space: normal;
+  text-align: center;
+}
+.app-route-state-actions {
+  display: flex;
+  max-width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.app-public-frame[data-dark="true"] .app-route-state {
+  --muted: oklch(0.23 0 0);
+  --muted-foreground: oklch(0.72 0 0);
+}
+#root > .app-route-state {
+  min-block-size: 100svh;
+}
+
+.app-shell-content:has(> .app-section-panel) {
+  padding-block-start: 0.5rem;
+}
+.shell-nav-expandable {
+  min-width: 0;
+}
+.shell-nav-expandable-row {
+  display: flex;
+  align-items: center;
+  min-height: 1.75rem;
+  border-radius: calc(var(--radius) * 0.8);
+  color: var(--muted-foreground);
+}
+.shell-nav-expandable-row > a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  padding: 0.25rem 0.5rem;
+  min-width: 0;
+  font-size: 0.8125rem;
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.shell-nav-expandable-row > button {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  cursor: pointer;
+  border-radius: calc(var(--radius) * 0.8);
+}
+.shell-nav-expandable-row:hover,
+.shell-nav-expandable-row[data-active="true"] {
+  background: var(--sidebar-accent);
+  color: var(--sidebar-accent-foreground);
+}
+.shell-nav-expandable-row > :is(a, button):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}
+.shell-nav-chevron {
+  width: 0.75rem;
+  height: 0.75rem;
+  transition: transform 120ms ease;
+}
+.shell-nav-expandable[data-open="true"] .shell-nav-chevron {
+  transform: rotate(180deg);
+}
+.shell-nav-children[hidden] {
+  display: none;
+}
+.shell-nav-children {
+  margin-block-start: 0.125rem;
+  margin-inline-start: 0.75rem;
+  margin-block-end: 0;
+}
+
+@media (pointer: coarse) {
+  :where(.shell-nav-link, .shell-nav-group > a, .shell-nav-single > a),
+  .shell-nav-expandable-row {
+    min-height: 2rem;
+  }
+  .shell-nav-expandable-row > button {
+    height: 2rem;
+    width: 2rem;
+  }
+}
+
+/* Animate the desktop icon rail and its sibling inset together; mobile uses COSS Sheet motion. */
+[data-slot="shell-sidebar"][data-collapsible="icon"] {
+  overflow-inline: hidden;
+  transition: width 200ms ease-in-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="shell-sidebar"][data-collapsible="icon"] {
+    transition: none;
+  }
+}
+
+/* Inset icon rail retains every destination when collapsed. Text is still the link's accessible name. */
+.app-shell-sidebar[data-state="collapsed"][data-collapsible="icon"] .app-shell-brand {
+  justify-content: center;
+  padding-inline: 0;
+}
+.app-shell-sidebar[data-state="collapsed"][data-collapsible="icon"] .app-shell-brand-copy {
+  display: none;
+}
+.shell-nav-group-heading {
+  position: relative;
+}
+.app-shell-sidebar[data-state="collapsed"][data-collapsible="icon"] .shell-nav-group-label {
+  visibility: hidden;
+  white-space: nowrap;
+}
+.shell-nav-group-separator {
+  display: none;
+  position: absolute;
+  inset-inline: 0.25rem;
+  top: 50%;
+  width: calc(100% - 0.5rem);
+  height: 1px;
+  transform: translateY(-50%);
+}
+/* The line replaces the visual caption in the existing row. First and footer captions
+ * reserve that same height but never duplicate the ShellSidebar header/footer separators. */
+[data-slot="shell-sidebar"][data-state="collapsed"][data-collapsible="icon"]
+  [data-slot="shell-sidebar-content"]
+  > [data-slot="sidebar-group"]:has(a[href])
+  ~ [data-slot="sidebar-group"]:has(a[href])
+  > .shell-nav-group-heading
+  > [data-sidebar-separator="group"] {
+  display: block;
+}
+.app-shell-sidebar[data-state="collapsed"][data-collapsible="icon"]
+  :is(.shell-nav-group > a, .shell-nav-single > a, .shell-nav-expandable-row > a) {
+  justify-content: center;
+  font-size: 0;
+  gap: 0;
+  padding-inline: 0;
+  white-space: nowrap;
+}
+.app-shell-sidebar[data-state="collapsed"][data-collapsible="icon"] .shell-nav-children {
+  margin-inline-start: 0;
+}
+.app-shell-sidebar[data-state="collapsed"][data-collapsible="icon"]
+  .shell-nav-expandable-row
+  > button[hidden] {
+  display: none;
+}
+
+/* Icon rail keeps the label and optional count/badge accessible without widening the rail. */
+.app-shell-sidebar[data-state="collapsed"][data-collapsible="icon"] [data-slot="route-indicators"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+/* The installed Action Kit's generic tooltip opens above by default. In the inset header
+ * the top edge clips that placement, so open below and align to the logical trailing edge. */
+.app-shell-inset [data-slot="shell-header"] [role="tooltip"]:not(.sr-only) {
+  inset-block-start: calc(100% + 0.25rem);
+  inset-block-end: auto;
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  margin: 0;
+  translate: none;
+  transform: none;
+  max-width: min(16rem, calc(100vw - 1.5rem));
+}
+
+/* Official COSS toast replay animations. */
+@keyframes toast-success-odd {
+  0% {
+    scale: 1;
+  }
+  30% {
+    scale: 1.025;
+  }
+  60% {
+    scale: 0.99;
+  }
+  100% {
+    scale: 1;
+  }
+}
+@keyframes toast-error-odd {
+  0% {
+    translate: 0 0;
+  }
+  25% {
+    translate: -3px 0;
+  }
+  50% {
+    translate: 3px 0;
+  }
+  75% {
+    translate: -3px 0;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+@keyframes toast-success-even {
+  0% {
+    scale: 1;
+  }
+  30% {
+    scale: 1.025;
+  }
+  60% {
+    scale: 0.99;
+  }
+  100% {
+    scale: 1;
+  }
+}
+@keyframes toast-error-even {
+  0% {
+    translate: 0 0;
+  }
+  25% {
+    translate: -3px 0;
+  }
+  50% {
+    translate: 3px 0;
+  }
+  75% {
+    translate: -3px 0;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+
+/* Official COSS Skeleton animation; prefer a static placeholder for reduced motion. */
+@keyframes skeleton {
+  to {
+    background-position: -200% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="skeleton"] {
+    animation: none;
+  }
+}

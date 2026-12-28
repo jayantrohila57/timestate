@@ -24,7 +24,14 @@
     "@timestate/feature-query-kit": "workspace:*",
     "@timestate/module-auth": "workspace:*",
     "@timestate/module-file": "workspace:*",
-    "@timestate/module-folder": "workspace:*"
+    "@timestate/module-folder": "workspace:*",
+    "@timestate/packages-ui": "workspace:*",
+    "@timestate/feature-shell-kit": "workspace:*",
+    "@timestate/feature-sheet-manager": "workspace:*",
+    "lucide-react": "1.96.0",
+    "@timestate/feature-font-kit": "workspace:*",
+    "@timestate/feature-url-registry": "workspace:*",
+    "zustand": "catalog:"
   },
   "devDependencies": {
     "@tailwindcss/vite": "catalog:",

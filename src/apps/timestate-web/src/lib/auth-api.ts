@@ -1,5 +1,6 @@
 import type { SupportedLocale } from "@timestate/feature-intl";
 
+import { ApiFailure } from "@timestate/feature-query-kit";
 import {
   type AuthCredentials,
   type SessionUser,
@@ -23,7 +24,9 @@ export async function fetchAuthSession(
     return await session.call(authScope(locale), { query: {}, params: {}, body: {} }, signal);
   } catch (error) {
     if (signal?.aborted) throw error;
-    return null;
+    // Anonymous sessions normally return success(null); do not hide server or network failures.
+    if (error instanceof ApiFailure && error.code === "UNAUTHORIZED") return null;
+    throw error;
   }
 }
 

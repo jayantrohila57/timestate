@@ -15,3 +15,5 @@ export const useCategoryList = (...args: Parameters<typeof categoriesList.query>
 export const callCategoryGet = categoryGet.callEnvelope;
 export const useCategoryGet = (...args: Parameters<typeof categoryGet.query>) =>
   useQuery(categoryGet.query(...args));
+
+export * from "./category.stats.query.js";

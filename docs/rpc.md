@@ -22,6 +22,8 @@ Load-balancer **`GET /api/health`** (or similar) is defined on the host app. RPC
 
 Product AI procedures (`chat`, `embed`, …) will mount via **`feature/ai`** and business modules — see [AI](ai.md).
 
+Library owns the canonical `library.*` RPC namespace and `/library/*` REST paths (including `library.stats.*`). Resource-specific modules still own their own procedures and permissions. Legacy HTTP routes are internally rewritten, while MCP compatibility preserves existing tool names. See [API Library namespace](timestate-api.md#library-namespace).
+
 A subset of procedures can be exposed as [MCP](mcp.md) tools at `/api/mcp` when enabled on the [action registry](actions.md).
 
 ## Layering (per feature)
@@ -82,3 +84,5 @@ Per-action checks: `policy.can(context.user, permission)` + `forbiddenResponse()
 ## Verification
 
 Run [`pnpm verify`](verification.md) after router, context, or adapter changes.
+
+Browser JSON oRPC calls through the shared Query Kit transport resolve after at least 500ms by default, measured from actual network start. Slow responses are not delayed further; cancellation interrupts the remaining wait. Per-client `minimumDurationMs` can override this presentation minimum. REST/MCP/server handling, SSE and genuine upload progress are unaffected.

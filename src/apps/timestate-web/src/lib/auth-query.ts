@@ -19,7 +19,8 @@ export function authSessionQueryOptions(locale: SupportedLocale) {
   return queryOptions({
     queryKey: authSessionQueryKey(locale),
     queryFn: ({ signal }) => fetchAuthSession(locale, signal),
-    staleTime: 30_000,
+    staleTime: 0,
+    refetchOnWindowFocus: true,
     retry: false,
   });
 }

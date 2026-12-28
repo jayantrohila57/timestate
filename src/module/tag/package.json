@@ -29,7 +29,8 @@
     "@timestate/module-private-files": "workspace:*",
     "@timestate/feature-events": "workspace:*",
     "@timestate/feature-query-kit": "workspace:*",
-    "@tanstack/react-query": "catalog:"
+    "@tanstack/react-query": "catalog:",
+    "@timestate/feature-metrics": "workspace:*"
   },
   "devDependencies": {
     "@timestate/packages-typescript-config": "workspace:*",

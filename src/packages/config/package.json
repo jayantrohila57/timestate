@@ -20,7 +20,19 @@
       "types": "./dist/apps/timestate-worker.env.d.ts",
       "default": "./dist/apps/timestate-worker.env.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./auth-redirect": {
+      "types": "./dist/auth-redirect.d.ts",
+      "default": "./dist/auth-redirect.js"
+    },
+    "./timestate-auth": {
+      "types": "./dist/apps/timestate-auth.env.d.ts",
+      "default": "./dist/apps/timestate-auth.env.js"
+    },
+    "./url-registry": {
+      "types": "./dist/url-registry.d.ts",
+      "default": "./dist/url-registry.js"
+    }
   },
   "scripts": {
     "build": "tsc",

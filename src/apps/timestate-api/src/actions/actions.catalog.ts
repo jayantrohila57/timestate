@@ -11,13 +11,13 @@ import { metadataActions, metadataReadActions } from "@timestate/module/metadata
 import { notificationActions } from "@timestate/module/notifications";
 import { roleActions } from "@timestate/module/role";
 import { sessionActions } from "@timestate/module/session";
-import { ownStatsActions, statsActions } from "@timestate/module/stats";
 import { tagActions, tagReadActions } from "@timestate/module/tag";
 import { uploadActions, uploadReadActions } from "@timestate/module/upload";
 import { userActions } from "@timestate/module/user";
 
 const authenticatedPlatformActions = [
   "session.auth",
+  "stats.auth",
   "ok.db",
   "summary.db",
   "ok.storage",
@@ -52,7 +52,6 @@ export const appActionRegistry = createActionRegistry(
   auditActions,
   authActions,
   notificationActions,
-  statsActions,
   userActions,
   roleActions,
   sessionActions,
@@ -69,23 +68,19 @@ export const appPermissionPolicy = createPermissionPolicy({
       ...userActions.actions.map((action) => action.id),
       ...roleActions.actions.map((action) => action.id),
       ...sessionActions.actions.map((action) => action.id),
-      "stats.audits",
       ...notificationPermissions,
-      ...ownStatsActions,
     ]),
     defineRole("viewer", [
       ...authenticatedPlatformActions,
       ...privateFilesReadActions,
       ...activityActorActions,
       ...notificationPermissions,
-      ...ownStatsActions,
     ]),
     defineRole("user", [
       ...authenticatedPlatformActions,
       ...privateFilesAllActions,
       ...activityActorActions,
       ...notificationPermissions,
-      ...ownStatsActions,
     ]),
   ],
 });
@@ -102,7 +97,6 @@ export type AppPermissionId =
   | (typeof auditActions.actions)[number]["id"]
   | (typeof authActions.actions)[number]["id"]
   | (typeof notificationActions.actions)[number]["id"]
-  | (typeof statsActions.actions)[number]["id"]
   | (typeof userActions.actions)[number]["id"]
   | (typeof roleActions.actions)[number]["id"]
   | (typeof sessionActions.actions)[number]["id"];

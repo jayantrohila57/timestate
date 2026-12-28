@@ -23,6 +23,7 @@ const expectedDefaults = {
   BETTER_AUTH_URL: "http://localhost:4001",
   TIMESTATE_WEB_ORIGIN: "http://localhost:4000",
   TIMESTATE_CONSOLE_ORIGIN: "http://localhost:4007",
+  TIMESTATE_AUTH_ORIGIN: "http://localhost:4008",
 };
 
 describe("timestateApiEnvSchema", () => {

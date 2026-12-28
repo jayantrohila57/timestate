@@ -1,6 +1,6 @@
 {
   "name": "timestate",
-  "version": "0.38.0",
+  "version": "0.39.0",
   "private": true,
   "license": "MIT",
   "scripts": {
@@ -20,7 +20,8 @@
     "@biomejs/biome": "^2.6.10",
     "lefthook": "catalog:",
     "turbo": "^2.11.13",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "@types/node": "catalog:"
   },
   "packageManager": "pnpm@12.26.0",
   "engines": {

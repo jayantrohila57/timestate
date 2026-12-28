@@ -4,14 +4,14 @@ import { categoryRecord, listCategoriesRecord, taxonomyInputs } from "../schema/
 
 export const categoriesList = defineQueryProcedure(
   "category",
-  "privateFiles/categoriesList",
+  "library/categoriesList",
   taxonomyInputs.categoriesList,
   listCategoriesRecord,
 );
 
 export const categoryGet = defineQueryProcedure(
   "category",
-  "privateFiles/categoryGet",
+  "library/categoryGet",
   taxonomyInputs.categoryGet,
   categoryRecord,
 );

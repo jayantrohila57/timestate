@@ -5,6 +5,7 @@ import { maxInlineBytes } from "@timestate/module-private-files/schemas";
 
 import { chunkMaxBytes, type uploadRecord } from "../schema/upload.schema.js";
 import { uploadComplete, uploadInitiate, uploadStage } from "./contracts.js";
+
 export type Upload = z.infer<typeof uploadRecord>;
 const mimeByExt: Record<string, string> = {
   pdf: "application/pdf",

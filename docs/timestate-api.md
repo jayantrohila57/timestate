@@ -21,7 +21,7 @@ Production appRouter composes independent infrastructure domain routes and injec
 
 **MCP:** `createServer` registers **`/api/mcp`** with `collectMcpAllowedProcedurePaths(appActionRegistry)` and role-/scope-restricted discovery. The 62 eligible procedures use cookie-authenticated or local OAuth access. See [MCP](mcp.md).
 
-Local/Compose: set **`TIMESTATE_WEB_ORIGIN`** (default `http://localhost:4000`) and **`TIMESTATE_CONSOLE_ORIGIN`** (default `http://localhost:4007`) on the API for CORS and Better Auth `trustedOrigins` — see [Auth](auth.md#browser-spa-cross-origin) and [`timestate-api/.env.example`](../src/apps/timestate-api/.env.example).
+Local/Compose: set **`TIMESTATE_WEB_ORIGIN`** (default `http://localhost:4000`) **`TIMESTATE_CONSOLE_ORIGIN`** (default `http://localhost:4007`), and **`TIMESTATE_AUTH_ORIGIN`** (default `http://localhost:4008`) on the API for CORS and Better Auth `trustedOrigins` — see [Auth](auth.md#browser-spa-cross-origin) and [`timestate-api/.env.example`](../src/apps/timestate-api/.env.example).
 
 Fastify baseline + listen: [`@timestate/packages/fastify`](../src/packages/fastify). oRPC on Fastify: `registerRpcOnFastify` in [`@timestate/packages/rpc`](../src/packages/rpc).
 
@@ -41,6 +41,15 @@ Copy [`.env.example`](../src/apps/timestate-api/.env.example) to `.env`.
 REST credential requests send plain JSON, such as `{"email":"user@example.com","password":"your-password"}` to `POST /api/rest/auth/sign-in`. The same-origin browser session cookie is used by `GET /api/rest/auth/session`, `POST /api/rest/auth/sign-out`, and subsequent RPC calls. The docs are public and load the Scalar UI script from its CDN.
 
 To expose another procedure, add explicit REST metadata with `restRoute`. Give each route a summary, describe its inputs and outcomes, and include named response examples in the operation metadata. In Scalar, open an operation and switch between its HTTP status tabs under **Responses**. REST account creation returns `201`, sign-in rejection returns `401`, validation returns `400`, rate limits return `429`, and unavailable dependencies return `503` on check routes. Summary routes return `200` with `data.ok: false` when a dependency is down. An unmatched REST method or path returns `404` with `error.code: NOT_FOUND`. RPC keeps its existing HTTP and envelope behavior. The mounted routes and generated spec use the same opt-in filter.
+
+## Library namespace
+
+Library is the infrastructure-facing name for files, folders, uploads, file metadata, categories and tags. Each resource retains its domain module, service, registry and permissions.
+
+- Canonical REST: `/api/rest/library/{files,folders,uploads,categories,tags}`, including existing file metadata/category/tag subresources. Domain metrics are `/api/rest/library/stats/{files,folders,uploads,metadata,categories,tags}`.
+- Canonical RPC: `library.fileList`, `library.folderCreate` and the remaining domain-owned operations; metrics `library.stats.files` etc.
+- Older REST resource paths and RPC `privateFiles.*` / Library-related `stats.*` requests are rewritten internally to canonical URLs without redirects or duplicate OpenAPI entries. Other stats remain in `stats.*`.
+- Stable action IDs, permission keys, schemas, data, and MCP tool names are unchanged. MCP uses a compatibility composition of the same procedure instances. New typed callers use canonical paths.
 
 ## Docker Compose (profile `api`)
 

@@ -10,7 +10,6 @@
     "@timestate/module-wiring-fixture": "workspace:*",
     "@timestate/module-activity": "workspace:*",
     "@timestate/module-notifications": "workspace:*",
-    "@timestate/module-stats": "workspace:*",
     "@timestate/module-admin": "workspace:*",
     "@timestate/module-user": "workspace:*",
     "@timestate/module-role": "workspace:*",
@@ -52,10 +51,6 @@
     "./notifications": {
       "types": "./notifications/dist/index.d.ts",
       "default": "./notifications/dist/index.js"
-    },
-    "./stats": {
-      "types": "./stats/dist/index.d.ts",
-      "default": "./stats/dist/index.js"
     },
     "./admin": {
       "types": "./admin/dist/index.d.ts",

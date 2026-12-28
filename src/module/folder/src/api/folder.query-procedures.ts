@@ -18,46 +18,36 @@ export function folderQueryProcedures() {
       .meta(
         restRoute(
           "GET",
-          "/folders",
-          "Folders",
+          "/library/folders",
+          "Library · Folders",
           routeDocs("List folders", examples.folderListSchema, false),
         ),
       )
       .input(inputs.folderList.clientSchema)
       .output(timestateResponseSchema(folderListSchema))
       .handler(({ context, input }) =>
-        runEnvelope(
-          context,
-          { procedure: "privateFiles.folderList" },
-          inputs.folderList,
-          input,
-          (req) =>
-            privateFilesAction(context, "list.folder", undefined, () =>
-              privateFilesService.listFolders(context, filter.parse(req.query)),
-            ),
+        runEnvelope(context, { procedure: "library.folderList" }, inputs.folderList, input, (req) =>
+          privateFilesAction(context, "list.folder", undefined, () =>
+            privateFilesService.listFolders(context, filter.parse(req.query)),
+          ),
         ),
       ),
     folderGet: authenticatedProcedure
       .meta(
         restRoute(
           "GET",
-          "/folders/{id}",
-          "Folders",
+          "/library/folders/{id}",
+          "Library · Folders",
           routeDocs("Get folder", examples.folderRecordSchema, false),
         ),
       )
       .input(inputs.folderGet.clientSchema)
       .output(timestateResponseSchema(folderRecordSchema))
       .handler(({ context, input }) =>
-        runEnvelope(
-          context,
-          { procedure: "privateFiles.folderGet" },
-          inputs.folderGet,
-          input,
-          (req) =>
-            privateFilesAction(context, "get.folder", params.parse(req.params).id, () =>
-              privateFilesService.getFolder(context, params.parse(req.params).id),
-            ),
+        runEnvelope(context, { procedure: "library.folderGet" }, inputs.folderGet, input, (req) =>
+          privateFilesAction(context, "get.folder", params.parse(req.params).id, () =>
+            privateFilesService.getFolder(context, params.parse(req.params).id),
+          ),
         ),
       ),
   };

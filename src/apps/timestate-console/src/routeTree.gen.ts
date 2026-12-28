@@ -10,63 +10,724 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as DashboardRouteImport } from './routes/dashboard'
-import { Route as ForbiddenRouteImport } from './routes/forbidden'
-import { Route as SignInRouteImport } from './routes/sign-in'
+import { Route as AdminRouteRouteImport } from './routes/_admin/route'
+import { Route as ForbiddenRouteRouteImport } from './routes/forbidden/route'
+import { Route as SignInRouteRouteImport } from './routes/sign-in/route'
+import { Route as AdminLegacyRouteRouteImport } from './routes/_admin/_legacy/route'
+import { Route as AdminDashboardRouteRouteImport } from './routes/_admin/dashboard/route'
+import { Route as AdminManagementRouteRouteImport } from './routes/_admin/management/route'
+import { Route as AdminSystemRouteRouteImport } from './routes/_admin/system/route'
+import { Route as ForbiddenIndexRouteImport } from './routes/forbidden/index'
+import { Route as SignInIndexRouteImport } from './routes/sign-in/index'
+import { Route as AdminLegacyAuditsRouteRouteImport } from './routes/_admin/_legacy/audits/route'
+import { Route as AdminLegacyHealthRouteRouteImport } from './routes/_admin/_legacy/health/route'
+import { Route as AdminLegacyRolesRouteRouteImport } from './routes/_admin/_legacy/roles/route'
+import { Route as AdminLegacySessionsRouteRouteImport } from './routes/_admin/_legacy/sessions/route'
+import { Route as AdminLegacyStatsRouteRouteImport } from './routes/_admin/_legacy/stats/route'
+import { Route as AdminLegacyUsersRouteRouteImport } from './routes/_admin/_legacy/users/route'
+import { Route as AdminDashboardIndexRouteImport } from './routes/_admin/dashboard/index'
+import { Route as AdminManagementIndexRouteImport } from './routes/_admin/management/index'
+import { Route as AdminManagementRolesRouteRouteImport } from './routes/_admin/management/roles/route'
+import { Route as AdminManagementSessionsRouteRouteImport } from './routes/_admin/management/sessions/route'
+import { Route as AdminManagementUsersRouteRouteImport } from './routes/_admin/management/users/route'
+import { Route as AdminSystemIndexRouteImport } from './routes/_admin/system/index'
+import { Route as AdminSystemAuditsRouteRouteImport } from './routes/_admin/system/audits/route'
+import { Route as AdminSystemHealthRouteRouteImport } from './routes/_admin/system/health/route'
+import { Route as AdminSystemStatsRouteRouteImport } from './routes/_admin/system/stats/route'
+import { Route as AdminLegacyAuditsIndexRouteImport } from './routes/_admin/_legacy/audits/index'
+import { Route as AdminLegacyAuditsAuditIdRouteRouteImport } from './routes/_admin/_legacy/audits/$auditId/route'
+import { Route as AdminLegacyHealthIndexRouteImport } from './routes/_admin/_legacy/health/index'
+import { Route as AdminLegacyRolesIndexRouteImport } from './routes/_admin/_legacy/roles/index'
+import { Route as AdminLegacyRolesRoleIdRouteRouteImport } from './routes/_admin/_legacy/roles/$roleId/route'
+import { Route as AdminLegacySessionsIndexRouteImport } from './routes/_admin/_legacy/sessions/index'
+import { Route as AdminLegacyStatsIndexRouteImport } from './routes/_admin/_legacy/stats/index'
+import { Route as AdminLegacyUsersIndexRouteImport } from './routes/_admin/_legacy/users/index'
+import { Route as AdminLegacyUsersUserIdRouteRouteImport } from './routes/_admin/_legacy/users/$userId/route'
+import { Route as AdminManagementRolesIndexRouteImport } from './routes/_admin/management/roles/index'
+import { Route as AdminManagementRolesRoleIdRouteRouteImport } from './routes/_admin/management/roles/$roleId/route'
+import { Route as AdminManagementSessionsIndexRouteImport } from './routes/_admin/management/sessions/index'
+import { Route as AdminManagementUsersIndexRouteImport } from './routes/_admin/management/users/index'
+import { Route as AdminManagementUsersUserIdRouteRouteImport } from './routes/_admin/management/users/$userId/route'
+import { Route as AdminSystemAuditsIndexRouteImport } from './routes/_admin/system/audits/index'
+import { Route as AdminSystemAuditsAuditIdRouteRouteImport } from './routes/_admin/system/audits/$auditId/route'
+import { Route as AdminSystemHealthIndexRouteImport } from './routes/_admin/system/health/index'
+import { Route as AdminSystemStatsIndexRouteImport } from './routes/_admin/system/stats/index'
+import { Route as AdminLegacyAuditsAuditIdIndexRouteImport } from './routes/_admin/_legacy/audits/$auditId/index'
+import { Route as AdminLegacyRolesRoleIdIndexRouteImport } from './routes/_admin/_legacy/roles/$roleId/index'
+import { Route as AdminLegacyUsersUserIdIndexRouteImport } from './routes/_admin/_legacy/users/$userId/index'
+import { Route as AdminLegacyUsersUserIdRolesRouteRouteImport } from './routes/_admin/_legacy/users/$userId/roles/route'
+import { Route as AdminLegacyUsersUserIdSessionsRouteRouteImport } from './routes/_admin/_legacy/users/$userId/sessions/route'
+import { Route as AdminLegacyUsersUserIdStatusRouteRouteImport } from './routes/_admin/_legacy/users/$userId/status/route'
+import { Route as AdminManagementRolesRoleIdIndexRouteImport } from './routes/_admin/management/roles/$roleId/index'
+import { Route as AdminManagementUsersUserIdIndexRouteImport } from './routes/_admin/management/users/$userId/index'
+import { Route as AdminManagementUsersUserIdRolesRouteRouteImport } from './routes/_admin/management/users/$userId/roles/route'
+import { Route as AdminManagementUsersUserIdSessionsRouteRouteImport } from './routes/_admin/management/users/$userId/sessions/route'
+import { Route as AdminManagementUsersUserIdStatusRouteRouteImport } from './routes/_admin/management/users/$userId/status/route'
+import { Route as AdminSystemAuditsAuditIdIndexRouteImport } from './routes/_admin/system/audits/$auditId/index'
+import { Route as AdminLegacyUsersUserIdRolesIndexRouteImport } from './routes/_admin/_legacy/users/$userId/roles/index'
+import { Route as AdminLegacyUsersUserIdSessionsIndexRouteImport } from './routes/_admin/_legacy/users/$userId/sessions/index'
+import { Route as AdminLegacyUsersUserIdStatusIndexRouteImport } from './routes/_admin/_legacy/users/$userId/status/index'
+import { Route as AdminManagementUsersUserIdRolesIndexRouteImport } from './routes/_admin/management/users/$userId/roles/index'
+import { Route as AdminManagementUsersUserIdSessionsIndexRouteImport } from './routes/_admin/management/users/$userId/sessions/index'
+import { Route as AdminManagementUsersUserIdStatusIndexRouteImport } from './routes/_admin/management/users/$userId/status/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DashboardRoute = DashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
+const AdminRouteRoute = AdminRouteRouteImport.update({
+  id: '/_admin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ForbiddenRoute = ForbiddenRouteImport.update({
+const ForbiddenRouteRoute = ForbiddenRouteRouteImport.update({
   id: '/forbidden',
   path: '/forbidden',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SignInRoute = SignInRouteImport.update({
+const SignInRouteRoute = SignInRouteRouteImport.update({
   id: '/sign-in',
   path: '/sign-in',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminLegacyRouteRoute = AdminLegacyRouteRouteImport.update({
+  id: '/_legacy',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminDashboardRouteRoute = AdminDashboardRouteRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminManagementRouteRoute = AdminManagementRouteRouteImport.update({
+  id: '/management',
+  path: '/management',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminSystemRouteRoute = AdminSystemRouteRouteImport.update({
+  id: '/system',
+  path: '/system',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const ForbiddenIndexRoute = ForbiddenIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ForbiddenRouteRoute,
+} as any)
+const SignInIndexRoute = SignInIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SignInRouteRoute,
+} as any)
+const AdminLegacyAuditsRouteRoute = AdminLegacyAuditsRouteRouteImport.update({
+  id: '/audits',
+  path: '/audits',
+  getParentRoute: () => AdminLegacyRouteRoute,
+} as any)
+const AdminLegacyHealthRouteRoute = AdminLegacyHealthRouteRouteImport.update({
+  id: '/health',
+  path: '/health',
+  getParentRoute: () => AdminLegacyRouteRoute,
+} as any)
+const AdminLegacyRolesRouteRoute = AdminLegacyRolesRouteRouteImport.update({
+  id: '/roles',
+  path: '/roles',
+  getParentRoute: () => AdminLegacyRouteRoute,
+} as any)
+const AdminLegacySessionsRouteRoute =
+  AdminLegacySessionsRouteRouteImport.update({
+    id: '/sessions',
+    path: '/sessions',
+    getParentRoute: () => AdminLegacyRouteRoute,
+  } as any)
+const AdminLegacyStatsRouteRoute = AdminLegacyStatsRouteRouteImport.update({
+  id: '/stats',
+  path: '/stats',
+  getParentRoute: () => AdminLegacyRouteRoute,
+} as any)
+const AdminLegacyUsersRouteRoute = AdminLegacyUsersRouteRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => AdminLegacyRouteRoute,
+} as any)
+const AdminDashboardIndexRoute = AdminDashboardIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminDashboardRouteRoute,
+} as any)
+const AdminManagementIndexRoute = AdminManagementIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminManagementRouteRoute,
+} as any)
+const AdminManagementRolesRouteRoute =
+  AdminManagementRolesRouteRouteImport.update({
+    id: '/roles',
+    path: '/roles',
+    getParentRoute: () => AdminManagementRouteRoute,
+  } as any)
+const AdminManagementSessionsRouteRoute =
+  AdminManagementSessionsRouteRouteImport.update({
+    id: '/sessions',
+    path: '/sessions',
+    getParentRoute: () => AdminManagementRouteRoute,
+  } as any)
+const AdminManagementUsersRouteRoute =
+  AdminManagementUsersRouteRouteImport.update({
+    id: '/users',
+    path: '/users',
+    getParentRoute: () => AdminManagementRouteRoute,
+  } as any)
+const AdminSystemIndexRoute = AdminSystemIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminSystemRouteRoute,
+} as any)
+const AdminSystemAuditsRouteRoute = AdminSystemAuditsRouteRouteImport.update({
+  id: '/audits',
+  path: '/audits',
+  getParentRoute: () => AdminSystemRouteRoute,
+} as any)
+const AdminSystemHealthRouteRoute = AdminSystemHealthRouteRouteImport.update({
+  id: '/health',
+  path: '/health',
+  getParentRoute: () => AdminSystemRouteRoute,
+} as any)
+const AdminSystemStatsRouteRoute = AdminSystemStatsRouteRouteImport.update({
+  id: '/stats',
+  path: '/stats',
+  getParentRoute: () => AdminSystemRouteRoute,
+} as any)
+const AdminLegacyAuditsIndexRoute = AdminLegacyAuditsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminLegacyAuditsRouteRoute,
+} as any)
+const AdminLegacyAuditsAuditIdRouteRoute =
+  AdminLegacyAuditsAuditIdRouteRouteImport.update({
+    id: '/$auditId',
+    path: '/$auditId',
+    getParentRoute: () => AdminLegacyAuditsRouteRoute,
+  } as any)
+const AdminLegacyHealthIndexRoute = AdminLegacyHealthIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminLegacyHealthRouteRoute,
+} as any)
+const AdminLegacyRolesIndexRoute = AdminLegacyRolesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminLegacyRolesRouteRoute,
+} as any)
+const AdminLegacyRolesRoleIdRouteRoute =
+  AdminLegacyRolesRoleIdRouteRouteImport.update({
+    id: '/$roleId',
+    path: '/$roleId',
+    getParentRoute: () => AdminLegacyRolesRouteRoute,
+  } as any)
+const AdminLegacySessionsIndexRoute =
+  AdminLegacySessionsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AdminLegacySessionsRouteRoute,
+  } as any)
+const AdminLegacyStatsIndexRoute = AdminLegacyStatsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminLegacyStatsRouteRoute,
+} as any)
+const AdminLegacyUsersIndexRoute = AdminLegacyUsersIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminLegacyUsersRouteRoute,
+} as any)
+const AdminLegacyUsersUserIdRouteRoute =
+  AdminLegacyUsersUserIdRouteRouteImport.update({
+    id: '/$userId',
+    path: '/$userId',
+    getParentRoute: () => AdminLegacyUsersRouteRoute,
+  } as any)
+const AdminManagementRolesIndexRoute =
+  AdminManagementRolesIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AdminManagementRolesRouteRoute,
+  } as any)
+const AdminManagementRolesRoleIdRouteRoute =
+  AdminManagementRolesRoleIdRouteRouteImport.update({
+    id: '/$roleId',
+    path: '/$roleId',
+    getParentRoute: () => AdminManagementRolesRouteRoute,
+  } as any)
+const AdminManagementSessionsIndexRoute =
+  AdminManagementSessionsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AdminManagementSessionsRouteRoute,
+  } as any)
+const AdminManagementUsersIndexRoute =
+  AdminManagementUsersIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AdminManagementUsersRouteRoute,
+  } as any)
+const AdminManagementUsersUserIdRouteRoute =
+  AdminManagementUsersUserIdRouteRouteImport.update({
+    id: '/$userId',
+    path: '/$userId',
+    getParentRoute: () => AdminManagementUsersRouteRoute,
+  } as any)
+const AdminSystemAuditsIndexRoute = AdminSystemAuditsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminSystemAuditsRouteRoute,
+} as any)
+const AdminSystemAuditsAuditIdRouteRoute =
+  AdminSystemAuditsAuditIdRouteRouteImport.update({
+    id: '/$auditId',
+    path: '/$auditId',
+    getParentRoute: () => AdminSystemAuditsRouteRoute,
+  } as any)
+const AdminSystemHealthIndexRoute = AdminSystemHealthIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminSystemHealthRouteRoute,
+} as any)
+const AdminSystemStatsIndexRoute = AdminSystemStatsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminSystemStatsRouteRoute,
+} as any)
+const AdminLegacyAuditsAuditIdIndexRoute =
+  AdminLegacyAuditsAuditIdIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AdminLegacyAuditsAuditIdRouteRoute,
+  } as any)
+const AdminLegacyRolesRoleIdIndexRoute =
+  AdminLegacyRolesRoleIdIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AdminLegacyRolesRoleIdRouteRoute,
+  } as any)
+const AdminLegacyUsersUserIdIndexRoute =
+  AdminLegacyUsersUserIdIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AdminLegacyUsersUserIdRouteRoute,
+  } as any)
+const AdminLegacyUsersUserIdRolesRouteRoute =
+  AdminLegacyUsersUserIdRolesRouteRouteImport.update({
+    id: '/roles',
+    path: '/roles',
+    getParentRoute: () => AdminLegacyUsersUserIdRouteRoute,
+  } as any)
+const AdminLegacyUsersUserIdSessionsRouteRoute =
+  AdminLegacyUsersUserIdSessionsRouteRouteImport.update({
+    id: '/sessions',
+    path: '/sessions',
+    getParentRoute: () => AdminLegacyUsersUserIdRouteRoute,
+  } as any)
+const AdminLegacyUsersUserIdStatusRouteRoute =
+  AdminLegacyUsersUserIdStatusRouteRouteImport.update({
+    id: '/status',
+    path: '/status',
+    getParentRoute: () => AdminLegacyUsersUserIdRouteRoute,
+  } as any)
+const AdminManagementRolesRoleIdIndexRoute =
+  AdminManagementRolesRoleIdIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AdminManagementRolesRoleIdRouteRoute,
+  } as any)
+const AdminManagementUsersUserIdIndexRoute =
+  AdminManagementUsersUserIdIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AdminManagementUsersUserIdRouteRoute,
+  } as any)
+const AdminManagementUsersUserIdRolesRouteRoute =
+  AdminManagementUsersUserIdRolesRouteRouteImport.update({
+    id: '/roles',
+    path: '/roles',
+    getParentRoute: () => AdminManagementUsersUserIdRouteRoute,
+  } as any)
+const AdminManagementUsersUserIdSessionsRouteRoute =
+  AdminManagementUsersUserIdSessionsRouteRouteImport.update({
+    id: '/sessions',
+    path: '/sessions',
+    getParentRoute: () => AdminManagementUsersUserIdRouteRoute,
+  } as any)
+const AdminManagementUsersUserIdStatusRouteRoute =
+  AdminManagementUsersUserIdStatusRouteRouteImport.update({
+    id: '/status',
+    path: '/status',
+    getParentRoute: () => AdminManagementUsersUserIdRouteRoute,
+  } as any)
+const AdminSystemAuditsAuditIdIndexRoute =
+  AdminSystemAuditsAuditIdIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AdminSystemAuditsAuditIdRouteRoute,
+  } as any)
+const AdminLegacyUsersUserIdRolesIndexRoute =
+  AdminLegacyUsersUserIdRolesIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AdminLegacyUsersUserIdRolesRouteRoute,
+  } as any)
+const AdminLegacyUsersUserIdSessionsIndexRoute =
+  AdminLegacyUsersUserIdSessionsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AdminLegacyUsersUserIdSessionsRouteRoute,
+  } as any)
+const AdminLegacyUsersUserIdStatusIndexRoute =
+  AdminLegacyUsersUserIdStatusIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AdminLegacyUsersUserIdStatusRouteRoute,
+  } as any)
+const AdminManagementUsersUserIdRolesIndexRoute =
+  AdminManagementUsersUserIdRolesIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AdminManagementUsersUserIdRolesRouteRoute,
+  } as any)
+const AdminManagementUsersUserIdSessionsIndexRoute =
+  AdminManagementUsersUserIdSessionsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AdminManagementUsersUserIdSessionsRouteRoute,
+  } as any)
+const AdminManagementUsersUserIdStatusIndexRoute =
+  AdminManagementUsersUserIdStatusIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AdminManagementUsersUserIdStatusRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/dashboard': typeof DashboardRoute
-  '/forbidden': typeof ForbiddenRoute
-  '/sign-in': typeof SignInRoute
+  '/forbidden': typeof ForbiddenRouteRouteWithChildren
+  '/sign-in': typeof SignInRouteRouteWithChildren
+  '/dashboard': typeof AdminDashboardRouteRouteWithChildren
+  '/management': typeof AdminManagementRouteRouteWithChildren
+  '/system': typeof AdminSystemRouteRouteWithChildren
+  '/forbidden/': typeof ForbiddenIndexRoute
+  '/sign-in/': typeof SignInIndexRoute
+  '/audits': typeof AdminLegacyAuditsRouteRouteWithChildren
+  '/health': typeof AdminLegacyHealthRouteRouteWithChildren
+  '/roles': typeof AdminLegacyRolesRouteRouteWithChildren
+  '/sessions': typeof AdminLegacySessionsRouteRouteWithChildren
+  '/stats': typeof AdminLegacyStatsRouteRouteWithChildren
+  '/users': typeof AdminLegacyUsersRouteRouteWithChildren
+  '/management/roles': typeof AdminManagementRolesRouteRouteWithChildren
+  '/management/sessions': typeof AdminManagementSessionsRouteRouteWithChildren
+  '/management/users': typeof AdminManagementUsersRouteRouteWithChildren
+  '/system/audits': typeof AdminSystemAuditsRouteRouteWithChildren
+  '/system/health': typeof AdminSystemHealthRouteRouteWithChildren
+  '/system/stats': typeof AdminSystemStatsRouteRouteWithChildren
+  '/dashboard/': typeof AdminDashboardIndexRoute
+  '/management/': typeof AdminManagementIndexRoute
+  '/system/': typeof AdminSystemIndexRoute
+  '/audits/$auditId': typeof AdminLegacyAuditsAuditIdRouteRouteWithChildren
+  '/roles/$roleId': typeof AdminLegacyRolesRoleIdRouteRouteWithChildren
+  '/users/$userId': typeof AdminLegacyUsersUserIdRouteRouteWithChildren
+  '/management/roles/$roleId': typeof AdminManagementRolesRoleIdRouteRouteWithChildren
+  '/management/users/$userId': typeof AdminManagementUsersUserIdRouteRouteWithChildren
+  '/system/audits/$auditId': typeof AdminSystemAuditsAuditIdRouteRouteWithChildren
+  '/audits/': typeof AdminLegacyAuditsIndexRoute
+  '/health/': typeof AdminLegacyHealthIndexRoute
+  '/roles/': typeof AdminLegacyRolesIndexRoute
+  '/sessions/': typeof AdminLegacySessionsIndexRoute
+  '/stats/': typeof AdminLegacyStatsIndexRoute
+  '/users/': typeof AdminLegacyUsersIndexRoute
+  '/management/roles/': typeof AdminManagementRolesIndexRoute
+  '/management/sessions/': typeof AdminManagementSessionsIndexRoute
+  '/management/users/': typeof AdminManagementUsersIndexRoute
+  '/system/audits/': typeof AdminSystemAuditsIndexRoute
+  '/system/health/': typeof AdminSystemHealthIndexRoute
+  '/system/stats/': typeof AdminSystemStatsIndexRoute
+  '/users/$userId/roles': typeof AdminLegacyUsersUserIdRolesRouteRouteWithChildren
+  '/users/$userId/sessions': typeof AdminLegacyUsersUserIdSessionsRouteRouteWithChildren
+  '/users/$userId/status': typeof AdminLegacyUsersUserIdStatusRouteRouteWithChildren
+  '/management/users/$userId/roles': typeof AdminManagementUsersUserIdRolesRouteRouteWithChildren
+  '/management/users/$userId/sessions': typeof AdminManagementUsersUserIdSessionsRouteRouteWithChildren
+  '/management/users/$userId/status': typeof AdminManagementUsersUserIdStatusRouteRouteWithChildren
+  '/audits/$auditId/': typeof AdminLegacyAuditsAuditIdIndexRoute
+  '/roles/$roleId/': typeof AdminLegacyRolesRoleIdIndexRoute
+  '/users/$userId/': typeof AdminLegacyUsersUserIdIndexRoute
+  '/management/roles/$roleId/': typeof AdminManagementRolesRoleIdIndexRoute
+  '/management/users/$userId/': typeof AdminManagementUsersUserIdIndexRoute
+  '/system/audits/$auditId/': typeof AdminSystemAuditsAuditIdIndexRoute
+  '/users/$userId/roles/': typeof AdminLegacyUsersUserIdRolesIndexRoute
+  '/users/$userId/sessions/': typeof AdminLegacyUsersUserIdSessionsIndexRoute
+  '/users/$userId/status/': typeof AdminLegacyUsersUserIdStatusIndexRoute
+  '/management/users/$userId/roles/': typeof AdminManagementUsersUserIdRolesIndexRoute
+  '/management/users/$userId/sessions/': typeof AdminManagementUsersUserIdSessionsIndexRoute
+  '/management/users/$userId/status/': typeof AdminManagementUsersUserIdStatusIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/dashboard': typeof DashboardRoute
-  '/forbidden': typeof ForbiddenRoute
-  '/sign-in': typeof SignInRoute
+  '/forbidden': typeof ForbiddenIndexRoute
+  '/sign-in': typeof SignInIndexRoute
+  '/dashboard': typeof AdminDashboardIndexRoute
+  '/management': typeof AdminManagementIndexRoute
+  '/system': typeof AdminSystemIndexRoute
+  '/audits': typeof AdminLegacyAuditsIndexRoute
+  '/health': typeof AdminLegacyHealthIndexRoute
+  '/roles': typeof AdminLegacyRolesIndexRoute
+  '/sessions': typeof AdminLegacySessionsIndexRoute
+  '/stats': typeof AdminLegacyStatsIndexRoute
+  '/users': typeof AdminLegacyUsersIndexRoute
+  '/management/roles': typeof AdminManagementRolesIndexRoute
+  '/management/sessions': typeof AdminManagementSessionsIndexRoute
+  '/management/users': typeof AdminManagementUsersIndexRoute
+  '/system/audits': typeof AdminSystemAuditsIndexRoute
+  '/system/health': typeof AdminSystemHealthIndexRoute
+  '/system/stats': typeof AdminSystemStatsIndexRoute
+  '/audits/$auditId': typeof AdminLegacyAuditsAuditIdIndexRoute
+  '/roles/$roleId': typeof AdminLegacyRolesRoleIdIndexRoute
+  '/users/$userId': typeof AdminLegacyUsersUserIdIndexRoute
+  '/management/roles/$roleId': typeof AdminManagementRolesRoleIdIndexRoute
+  '/management/users/$userId': typeof AdminManagementUsersUserIdIndexRoute
+  '/system/audits/$auditId': typeof AdminSystemAuditsAuditIdIndexRoute
+  '/users/$userId/roles': typeof AdminLegacyUsersUserIdRolesIndexRoute
+  '/users/$userId/sessions': typeof AdminLegacyUsersUserIdSessionsIndexRoute
+  '/users/$userId/status': typeof AdminLegacyUsersUserIdStatusIndexRoute
+  '/management/users/$userId/roles': typeof AdminManagementUsersUserIdRolesIndexRoute
+  '/management/users/$userId/sessions': typeof AdminManagementUsersUserIdSessionsIndexRoute
+  '/management/users/$userId/status': typeof AdminManagementUsersUserIdStatusIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/dashboard': typeof DashboardRoute
-  '/forbidden': typeof ForbiddenRoute
-  '/sign-in': typeof SignInRoute
+  '/_admin': typeof AdminRouteRouteWithChildren
+  '/forbidden': typeof ForbiddenRouteRouteWithChildren
+  '/sign-in': typeof SignInRouteRouteWithChildren
+  '/_admin/_legacy': typeof AdminLegacyRouteRouteWithChildren
+  '/_admin/dashboard': typeof AdminDashboardRouteRouteWithChildren
+  '/_admin/management': typeof AdminManagementRouteRouteWithChildren
+  '/_admin/system': typeof AdminSystemRouteRouteWithChildren
+  '/forbidden/': typeof ForbiddenIndexRoute
+  '/sign-in/': typeof SignInIndexRoute
+  '/_admin/_legacy/audits': typeof AdminLegacyAuditsRouteRouteWithChildren
+  '/_admin/_legacy/health': typeof AdminLegacyHealthRouteRouteWithChildren
+  '/_admin/_legacy/roles': typeof AdminLegacyRolesRouteRouteWithChildren
+  '/_admin/_legacy/sessions': typeof AdminLegacySessionsRouteRouteWithChildren
+  '/_admin/_legacy/stats': typeof AdminLegacyStatsRouteRouteWithChildren
+  '/_admin/_legacy/users': typeof AdminLegacyUsersRouteRouteWithChildren
+  '/_admin/management/roles': typeof AdminManagementRolesRouteRouteWithChildren
+  '/_admin/management/sessions': typeof AdminManagementSessionsRouteRouteWithChildren
+  '/_admin/management/users': typeof AdminManagementUsersRouteRouteWithChildren
+  '/_admin/system/audits': typeof AdminSystemAuditsRouteRouteWithChildren
+  '/_admin/system/health': typeof AdminSystemHealthRouteRouteWithChildren
+  '/_admin/system/stats': typeof AdminSystemStatsRouteRouteWithChildren
+  '/_admin/dashboard/': typeof AdminDashboardIndexRoute
+  '/_admin/management/': typeof AdminManagementIndexRoute
+  '/_admin/system/': typeof AdminSystemIndexRoute
+  '/_admin/_legacy/audits/$auditId': typeof AdminLegacyAuditsAuditIdRouteRouteWithChildren
+  '/_admin/_legacy/roles/$roleId': typeof AdminLegacyRolesRoleIdRouteRouteWithChildren
+  '/_admin/_legacy/users/$userId': typeof AdminLegacyUsersUserIdRouteRouteWithChildren
+  '/_admin/management/roles/$roleId': typeof AdminManagementRolesRoleIdRouteRouteWithChildren
+  '/_admin/management/users/$userId': typeof AdminManagementUsersUserIdRouteRouteWithChildren
+  '/_admin/system/audits/$auditId': typeof AdminSystemAuditsAuditIdRouteRouteWithChildren
+  '/_admin/_legacy/audits/': typeof AdminLegacyAuditsIndexRoute
+  '/_admin/_legacy/health/': typeof AdminLegacyHealthIndexRoute
+  '/_admin/_legacy/roles/': typeof AdminLegacyRolesIndexRoute
+  '/_admin/_legacy/sessions/': typeof AdminLegacySessionsIndexRoute
+  '/_admin/_legacy/stats/': typeof AdminLegacyStatsIndexRoute
+  '/_admin/_legacy/users/': typeof AdminLegacyUsersIndexRoute
+  '/_admin/management/roles/': typeof AdminManagementRolesIndexRoute
+  '/_admin/management/sessions/': typeof AdminManagementSessionsIndexRoute
+  '/_admin/management/users/': typeof AdminManagementUsersIndexRoute
+  '/_admin/system/audits/': typeof AdminSystemAuditsIndexRoute
+  '/_admin/system/health/': typeof AdminSystemHealthIndexRoute
+  '/_admin/system/stats/': typeof AdminSystemStatsIndexRoute
+  '/_admin/_legacy/users/$userId/roles': typeof AdminLegacyUsersUserIdRolesRouteRouteWithChildren
+  '/_admin/_legacy/users/$userId/sessions': typeof AdminLegacyUsersUserIdSessionsRouteRouteWithChildren
+  '/_admin/_legacy/users/$userId/status': typeof AdminLegacyUsersUserIdStatusRouteRouteWithChildren
+  '/_admin/management/users/$userId/roles': typeof AdminManagementUsersUserIdRolesRouteRouteWithChildren
+  '/_admin/management/users/$userId/sessions': typeof AdminManagementUsersUserIdSessionsRouteRouteWithChildren
+  '/_admin/management/users/$userId/status': typeof AdminManagementUsersUserIdStatusRouteRouteWithChildren
+  '/_admin/_legacy/audits/$auditId/': typeof AdminLegacyAuditsAuditIdIndexRoute
+  '/_admin/_legacy/roles/$roleId/': typeof AdminLegacyRolesRoleIdIndexRoute
+  '/_admin/_legacy/users/$userId/': typeof AdminLegacyUsersUserIdIndexRoute
+  '/_admin/management/roles/$roleId/': typeof AdminManagementRolesRoleIdIndexRoute
+  '/_admin/management/users/$userId/': typeof AdminManagementUsersUserIdIndexRoute
+  '/_admin/system/audits/$auditId/': typeof AdminSystemAuditsAuditIdIndexRoute
+  '/_admin/_legacy/users/$userId/roles/': typeof AdminLegacyUsersUserIdRolesIndexRoute
+  '/_admin/_legacy/users/$userId/sessions/': typeof AdminLegacyUsersUserIdSessionsIndexRoute
+  '/_admin/_legacy/users/$userId/status/': typeof AdminLegacyUsersUserIdStatusIndexRoute
+  '/_admin/management/users/$userId/roles/': typeof AdminManagementUsersUserIdRolesIndexRoute
+  '/_admin/management/users/$userId/sessions/': typeof AdminManagementUsersUserIdSessionsIndexRoute
+  '/_admin/management/users/$userId/status/': typeof AdminManagementUsersUserIdStatusIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/dashboard' | '/forbidden' | '/sign-in'
+  fullPaths:
+    | '/'
+    | '/forbidden'
+    | '/sign-in'
+    | '/dashboard'
+    | '/management'
+    | '/system'
+    | '/forbidden/'
+    | '/sign-in/'
+    | '/audits'
+    | '/health'
+    | '/roles'
+    | '/sessions'
+    | '/stats'
+    | '/users'
+    | '/management/roles'
+    | '/management/sessions'
+    | '/management/users'
+    | '/system/audits'
+    | '/system/health'
+    | '/system/stats'
+    | '/dashboard/'
+    | '/management/'
+    | '/system/'
+    | '/audits/$auditId'
+    | '/roles/$roleId'
+    | '/users/$userId'
+    | '/management/roles/$roleId'
+    | '/management/users/$userId'
+    | '/system/audits/$auditId'
+    | '/audits/'
+    | '/health/'
+    | '/roles/'
+    | '/sessions/'
+    | '/stats/'
+    | '/users/'
+    | '/management/roles/'
+    | '/management/sessions/'
+    | '/management/users/'
+    | '/system/audits/'
+    | '/system/health/'
+    | '/system/stats/'
+    | '/users/$userId/roles'
+    | '/users/$userId/sessions'
+    | '/users/$userId/status'
+    | '/management/users/$userId/roles'
+    | '/management/users/$userId/sessions'
+    | '/management/users/$userId/status'
+    | '/audits/$auditId/'
+    | '/roles/$roleId/'
+    | '/users/$userId/'
+    | '/management/roles/$roleId/'
+    | '/management/users/$userId/'
+    | '/system/audits/$auditId/'
+    | '/users/$userId/roles/'
+    | '/users/$userId/sessions/'
+    | '/users/$userId/status/'
+    | '/management/users/$userId/roles/'
+    | '/management/users/$userId/sessions/'
+    | '/management/users/$userId/status/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dashboard' | '/forbidden' | '/sign-in'
-  id: '__root__' | '/' | '/dashboard' | '/forbidden' | '/sign-in'
+  to:
+    | '/'
+    | '/forbidden'
+    | '/sign-in'
+    | '/dashboard'
+    | '/management'
+    | '/system'
+    | '/audits'
+    | '/health'
+    | '/roles'
+    | '/sessions'
+    | '/stats'
+    | '/users'
+    | '/management/roles'
+    | '/management/sessions'
+    | '/management/users'
+    | '/system/audits'
+    | '/system/health'
+    | '/system/stats'
+    | '/audits/$auditId'
+    | '/roles/$roleId'
+    | '/users/$userId'
+    | '/management/roles/$roleId'
+    | '/management/users/$userId'
+    | '/system/audits/$auditId'
+    | '/users/$userId/roles'
+    | '/users/$userId/sessions'
+    | '/users/$userId/status'
+    | '/management/users/$userId/roles'
+    | '/management/users/$userId/sessions'
+    | '/management/users/$userId/status'
+  id:
+    | '__root__'
+    | '/'
+    | '/_admin'
+    | '/forbidden'
+    | '/sign-in'
+    | '/_admin/_legacy'
+    | '/_admin/dashboard'
+    | '/_admin/management'
+    | '/_admin/system'
+    | '/forbidden/'
+    | '/sign-in/'
+    | '/_admin/_legacy/audits'
+    | '/_admin/_legacy/health'
+    | '/_admin/_legacy/roles'
+    | '/_admin/_legacy/sessions'
+    | '/_admin/_legacy/stats'
+    | '/_admin/_legacy/users'
+    | '/_admin/management/roles'
+    | '/_admin/management/sessions'
+    | '/_admin/management/users'
+    | '/_admin/system/audits'
+    | '/_admin/system/health'
+    | '/_admin/system/stats'
+    | '/_admin/dashboard/'
+    | '/_admin/management/'
+    | '/_admin/system/'
+    | '/_admin/_legacy/audits/$auditId'
+    | '/_admin/_legacy/roles/$roleId'
+    | '/_admin/_legacy/users/$userId'
+    | '/_admin/management/roles/$roleId'
+    | '/_admin/management/users/$userId'
+    | '/_admin/system/audits/$auditId'
+    | '/_admin/_legacy/audits/'
+    | '/_admin/_legacy/health/'
+    | '/_admin/_legacy/roles/'
+    | '/_admin/_legacy/sessions/'
+    | '/_admin/_legacy/stats/'
+    | '/_admin/_legacy/users/'
+    | '/_admin/management/roles/'
+    | '/_admin/management/sessions/'
+    | '/_admin/management/users/'
+    | '/_admin/system/audits/'
+    | '/_admin/system/health/'
+    | '/_admin/system/stats/'
+    | '/_admin/_legacy/users/$userId/roles'
+    | '/_admin/_legacy/users/$userId/sessions'
+    | '/_admin/_legacy/users/$userId/status'
+    | '/_admin/management/users/$userId/roles'
+    | '/_admin/management/users/$userId/sessions'
+    | '/_admin/management/users/$userId/status'
+    | '/_admin/_legacy/audits/$auditId/'
+    | '/_admin/_legacy/roles/$roleId/'
+    | '/_admin/_legacy/users/$userId/'
+    | '/_admin/management/roles/$roleId/'
+    | '/_admin/management/users/$userId/'
+    | '/_admin/system/audits/$auditId/'
+    | '/_admin/_legacy/users/$userId/roles/'
+    | '/_admin/_legacy/users/$userId/sessions/'
+    | '/_admin/_legacy/users/$userId/status/'
+    | '/_admin/management/users/$userId/roles/'
+    | '/_admin/management/users/$userId/sessions/'
+    | '/_admin/management/users/$userId/status/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  DashboardRoute: typeof DashboardRoute
-  ForbiddenRoute: typeof ForbiddenRoute
-  SignInRoute: typeof SignInRoute
+  AdminRouteRoute: typeof AdminRouteRouteWithChildren
+  ForbiddenRouteRoute: typeof ForbiddenRouteRouteWithChildren
+  SignInRouteRoute: typeof SignInRouteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -78,35 +739,917 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/dashboard': {
-      id: '/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof DashboardRouteImport
+    '/_admin': {
+      id: '/_admin'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AdminRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/forbidden': {
       id: '/forbidden'
       path: '/forbidden'
       fullPath: '/forbidden'
-      preLoaderRoute: typeof ForbiddenRouteImport
+      preLoaderRoute: typeof ForbiddenRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sign-in': {
       id: '/sign-in'
       path: '/sign-in'
       fullPath: '/sign-in'
-      preLoaderRoute: typeof SignInRouteImport
+      preLoaderRoute: typeof SignInRouteRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_admin/_legacy': {
+      id: '/_admin/_legacy'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AdminLegacyRouteRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/_admin/dashboard': {
+      id: '/_admin/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AdminDashboardRouteRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/_admin/management': {
+      id: '/_admin/management'
+      path: '/management'
+      fullPath: '/management'
+      preLoaderRoute: typeof AdminManagementRouteRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/_admin/system': {
+      id: '/_admin/system'
+      path: '/system'
+      fullPath: '/system'
+      preLoaderRoute: typeof AdminSystemRouteRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/forbidden/': {
+      id: '/forbidden/'
+      path: '/'
+      fullPath: '/forbidden/'
+      preLoaderRoute: typeof ForbiddenIndexRouteImport
+      parentRoute: typeof ForbiddenRouteRoute
+    }
+    '/sign-in/': {
+      id: '/sign-in/'
+      path: '/'
+      fullPath: '/sign-in/'
+      preLoaderRoute: typeof SignInIndexRouteImport
+      parentRoute: typeof SignInRouteRoute
+    }
+    '/_admin/_legacy/audits': {
+      id: '/_admin/_legacy/audits'
+      path: '/audits'
+      fullPath: '/audits'
+      preLoaderRoute: typeof AdminLegacyAuditsRouteRouteImport
+      parentRoute: typeof AdminLegacyRouteRoute
+    }
+    '/_admin/_legacy/health': {
+      id: '/_admin/_legacy/health'
+      path: '/health'
+      fullPath: '/health'
+      preLoaderRoute: typeof AdminLegacyHealthRouteRouteImport
+      parentRoute: typeof AdminLegacyRouteRoute
+    }
+    '/_admin/_legacy/roles': {
+      id: '/_admin/_legacy/roles'
+      path: '/roles'
+      fullPath: '/roles'
+      preLoaderRoute: typeof AdminLegacyRolesRouteRouteImport
+      parentRoute: typeof AdminLegacyRouteRoute
+    }
+    '/_admin/_legacy/sessions': {
+      id: '/_admin/_legacy/sessions'
+      path: '/sessions'
+      fullPath: '/sessions'
+      preLoaderRoute: typeof AdminLegacySessionsRouteRouteImport
+      parentRoute: typeof AdminLegacyRouteRoute
+    }
+    '/_admin/_legacy/stats': {
+      id: '/_admin/_legacy/stats'
+      path: '/stats'
+      fullPath: '/stats'
+      preLoaderRoute: typeof AdminLegacyStatsRouteRouteImport
+      parentRoute: typeof AdminLegacyRouteRoute
+    }
+    '/_admin/_legacy/users': {
+      id: '/_admin/_legacy/users'
+      path: '/users'
+      fullPath: '/users'
+      preLoaderRoute: typeof AdminLegacyUsersRouteRouteImport
+      parentRoute: typeof AdminLegacyRouteRoute
+    }
+    '/_admin/dashboard/': {
+      id: '/_admin/dashboard/'
+      path: '/'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof AdminDashboardIndexRouteImport
+      parentRoute: typeof AdminDashboardRouteRoute
+    }
+    '/_admin/management/': {
+      id: '/_admin/management/'
+      path: '/'
+      fullPath: '/management/'
+      preLoaderRoute: typeof AdminManagementIndexRouteImport
+      parentRoute: typeof AdminManagementRouteRoute
+    }
+    '/_admin/management/roles': {
+      id: '/_admin/management/roles'
+      path: '/roles'
+      fullPath: '/management/roles'
+      preLoaderRoute: typeof AdminManagementRolesRouteRouteImport
+      parentRoute: typeof AdminManagementRouteRoute
+    }
+    '/_admin/management/sessions': {
+      id: '/_admin/management/sessions'
+      path: '/sessions'
+      fullPath: '/management/sessions'
+      preLoaderRoute: typeof AdminManagementSessionsRouteRouteImport
+      parentRoute: typeof AdminManagementRouteRoute
+    }
+    '/_admin/management/users': {
+      id: '/_admin/management/users'
+      path: '/users'
+      fullPath: '/management/users'
+      preLoaderRoute: typeof AdminManagementUsersRouteRouteImport
+      parentRoute: typeof AdminManagementRouteRoute
+    }
+    '/_admin/system/': {
+      id: '/_admin/system/'
+      path: '/'
+      fullPath: '/system/'
+      preLoaderRoute: typeof AdminSystemIndexRouteImport
+      parentRoute: typeof AdminSystemRouteRoute
+    }
+    '/_admin/system/audits': {
+      id: '/_admin/system/audits'
+      path: '/audits'
+      fullPath: '/system/audits'
+      preLoaderRoute: typeof AdminSystemAuditsRouteRouteImport
+      parentRoute: typeof AdminSystemRouteRoute
+    }
+    '/_admin/system/health': {
+      id: '/_admin/system/health'
+      path: '/health'
+      fullPath: '/system/health'
+      preLoaderRoute: typeof AdminSystemHealthRouteRouteImport
+      parentRoute: typeof AdminSystemRouteRoute
+    }
+    '/_admin/system/stats': {
+      id: '/_admin/system/stats'
+      path: '/stats'
+      fullPath: '/system/stats'
+      preLoaderRoute: typeof AdminSystemStatsRouteRouteImport
+      parentRoute: typeof AdminSystemRouteRoute
+    }
+    '/_admin/_legacy/audits/': {
+      id: '/_admin/_legacy/audits/'
+      path: '/'
+      fullPath: '/audits/'
+      preLoaderRoute: typeof AdminLegacyAuditsIndexRouteImport
+      parentRoute: typeof AdminLegacyAuditsRouteRoute
+    }
+    '/_admin/_legacy/audits/$auditId': {
+      id: '/_admin/_legacy/audits/$auditId'
+      path: '/$auditId'
+      fullPath: '/audits/$auditId'
+      preLoaderRoute: typeof AdminLegacyAuditsAuditIdRouteRouteImport
+      parentRoute: typeof AdminLegacyAuditsRouteRoute
+    }
+    '/_admin/_legacy/health/': {
+      id: '/_admin/_legacy/health/'
+      path: '/'
+      fullPath: '/health/'
+      preLoaderRoute: typeof AdminLegacyHealthIndexRouteImport
+      parentRoute: typeof AdminLegacyHealthRouteRoute
+    }
+    '/_admin/_legacy/roles/': {
+      id: '/_admin/_legacy/roles/'
+      path: '/'
+      fullPath: '/roles/'
+      preLoaderRoute: typeof AdminLegacyRolesIndexRouteImport
+      parentRoute: typeof AdminLegacyRolesRouteRoute
+    }
+    '/_admin/_legacy/roles/$roleId': {
+      id: '/_admin/_legacy/roles/$roleId'
+      path: '/$roleId'
+      fullPath: '/roles/$roleId'
+      preLoaderRoute: typeof AdminLegacyRolesRoleIdRouteRouteImport
+      parentRoute: typeof AdminLegacyRolesRouteRoute
+    }
+    '/_admin/_legacy/sessions/': {
+      id: '/_admin/_legacy/sessions/'
+      path: '/'
+      fullPath: '/sessions/'
+      preLoaderRoute: typeof AdminLegacySessionsIndexRouteImport
+      parentRoute: typeof AdminLegacySessionsRouteRoute
+    }
+    '/_admin/_legacy/stats/': {
+      id: '/_admin/_legacy/stats/'
+      path: '/'
+      fullPath: '/stats/'
+      preLoaderRoute: typeof AdminLegacyStatsIndexRouteImport
+      parentRoute: typeof AdminLegacyStatsRouteRoute
+    }
+    '/_admin/_legacy/users/': {
+      id: '/_admin/_legacy/users/'
+      path: '/'
+      fullPath: '/users/'
+      preLoaderRoute: typeof AdminLegacyUsersIndexRouteImport
+      parentRoute: typeof AdminLegacyUsersRouteRoute
+    }
+    '/_admin/_legacy/users/$userId': {
+      id: '/_admin/_legacy/users/$userId'
+      path: '/$userId'
+      fullPath: '/users/$userId'
+      preLoaderRoute: typeof AdminLegacyUsersUserIdRouteRouteImport
+      parentRoute: typeof AdminLegacyUsersRouteRoute
+    }
+    '/_admin/management/roles/': {
+      id: '/_admin/management/roles/'
+      path: '/'
+      fullPath: '/management/roles/'
+      preLoaderRoute: typeof AdminManagementRolesIndexRouteImport
+      parentRoute: typeof AdminManagementRolesRouteRoute
+    }
+    '/_admin/management/roles/$roleId': {
+      id: '/_admin/management/roles/$roleId'
+      path: '/$roleId'
+      fullPath: '/management/roles/$roleId'
+      preLoaderRoute: typeof AdminManagementRolesRoleIdRouteRouteImport
+      parentRoute: typeof AdminManagementRolesRouteRoute
+    }
+    '/_admin/management/sessions/': {
+      id: '/_admin/management/sessions/'
+      path: '/'
+      fullPath: '/management/sessions/'
+      preLoaderRoute: typeof AdminManagementSessionsIndexRouteImport
+      parentRoute: typeof AdminManagementSessionsRouteRoute
+    }
+    '/_admin/management/users/': {
+      id: '/_admin/management/users/'
+      path: '/'
+      fullPath: '/management/users/'
+      preLoaderRoute: typeof AdminManagementUsersIndexRouteImport
+      parentRoute: typeof AdminManagementUsersRouteRoute
+    }
+    '/_admin/management/users/$userId': {
+      id: '/_admin/management/users/$userId'
+      path: '/$userId'
+      fullPath: '/management/users/$userId'
+      preLoaderRoute: typeof AdminManagementUsersUserIdRouteRouteImport
+      parentRoute: typeof AdminManagementUsersRouteRoute
+    }
+    '/_admin/system/audits/': {
+      id: '/_admin/system/audits/'
+      path: '/'
+      fullPath: '/system/audits/'
+      preLoaderRoute: typeof AdminSystemAuditsIndexRouteImport
+      parentRoute: typeof AdminSystemAuditsRouteRoute
+    }
+    '/_admin/system/audits/$auditId': {
+      id: '/_admin/system/audits/$auditId'
+      path: '/$auditId'
+      fullPath: '/system/audits/$auditId'
+      preLoaderRoute: typeof AdminSystemAuditsAuditIdRouteRouteImport
+      parentRoute: typeof AdminSystemAuditsRouteRoute
+    }
+    '/_admin/system/health/': {
+      id: '/_admin/system/health/'
+      path: '/'
+      fullPath: '/system/health/'
+      preLoaderRoute: typeof AdminSystemHealthIndexRouteImport
+      parentRoute: typeof AdminSystemHealthRouteRoute
+    }
+    '/_admin/system/stats/': {
+      id: '/_admin/system/stats/'
+      path: '/'
+      fullPath: '/system/stats/'
+      preLoaderRoute: typeof AdminSystemStatsIndexRouteImport
+      parentRoute: typeof AdminSystemStatsRouteRoute
+    }
+    '/_admin/_legacy/audits/$auditId/': {
+      id: '/_admin/_legacy/audits/$auditId/'
+      path: '/'
+      fullPath: '/audits/$auditId/'
+      preLoaderRoute: typeof AdminLegacyAuditsAuditIdIndexRouteImport
+      parentRoute: typeof AdminLegacyAuditsAuditIdRouteRoute
+    }
+    '/_admin/_legacy/roles/$roleId/': {
+      id: '/_admin/_legacy/roles/$roleId/'
+      path: '/'
+      fullPath: '/roles/$roleId/'
+      preLoaderRoute: typeof AdminLegacyRolesRoleIdIndexRouteImport
+      parentRoute: typeof AdminLegacyRolesRoleIdRouteRoute
+    }
+    '/_admin/_legacy/users/$userId/': {
+      id: '/_admin/_legacy/users/$userId/'
+      path: '/'
+      fullPath: '/users/$userId/'
+      preLoaderRoute: typeof AdminLegacyUsersUserIdIndexRouteImport
+      parentRoute: typeof AdminLegacyUsersUserIdRouteRoute
+    }
+    '/_admin/_legacy/users/$userId/roles': {
+      id: '/_admin/_legacy/users/$userId/roles'
+      path: '/roles'
+      fullPath: '/users/$userId/roles'
+      preLoaderRoute: typeof AdminLegacyUsersUserIdRolesRouteRouteImport
+      parentRoute: typeof AdminLegacyUsersUserIdRouteRoute
+    }
+    '/_admin/_legacy/users/$userId/sessions': {
+      id: '/_admin/_legacy/users/$userId/sessions'
+      path: '/sessions'
+      fullPath: '/users/$userId/sessions'
+      preLoaderRoute: typeof AdminLegacyUsersUserIdSessionsRouteRouteImport
+      parentRoute: typeof AdminLegacyUsersUserIdRouteRoute
+    }
+    '/_admin/_legacy/users/$userId/status': {
+      id: '/_admin/_legacy/users/$userId/status'
+      path: '/status'
+      fullPath: '/users/$userId/status'
+      preLoaderRoute: typeof AdminLegacyUsersUserIdStatusRouteRouteImport
+      parentRoute: typeof AdminLegacyUsersUserIdRouteRoute
+    }
+    '/_admin/management/roles/$roleId/': {
+      id: '/_admin/management/roles/$roleId/'
+      path: '/'
+      fullPath: '/management/roles/$roleId/'
+      preLoaderRoute: typeof AdminManagementRolesRoleIdIndexRouteImport
+      parentRoute: typeof AdminManagementRolesRoleIdRouteRoute
+    }
+    '/_admin/management/users/$userId/': {
+      id: '/_admin/management/users/$userId/'
+      path: '/'
+      fullPath: '/management/users/$userId/'
+      preLoaderRoute: typeof AdminManagementUsersUserIdIndexRouteImport
+      parentRoute: typeof AdminManagementUsersUserIdRouteRoute
+    }
+    '/_admin/management/users/$userId/roles': {
+      id: '/_admin/management/users/$userId/roles'
+      path: '/roles'
+      fullPath: '/management/users/$userId/roles'
+      preLoaderRoute: typeof AdminManagementUsersUserIdRolesRouteRouteImport
+      parentRoute: typeof AdminManagementUsersUserIdRouteRoute
+    }
+    '/_admin/management/users/$userId/sessions': {
+      id: '/_admin/management/users/$userId/sessions'
+      path: '/sessions'
+      fullPath: '/management/users/$userId/sessions'
+      preLoaderRoute: typeof AdminManagementUsersUserIdSessionsRouteRouteImport
+      parentRoute: typeof AdminManagementUsersUserIdRouteRoute
+    }
+    '/_admin/management/users/$userId/status': {
+      id: '/_admin/management/users/$userId/status'
+      path: '/status'
+      fullPath: '/management/users/$userId/status'
+      preLoaderRoute: typeof AdminManagementUsersUserIdStatusRouteRouteImport
+      parentRoute: typeof AdminManagementUsersUserIdRouteRoute
+    }
+    '/_admin/system/audits/$auditId/': {
+      id: '/_admin/system/audits/$auditId/'
+      path: '/'
+      fullPath: '/system/audits/$auditId/'
+      preLoaderRoute: typeof AdminSystemAuditsAuditIdIndexRouteImport
+      parentRoute: typeof AdminSystemAuditsAuditIdRouteRoute
+    }
+    '/_admin/_legacy/users/$userId/roles/': {
+      id: '/_admin/_legacy/users/$userId/roles/'
+      path: '/'
+      fullPath: '/users/$userId/roles/'
+      preLoaderRoute: typeof AdminLegacyUsersUserIdRolesIndexRouteImport
+      parentRoute: typeof AdminLegacyUsersUserIdRolesRouteRoute
+    }
+    '/_admin/_legacy/users/$userId/sessions/': {
+      id: '/_admin/_legacy/users/$userId/sessions/'
+      path: '/'
+      fullPath: '/users/$userId/sessions/'
+      preLoaderRoute: typeof AdminLegacyUsersUserIdSessionsIndexRouteImport
+      parentRoute: typeof AdminLegacyUsersUserIdSessionsRouteRoute
+    }
+    '/_admin/_legacy/users/$userId/status/': {
+      id: '/_admin/_legacy/users/$userId/status/'
+      path: '/'
+      fullPath: '/users/$userId/status/'
+      preLoaderRoute: typeof AdminLegacyUsersUserIdStatusIndexRouteImport
+      parentRoute: typeof AdminLegacyUsersUserIdStatusRouteRoute
+    }
+    '/_admin/management/users/$userId/roles/': {
+      id: '/_admin/management/users/$userId/roles/'
+      path: '/'
+      fullPath: '/management/users/$userId/roles/'
+      preLoaderRoute: typeof AdminManagementUsersUserIdRolesIndexRouteImport
+      parentRoute: typeof AdminManagementUsersUserIdRolesRouteRoute
+    }
+    '/_admin/management/users/$userId/sessions/': {
+      id: '/_admin/management/users/$userId/sessions/'
+      path: '/'
+      fullPath: '/management/users/$userId/sessions/'
+      preLoaderRoute: typeof AdminManagementUsersUserIdSessionsIndexRouteImport
+      parentRoute: typeof AdminManagementUsersUserIdSessionsRouteRoute
+    }
+    '/_admin/management/users/$userId/status/': {
+      id: '/_admin/management/users/$userId/status/'
+      path: '/'
+      fullPath: '/management/users/$userId/status/'
+      preLoaderRoute: typeof AdminManagementUsersUserIdStatusIndexRouteImport
+      parentRoute: typeof AdminManagementUsersUserIdStatusRouteRoute
     }
   }
 }
 
+interface AdminLegacyAuditsAuditIdRouteRouteChildren {
+  AdminLegacyAuditsAuditIdIndexRoute: typeof AdminLegacyAuditsAuditIdIndexRoute
+}
+
+const AdminLegacyAuditsAuditIdRouteRouteChildren: AdminLegacyAuditsAuditIdRouteRouteChildren =
+  {
+    AdminLegacyAuditsAuditIdIndexRoute: AdminLegacyAuditsAuditIdIndexRoute,
+  }
+
+const AdminLegacyAuditsAuditIdRouteRouteWithChildren =
+  AdminLegacyAuditsAuditIdRouteRoute._addFileChildren(
+    AdminLegacyAuditsAuditIdRouteRouteChildren,
+  )
+
+interface AdminLegacyAuditsRouteRouteChildren {
+  AdminLegacyAuditsAuditIdRouteRoute: typeof AdminLegacyAuditsAuditIdRouteRouteWithChildren
+  AdminLegacyAuditsIndexRoute: typeof AdminLegacyAuditsIndexRoute
+}
+
+const AdminLegacyAuditsRouteRouteChildren: AdminLegacyAuditsRouteRouteChildren =
+  {
+    AdminLegacyAuditsAuditIdRouteRoute:
+      AdminLegacyAuditsAuditIdRouteRouteWithChildren,
+    AdminLegacyAuditsIndexRoute: AdminLegacyAuditsIndexRoute,
+  }
+
+const AdminLegacyAuditsRouteRouteWithChildren =
+  AdminLegacyAuditsRouteRoute._addFileChildren(
+    AdminLegacyAuditsRouteRouteChildren,
+  )
+
+interface AdminLegacyHealthRouteRouteChildren {
+  AdminLegacyHealthIndexRoute: typeof AdminLegacyHealthIndexRoute
+}
+
+const AdminLegacyHealthRouteRouteChildren: AdminLegacyHealthRouteRouteChildren =
+  {
+    AdminLegacyHealthIndexRoute: AdminLegacyHealthIndexRoute,
+  }
+
+const AdminLegacyHealthRouteRouteWithChildren =
+  AdminLegacyHealthRouteRoute._addFileChildren(
+    AdminLegacyHealthRouteRouteChildren,
+  )
+
+interface AdminLegacyRolesRoleIdRouteRouteChildren {
+  AdminLegacyRolesRoleIdIndexRoute: typeof AdminLegacyRolesRoleIdIndexRoute
+}
+
+const AdminLegacyRolesRoleIdRouteRouteChildren: AdminLegacyRolesRoleIdRouteRouteChildren =
+  {
+    AdminLegacyRolesRoleIdIndexRoute: AdminLegacyRolesRoleIdIndexRoute,
+  }
+
+const AdminLegacyRolesRoleIdRouteRouteWithChildren =
+  AdminLegacyRolesRoleIdRouteRoute._addFileChildren(
+    AdminLegacyRolesRoleIdRouteRouteChildren,
+  )
+
+interface AdminLegacyRolesRouteRouteChildren {
+  AdminLegacyRolesRoleIdRouteRoute: typeof AdminLegacyRolesRoleIdRouteRouteWithChildren
+  AdminLegacyRolesIndexRoute: typeof AdminLegacyRolesIndexRoute
+}
+
+const AdminLegacyRolesRouteRouteChildren: AdminLegacyRolesRouteRouteChildren = {
+  AdminLegacyRolesRoleIdRouteRoute:
+    AdminLegacyRolesRoleIdRouteRouteWithChildren,
+  AdminLegacyRolesIndexRoute: AdminLegacyRolesIndexRoute,
+}
+
+const AdminLegacyRolesRouteRouteWithChildren =
+  AdminLegacyRolesRouteRoute._addFileChildren(
+    AdminLegacyRolesRouteRouteChildren,
+  )
+
+interface AdminLegacySessionsRouteRouteChildren {
+  AdminLegacySessionsIndexRoute: typeof AdminLegacySessionsIndexRoute
+}
+
+const AdminLegacySessionsRouteRouteChildren: AdminLegacySessionsRouteRouteChildren =
+  {
+    AdminLegacySessionsIndexRoute: AdminLegacySessionsIndexRoute,
+  }
+
+const AdminLegacySessionsRouteRouteWithChildren =
+  AdminLegacySessionsRouteRoute._addFileChildren(
+    AdminLegacySessionsRouteRouteChildren,
+  )
+
+interface AdminLegacyStatsRouteRouteChildren {
+  AdminLegacyStatsIndexRoute: typeof AdminLegacyStatsIndexRoute
+}
+
+const AdminLegacyStatsRouteRouteChildren: AdminLegacyStatsRouteRouteChildren = {
+  AdminLegacyStatsIndexRoute: AdminLegacyStatsIndexRoute,
+}
+
+const AdminLegacyStatsRouteRouteWithChildren =
+  AdminLegacyStatsRouteRoute._addFileChildren(
+    AdminLegacyStatsRouteRouteChildren,
+  )
+
+interface AdminLegacyUsersUserIdRolesRouteRouteChildren {
+  AdminLegacyUsersUserIdRolesIndexRoute: typeof AdminLegacyUsersUserIdRolesIndexRoute
+}
+
+const AdminLegacyUsersUserIdRolesRouteRouteChildren: AdminLegacyUsersUserIdRolesRouteRouteChildren =
+  {
+    AdminLegacyUsersUserIdRolesIndexRoute:
+      AdminLegacyUsersUserIdRolesIndexRoute,
+  }
+
+const AdminLegacyUsersUserIdRolesRouteRouteWithChildren =
+  AdminLegacyUsersUserIdRolesRouteRoute._addFileChildren(
+    AdminLegacyUsersUserIdRolesRouteRouteChildren,
+  )
+
+interface AdminLegacyUsersUserIdSessionsRouteRouteChildren {
+  AdminLegacyUsersUserIdSessionsIndexRoute: typeof AdminLegacyUsersUserIdSessionsIndexRoute
+}
+
+const AdminLegacyUsersUserIdSessionsRouteRouteChildren: AdminLegacyUsersUserIdSessionsRouteRouteChildren =
+  {
+    AdminLegacyUsersUserIdSessionsIndexRoute:
+      AdminLegacyUsersUserIdSessionsIndexRoute,
+  }
+
+const AdminLegacyUsersUserIdSessionsRouteRouteWithChildren =
+  AdminLegacyUsersUserIdSessionsRouteRoute._addFileChildren(
+    AdminLegacyUsersUserIdSessionsRouteRouteChildren,
+  )
+
+interface AdminLegacyUsersUserIdStatusRouteRouteChildren {
+  AdminLegacyUsersUserIdStatusIndexRoute: typeof AdminLegacyUsersUserIdStatusIndexRoute
+}
+
+const AdminLegacyUsersUserIdStatusRouteRouteChildren: AdminLegacyUsersUserIdStatusRouteRouteChildren =
+  {
+    AdminLegacyUsersUserIdStatusIndexRoute:
+      AdminLegacyUsersUserIdStatusIndexRoute,
+  }
+
+const AdminLegacyUsersUserIdStatusRouteRouteWithChildren =
+  AdminLegacyUsersUserIdStatusRouteRoute._addFileChildren(
+    AdminLegacyUsersUserIdStatusRouteRouteChildren,
+  )
+
+interface AdminLegacyUsersUserIdRouteRouteChildren {
+  AdminLegacyUsersUserIdRolesRouteRoute: typeof AdminLegacyUsersUserIdRolesRouteRouteWithChildren
+  AdminLegacyUsersUserIdSessionsRouteRoute: typeof AdminLegacyUsersUserIdSessionsRouteRouteWithChildren
+  AdminLegacyUsersUserIdStatusRouteRoute: typeof AdminLegacyUsersUserIdStatusRouteRouteWithChildren
+  AdminLegacyUsersUserIdIndexRoute: typeof AdminLegacyUsersUserIdIndexRoute
+}
+
+const AdminLegacyUsersUserIdRouteRouteChildren: AdminLegacyUsersUserIdRouteRouteChildren =
+  {
+    AdminLegacyUsersUserIdRolesRouteRoute:
+      AdminLegacyUsersUserIdRolesRouteRouteWithChildren,
+    AdminLegacyUsersUserIdSessionsRouteRoute:
+      AdminLegacyUsersUserIdSessionsRouteRouteWithChildren,
+    AdminLegacyUsersUserIdStatusRouteRoute:
+      AdminLegacyUsersUserIdStatusRouteRouteWithChildren,
+    AdminLegacyUsersUserIdIndexRoute: AdminLegacyUsersUserIdIndexRoute,
+  }
+
+const AdminLegacyUsersUserIdRouteRouteWithChildren =
+  AdminLegacyUsersUserIdRouteRoute._addFileChildren(
+    AdminLegacyUsersUserIdRouteRouteChildren,
+  )
+
+interface AdminLegacyUsersRouteRouteChildren {
+  AdminLegacyUsersUserIdRouteRoute: typeof AdminLegacyUsersUserIdRouteRouteWithChildren
+  AdminLegacyUsersIndexRoute: typeof AdminLegacyUsersIndexRoute
+}
+
+const AdminLegacyUsersRouteRouteChildren: AdminLegacyUsersRouteRouteChildren = {
+  AdminLegacyUsersUserIdRouteRoute:
+    AdminLegacyUsersUserIdRouteRouteWithChildren,
+  AdminLegacyUsersIndexRoute: AdminLegacyUsersIndexRoute,
+}
+
+const AdminLegacyUsersRouteRouteWithChildren =
+  AdminLegacyUsersRouteRoute._addFileChildren(
+    AdminLegacyUsersRouteRouteChildren,
+  )
+
+interface AdminLegacyRouteRouteChildren {
+  AdminLegacyAuditsRouteRoute: typeof AdminLegacyAuditsRouteRouteWithChildren
+  AdminLegacyHealthRouteRoute: typeof AdminLegacyHealthRouteRouteWithChildren
+  AdminLegacyRolesRouteRoute: typeof AdminLegacyRolesRouteRouteWithChildren
+  AdminLegacySessionsRouteRoute: typeof AdminLegacySessionsRouteRouteWithChildren
+  AdminLegacyStatsRouteRoute: typeof AdminLegacyStatsRouteRouteWithChildren
+  AdminLegacyUsersRouteRoute: typeof AdminLegacyUsersRouteRouteWithChildren
+}
+
+const AdminLegacyRouteRouteChildren: AdminLegacyRouteRouteChildren = {
+  AdminLegacyAuditsRouteRoute: AdminLegacyAuditsRouteRouteWithChildren,
+  AdminLegacyHealthRouteRoute: AdminLegacyHealthRouteRouteWithChildren,
+  AdminLegacyRolesRouteRoute: AdminLegacyRolesRouteRouteWithChildren,
+  AdminLegacySessionsRouteRoute: AdminLegacySessionsRouteRouteWithChildren,
+  AdminLegacyStatsRouteRoute: AdminLegacyStatsRouteRouteWithChildren,
+  AdminLegacyUsersRouteRoute: AdminLegacyUsersRouteRouteWithChildren,
+}
+
+const AdminLegacyRouteRouteWithChildren =
+  AdminLegacyRouteRoute._addFileChildren(AdminLegacyRouteRouteChildren)
+
+interface AdminDashboardRouteRouteChildren {
+  AdminDashboardIndexRoute: typeof AdminDashboardIndexRoute
+}
+
+const AdminDashboardRouteRouteChildren: AdminDashboardRouteRouteChildren = {
+  AdminDashboardIndexRoute: AdminDashboardIndexRoute,
+}
+
+const AdminDashboardRouteRouteWithChildren =
+  AdminDashboardRouteRoute._addFileChildren(AdminDashboardRouteRouteChildren)
+
+interface AdminManagementRolesRoleIdRouteRouteChildren {
+  AdminManagementRolesRoleIdIndexRoute: typeof AdminManagementRolesRoleIdIndexRoute
+}
+
+const AdminManagementRolesRoleIdRouteRouteChildren: AdminManagementRolesRoleIdRouteRouteChildren =
+  {
+    AdminManagementRolesRoleIdIndexRoute: AdminManagementRolesRoleIdIndexRoute,
+  }
+
+const AdminManagementRolesRoleIdRouteRouteWithChildren =
+  AdminManagementRolesRoleIdRouteRoute._addFileChildren(
+    AdminManagementRolesRoleIdRouteRouteChildren,
+  )
+
+interface AdminManagementRolesRouteRouteChildren {
+  AdminManagementRolesRoleIdRouteRoute: typeof AdminManagementRolesRoleIdRouteRouteWithChildren
+  AdminManagementRolesIndexRoute: typeof AdminManagementRolesIndexRoute
+}
+
+const AdminManagementRolesRouteRouteChildren: AdminManagementRolesRouteRouteChildren =
+  {
+    AdminManagementRolesRoleIdRouteRoute:
+      AdminManagementRolesRoleIdRouteRouteWithChildren,
+    AdminManagementRolesIndexRoute: AdminManagementRolesIndexRoute,
+  }
+
+const AdminManagementRolesRouteRouteWithChildren =
+  AdminManagementRolesRouteRoute._addFileChildren(
+    AdminManagementRolesRouteRouteChildren,
+  )
+
+interface AdminManagementSessionsRouteRouteChildren {
+  AdminManagementSessionsIndexRoute: typeof AdminManagementSessionsIndexRoute
+}
+
+const AdminManagementSessionsRouteRouteChildren: AdminManagementSessionsRouteRouteChildren =
+  {
+    AdminManagementSessionsIndexRoute: AdminManagementSessionsIndexRoute,
+  }
+
+const AdminManagementSessionsRouteRouteWithChildren =
+  AdminManagementSessionsRouteRoute._addFileChildren(
+    AdminManagementSessionsRouteRouteChildren,
+  )
+
+interface AdminManagementUsersUserIdRolesRouteRouteChildren {
+  AdminManagementUsersUserIdRolesIndexRoute: typeof AdminManagementUsersUserIdRolesIndexRoute
+}
+
+const AdminManagementUsersUserIdRolesRouteRouteChildren: AdminManagementUsersUserIdRolesRouteRouteChildren =
+  {
+    AdminManagementUsersUserIdRolesIndexRoute:
+      AdminManagementUsersUserIdRolesIndexRoute,
+  }
+
+const AdminManagementUsersUserIdRolesRouteRouteWithChildren =
+  AdminManagementUsersUserIdRolesRouteRoute._addFileChildren(
+    AdminManagementUsersUserIdRolesRouteRouteChildren,
+  )
+
+interface AdminManagementUsersUserIdSessionsRouteRouteChildren {
+  AdminManagementUsersUserIdSessionsIndexRoute: typeof AdminManagementUsersUserIdSessionsIndexRoute
+}
+
+const AdminManagementUsersUserIdSessionsRouteRouteChildren: AdminManagementUsersUserIdSessionsRouteRouteChildren =
+  {
+    AdminManagementUsersUserIdSessionsIndexRoute:
+      AdminManagementUsersUserIdSessionsIndexRoute,
+  }
+
+const AdminManagementUsersUserIdSessionsRouteRouteWithChildren =
+  AdminManagementUsersUserIdSessionsRouteRoute._addFileChildren(
+    AdminManagementUsersUserIdSessionsRouteRouteChildren,
+  )
+
+interface AdminManagementUsersUserIdStatusRouteRouteChildren {
+  AdminManagementUsersUserIdStatusIndexRoute: typeof AdminManagementUsersUserIdStatusIndexRoute
+}
+
+const AdminManagementUsersUserIdStatusRouteRouteChildren: AdminManagementUsersUserIdStatusRouteRouteChildren =
+  {
+    AdminManagementUsersUserIdStatusIndexRoute:
+      AdminManagementUsersUserIdStatusIndexRoute,
+  }
+
+const AdminManagementUsersUserIdStatusRouteRouteWithChildren =
+  AdminManagementUsersUserIdStatusRouteRoute._addFileChildren(
+    AdminManagementUsersUserIdStatusRouteRouteChildren,
+  )
+
+interface AdminManagementUsersUserIdRouteRouteChildren {
+  AdminManagementUsersUserIdRolesRouteRoute: typeof AdminManagementUsersUserIdRolesRouteRouteWithChildren
+  AdminManagementUsersUserIdSessionsRouteRoute: typeof AdminManagementUsersUserIdSessionsRouteRouteWithChildren
+  AdminManagementUsersUserIdStatusRouteRoute: typeof AdminManagementUsersUserIdStatusRouteRouteWithChildren
+  AdminManagementUsersUserIdIndexRoute: typeof AdminManagementUsersUserIdIndexRoute
+}
+
+const AdminManagementUsersUserIdRouteRouteChildren: AdminManagementUsersUserIdRouteRouteChildren =
+  {
+    AdminManagementUsersUserIdRolesRouteRoute:
+      AdminManagementUsersUserIdRolesRouteRouteWithChildren,
+    AdminManagementUsersUserIdSessionsRouteRoute:
+      AdminManagementUsersUserIdSessionsRouteRouteWithChildren,
+    AdminManagementUsersUserIdStatusRouteRoute:
+      AdminManagementUsersUserIdStatusRouteRouteWithChildren,
+    AdminManagementUsersUserIdIndexRoute: AdminManagementUsersUserIdIndexRoute,
+  }
+
+const AdminManagementUsersUserIdRouteRouteWithChildren =
+  AdminManagementUsersUserIdRouteRoute._addFileChildren(
+    AdminManagementUsersUserIdRouteRouteChildren,
+  )
+
+interface AdminManagementUsersRouteRouteChildren {
+  AdminManagementUsersUserIdRouteRoute: typeof AdminManagementUsersUserIdRouteRouteWithChildren
+  AdminManagementUsersIndexRoute: typeof AdminManagementUsersIndexRoute
+}
+
+const AdminManagementUsersRouteRouteChildren: AdminManagementUsersRouteRouteChildren =
+  {
+    AdminManagementUsersUserIdRouteRoute:
+      AdminManagementUsersUserIdRouteRouteWithChildren,
+    AdminManagementUsersIndexRoute: AdminManagementUsersIndexRoute,
+  }
+
+const AdminManagementUsersRouteRouteWithChildren =
+  AdminManagementUsersRouteRoute._addFileChildren(
+    AdminManagementUsersRouteRouteChildren,
+  )
+
+interface AdminManagementRouteRouteChildren {
+  AdminManagementRolesRouteRoute: typeof AdminManagementRolesRouteRouteWithChildren
+  AdminManagementSessionsRouteRoute: typeof AdminManagementSessionsRouteRouteWithChildren
+  AdminManagementUsersRouteRoute: typeof AdminManagementUsersRouteRouteWithChildren
+  AdminManagementIndexRoute: typeof AdminManagementIndexRoute
+}
+
+const AdminManagementRouteRouteChildren: AdminManagementRouteRouteChildren = {
+  AdminManagementRolesRouteRoute: AdminManagementRolesRouteRouteWithChildren,
+  AdminManagementSessionsRouteRoute:
+    AdminManagementSessionsRouteRouteWithChildren,
+  AdminManagementUsersRouteRoute: AdminManagementUsersRouteRouteWithChildren,
+  AdminManagementIndexRoute: AdminManagementIndexRoute,
+}
+
+const AdminManagementRouteRouteWithChildren =
+  AdminManagementRouteRoute._addFileChildren(AdminManagementRouteRouteChildren)
+
+interface AdminSystemAuditsAuditIdRouteRouteChildren {
+  AdminSystemAuditsAuditIdIndexRoute: typeof AdminSystemAuditsAuditIdIndexRoute
+}
+
+const AdminSystemAuditsAuditIdRouteRouteChildren: AdminSystemAuditsAuditIdRouteRouteChildren =
+  {
+    AdminSystemAuditsAuditIdIndexRoute: AdminSystemAuditsAuditIdIndexRoute,
+  }
+
+const AdminSystemAuditsAuditIdRouteRouteWithChildren =
+  AdminSystemAuditsAuditIdRouteRoute._addFileChildren(
+    AdminSystemAuditsAuditIdRouteRouteChildren,
+  )
+
+interface AdminSystemAuditsRouteRouteChildren {
+  AdminSystemAuditsAuditIdRouteRoute: typeof AdminSystemAuditsAuditIdRouteRouteWithChildren
+  AdminSystemAuditsIndexRoute: typeof AdminSystemAuditsIndexRoute
+}
+
+const AdminSystemAuditsRouteRouteChildren: AdminSystemAuditsRouteRouteChildren =
+  {
+    AdminSystemAuditsAuditIdRouteRoute:
+      AdminSystemAuditsAuditIdRouteRouteWithChildren,
+    AdminSystemAuditsIndexRoute: AdminSystemAuditsIndexRoute,
+  }
+
+const AdminSystemAuditsRouteRouteWithChildren =
+  AdminSystemAuditsRouteRoute._addFileChildren(
+    AdminSystemAuditsRouteRouteChildren,
+  )
+
+interface AdminSystemHealthRouteRouteChildren {
+  AdminSystemHealthIndexRoute: typeof AdminSystemHealthIndexRoute
+}
+
+const AdminSystemHealthRouteRouteChildren: AdminSystemHealthRouteRouteChildren =
+  {
+    AdminSystemHealthIndexRoute: AdminSystemHealthIndexRoute,
+  }
+
+const AdminSystemHealthRouteRouteWithChildren =
+  AdminSystemHealthRouteRoute._addFileChildren(
+    AdminSystemHealthRouteRouteChildren,
+  )
+
+interface AdminSystemStatsRouteRouteChildren {
+  AdminSystemStatsIndexRoute: typeof AdminSystemStatsIndexRoute
+}
+
+const AdminSystemStatsRouteRouteChildren: AdminSystemStatsRouteRouteChildren = {
+  AdminSystemStatsIndexRoute: AdminSystemStatsIndexRoute,
+}
+
+const AdminSystemStatsRouteRouteWithChildren =
+  AdminSystemStatsRouteRoute._addFileChildren(
+    AdminSystemStatsRouteRouteChildren,
+  )
+
+interface AdminSystemRouteRouteChildren {
+  AdminSystemAuditsRouteRoute: typeof AdminSystemAuditsRouteRouteWithChildren
+  AdminSystemHealthRouteRoute: typeof AdminSystemHealthRouteRouteWithChildren
+  AdminSystemStatsRouteRoute: typeof AdminSystemStatsRouteRouteWithChildren
+  AdminSystemIndexRoute: typeof AdminSystemIndexRoute
+}
+
+const AdminSystemRouteRouteChildren: AdminSystemRouteRouteChildren = {
+  AdminSystemAuditsRouteRoute: AdminSystemAuditsRouteRouteWithChildren,
+  AdminSystemHealthRouteRoute: AdminSystemHealthRouteRouteWithChildren,
+  AdminSystemStatsRouteRoute: AdminSystemStatsRouteRouteWithChildren,
+  AdminSystemIndexRoute: AdminSystemIndexRoute,
+}
+
+const AdminSystemRouteRouteWithChildren =
+  AdminSystemRouteRoute._addFileChildren(AdminSystemRouteRouteChildren)
+
+interface AdminRouteRouteChildren {
+  AdminLegacyRouteRoute: typeof AdminLegacyRouteRouteWithChildren
+  AdminDashboardRouteRoute: typeof AdminDashboardRouteRouteWithChildren
+  AdminManagementRouteRoute: typeof AdminManagementRouteRouteWithChildren
+  AdminSystemRouteRoute: typeof AdminSystemRouteRouteWithChildren
+}
+
+const AdminRouteRouteChildren: AdminRouteRouteChildren = {
+  AdminLegacyRouteRoute: AdminLegacyRouteRouteWithChildren,
+  AdminDashboardRouteRoute: AdminDashboardRouteRouteWithChildren,
+  AdminManagementRouteRoute: AdminManagementRouteRouteWithChildren,
+  AdminSystemRouteRoute: AdminSystemRouteRouteWithChildren,
+}
+
+const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
+  AdminRouteRouteChildren,
+)
+
+interface ForbiddenRouteRouteChildren {
+  ForbiddenIndexRoute: typeof ForbiddenIndexRoute
+}
+
+const ForbiddenRouteRouteChildren: ForbiddenRouteRouteChildren = {
+  ForbiddenIndexRoute: ForbiddenIndexRoute,
+}
+
+const ForbiddenRouteRouteWithChildren = ForbiddenRouteRoute._addFileChildren(
+  ForbiddenRouteRouteChildren,
+)
+
+interface SignInRouteRouteChildren {
+  SignInIndexRoute: typeof SignInIndexRoute
+}
+
+const SignInRouteRouteChildren: SignInRouteRouteChildren = {
+  SignInIndexRoute: SignInIndexRoute,
+}
+
+const SignInRouteRouteWithChildren = SignInRouteRoute._addFileChildren(
+  SignInRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  DashboardRoute: DashboardRoute,
-  ForbiddenRoute: ForbiddenRoute,
-  SignInRoute: SignInRoute,
+  AdminRouteRoute: AdminRouteRouteWithChildren,
+  ForbiddenRouteRoute: ForbiddenRouteRouteWithChildren,
+  SignInRouteRoute: SignInRouteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

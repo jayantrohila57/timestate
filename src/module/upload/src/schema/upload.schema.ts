@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { maxInlineBytes, params } from "@timestate/module-private-files/schemas";
 import { rpcProcedureInput } from "@timestate/packages-errors";
+
 export const chunkMaxBytes = 512 * 1024;
 export const uploadStatus = z.enum(["initiated", "uploading", "completed", "canceled", "failed"]);
 const hash = z.string().regex(/^[0-9a-f]{64}$/u);

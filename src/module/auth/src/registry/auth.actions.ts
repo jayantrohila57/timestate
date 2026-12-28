@@ -1,4 +1,5 @@
 import { defineModuleActions } from "@timestate/feature-actions";
+
 export const authActions = defineModuleActions("auth", [
   {
     id: "signup.auth",
@@ -32,5 +33,14 @@ export const authActions = defineModuleActions("auth", [
     resource: "auth",
     operation: "signout",
     audit: true,
+  },
+  {
+    id: "stats.auth",
+    name: "Auth stats",
+    description: "Authenticated auth statistics",
+    resource: "auth",
+    operation: "stats",
+    audit: false,
+    mcp: { enabled: true, name: "stats_auth", readOnly: true, rpcPath: ["stats", "auth"] },
   },
 ]);

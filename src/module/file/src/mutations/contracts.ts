@@ -4,21 +4,21 @@ import { deletedSchema, fileRecordSchema, inputs } from "../schema/file.schema.j
 
 export const fileUpload = defineMutationProcedure(
   "file",
-  "privateFiles/fileUpload",
+  "library/fileUpload",
   inputs.fileUpload,
   fileRecordSchema,
 );
 
 export const fileUpdate = defineMutationProcedure(
   "file",
-  "privateFiles/fileUpdate",
+  "library/fileUpdate",
   inputs.fileUpdate,
   fileRecordSchema,
 );
 
 export const fileDelete = defineMutationProcedure(
   "file",
-  "privateFiles/fileDelete",
+  "library/fileDelete",
   inputs.fileDelete,
   deletedSchema,
 );

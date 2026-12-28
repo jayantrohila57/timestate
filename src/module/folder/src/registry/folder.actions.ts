@@ -1,4 +1,5 @@
 import { defineModuleActions } from "@timestate/feature-actions";
+
 export const folderActions = defineModuleActions("folder", [
   {
     id: "create.folder",
@@ -70,5 +71,14 @@ export const folderActions = defineModuleActions("folder", [
       rpcPath: ["privateFiles", "folderDelete"],
     },
   },
+  {
+    id: "stats.folders",
+    name: "Folders stats",
+    description: "Authenticated folders statistics",
+    resource: "folders",
+    operation: "stats",
+    audit: false,
+    mcp: { enabled: true, name: "stats_folders", readOnly: true, rpcPath: ["stats", "folders"] },
+  },
 ]);
-export const folderReadActions = ["list.folder", "get.folder"] as const;
+export const folderReadActions = ["list.folder", "get.folder", "stats.folders"] as const;

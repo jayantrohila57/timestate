@@ -5,28 +5,28 @@ import { fileTagsRecord, tagRecord, taxonomyInputs } from "../schema/tag.schema.
 
 export const tagsCreate = defineMutationProcedure(
   "tag",
-  "privateFiles/tagsCreate",
+  "library/tagsCreate",
   taxonomyInputs.tagsCreate,
   tagRecord,
 );
 
 export const tagsUpdate = defineMutationProcedure(
   "tag",
-  "privateFiles/tagsUpdate",
+  "library/tagsUpdate",
   taxonomyInputs.tagsUpdate,
   tagRecord,
 );
 
 export const tagsDelete = defineMutationProcedure(
   "tag",
-  "privateFiles/tagsDelete",
+  "library/tagsDelete",
   taxonomyInputs.tagsDelete,
   deletedSchema,
 );
 
 export const fileTagsSet = defineMutationProcedure(
   "tag",
-  "privateFiles/fileTagsSet",
+  "library/fileTagsSet",
   taxonomyInputs.fileTagsSet,
   fileTagsRecord,
 );

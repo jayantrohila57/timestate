@@ -5,10 +5,11 @@ The local API exposes registered oRPC procedures at **`http://localhost:4001/api
 ## Tool surface and access
 
 - **62 tools** are registered from 65 non-Ollama REST operations, excluding account creation, credential sign-in and session sign-out. Those remain ordinary authentication transport; notification SSE is a separate authenticated subscription.
+- The Library API uses canonical `library.*` RPC and `/library/*` REST paths. Stable `privateFiles_*` and `stats_*` MCP tool names remain available through a compatibility router composed from the very same domain procedures. See [Library namespace](timestate-api.md#library-namespace).
 - The complete tool list is not public. Cookie-authenticated users discover up to 33 (`viewer`), 49 (`user`) or 62 (`admin`) tools. The same role and ownership restrictions apply to calls.
 - Bearer access additionally requires OAuth scopes. `mcp:read` permits read operations authorized by the user's role; `mcp:write` adds authorized mutations; `mcp:admin` adds administrative tools only for an actual administrator. Consent never elevates roles.
 - Anonymous clients receive an RFC 9728 `401` challenge with protected-resource metadata instead of tool discovery. Invalid or expired tokens are rejected. Neither credential exchange nor raw tokens are exposed as tools.
-- MCP and its authorization routes are loopback-only. The host checks peer, Host and Origin. Do not publish them through a proxy or forward them externally.
+- MCP and its authorization routes are loopback-only. The host checks peer, Host and Origin. Do not publish them through a proxy or forward them externally. The optional local browser gateway at `http://timestate.localhost` rejects MCP transport, OAuth and discovery paths rather than registering an alternate issuer or changing existing token audiences. Direct canonical localhost API access is unchanged.
 
 ## OAuth setup (Better Auth 1.7.29)
 

@@ -4,28 +4,28 @@ import { uploadInputs, uploadRecord } from "../schema/upload.schema.js";
 
 export const uploadInitiate = defineMutationProcedure(
   "upload",
-  "privateFiles/uploadInitiate",
+  "library/uploadInitiate",
   uploadInputs.initiate,
   uploadRecord,
 );
 
 export const uploadStage = defineMutationProcedure(
   "upload",
-  "privateFiles/uploadStage",
+  "library/uploadStage",
   uploadInputs.stage,
   uploadRecord,
 );
 
 export const uploadComplete = defineMutationProcedure(
   "upload",
-  "privateFiles/uploadComplete",
+  "library/uploadComplete",
   uploadInputs.complete,
   uploadRecord,
 );
 
 export const uploadCancel = defineMutationProcedure(
   "upload",
-  "privateFiles/uploadCancel",
+  "library/uploadCancel",
   uploadInputs.cancel,
   uploadRecord,
 );

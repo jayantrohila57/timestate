@@ -1,4 +1,5 @@
 import { defineModuleActions } from "@timestate/feature-actions";
+
 export const metadataActions = defineModuleActions("metadata", [
   {
     id: "get.metadata",
@@ -28,5 +29,14 @@ export const metadataActions = defineModuleActions("metadata", [
       rpcPath: ["privateFiles", "metadataInspect"],
     },
   },
+  {
+    id: "stats.metadata",
+    name: "Metadata stats",
+    description: "Authenticated metadata statistics",
+    resource: "metadata",
+    operation: "stats",
+    audit: false,
+    mcp: { enabled: true, name: "stats_metadata", readOnly: true, rpcPath: ["stats", "metadata"] },
+  },
 ]);
-export const metadataReadActions = ["get.metadata"] as const;
+export const metadataReadActions = ["get.metadata", "stats.metadata"] as const;

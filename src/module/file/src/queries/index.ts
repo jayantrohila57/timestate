@@ -22,3 +22,5 @@ export const useFileGet = (...args: Parameters<typeof fileGet.query>) =>
 export const callFileDownload = fileDownload.callEnvelope;
 export const useFileDownload = (...args: Parameters<typeof fileDownloadQueryOptions>) =>
   useQuery(fileDownloadQueryOptions(...args));
+
+export * from "./file.stats.query.js";

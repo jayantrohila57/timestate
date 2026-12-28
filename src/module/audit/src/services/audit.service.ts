@@ -6,6 +6,7 @@ import {
 } from "@timestate/feature-audit/query-store";
 import { forbiddenResponse } from "@timestate/feature-permissions";
 import { failed, success } from "@timestate/packages-errors";
+
 export const auditService = {
   async list(ctx: TimestateRpcContext, filter: ActivityFilter, _audit: boolean) {
     if (!(ctx.user && ctx.permissionPolicy.can(ctx.user, "list.audit")))

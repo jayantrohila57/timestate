@@ -40,6 +40,23 @@
     "unexpected": "कुछ गलत हो गया। फिर कोशिश करें।"
   },
   "Auth": {
+    "confirmPassword": "पासवर्ड की पुष्टि करें",
+    "passwordMismatch": "पासवर्ड मेल नहीं खाते।",
+    "signInPending": "साइन इन हो रहा है…",
+    "signInSuccess": "सफलतापूर्वक साइन इन किया।",
+    "signUpPending": "खाता बनाया जा रहा है…",
+    "signUpSuccess": "खाता सफलतापूर्वक बनाया गया।",
+    "signUpRejected": "खाता नहीं बन सका। विवरण जाँचें या साइन इन करें।",
+
+    "showPassword": "पासवर्ड दिखाएँ",
+    "hidePassword": "पासवर्ड छिपाएँ",
+    "credentialsSection": "खाते का विवरण",
+    "invalidEmail": "एक मान्य ईमेल पता दर्ज करें।",
+    "requiredPassword": "अपना पासवर्ड दर्ज करें।",
+    "passwordLength": "8–128 अक्षरों का पासवर्ड चुनें।",
+    "requiredName": "अपना नाम दर्ज करें।",
+    "submitting": "सबमिट हो रहा है…",
+
     "signIn": "साइन इन",
     "signUp": "खाता बनाएँ",
     "signOut": "साइन आउट",
@@ -53,5 +70,255 @@
     "submitSignIn": "साइन इन",
     "submitSignUp": "खाता बनाएँ",
     "protectedRedirect": "यह पेज देखने के लिए साइन इन करें।"
+  },
+  "Shell": {
+    "loadingNavigation": "लोड हो रहा है…",
+    "backToWorkspace": "कार्यक्षेत्र पर वापस जाएँ",
+    "webBrandDescription": "आपका कार्यक्षेत्र",
+    "authBrandDescription": "खाता प्रबंधन",
+    "consoleBrandDescription": "प्रशासन",
+    "systemTheme": "सिस्टम",
+    "headerActions": "हेडर कार्रवाइयाँ",
+    "accountMenu": "खाता मेनू",
+    "roleSummary": "भूमिकाएँ: {roles}",
+    "themeError": "थीम नहीं बदल सकी। पुनः प्रयास करें।",
+    "signOutError": "साइन आउट नहीं हो सका। पुनः प्रयास करें।",
+    "breadcrumbLabel": "ब्रेडक्रंब",
+    "breadcrumbHome": "होम",
+    "breadcrumbOverflow": "और पिछले पृष्ठ",
+    "itemCount": "{count, plural, one {# आइटम} other {# आइटम}}",
+    "unreadCount": "{count, plural, one {# अपठित} other {# अपठित}}",
+    "newBadge": "नया",
+    "betaBadge": "बीटा",
+    "navigation": "नेविगेशन",
+    "toggleNavigation": "नेविगेशन दिखाएँ या छिपाएँ",
+    "collapseNavigation": "नेविगेशन छिपाएँ",
+    "expandNavigation": "नेविगेशन दिखाएँ",
+    "goBack": "वापस जाएँ",
+    "toggleTheme": "रंग थीम बदलें",
+    "lightTheme": "हल्की",
+    "darkTheme": "गहरी",
+    "signOut": "साइन आउट",
+    "signingOut": "साइन आउट हो रहा है…"
+  },
+  "Console": {
+    "brand": "Timestate कंसोल",
+    "operatorTools": "ऑपरेटर उपकरण",
+    "dashboard": "डैशबोर्ड",
+    "users": "उपयोगकर्ता",
+    "userDetail": "उपयोगकर्ता विवरण",
+    "roles": "भूमिकाएँ",
+    "sessions": "सत्र",
+    "audits": "ऑडिट",
+    "health": "स्वास्थ्य स्थिति",
+    "stats": "आँकड़े",
+    "mcpClients": "MCP क्लाइंट",
+    "dashboardDescription": "इन्फ्रास्ट्रक्चर, पहुँच प्रबंधन और प्लेटफ़ॉर्म गतिविधि का अवलोकन।",
+    "usersDescription": "पंजीकृत उपयोगकर्ताओं, उनकी भूमिकाओं, स्थिति और प्रशासनिक पहुँच की समीक्षा करें।",
+    "userDetailDescription": "चयनित उपयोगकर्ता, निर्धारित भूमिकाओं, निलंबन स्थिति और सक्रिय सत्रों की समीक्षा करें।",
+    "rolesDescription": "प्लेटफ़ॉर्म की मानक भूमिकाएँ और दी गई अनुमतियाँ देखें।",
+    "sessionsDescription": "चयनित उपयोगकर्ता के सक्रिय सत्रों की समीक्षा करें और उन्हें रद्द करें।",
+    "auditsDescription": "रिकॉर्ड की गई प्रशासनिक कार्रवाइयों और उनके परिणामों की समीक्षा करें।",
+    "healthDescription": "API और इन्फ्रास्ट्रक्चर की निर्भर सेवाओं की स्थिति देखें।",
+    "statsDescription": "संचालन की संख्या, गतिविधि और ऑडिट आँकड़े देखें।",
+    "mcpClientsDescription": "पंजीकृत MCP क्लाइंट और उनकी पहुँच सेटिंग्स देखें।",
+    "checkingSession": "सत्र की जाँच हो रही है",
+    "checkingSessionDescription": "ऑपरेटर की पहुँच सत्यापित की जा रही है।",
+    "backToSignIn": "साइन इन पर वापस",
+    "signInMissingSession": "साइन इन हुआ, लेकिन सत्र नहीं मिला। फिर कोशिश करें।",
+    "notFoundTitle": "पेज नहीं मिला",
+    "notFoundDescription": "यह पता उपलब्ध नहीं है।",
+    "goHome": "मुखपृष्ठ पर जाएँ",
+    "groups": {
+      "management": "प्रबंधन",
+      "system": "सिस्टम"
+    },
+    "userRolesDescription": "चयनित उपयोगकर्ता की मानक भूमिकाओं की समीक्षा करें और उन्हें बदलें।",
+    "userStatusDescription": "चयनित उपयोगकर्ता की पहुँच निलंबित या फिर सक्रिय करें।",
+    "userSessionsDescription": "चयनित उपयोगकर्ता के सत्रों की समीक्षा करें और उन्हें रद्द करें।",
+    "roleDetailDescription": "चयनित मानक भूमिका और उसकी अनुमतियाँ देखें।",
+    "auditDetailDescription": "चयनित प्रशासनिक ऑडिट घटना और उसका परिणाम देखें।",
+    "userRoles": "उपयोगकर्ता भूमिकाएँ संपादित करें",
+    "userStatus": "उपयोगकर्ता स्थिति",
+    "userSessions": "उपयोगकर्ता सत्र",
+    "roleDetail": "भूमिका विवरण",
+    "auditDetail": "ऑडिट घटना विवरण",
+    "managementTitle": "प्रबंधन",
+    "managementDescription": "प्लेटफ़ॉर्म उपयोगकर्ताओं, भूमिकाओं और सत्रों का प्रबंधन करें।",
+    "systemTitle": "सिस्टम",
+    "systemDescription": "इन्फ्रास्ट्रक्चर की स्थिति, ऑडिट गतिविधि और प्लेटफ़ॉर्म के आँकड़े देखें।"
+  },
+  "Web": {
+    "workspace": "कार्यक्षेत्र",
+    "homeDescription": "अपने दस्तावेज़ निजी कार्यक्षेत्र में व्यवस्थित करें।",
+    "getStarted": "शुरू करें",
+    "notFoundTitle": "पेज नहीं मिला",
+    "notFoundDescription": "यह पता उपलब्ध नहीं है।",
+    "goHome": "मुखपृष्ठ पर जाएँ",
+    "rolesLabel": "भूमिकाएँ",
+    "nav": {
+      "files": "फ़ाइलें",
+      "uploads": "अपलोड",
+      "categories": "श्रेणियाँ",
+      "tags": "टैग",
+      "notifications": "सूचनाएँ",
+      "activity": "गतिविधि",
+      "stats": "आँकड़े",
+      "account": "खाता",
+      "folders": "फ़ोल्डर",
+      "bin": "बिन",
+      "settings": "सेटिंग्स",
+      "history": "इतिहास",
+      "overview": "अवलोकन",
+      "storage": "स्टोरेज",
+      "toggleLibrary": "पुस्तकालय नेविगेशन टॉगल करें",
+      "library": "पुस्तकालय",
+      "resourcesGroup": "संसाधन",
+      "mainGroup": "मुख्य",
+      "settingsGroup": "प्राथमिकताएँ"
+    },
+    "pages": {
+      "uploads": {
+        "title": "इतिहास",
+        "description": "अपलोड इतिहास और प्रसंस्करण की स्थिति देखें।"
+      },
+      "categories": {
+        "title": "श्रेणियाँ",
+        "description": "इंटरफ़ेस जुड़ने पर यहाँ दस्तावेज़ों की श्रेणियाँ प्रबंधित करें।"
+      },
+      "tags": {
+        "title": "टैग",
+        "description": "इंटरफ़ेस जुड़ने पर फ़ाइलों के लेबल प्रबंधित करें।"
+      },
+      "notifications": {
+        "title": "सूचनाएँ",
+        "description": "सूचना इनबॉक्स यहाँ जोड़ा जाएगा।"
+      },
+      "activity": {
+        "title": "गतिविधि",
+        "description": "इंटरफ़ेस जुड़ने पर यहाँ खाते की गतिविधि देखें।"
+      },
+      "stats": {
+        "title": "आँकड़े",
+        "description": "कार्यक्षेत्र के ग्राफ़ और आँकड़े यहाँ जोड़े जाएँगे।"
+      },
+      "fileDetail": {
+        "title": "फ़ाइल विवरण",
+        "description": "फ़ाइल की जानकारी, मेटाडेटा निरीक्षण और डाउनलोड विवरण यहाँ जोड़े जाएँगे।"
+      },
+      "fileCreate": {
+        "title": "फ़ाइल अपलोड",
+        "description": "अपलोड इंटरफ़ेस जुड़ने पर नया दस्तावेज़ अपलोड करें।"
+      },
+      "fileEdit": {
+        "title": "फ़ाइल संपादित करें",
+        "description": "संपादक जुड़ने पर फ़ाइल का नाम बदलें या स्थान बदलें।"
+      },
+      "fileMetadata": {
+        "title": "फ़ाइल मेटाडेटा",
+        "description": "फ़ाइल के मेटाडेटा निरीक्षण की समीक्षा करें और ज़रूरत पड़ने पर दोबारा प्रयास करें।"
+      },
+      "fileCategory": {
+        "title": "फ़ाइल श्रेणी",
+        "description": "चयनित फ़ाइल की श्रेणी देखें या बदलें।"
+      },
+      "fileTags": {
+        "title": "फ़ाइल टैग",
+        "description": "चयनित फ़ाइल के लेबल देखें और प्रबंधित करें।"
+      },
+      "folders": {
+        "title": "फ़ोल्डर",
+        "description": "सूची जुड़ने पर कार्यक्षेत्र के फ़ोल्डर देखें और प्रबंधित करें।"
+      },
+      "folderCreate": {
+        "title": "फ़ोल्डर बनाएँ",
+        "description": "इंटरफ़ेस जुड़ने पर फ़ोल्डर बनाएँ।"
+      },
+      "folderDetail": {
+        "title": "फ़ोल्डर विवरण",
+        "description": "चयनित फ़ोल्डर की जानकारी देखें।"
+      },
+      "folderEdit": {
+        "title": "फ़ोल्डर संपादित करें",
+        "description": "संपादक जुड़ने पर फ़ोल्डर का नाम या स्थान बदलें।"
+      },
+      "uploadDetail": {
+        "title": "अपलोड विवरण",
+        "description": "चयनित अपलोड की स्थिति और प्रगति देखें।"
+      },
+      "tagCreate": {
+        "title": "टैग बनाएँ",
+        "description": "इंटरफ़ेस जुड़ने पर दोबारा इस्तेमाल योग्य टैग बनाएँ।"
+      },
+      "tagDetail": {
+        "title": "टैग विवरण",
+        "description": "उपलब्ध टैग सूची में चयनित टैग देखें।"
+      },
+      "tagEdit": {
+        "title": "टैग संपादित करें",
+        "description": "संपादक जुड़ने पर चयनित टैग अपडेट करें।"
+      },
+      "activityDetail": {
+        "title": "गतिविधि विवरण",
+        "description": "चयनित गतिविधि और उसके परिणाम की समीक्षा करें।"
+      },
+      "bin": {
+        "title": "बिन",
+        "description": "हटाए गए आइटम के लिए यह स्थान आरक्षित है। बिन सूची और पुनर्स्थापना सुविधा अभी नहीं जुड़ी है।"
+      }
+    },
+    "groups": {
+      "workspace": "कार्यक्षेत्र",
+      "personal": "व्यक्तिगत"
+    },
+    "sections": {
+      "workspaceTitle": "कार्यक्षेत्र",
+      "workspaceDescription": "अपनी फ़ाइलें, फ़ोल्डर, अपलोड और दस्तावेज़ों का संगठन प्रबंधित करें।",
+      "personalTitle": "व्यक्तिगत",
+      "personalDescription": "अपने खाते, गतिविधि और सूचनाओं का प्रबंधन करें।",
+      "libraryTitle": "पुस्तकालय",
+      "libraryDescription": "अपनी फ़ाइलें, फ़ोल्डर, अपलोड, श्रेणियाँ और टैग प्रबंधित करें।",
+      "settingsTitle": "सेटिंग्स",
+      "settingsDescription": "श्रेणी और टैग प्रबंधन की सुविधा यहाँ जोड़ी जाएगी।",
+      "overviewTitle": "अवलोकन",
+      "overviewDescription": "आपके कार्यक्षेत्र का अवलोकन।",
+      "storageTitle": "स्टोरेज",
+      "storageDescription": "कार्यक्षेत्र स्टोरेज और उपयोग।",
+      "appSettingsTitle": "सेटिंग्स",
+      "appSettingsDescription": "कार्यक्षेत्र ऐप की सेटिंग्स।"
+    },
+    "actions": {
+      "upload": "अपलोड करें"
+    },
+    "uploadSheet": {
+      "title": "फ़ाइलें अपलोड करें",
+      "description": "अपलोड प्रक्रिया यहाँ जोड़ी जाएगी।",
+      "close": "बंद करें"
+    }
+  },
+  "RouteStates": {
+    "pending": {
+      "title": "पेज लोड हो रहा है",
+      "description": "पेज तैयार होने तक कृपया प्रतीक्षा करें।"
+    },
+    "error": {
+      "title": "यह पेज लोड नहीं हो सका",
+      "description": "कुछ गड़बड़ हुई। फिर से कोशिश करें या किसी सुरक्षित पेज पर लौटें।"
+    },
+    "notFound": {
+      "title": "पेज नहीं मिला",
+      "description": "यह पेज मौजूद नहीं है या अब उपलब्ध नहीं है।"
+    },
+    "forbidden": {
+      "title": "प्रवेश अस्वीकृत",
+      "description": "आपके मौजूदा खाते को यह पेज देखने की अनुमति नहीं है।"
+    },
+    "empty": {
+      "title": "अभी यहाँ कुछ नहीं है",
+      "description": "दिखाने के लिए कोई सामग्री नहीं है।"
+    },
+    "retry": "फिर से कोशिश करें",
+    "home": "होम पर जाएँ",
+    "back": "सेक्शन पर वापस जाएँ"
   }
 }

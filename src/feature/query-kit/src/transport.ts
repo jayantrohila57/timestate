@@ -16,7 +16,11 @@ export type TimestateClientConfig = {
   readonly apiOrigin?: string;
   readonly credentials?: RequestCredentials;
   readonly signal?: AbortSignal;
+  /** Client presentation minimum, measured from the real request start. */
+  readonly minimumDurationMs?: number;
 };
+
+export const DEFAULT_RPC_MINIMUM_DURATION_MS = 500;
 
 const RPC_PREFIX = "/api/rpc" as const;
 
@@ -50,11 +54,41 @@ export function parseTimestateEnvelope<T>(payload: unknown): TimestateResponse<T
   return envelope;
 }
 
-/**
- * Call a single oRPC procedure with locale headers and session cookies.
- * Returns the envelope even when HTTP status is non-2xx.
- */
+/** Wait only for the presentation remainder; abort cancels the wait immediately. */
+function waitForMinimumDuration(duration: number, signal?: AbortSignal): Promise<void> {
+  signal?.throwIfAborted();
+  if (duration <= 0) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    function onAbort() {
+      clearTimeout(timer);
+      reject(signal?.reason);
+    }
+    const timer = setTimeout(() => {
+      signal?.removeEventListener("abort", onAbort);
+      resolve();
+    }, duration);
+    signal?.addEventListener("abort", onAbort, { once: true });
+  });
+}
+
+/** Shared browser oRPC envelope transport. Network starts now; fast results stay pending at least the configured minimum. */
 export async function timestateRpcCall<TData>(
+  procedure: string,
+  input: RpcProcedureInput,
+  preferences: DisplayPreferences,
+  config: TimestateClientConfig = {},
+): Promise<TimestateResponse<TData>> {
+  const started = performance.now();
+  const minimum = config.minimumDurationMs ?? DEFAULT_RPC_MINIMUM_DURATION_MS;
+  try {
+    return await callRpcEnvelope<TData>(procedure, input, preferences, config);
+  } finally {
+    await waitForMinimumDuration(minimum - (performance.now() - started), config.signal);
+  }
+}
+
+/** Real JSON request; direct REST, MCP, SSE and uploads do not pass through this wrapper. */
+async function callRpcEnvelope<TData>(
   procedure: string,
   input: RpcProcedureInput,
   preferences: DisplayPreferences,

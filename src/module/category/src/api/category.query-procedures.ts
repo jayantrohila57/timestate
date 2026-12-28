@@ -13,8 +13,8 @@ export function categoryQueryProcedures() {
       .meta(
         restRoute(
           "GET",
-          "/categories",
-          "Categories",
+          "/library/categories",
+          "Library · Categories",
           routeDocs("List categories", examples.listCategoriesRecord, false),
         ),
       )
@@ -23,7 +23,7 @@ export function categoryQueryProcedures() {
       .handler(({ context, input }) =>
         runEnvelope(
           context,
-          { procedure: "privateFiles.categoriesList" },
+          { procedure: "library.categoriesList" },
           taxonomyInputs.categoriesList,
           input,
           () =>
@@ -36,8 +36,8 @@ export function categoryQueryProcedures() {
       .meta(
         restRoute(
           "GET",
-          "/files/{id}/category",
-          "Categories",
+          "/library/files/{id}/category",
+          "Library · Categories",
           routeDocs("Get file category", examples.categoryRecord, false),
         ),
       )
@@ -46,7 +46,7 @@ export function categoryQueryProcedures() {
       .handler(({ context, input }) =>
         runEnvelope(
           context,
-          { procedure: "privateFiles.categoryGet" },
+          { procedure: "library.categoryGet" },
           taxonomyInputs.categoryGet,
           input,
           (req) =>

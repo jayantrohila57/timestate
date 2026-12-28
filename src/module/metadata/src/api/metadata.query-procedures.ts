@@ -13,8 +13,8 @@ export function metadataQueryProcedures() {
       .meta(
         restRoute(
           "GET",
-          "/files/{id}/metadata",
-          "Metadata",
+          "/library/files/{id}/metadata",
+          "Library · Metadata",
           routeDocs(
             "Get file metadata",
             {
@@ -32,15 +32,10 @@ export function metadataQueryProcedures() {
       .input(metadataInput.clientSchema)
       .output(timestateResponseSchema(metadataRecord))
       .handler(({ context, input }) =>
-        runEnvelope(
-          context,
-          { procedure: "privateFiles.metadataGet" },
-          metadataInput,
-          input,
-          (req) =>
-            privateFilesAction(context, "get.metadata", params.parse(req.params).id, () =>
-              privateFilesMetadataService.get(context, params.parse(req.params).id),
-            ),
+        runEnvelope(context, { procedure: "library.metadataGet" }, metadataInput, input, (req) =>
+          privateFilesAction(context, "get.metadata", params.parse(req.params).id, () =>
+            privateFilesMetadataService.get(context, params.parse(req.params).id),
+          ),
         ),
       ),
   };

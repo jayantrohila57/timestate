@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { defineModuleEvents } from "@timestate/feature-events";
+
 export const categoryEvents = defineModuleEvents("category", [
   {
     id: "category.assigned",

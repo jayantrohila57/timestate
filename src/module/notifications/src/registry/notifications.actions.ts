@@ -1,4 +1,5 @@
 import { defineModuleActions } from "@timestate/feature-actions";
+
 export const notificationActions = defineModuleActions("notifications", [
   {
     id: "list.notification",
@@ -63,5 +64,19 @@ export const notificationActions = defineModuleActions("notifications", [
     resource: "notification",
     operation: "stream",
     audit: false,
+  },
+  {
+    id: "stats.notifications",
+    name: "Notifications stats",
+    description: "Authenticated notifications statistics",
+    resource: "notifications",
+    operation: "stats",
+    audit: false,
+    mcp: {
+      enabled: true,
+      name: "stats_notifications",
+      readOnly: true,
+      rpcPath: ["stats", "notifications"],
+    },
   },
 ]);

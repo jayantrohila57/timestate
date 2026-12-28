@@ -79,7 +79,8 @@ describe("createServer", () => {
       ).toMatchObject({ status: "failed", error: { code: "AUTH_REJECTED" } });
       expect(spec.paths["/auth/sign-up"].post.responses["201"]).toBeDefined();
       expect(spec.paths["/banks"]).toBeUndefined();
-      expect(spec.paths["/folders"].post).toBeDefined();
+      expect(spec.paths["/library/folders"].post).toBeDefined();
+      expect(spec.paths["/folders"]).toBeUndefined();
       expect(spec.paths["/health/db/ok"].get.responses["503"]).toBeDefined();
       const healthExamples =
         spec.paths["/health/db/summary"].get.responses["200"].content["application/json"].examples;

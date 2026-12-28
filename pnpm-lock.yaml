@@ -315,6 +315,9 @@ catalogs:
     zod:
       specifier: ^4.6.7
       version: 4.6.7
+    zustand:
+      specifier: 5.1.1
+      version: 5.1.1
 
 importers:
 
@@ -323,6 +326,9 @@ importers:
       '@biomejs/biome':
         specifier: ^2.6.10
         version: 2.6.10
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
       lefthook:
         specifier: 'catalog:'
         version: 2.3.1
@@ -385,7 +391,7 @@ importers:
         specifier: 'catalog:'
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(jsdom@26.1.0)(vite@6.4.6(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15))
 
-  src/apps/timestate-console:
+  src/apps/timestate-auth:
     dependencies:
       '@tanstack/react-query':
         specifier: 'catalog:'
@@ -393,12 +399,21 @@ importers:
       '@tanstack/react-router':
         specifier: 'catalog:'
         version: 1.171.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@timestate/feature-font-kit':
+        specifier: workspace:*
+        version: link:../../feature/font-kit
       '@timestate/feature-intl':
         specifier: workspace:*
         version: link:../../feature/intl
       '@timestate/feature-query-kit':
         specifier: workspace:*
         version: link:../../feature/query-kit
+      '@timestate/feature-shell-kit':
+        specifier: workspace:*
+        version: link:../../feature/shell-kit
+      '@timestate/feature-url-registry':
+        specifier: workspace:*
+        version: link:../../feature/url-registry
       '@timestate/module-auth':
         specifier: workspace:*
         version: link:../../module/auth
@@ -408,15 +423,118 @@ importers:
       '@timestate/packages-errors':
         specifier: workspace:*
         version: link:../../packages/errors
+      '@timestate/packages-ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      lucide-react:
+        specifier: 1.96.0
+        version: 1.96.0(@types/react@19.3.3)(react@19.3.1)
       react:
         specifier: 'catalog:'
         version: 19.3.1
       react-dom:
         specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
+      use-intl:
+        specifier: 'catalog:'
+        version: 4.15.1(@types/react@19.3.3)(react@19.3.1)
       zod:
         specifier: 'catalog:'
         version: 4.6.7
+      zustand:
+        specifier: 'catalog:'
+        version: 5.1.1(@types/react@19.3.3)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
+    devDependencies:
+      '@tailwindcss/vite':
+        specifier: 'catalog:'
+        version: 4.3.5(vite@6.4.6(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15))
+      '@tanstack/router-plugin':
+        specifier: 'catalog:'
+        version: 1.170.1(@tanstack/react-router@1.171.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(esbuild@0.28.2)(rollup@4.70.0)(vite@6.4.6(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15))
+      '@testing-library/react':
+        specifier: 'catalog:'
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@timestate/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: 'catalog:'
+        version: 19.3.0(@types/react@19.3.3)
+      '@vitejs/plugin-react':
+        specifier: 'catalog:'
+        version: 4.7.0(vite@6.4.6(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15))
+      jsdom:
+        specifier: 'catalog:'
+        version: 26.1.0
+      tailwindcss:
+        specifier: 'catalog:'
+        version: 4.3.5
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vite:
+        specifier: 'catalog:'
+        version: 6.4.6(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(jsdom@26.1.0)(vite@6.4.6(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15))
+
+  src/apps/timestate-console:
+    dependencies:
+      '@tanstack/react-query':
+        specifier: 'catalog:'
+        version: 5.108.4(@types/react@19.3.3)(react@19.3.1)
+      '@tanstack/react-router':
+        specifier: 'catalog:'
+        version: 1.171.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@timestate/feature-font-kit':
+        specifier: workspace:*
+        version: link:../../feature/font-kit
+      '@timestate/feature-intl':
+        specifier: workspace:*
+        version: link:../../feature/intl
+      '@timestate/feature-query-kit':
+        specifier: workspace:*
+        version: link:../../feature/query-kit
+      '@timestate/feature-shell-kit':
+        specifier: workspace:*
+        version: link:../../feature/shell-kit
+      '@timestate/feature-url-registry':
+        specifier: workspace:*
+        version: link:../../feature/url-registry
+      '@timestate/module-auth':
+        specifier: workspace:*
+        version: link:../../module/auth
+      '@timestate/packages-config':
+        specifier: workspace:*
+        version: link:../../packages/config
+      '@timestate/packages-errors':
+        specifier: workspace:*
+        version: link:../../packages/errors
+      '@timestate/packages-ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      lucide-react:
+        specifier: 1.96.0
+        version: 1.96.0(@types/react@19.3.3)(react@19.3.1)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.1(react@19.3.1)
+      use-intl:
+        specifier: 'catalog:'
+        version: 4.15.1(@types/react@19.3.3)(react@19.3.1)
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+      zustand:
+        specifier: 'catalog:'
+        version: 5.1.1(@types/react@19.3.3)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
     devDependencies:
       '@tailwindcss/vite':
         specifier: 'catalog:'
@@ -463,12 +581,24 @@ importers:
       '@tanstack/react-router':
         specifier: 'catalog:'
         version: 1.171.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@timestate/feature-font-kit':
+        specifier: workspace:*
+        version: link:../../feature/font-kit
       '@timestate/feature-intl':
         specifier: workspace:*
         version: link:../../feature/intl
       '@timestate/feature-query-kit':
         specifier: workspace:*
         version: link:../../feature/query-kit
+      '@timestate/feature-sheet-manager':
+        specifier: workspace:*
+        version: link:../../feature/sheet-manager
+      '@timestate/feature-shell-kit':
+        specifier: workspace:*
+        version: link:../../feature/shell-kit
+      '@timestate/feature-url-registry':
+        specifier: workspace:*
+        version: link:../../feature/url-registry
       '@timestate/module-auth':
         specifier: workspace:*
         version: link:../../module/auth
@@ -487,6 +617,12 @@ importers:
       '@timestate/packages-errors':
         specifier: workspace:*
         version: link:../../packages/errors
+      '@timestate/packages-ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      lucide-react:
+        specifier: 1.96.0
+        version: 1.96.0(@types/react@19.3.3)(react@19.3.1)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -499,6 +635,9 @@ importers:
       zod:
         specifier: 'catalog:'
         version: 4.6.7
+      zustand:
+        specifier: 'catalog:'
+        version: 5.1.1(@types/react@19.3.3)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
     devDependencies:
       '@tailwindcss/vite':
         specifier: 'catalog:'
@@ -576,6 +715,9 @@ importers:
 
   src/feature:
     dependencies:
+      '@timestate/feature-action-kit':
+        specifier: workspace:*
+        version: link:action-kit
       '@timestate/feature-actions':
         specifier: workspace:*
         version: link:actions
@@ -588,12 +730,21 @@ importers:
       '@timestate/feature-auth':
         specifier: workspace:*
         version: link:auth
+      '@timestate/feature-breadcrumbs-kit':
+        specifier: workspace:*
+        version: link:breadcrumbs-kit
       '@timestate/feature-events':
         specifier: workspace:*
         version: link:events
+      '@timestate/feature-font-kit':
+        specifier: workspace:*
+        version: link:font-kit
       '@timestate/feature-intl':
         specifier: workspace:*
         version: link:intl
+      '@timestate/feature-metrics':
+        specifier: workspace:*
+        version: link:metrics
       '@timestate/feature-object-storage':
         specifier: workspace:*
         version: link:object-storage
@@ -609,6 +760,40 @@ importers:
       '@timestate/feature-realtime':
         specifier: workspace:*
         version: link:realtime
+      '@timestate/feature-sheet-manager':
+        specifier: workspace:*
+        version: link:sheet-manager
+      '@timestate/feature-shell-kit':
+        specifier: workspace:*
+        version: link:shell-kit
+      '@timestate/feature-url-registry':
+        specifier: workspace:*
+        version: link:url-registry
+
+  src/feature/action-kit:
+    dependencies:
+      '@timestate/packages-ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      lucide-react:
+        specifier: 1.96.0
+        version: 1.96.0(@types/react@19.3.3)(react@19.3.1)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+    devDependencies:
+      '@timestate/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
 
   src/feature/actions:
     dependencies:
@@ -755,6 +940,31 @@ importers:
         specifier: 'catalog:'
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(jsdom@26.1.0)(vite@6.4.6(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15))
 
+  src/feature/breadcrumbs-kit:
+    dependencies:
+      '@timestate/packages-ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      lucide-react:
+        specifier: 1.96.0
+        version: 1.96.0(@types/react@19.3.3)(react@19.3.1)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+    devDependencies:
+      '@timestate/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+
   src/feature/events:
     dependencies:
       '@timestate/feature-actions':
@@ -779,6 +989,82 @@ importers:
       vitest:
         specifier: 'catalog:'
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(jsdom@26.1.0)(vite@6.4.6(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15))
+
+  src/feature/field-kit:
+    dependencies:
+      '@base-ui/react':
+        specifier: 1.10.0
+        version: 1.10.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@timestate/packages-ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      lucide-react:
+        specifier: 1.96.0
+        version: 1.96.0(@types/react@19.3.3)(react@19.3.1)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@timestate/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: 'catalog:'
+        version: 19.3.0(@types/react@19.3.3)
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+
+  src/feature/font-kit: {}
+
+  src/feature/form-kit:
+    dependencies:
+      '@base-ui/react':
+        specifier: 1.10.0
+        version: 1.10.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@hookform/resolvers':
+        specifier: 5.9.2
+        version: 5.9.2(@standard-schema/spec@1.1.0)(ajv@8.20.0)(react-hook-form@7.91.0(@types/react@19.3.3)(react@19.3.1))(zod@4.6.7)
+      '@timestate/packages-ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.1(react@19.3.1)
+      react-hook-form:
+        specifier: 7.91.0
+        version: 7.91.0(@types/react@19.3.3)(react@19.3.1)
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@timestate/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: 'catalog:'
+        version: 19.3.0(@types/react@19.3.3)
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
 
   src/feature/intl:
     dependencies:
@@ -807,6 +1093,37 @@ importers:
       vitest:
         specifier: 'catalog:'
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(jsdom@26.1.0)(vite@6.4.6(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15))
+
+  src/feature/metrics:
+    dependencies:
+      '@timestate/feature-permissions':
+        specifier: workspace:*
+        version: link:../permissions
+      '@timestate/packages-db':
+        specifier: workspace:*
+        version: link:../../packages/db
+      '@timestate/packages-errors':
+        specifier: workspace:*
+        version: link:../../packages/errors
+      '@timestate/packages-rpc':
+        specifier: workspace:*
+        version: link:../../packages/rpc
+      drizzle-orm:
+        specifier: 'catalog:'
+        version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1)
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@timestate/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
 
   src/feature/object-storage:
     dependencies:
@@ -881,6 +1198,9 @@ importers:
       '@timestate/packages-errors':
         specifier: workspace:*
         version: link:../../packages/errors
+      '@timestate/packages-ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -963,6 +1283,93 @@ importers:
         specifier: 'catalog:'
         version: 4.6.7
 
+  src/feature/sheet-manager:
+    dependencies:
+      '@timestate/packages-ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      zustand:
+        specifier: 'catalog:'
+        version: 5.1.1(@types/react@19.3.3)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
+    devDependencies:
+      '@timestate/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+
+  src/feature/shell-kit:
+    dependencies:
+      '@timestate/feature-action-kit':
+        specifier: workspace:*
+        version: link:../action-kit
+      '@timestate/packages-ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      lucide-react:
+        specifier: 1.96.0
+        version: 1.96.0(@types/react@19.3.3)(react@19.3.1)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+    devDependencies:
+      '@timestate/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+
+  src/feature/url-registry:
+    dependencies:
+      '@timestate/feature-breadcrumbs-kit':
+        specifier: workspace:*
+        version: link:../breadcrumbs-kit
+      '@timestate/packages-config':
+        specifier: workspace:*
+        version: link:../../packages/config
+      lucide-react:
+        specifier: 1.96.0
+        version: 1.96.0(@types/react@19.3.3)(react@19.3.1)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      use-intl:
+        specifier: 'catalog:'
+        version: 4.15.1(@types/react@19.3.3)(react@19.3.1)
+      zustand:
+        specifier: 'catalog:'
+        version: 5.1.1(@types/react@19.3.3)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
+    devDependencies:
+      '@timestate/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+
   src/infra: {}
 
   src/module:
@@ -1009,9 +1416,6 @@ importers:
       '@timestate/module-session':
         specifier: workspace:*
         version: link:session
-      '@timestate/module-stats':
-        specifier: workspace:*
-        version: link:stats
       '@timestate/module-tag':
         specifier: workspace:*
         version: link:tag
@@ -1036,6 +1440,9 @@ importers:
       '@timestate/feature-audit':
         specifier: workspace:*
         version: link:../../feature/audit
+      '@timestate/feature-metrics':
+        specifier: workspace:*
+        version: link:../../feature/metrics
       '@timestate/feature-permissions':
         specifier: workspace:*
         version: link:../../feature/permissions
@@ -1107,6 +1514,9 @@ importers:
       '@timestate/feature-audit':
         specifier: workspace:*
         version: link:../../feature/audit
+      '@timestate/feature-metrics':
+        specifier: workspace:*
+        version: link:../../feature/metrics
       '@timestate/feature-permissions':
         specifier: workspace:*
         version: link:../../feature/permissions
@@ -1150,15 +1560,33 @@ importers:
       '@timestate/feature-auth':
         specifier: workspace:*
         version: link:../../feature/auth
+      '@timestate/feature-field-kit':
+        specifier: workspace:*
+        version: link:../../feature/field-kit
+      '@timestate/feature-form-kit':
+        specifier: workspace:*
+        version: link:../../feature/form-kit
+      '@timestate/feature-metrics':
+        specifier: workspace:*
+        version: link:../../feature/metrics
       '@timestate/feature-query-kit':
         specifier: workspace:*
         version: link:../../feature/query-kit
+      '@timestate/packages-db':
+        specifier: workspace:*
+        version: link:../../packages/db
       '@timestate/packages-errors':
         specifier: workspace:*
         version: link:../../packages/errors
       '@timestate/packages-rpc':
         specifier: workspace:*
         version: link:../../packages/rpc
+      '@timestate/packages-ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      drizzle-orm:
+        specifier: 'catalog:'
+        version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -1190,6 +1618,9 @@ importers:
       '@timestate/feature-events':
         specifier: workspace:*
         version: link:../../feature/events
+      '@timestate/feature-metrics':
+        specifier: workspace:*
+        version: link:../../feature/metrics
       '@timestate/feature-permissions':
         specifier: workspace:*
         version: link:../../feature/permissions
@@ -1242,6 +1673,9 @@ importers:
       '@timestate/feature-events':
         specifier: workspace:*
         version: link:../../feature/events
+      '@timestate/feature-metrics':
+        specifier: workspace:*
+        version: link:../../feature/metrics
       '@timestate/feature-object-storage':
         specifier: workspace:*
         version: link:../../feature/object-storage
@@ -1312,6 +1746,9 @@ importers:
       '@timestate/feature-events':
         specifier: workspace:*
         version: link:../../feature/events
+      '@timestate/feature-metrics':
+        specifier: workspace:*
+        version: link:../../feature/metrics
       '@timestate/feature-permissions':
         specifier: workspace:*
         version: link:../../feature/permissions
@@ -1456,6 +1893,9 @@ importers:
       '@timestate/feature-events':
         specifier: workspace:*
         version: link:../../feature/events
+      '@timestate/feature-metrics':
+        specifier: workspace:*
+        version: link:../../feature/metrics
       '@timestate/feature-object-storage':
         specifier: workspace:*
         version: link:../../feature/object-storage
@@ -1514,6 +1954,9 @@ importers:
       '@timestate/feature-actions':
         specifier: workspace:*
         version: link:../../feature/actions
+      '@timestate/feature-metrics':
+        specifier: workspace:*
+        version: link:../../feature/metrics
       '@timestate/feature-permissions':
         specifier: workspace:*
         version: link:../../feature/permissions
@@ -1702,46 +2145,6 @@ importers:
         specifier: 'catalog:'
         version: 7.0.2
 
-  src/module/stats:
-    dependencies:
-      '@tanstack/react-query':
-        specifier: 'catalog:'
-        version: 5.108.4(@types/react@19.3.3)(react@19.3.1)
-      '@timestate/feature-actions':
-        specifier: workspace:*
-        version: link:../../feature/actions
-      '@timestate/feature-permissions':
-        specifier: workspace:*
-        version: link:../../feature/permissions
-      '@timestate/feature-query-kit':
-        specifier: workspace:*
-        version: link:../../feature/query-kit
-      '@timestate/packages-db':
-        specifier: workspace:*
-        version: link:../../packages/db
-      '@timestate/packages-errors':
-        specifier: workspace:*
-        version: link:../../packages/errors
-      '@timestate/packages-rpc':
-        specifier: workspace:*
-        version: link:../../packages/rpc
-      drizzle-orm:
-        specifier: 'catalog:'
-        version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1)
-      zod:
-        specifier: 'catalog:'
-        version: 4.6.7
-    devDependencies:
-      '@timestate/packages-typescript-config':
-        specifier: workspace:*
-        version: link:../../packages/typescript-config
-      '@types/node':
-        specifier: 'catalog:'
-        version: 26.6.11
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-
   src/module/tag:
     dependencies:
       '@tanstack/react-query':
@@ -1753,6 +2156,9 @@ importers:
       '@timestate/feature-events':
         specifier: workspace:*
         version: link:../../feature/events
+      '@timestate/feature-metrics':
+        specifier: workspace:*
+        version: link:../../feature/metrics
       '@timestate/feature-permissions':
         specifier: workspace:*
         version: link:../../feature/permissions
@@ -1799,6 +2205,9 @@ importers:
       '@timestate/feature-events':
         specifier: workspace:*
         version: link:../../feature/events
+      '@timestate/feature-metrics':
+        specifier: workspace:*
+        version: link:../../feature/metrics
       '@timestate/feature-object-storage':
         specifier: workspace:*
         version: link:../../feature/object-storage
@@ -1826,9 +2235,15 @@ importers:
       '@timestate/packages-rpc':
         specifier: workspace:*
         version: link:../../packages/rpc
+      '@timestate/packages-ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       drizzle-orm:
         specifier: 'catalog:'
         version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1)
+      lucide-react:
+        specifier: 1.96.0
+        version: 1.96.0(@types/react@19.3.3)(react@19.3.1)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -1958,6 +2373,9 @@ importers:
       '@timestate/packages-time':
         specifier: workspace:*
         version: link:time
+      '@timestate/packages-ui':
+        specifier: workspace:*
+        version: link:ui
       '@timestate/packages-utils':
         specifier: workspace:*
         version: link:utils
@@ -2334,6 +2752,52 @@ importers:
 
   src/packages/typescript-config: {}
 
+  src/packages/ui:
+    dependencies:
+      '@base-ui/react':
+        specifier: 1.10.0
+        version: 1.10.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      class-variance-authority:
+        specifier: 0.7.1
+        version: 0.7.1
+      clsx:
+        specifier: 2.1.1
+        version: 2.1.1
+      lucide-react:
+        specifier: 1.96.0
+        version: 1.96.0(@types/react@19.3.3)(react@19.3.1)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.1(react@19.3.1)
+      tailwind-merge:
+        specifier: 3.7.3
+        version: 3.7.3
+    devDependencies:
+      '@timestate/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: 'catalog:'
+        version: 19.3.0(@types/react@19.3.3)
+      tailwindcss:
+        specifier: 'catalog:'
+        version: 4.3.5
+      tsc-alias:
+        specifier: 'catalog:'
+        version: 1.9.12
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+
   src/packages/utils:
     devDependencies:
       '@timestate/packages-typescript-config':
@@ -2512,6 +2976,32 @@ packages:
   '@babel/types@7.29.17':
     resolution: {integrity: sha512-kzo3lZUbI0gARA4QvhmOTH/aws2SrZ880ECQRIjPPSrdfBM0bZCkj1U7UN2fB0GNeXayqCiLVXa2+1jAhn377Q==}
     engines: {node: '>=6.9.0'}
+
+  '@base-ui/react@1.10.0':
+    resolution: {integrity: sha512-2Q9d8oJc8kLosXENpQrEknEKWq21CRn/Ow9IPR1JeCWryZAse3mnfzLnKIhH4qbePSenfFP8rUuSG8lhCknBBg==}
+    peerDependencies:
+      '@date-fns/tz': ^1.2.0
+      '@types/react': ^17 || ^18 || ^19
+      date-fns: ^4.0.0
+      react: ^17 || ^18 || ^19
+      react-dom: ^17 || ^18 || ^19
+    peerDependenciesMeta:
+      '@date-fns/tz':
+        optional: true
+      '@types/react':
+        optional: true
+      date-fns:
+        optional: true
+
+  '@base-ui/utils@0.6.0':
+    resolution: {integrity: sha512-zLmpsv3so/UFg9AwCFWKUHKQFwltkotaozIlfOYgSqlyIwTyaMwHijpcLZicXcuxiz5hxeeIVBA4IGjoRQ/vhQ==}
+    peerDependencies:
+      '@types/react': ^17 || ^18 || ^19
+      react: ^17 || ^18 || ^19
+      react-dom: ^17 || ^18 || ^19
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
 
   '@better-auth/core@1.7.29':
     resolution: {integrity: sha512-zLDC4nUtBz7t3uPM+TG6OukkALYQYi+IxWjBNX59ynSiyHomXLj0q2dDe6k61y3mFzhSAdDYhjZ/0D0W/LGcyw==}
@@ -3181,6 +3671,21 @@ packages:
   '@fastify/proxy-addr@5.1.3':
     resolution: {integrity: sha512-ptgIgB+abBNTs5lsKNvFaKMCauPaTOE6ZIjxJr3FxCLehmYQQKYGg4srwwNICR9QQlFrYw59jWAo+i9GalVCaw==}
 
+  '@floating-ui/core@1.8.1':
+    resolution: {integrity: sha512-ICELHXRERaMRzWhB8/3NbOyS+2C/bCmb1xblaZnXoI8Uv5L1vRLtw7ZHKKWC3OXstsWfBxQQRYFWnJbE4pR1lA==}
+
+  '@floating-ui/dom@1.8.1':
+    resolution: {integrity: sha512-KNnegGZCJPfvsRRI8EdkX2iV2VLeUgpRg2H7kN4a7YlYLHP1bT3KtN9PDMVdHRbKVSNiZTtyo+fLuVWFJ+RvxQ==}
+
+  '@floating-ui/react-dom@2.1.10':
+    resolution: {integrity: sha512-rbjyfi7cBNlrZQ1lV1v1WDz3U8C9licdR8uN0f2c3k3Oe7ows+ZEX8wXeMAeJDPaum007laTEP2P3KesMNOd3Q==}
+    peerDependencies:
+      react: '>=16.8.0'
+      react-dom: '>=16.8.0'
+
+  '@floating-ui/utils@0.2.13':
+    resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
+
   '@formatjs/fast-memoize@3.1.8':
     resolution: {integrity: sha512-Y9YFFfeBDkAWmLWD3LVNHbHlyELsP2lYRNoY6+QhtPh1/ujCiX5QYBzAqe0cWdkCxKVezHLt0qjWz1veEUV7UA==}
 
@@ -3189,6 +3694,84 @@ packages:
 
   '@formatjs/icu-skeleton-parser@2.1.13':
     resolution: {integrity: sha512-IdAJ9NrHn7AF0zqncD9UpxQozTYyJtbwwrZnJMEKVxTcOOXtVkUb2XYTpNOGTAv58NCsk0rjRB9G+i2SvBmGAQ==}
+
+  '@hookform/resolvers@5.9.2':
+    resolution: {integrity: sha512-RtjTnZqsC38s4NKp2XO3fD8IA5uyN4tB7McQ5C6uiMPcV+WWO8F+wVa3e+BXUpH2ScgxghAlwFRMVqjT9WChAQ==}
+    peerDependencies:
+      '@sinclair/typebox': '>=0.25.24'
+      '@standard-schema/spec': ^1.0.0
+      '@typeschema/main': '>=0.13.7'
+      '@vinejs/vine': ^2.0.0 || ^3.0.0 || ^4.0.0
+      ajv: ^8.12.0
+      ajv-errors: ^3.0.0
+      ajv-formats: ^2.1.1
+      arktype: ^2.0.0
+      ata-validator: ^1.23.0
+      class-transformer: '>=0.4.0'
+      class-validator: '>=0.12.0'
+      computed-types: ^1.0.0
+      effect: ^3.10.3
+      fluentvalidation-ts: ^3.0.0
+      fp-ts: ^2.7.0
+      io-ts: ^2.0.0
+      joi: ^17.0.0 || ^18.0.0
+      nope-validator: '>=0.12.0'
+      react-hook-form: ^7.55.0
+      superstruct: '>=0.12.0'
+      typanion: ^3.3.2
+      valibot: '>=0.31.0 || ^1.0.0-beta.4 || ^1.0.0-rc'
+      vest: '>=6.0.0'
+      yup: ^1.0.0
+      zod: ^3.25.0 || ^4.0.0
+    peerDependenciesMeta:
+      '@sinclair/typebox':
+        optional: true
+      '@standard-schema/spec':
+        optional: true
+      '@typeschema/main':
+        optional: true
+      '@vinejs/vine':
+        optional: true
+      ajv:
+        optional: true
+      ajv-errors:
+        optional: true
+      ajv-formats:
+        optional: true
+      arktype:
+        optional: true
+      ata-validator:
+        optional: true
+      class-transformer:
+        optional: true
+      class-validator:
+        optional: true
+      computed-types:
+        optional: true
+      effect:
+        optional: true
+      fluentvalidation-ts:
+        optional: true
+      fp-ts:
+        optional: true
+      io-ts:
+        optional: true
+      joi:
+        optional: true
+      nope-validator:
+        optional: true
+      superstruct:
+        optional: true
+      typanion:
+        optional: true
+      valibot:
+        optional: true
+      vest:
+        optional: true
+      yup:
+        optional: true
+      zod:
+        optional: true
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -3550,6 +4133,9 @@ packages:
 
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
+
+  '@standard-schema/utils@0.3.0':
+    resolution: {integrity: sha512-e7Mew686owMaPJVNNLs55PUvgz371nKgwsc4vxE49zsODpJEnxgxRo2y/OKrqueavXgZNMDVj3DdHFlaSAeU8g==}
 
   '@standard-server/aws-lambda@0.16.0':
     resolution: {integrity: sha512-UDrPHorUJbU3HkT35OCRnacJoX0YDtk0DYY6WegmZSZ6RP2X/En2OYymnYpDlVj6GM9jpWzDq+naarnoqj85KQ==}
@@ -4144,6 +4730,13 @@ packages:
     resolution: {integrity: sha512-TQMmc3w+5AxjpL8iIiwebF73dRDF4fBIieAqGn9RGCWaEVwQ6Fb2cGe31Yns0RRIzii5goJ1Y7xbMwo1TxMplw==}
     engines: {node: '>= 20.19.0'}
 
+  class-variance-authority@0.7.1:
+    resolution: {integrity: sha512-Ka+9Trutv7G8M6WT6SeiRWz792K5qEqIGEGzXKhAE6xOWAY6pPH8U+9IY3oCMv6kqTmLsv7Xh/2w2RigkePMsg==}
+
+  clsx@2.1.1:
+    resolution: {integrity: sha512-eYm0QWBtUrBWZWG0d386OGAw16Z995PiOVo2B7bjWSbHedGl5e0ZWaq65kOGgUSNesEIDkB9ISbTg/JK9dhCZA==}
+    engines: {node: '>=6'}
+
   commander@9.5.0:
     resolution: {integrity: sha512-KRs7WVDKg86PWiuAqhDrAQnTXZKraVcCc6vFdL14qrZ/DcWwuRo7VoiYXalXO7S5GKpqYiVEwCbgFDfxNHKJBQ==}
     engines: {node: ^12.20.0 || >=14}
@@ -4655,6 +5248,15 @@ packages:
   lru-cache@5.1.1:
     resolution: {integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==}
 
+  lucide-react@1.96.0:
+    resolution: {integrity: sha512-ctA7nWIg+xWPGZZDZbvoQuwelmaE0jFLu4NDujKRCLvIH49gV7K/IC0ed+B45YeKo3Gxkd7cEnbups/9k07hhw==}
+    peerDependencies:
+      '@types/react': '*'
+      react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+
   luxon@3.7.2:
     resolution: {integrity: sha512-vtEhXh/gNjI9Yg1u4jX/0YVPMvxzHuGgCm6tC5kZyb08yjGWGnqAjGJvcXbqQR2P3MyMEFnRbpcdFS6PBcLqew==}
     engines: {node: '>=12'}
@@ -4859,6 +5461,16 @@ packages:
     peerDependencies:
       react: ^19.3.1
 
+  react-hook-form@7.91.0:
+    resolution: {integrity: sha512-5BEBUnCBwa28AFXYTYmOaB/+CSpJ/+CWVASHEvIGUzFdHyUiPHeRhG7r5hOZ8nZi0yP7pbHdFNXO/p31EKTJFQ==}
+    engines: {node: '>=18.0.0'}
+    peerDependencies:
+      '@types/react': '*'
+      react: ^16.8.0 || ^17 || ^18 || ^19
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+
   react-is@17.0.2:
     resolution: {integrity: sha512-w2GsyukL62IJnlaff/nRegPQR94C/XXamvMWmSHRJ4y7Ts/4ocGRmTHvOs8PSE6pB3dWOrD/nueuU5sduBsQ4w==}
 
@@ -4884,6 +5496,9 @@ packages:
   require-from-string@2.0.2:
     resolution: {integrity: sha512-Xf0nWe6RseziFMu+Ap9biiUbmplq6S9/p+7w7YXP/JBHhrUDDUhwa+vANyubuqfZWTveU//DYVGsDG7RKL/vEw==}
     engines: {node: '>=0.10.0'}
+
+  reselect@5.4.0:
+    resolution: {integrity: sha512-ctMQkknXkJENJBshtyFPQ649/icfW2AwdPI5yKPUaRXeCgjm0a+TSfVv+KCin5BrvMp6j58VCnfU4gDXiFEQEQ==}
 
   resolve-pkg-maps@1.0.0:
     resolution: {integrity: sha512-seS2Tj26TBVOC2NIc2rOe2y2ZO7efxITtLZcGSOnHHNOQ7CkiUBfw0Iw2ck6xkIhPwLhKNLS8BO+hEpngQlqzw==}
@@ -5001,6 +5616,9 @@ packages:
   tagged-tag@1.0.0:
     resolution: {integrity: sha512-yEFYrVhod+hdNyx7g5Bnkkb0G6si8HJurOoOEgC8B/O0uXLHlaey/65KRv6cuWBNhBgHKAROVpc7QyYqE5gFng==}
     engines: {node: '>=20'}
+
+  tailwind-merge@3.7.3:
+    resolution: {integrity: sha512-mso1nJGehpi+6B8vjy21KqSBRiH07O2gTohSaf7TjbNTYRtT8CHqKJ+6IykDEhfE8e1UpKX7Cx5WjL3QI7jbrQ==}
 
   tailwindcss@4.3.5:
     resolution: {integrity: sha512-FcQk9BuffmEHJP2G0XmB2SplU1aLTI7j07Kunk+U74Ny+XiWOtzXz9aujFZ/avntw1e2cOv/3PkgzflQ7gX2vQ==}
@@ -5288,6 +5906,24 @@ packages:
 
   zod@4.6.7:
     resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
+
+  zustand@5.1.1:
+    resolution: {integrity: sha512-gFaQOZA92bF7cdh3zdiL66Xu3tXPqiSTzCmQBUYqGwwOaEUX+khKyJfY4mSauIOuZ2fJ7f02roWTGBFwa5a0cg==}
+    engines: {node: '>=12.20.0'}
+    peerDependencies:
+      '@types/react': '>=18.0.0'
+      immer: '>=9.0.6'
+      react: '>=18.0.0'
+      use-sync-external-store: '>=1.2.0'
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      immer:
+        optional: true
+      react:
+        optional: true
+      use-sync-external-store:
+        optional: true
 
 snapshots:
 
@@ -5577,6 +6213,29 @@ snapshots:
     dependencies:
       '@babel/helper-string-parser': 7.29.17
       '@babel/helper-validator-identifier': 7.29.17
+
+  '@base-ui/react@1.10.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@babel/runtime': 7.29.17
+      '@base-ui/utils': 0.6.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@floating-ui/react-dom': 2.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@floating-ui/utils': 0.2.13
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      use-sync-external-store: 1.7.0(react@19.3.1)
+    optionalDependencies:
+      '@types/react': 19.3.3
+
+  '@base-ui/utils@0.6.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@babel/runtime': 7.29.17
+      '@floating-ui/utils': 0.2.13
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      reselect: 5.4.0
+      use-sync-external-store: 1.7.0(react@19.3.1)
+    optionalDependencies:
+      '@types/react': 19.3.3
 
   '@better-auth/core@1.7.29(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.10.0)(better-call@1.4.6(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5)':
     dependencies:
@@ -5977,6 +6636,23 @@ snapshots:
       '@fastify/forwarded': 3.1.2
       ipaddr.js: 2.5.0
 
+  '@floating-ui/core@1.8.1':
+    dependencies:
+      '@floating-ui/utils': 0.2.13
+
+  '@floating-ui/dom@1.8.1':
+    dependencies:
+      '@floating-ui/core': 1.8.1
+      '@floating-ui/utils': 0.2.13
+
+  '@floating-ui/react-dom@2.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@floating-ui/dom': 1.8.1
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+
+  '@floating-ui/utils@0.2.13': {}
+
   '@formatjs/fast-memoize@3.1.8': {}
 
   '@formatjs/icu-messageformat-parser@3.5.23':
@@ -5984,6 +6660,15 @@ snapshots:
       '@formatjs/icu-skeleton-parser': 2.1.13
 
   '@formatjs/icu-skeleton-parser@2.1.13': {}
+
+  '@hookform/resolvers@5.9.2(@standard-schema/spec@1.1.0)(ajv@8.20.0)(react-hook-form@7.91.0(@types/react@19.3.3)(react@19.3.1))(zod@4.6.7)':
+    dependencies:
+      '@standard-schema/utils': 0.3.0
+      react-hook-form: 7.91.0(@types/react@19.3.3)(react@19.3.1)
+    optionalDependencies:
+      '@standard-schema/spec': 1.1.0
+      ajv: 8.20.0
+      zod: 4.6.7
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
@@ -6293,6 +6978,8 @@ snapshots:
       tslib: 2.9.1
 
   '@standard-schema/spec@1.1.0': {}
+
+  '@standard-schema/utils@0.3.0': {}
 
   '@standard-server/aws-lambda@0.16.0':
     dependencies:
@@ -6804,6 +7491,12 @@ snapshots:
     dependencies:
       readdirp: 5.1.1
 
+  class-variance-authority@0.7.1:
+    dependencies:
+      clsx: 2.1.1
+
+  clsx@2.1.1: {}
+
   commander@9.5.0: {}
 
   convert-source-map@2.0.0: {}
@@ -7269,6 +7962,12 @@ snapshots:
     dependencies:
       yallist: 3.1.1
 
+  lucide-react@1.96.0(@types/react@19.3.3)(react@19.3.1):
+    dependencies:
+      react: 19.3.1
+    optionalDependencies:
+      '@types/react': 19.3.3
+
   luxon@3.7.2: {}
 
   lz-string@1.5.0: {}
@@ -7442,6 +8141,12 @@ snapshots:
       react: 19.3.1
       scheduler: 0.28.0
 
+  react-hook-form@7.91.0(@types/react@19.3.3)(react@19.3.1):
+    dependencies:
+      react: 19.3.1
+    optionalDependencies:
+      '@types/react': 19.3.3
+
   react-is@17.0.2: {}
 
   react-refresh@0.17.0: {}
@@ -7457,6 +8162,8 @@ snapshots:
   real-require@1.0.0: {}
 
   require-from-string@2.0.2: {}
+
+  reselect@5.4.0: {}
 
   resolve-pkg-maps@1.0.0: {}
 
@@ -7573,6 +8280,8 @@ snapshots:
   symbol-tree@3.2.4: {}
 
   tagged-tag@1.0.0: {}
+
+  tailwind-merge@3.7.3: {}
 
   tailwindcss@4.3.5: {}
 
@@ -7784,3 +8493,9 @@ snapshots:
   yallist@3.1.1: {}
 
   zod@4.6.7: {}
+
+  zustand@5.1.1(@types/react@19.3.3)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)):
+    optionalDependencies:
+      '@types/react': 19.3.3
+      react: 19.3.1
+      use-sync-external-store: 1.7.0(react@19.3.1)

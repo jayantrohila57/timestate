@@ -4,21 +4,21 @@ import { downloadSchema, fileListSchema, fileRecordSchema, inputs } from "../sch
 
 export const fileList = defineQueryProcedure(
   "file",
-  "privateFiles/fileList",
+  "library/fileList",
   inputs.fileList,
   fileListSchema,
 );
 
 export const fileGet = defineQueryProcedure(
   "file",
-  "privateFiles/fileGet",
+  "library/fileGet",
   inputs.fileGet,
   fileRecordSchema,
 );
 
 export const fileDownload = defineQueryProcedure(
   "file",
-  "privateFiles/fileDownload",
+  "library/fileDownload",
   inputs.fileDownload,
   downloadSchema,
 );

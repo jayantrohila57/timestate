@@ -14,7 +14,14 @@
     "@timestate/feature-intl": "workspace:*",
     "@timestate/feature-api-host": "workspace:*",
     "@timestate/feature-queue-jobs": "workspace:*",
-    "@timestate/feature-query-kit": "workspace:*"
+    "@timestate/feature-query-kit": "workspace:*",
+    "@timestate/feature-shell-kit": "workspace:*",
+    "@timestate/feature-metrics": "workspace:*",
+    "@timestate/feature-sheet-manager": "workspace:*",
+    "@timestate/feature-font-kit": "workspace:*",
+    "@timestate/feature-url-registry": "workspace:*",
+    "@timestate/feature-breadcrumbs-kit": "workspace:*",
+    "@timestate/feature-action-kit": "workspace:*"
   },
   "exports": {
     "./auth": {
@@ -60,6 +67,31 @@
     "./query-kit": {
       "types": "./query-kit/dist/index.d.ts",
       "default": "./query-kit/dist/index.js"
+    },
+    "./shell-kit": {
+      "types": "./shell-kit/dist/index.d.ts",
+      "default": "./shell-kit/dist/index.js"
+    },
+    "./metrics": {
+      "types": "./metrics/dist/index.d.ts",
+      "default": "./metrics/dist/index.js"
+    },
+    "./sheet-manager": {
+      "types": "./sheet-manager/dist/index.d.ts",
+      "default": "./sheet-manager/dist/index.js"
+    },
+    "./font-kit/globals.css": "./font-kit/src/globals.css",
+    "./url-registry": {
+      "types": "./url-registry/dist/index.d.ts",
+      "default": "./url-registry/dist/index.js"
+    },
+    "./breadcrumbs-kit": {
+      "types": "./breadcrumbs-kit/dist/index.d.ts",
+      "default": "./breadcrumbs-kit/dist/index.js"
+    },
+    "./action-kit": {
+      "types": "./action-kit/dist/index.d.ts",
+      "default": "./action-kit/dist/index.js"
     }
   }
 }

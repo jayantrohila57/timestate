@@ -6,6 +6,7 @@ Runnable packages live under `src/apps/`.
 | ------------------------------ | -------------------------------------------------------------------------- |
 | `@timestate/timestate-api`     | Public HTTP API (auth, oRPC, REST) — [Timestate API](timestate-api.md)     |
 | `@timestate/timestate-web`     | Browser SPA (Vite, TanStack Router) — [Web app](web-app.md)                |
+| `@timestate/timestate-auth`    | Central sign-in and personal account CSR SPA — [Auth app](auth-app.md)     |
 | `@timestate/timestate-console` | Operator admin SPA (Vite, TanStack Router) — [Console app](console-app.md) |
 | `@timestate/timestate-worker`  | Background jobs (pg-boss) — [Worker app](worker.md)                        |
 
@@ -49,7 +50,7 @@ See [Web app](web-app.md).
 
 ### Console (`@timestate/timestate-console`)
 
-Thin **Vite SPA** for operators — admin sign-in, role-gated shell, future management screens. Same API and Better Auth cookies as the product web app.
+Thin **Vite SPA** for operators — central Auth redirect, role-gated shell, Management and System sections. Same API and Better Auth cookies as the product web app.
 
 | File / folder    | Role                                        |
 | ---------------- | ------------------------------------------- |
@@ -59,3 +60,7 @@ Thin **Vite SPA** for operators — admin sign-in, role-gated shell, future mana
 | `src/env.ts`     | Validated `import.meta.env`                 |
 
 See [Console app](console-app.md).
+
+### Auth (`@timestate/timestate-auth`)
+
+Central Vite CSR SPA on port 4008. Owns sign-in, sign-up and personal Account/Activity/Notifications routes. The Web and Console use the same API cookie and validate cross-app return targets. No SSR or separate authentication backend. See [Auth app](auth-app.md).

@@ -4,6 +4,25 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.39.0 - 2026-12-28
+
+### Added
+
+- Separate browser-only Auth SPA, protected Web and Console route trees, localized shared COSS/Mira inset shell, reusable Font, Shell, Breadcrumbs, Actions, Form and minimal Field Kit components, and URL-backed navigation metadata with scoped count/badge presentation.
+- Canonical Library routes and section tabs, blank protected page scaffolds, a single lazily mounted inset upload sheet scaffold, native startup/loading views and shared content-only 350ms page transitions with reduced-motion fallback.
+- Optional isolated loopback Nginx gateway for Web, Auth, Console and browser API; dedicated HTTP/TLS host, exact origin checks, HTTP/2 and upstream connection reuse. The original direct loopback MCP OAuth resource remains unchanged.
+- Auth sign-in/registration use verified Form Kit layouts, Text and Password fields with local confirmation, localized errors, one COSS mutation-toast lifecycle, and safe Web Overview or trusted return destinations.
+
+### Changed
+
+- Domain-specific statistics now live with their owning modules; Library REST/RPC namespace is canonical, with compatibility aliases for earlier API paths. Preserve existing databases, MCP tools and permission boundaries.
+- Shared client JSON oRPC transport uses a configurable 500ms minimum presentation duration without delaying the network or streams. Cross-app theme preference is host-scoped and initialized before route rendering.
+- Biome import-spacing plugin, editor schema fixes, shared COSS controls and accessible route boundaries; keep local-only certificate material and private credentials outside the repository.
+
+### Migration
+
+- Browser developers may use standalone direct ports or explicit `VITE_GATEWAY_ORIGIN`/`TIMESTATE_GATEWAY_ORIGIN` for the dedicated local gateway. See [local services](docs/local-services.md) for trusted local TLS and rollback; certificate keys are not included. Console/Worker remain optional native services. Earlier Library paths redirect to the canonical namespace. No database migration is required for this release.
+
 ## 0.38.0 - 2026-12-28
 
 ### Added

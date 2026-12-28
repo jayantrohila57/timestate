@@ -5,6 +5,7 @@ import { and, count, desc, eq, gt } from "drizzle-orm";
 import { authSession } from "@timestate/packages-db";
 
 import { adminSessionRecord, type SessionsFilter } from "../schema/session.schema.js";
+
 export const sessionRepository = {
   async listSessions(db: AdminExecutor, userId: string, filter: SessionsFilter) {
     const where = and(

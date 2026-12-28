@@ -1,4 +1,5 @@
 import { defineModuleActions } from "@timestate/feature-actions";
+
 export const tagActions = defineModuleActions("tag", [
   {
     id: "list.tag",
@@ -84,5 +85,14 @@ export const tagActions = defineModuleActions("tag", [
       rpcPath: ["privateFiles", "fileTagsSet"],
     },
   },
+  {
+    id: "stats.tags",
+    name: "Tags stats",
+    description: "Authenticated tags statistics",
+    resource: "tags",
+    operation: "stats",
+    audit: false,
+    mcp: { enabled: true, name: "stats_tags", readOnly: true, rpcPath: ["stats", "tags"] },
+  },
 ]);
-export const tagReadActions = ["list.tag", "get.filetags"] as const;
+export const tagReadActions = ["list.tag", "get.filetags", "stats.tags"] as const;

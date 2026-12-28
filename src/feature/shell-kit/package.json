@@ -1,0 +1,28 @@
+{
+  "name": "@timestate/feature-shell-kit",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@timestate/packages-ui": "workspace:*",
+    "lucide-react": "1.96.0",
+    "react": "catalog:",
+    "@timestate/feature-action-kit": "workspace:*"
+  },
+  "devDependencies": {
+    "@timestate/packages-typescript-config": "workspace:*",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "typescript": "catalog:"
+  }
+}

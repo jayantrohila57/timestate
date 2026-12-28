@@ -4,7 +4,7 @@ import { metadataInput, metadataRecord } from "../schema/metadata.schema.js";
 
 export const metadataInspect = defineMutationProcedure(
   "metadata",
-  "privateFiles/metadataInspect",
+  "library/metadataInspect",
   metadataInput,
   metadataRecord,
 );

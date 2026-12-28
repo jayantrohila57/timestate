@@ -4,14 +4,14 @@ import { fileTagsRecord, listTagsRecord, taxonomyInputs } from "../schema/tag.sc
 
 export const tagsList = defineQueryProcedure(
   "tag",
-  "privateFiles/tagsList",
+  "library/tagsList",
   taxonomyInputs.tagsList,
   listTagsRecord,
 );
 
 export const fileTagsGet = defineQueryProcedure(
   "tag",
-  "privateFiles/fileTagsGet",
+  "library/fileTagsGet",
   taxonomyInputs.fileTagsGet,
   fileTagsRecord,
 );

@@ -13,8 +13,8 @@ export function uploadMutationProcedures() {
       .meta(
         restRoute(
           "POST",
-          "/uploads",
-          "Uploads",
+          "/library/uploads",
+          "Library · Uploads",
           routeDocs("Initiate upload", examples.uploadRecord, true),
         ),
       )
@@ -23,7 +23,7 @@ export function uploadMutationProcedures() {
       .handler(({ context, input }) =>
         runEnvelope(
           context,
-          { procedure: "privateFiles.uploadInitiate" },
+          { procedure: "library.uploadInitiate" },
           uploadInputs.initiate,
           input,
           (req) =>
@@ -36,8 +36,8 @@ export function uploadMutationProcedures() {
       .meta(
         restRoute(
           "POST",
-          "/uploads/{id}/chunks",
-          "Uploads",
+          "/library/uploads/{id}/chunks",
+          "Library · Uploads",
           routeDocs("Stage upload chunk", examples.uploadRecord, false),
         ),
       )
@@ -46,7 +46,7 @@ export function uploadMutationProcedures() {
       .handler(({ context, input }) =>
         runEnvelope(
           context,
-          { procedure: "privateFiles.uploadStage" },
+          { procedure: "library.uploadStage" },
           uploadInputs.stage,
           input,
           (req) =>
@@ -59,8 +59,8 @@ export function uploadMutationProcedures() {
       .meta(
         restRoute(
           "POST",
-          "/uploads/{id}/complete",
-          "Uploads",
+          "/library/uploads/{id}/complete",
+          "Library · Uploads",
           routeDocs("Complete upload", examples.uploadRecord, false),
         ),
       )
@@ -69,7 +69,7 @@ export function uploadMutationProcedures() {
       .handler(({ context, input }) =>
         runEnvelope(
           context,
-          { procedure: "privateFiles.uploadComplete" },
+          { procedure: "library.uploadComplete" },
           uploadInputs.complete,
           input,
           (req) =>
@@ -85,8 +85,8 @@ export function uploadMutationProcedures() {
       .meta(
         restRoute(
           "POST",
-          "/uploads/{id}/cancel",
-          "Uploads",
+          "/library/uploads/{id}/cancel",
+          "Library · Uploads",
           routeDocs("Cancel upload", examples.uploadRecord, false),
         ),
       )
@@ -95,7 +95,7 @@ export function uploadMutationProcedures() {
       .handler(({ context, input }) =>
         runEnvelope(
           context,
-          { procedure: "privateFiles.uploadCancel" },
+          { procedure: "library.uploadCancel" },
           uploadInputs.cancel,
           input,
           (req) =>

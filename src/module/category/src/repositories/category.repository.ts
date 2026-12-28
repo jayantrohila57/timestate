@@ -3,6 +3,7 @@ import type { PrivateFilesExecutor } from "@timestate/module-private-files";
 import { and, count, eq, isNull } from "drizzle-orm";
 
 import { fileCategory, privateFile } from "@timestate/packages-db";
+
 export const taxonomyRepository = {
   async category(db: PrivateFilesExecutor, ownerId: string, fileId: string) {
     return (

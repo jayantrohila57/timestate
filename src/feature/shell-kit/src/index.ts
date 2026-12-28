@@ -1,0 +1,46 @@
+"use client";
+
+export {
+  ApplicationShell,
+  type ApplicationShellProps,
+  RoutePlaceholder,
+} from "./application-shell.js";
+export { navigateAcrossApps, useDocumentNavigationPending } from "./document-navigation.js";
+export {
+  PublicFrame,
+  PublicHomeFrame,
+  SectionFrame,
+  ShellExpandableNavGroup,
+  ShellNavGroup,
+  ShellNavIcon,
+  ShellNavLink,
+} from "./presentation.js";
+export {
+  classifyRouteError,
+  type RouteStateKind,
+  type RouteStateMessages,
+  RouteStateView,
+  type RouteStateViewProps,
+} from "./route-state.js";
+export { navigateBackSafely, type ShellBackNavigation } from "./safe-back.js";
+export { type SectionTab, SectionTabs, type SectionTabsProps } from "./section-tabs.js";
+export {
+  ShellHeader,
+  type ShellHeaderProps,
+  ShellInset,
+  ShellKit,
+  ShellProvider,
+  type ShellProviderProps,
+  ShellSecondaryHeader,
+  ShellSection,
+  type ShellSectionProps,
+  ShellSectionState,
+  ShellSidebar,
+  type ShellSidebarProps,
+  type ShellState,
+  type ShellStateProps,
+  ShellTrigger,
+  useShellKit,
+} from "./shell-kit.js";
+export { initializeShellTheme, useShellTheme } from "./theme.js";
+export { shellViewTransitionOptions } from "./view-transition.js";

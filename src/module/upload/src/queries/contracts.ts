@@ -8,14 +8,14 @@ import {
 
 export const uploadGet = defineQueryProcedure(
   "upload",
-  "privateFiles/uploadGet",
+  "library/uploadGet",
   uploadInputs.get,
   uploadRecord,
 );
 
 export const uploadList = defineQueryProcedure(
   "upload",
-  "privateFiles/uploadList",
+  "library/uploadList",
   uploadInputs.list,
   uploadListSchema,
 );

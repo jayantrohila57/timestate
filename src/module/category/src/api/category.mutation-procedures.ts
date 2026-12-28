@@ -13,8 +13,8 @@ export function categoryMutationProcedures() {
       .meta(
         restRoute(
           "PUT",
-          "/files/{id}/category",
-          "Categories",
+          "/library/files/{id}/category",
+          "Library · Categories",
           routeDocs("Set or clear file category", examples.categoryRecord, false),
         ),
       )
@@ -23,7 +23,7 @@ export function categoryMutationProcedures() {
       .handler(({ context, input }) =>
         runEnvelope(
           context,
-          { procedure: "privateFiles.categorySet" },
+          { procedure: "library.categorySet" },
           taxonomyInputs.categorySet,
           input,
           (req) =>

@@ -1,0 +1,23 @@
+{
+  "registryUrl": "http://localhost:3012/r/breadcrumbs-kit-workspace.json",
+  "registrySha256": "962180c9a09b4fcd5aa6edafc19b8aaa111bff44bb9c14764f528d4971c71843",
+  "files": [
+    {
+      "source": "features/breadcrumbs-kit/src/breadcrumbs-kit.tsx",
+      "target": "src/breadcrumbs-kit.tsx",
+      "upstreamSha256": "93182c73f5909d44a110662de269da0bf3852bf84a2a943c9ce603001096d152",
+      "mappedSha256": "1e3515442de06ac1da2d64c970c6c6fdb888116e7fff2eafd1415a9cb755b3dd"
+    },
+    {
+      "source": "features/breadcrumbs-kit/src/index.ts",
+      "target": "src/index.ts",
+      "upstreamSha256": "ef9727665547a8b278657ee9a4fd373e60e5acb21ffaf6bd8af369137f95d05e",
+      "mappedSha256": "3b50a9235fcc768ba3ec5987cd9f1639b02129a5cca381546389dfb4893bd458"
+    }
+  ],
+  "adaptations": [
+    "Map UI imports to existing COSS shared package, NodeNext relative .js imports",
+    "Use COSS Menu native link item and compact CSS Avatar sizing where applicable",
+    "Biome formatting; COSS polymorphic Button native anchor does not require nativeButton prop"
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "registryUrl": "http://localhost:3012/r/action-kit-workspace.json",
+  "registrySha256": "b7d4f600d07fa31c9126b93bb98c8ef0f4e2800d8fac8e9820b429fc7ce4150f",
+  "files": [
+    {
+      "source": "features/action-kit/src/account-action.tsx",
+      "target": "src/account-action.tsx",
+      "upstreamSha256": "da4e545113b29f24e8d9d7de4e3809e6a7996175a79119fb9e7ca4a0f116a745",
+      "mappedSha256": "83b278c5eaa84d79a091a1cd84f145edf23e46027bff6013351237719e3f9d86"
+    },
+    {
+      "source": "features/action-kit/src/account-menu.tsx",
+      "target": "src/account-menu.tsx",
+      "upstreamSha256": "b122dbee486c83b4adf36644cdca9232ba84f817fa7fdb9806a414b2a899db10",
+      "mappedSha256": "b0a40e8eedfa86c0d4f2361d894f67ac9917cf30accfdbb17c0e3aac909e9c31"
+    },
+    {
+      "source": "features/action-kit/src/action-button.tsx",
+      "target": "src/action-button.tsx",
+      "upstreamSha256": "854f15b40f66a2851b83d27b7b184fbc3b9aa4b0f25b0af338f4eafdbcb0ea22",
+      "mappedSha256": "7d4bb6ffd9857c6b084f680dff3692b0c3ae1156bad8531094a7cf2976bba5da"
+    },
+    {
+      "source": "features/action-kit/src/action-confirmation.tsx",
+      "target": "src/action-confirmation.tsx",
+      "upstreamSha256": "0ec8eeb4a0df206c9ab38cf94fe59e0d562f756cc0f3ac124cb5c5f3b4b8f93d",
+      "mappedSha256": "13666d207489e54c4c584cbfcf9bede41cc30f7db85e67fda914c391a8f4f57e"
+    },
+    {
+      "source": "features/action-kit/src/action-group.tsx",
+      "target": "src/action-group.tsx",
+      "upstreamSha256": "7724c0b0fad9207d8083fd283969329358d69152260ae4bdb07d923311a016b5",
+      "mappedSha256": "7724c0b0fad9207d8083fd283969329358d69152260ae4bdb07d923311a016b5"
+    },
+    {
+      "source": "features/action-kit/src/action-kit.tsx",
+      "target": "src/action-kit.tsx",
+      "upstreamSha256": "8fb42729b01c560a634ce76be838cccf767e7db2f599e189ef139945825242f0",
+      "mappedSha256": "ba701877d3f90f3c439384041be0e2fe39114d398497ca359583af23d65bc51e"
+    },
+    {
+      "source": "features/action-kit/src/action-runner.ts",
+      "target": "src/action-runner.ts",
+      "upstreamSha256": "6f6d3250f444a9cfbdc3709517f453140c1a7b392a1add73ca0c3cc886de34ff",
+      "mappedSha256": "29849940309defc5053d8fd6dead12024612c5f2e7f0cc9595846ba8cc8525c7"
+    },
+    {
+      "source": "features/action-kit/src/action-tooltip.tsx",
+      "target": "src/action-tooltip.tsx",
+      "upstreamSha256": "90b0dda651ed84cec3868cc298d4099b98ca64f3534ed5503408ba1783efa8b9",
+      "mappedSha256": "56dd69b4cc20f4e5a1e64ed27d3dfa1978bac1ea44dc5f7dbf14f50489359be1"
+    },
+    {
+      "source": "features/action-kit/src/action.types.ts",
+      "target": "src/action.types.ts",
+      "upstreamSha256": "78cc256fecd1b3d03e974140665e2aca1d4a7216f4ebd01f9db74abf79c6a0b4",
+      "mappedSha256": "78cc256fecd1b3d03e974140665e2aca1d4a7216f4ebd01f9db74abf79c6a0b4"
+    },
+    {
+      "source": "features/action-kit/src/index.ts",
+      "target": "src/index.ts",
+      "upstreamSha256": "325789d47e812f107171e2dafae20f5e94c2fbba0f2e5c577a78f4dbf02324b4",
+      "mappedSha256": "655ea93d298c3c28af431a8d14c4e48edcf2bfede23958dbf46e681b039cb48a"
+    },
+    {
+      "source": "features/action-kit/src/sign-out-button.tsx",
+      "target": "src/sign-out-button.tsx",
+      "upstreamSha256": "9dc9521e8c29f52d5950cb25991560b8c6af9a6275c35859032fb34dffcb1ead",
+      "mappedSha256": "a26342bf9986fef058c2f01beb95e71b2c1790dfacacc79b52cbebfcaf907712"
+    },
+    {
+      "source": "features/action-kit/src/theme-button.tsx",
+      "target": "src/theme-button.tsx",
+      "upstreamSha256": "ee293e727707082a53053bc51d17c55690f6fece525ea2859895354258e7ad7c",
+      "mappedSha256": "c2d943b50ae2175dcdabcf54b8999927bcfb58d768ee049ab2ac70a37135b9ab"
+    }
+  ],
+  "adaptations": [
+    "Map UI imports to existing COSS shared package, NodeNext relative .js imports",
+    "Use COSS Menu native link item and compact CSS Avatar sizing where applicable",
+    "Biome formatting; COSS polymorphic Button native anchor does not require nativeButton prop",
+    "Time State ActionTooltip uses the official COSS Base UI Tooltip portal and composed render trigger; upstream portable Feature Kit remains unchanged."
+  ]
+}

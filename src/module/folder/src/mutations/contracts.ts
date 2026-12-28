@@ -4,21 +4,21 @@ import { deletedSchema, folderRecordSchema, inputs } from "../schema/folder.sche
 
 export const folderCreate = defineMutationProcedure(
   "folder",
-  "privateFiles/folderCreate",
+  "library/folderCreate",
   inputs.folderCreate,
   folderRecordSchema,
 );
 
 export const folderUpdate = defineMutationProcedure(
   "folder",
-  "privateFiles/folderUpdate",
+  "library/folderUpdate",
   inputs.folderUpdate,
   folderRecordSchema,
 );
 
 export const folderDelete = defineMutationProcedure(
   "folder",
-  "privateFiles/folderDelete",
+  "library/folderDelete",
   inputs.folderDelete,
   deletedSchema,
 );

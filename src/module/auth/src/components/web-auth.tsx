@@ -1,93 +1,178 @@
-import { type ReactNode, useState } from "react";
+import type { ReactNode } from "react";
 
+import { z } from "zod";
+
+import { PasswordField, TextField } from "@timestate/feature-field-kit";
+import { FormKit } from "@timestate/feature-form-kit";
+import {
+  FormBody,
+  FormFooter,
+  FormHeader,
+  FormSection,
+  FormShell,
+} from "@timestate/feature-form-kit/layout";
+import { Button } from "@timestate/packages-ui/components/button";
+
+type AuthValidation = {
+  email: string;
+  password: string;
+  passwordLength: string;
+  name: string;
+  passwordMismatch: string;
+};
 export type AuthCredentials = { email: string; password: string };
 export type SignUpInput = AuthCredentials & { name: string };
 export type SessionUser = { readonly id: string; readonly roles: readonly string[] };
 
 type WebAuthProps = {
   title: string;
+  sectionLabel: string;
   emailLabel: string;
   passwordLabel: string;
+  showPasswordLabel: string;
+  hidePasswordLabel: string;
   submitLabel: string;
+  submittingLabel: string;
   footerLabel: string;
-  renderFooterLink: (className: string) => ReactNode;
+  renderFooterLink: (linkProps: { className: string }) => ReactNode;
   pending: boolean;
   feedback: string | null;
+  validation: AuthValidation;
+  locale: string;
 } & (
-  | { mode: "sign-in"; onSubmit: (input: AuthCredentials) => void }
-  | { mode: "sign-up"; nameLabel: string; onSubmit: (input: SignUpInput) => void }
+  | { mode: "sign-in"; onSubmit: (input: AuthCredentials) => void | Promise<void> }
+  | {
+      mode: "sign-up";
+      nameLabel: string;
+      confirmPasswordLabel: string;
+      onSubmit: (input: SignUpInput) => void | Promise<void>;
+    }
 );
 
 export function WebAuthForm(props: WebAuthProps) {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const creating = props.mode === "sign-up";
+  const schema = z
+    .object({
+      name: creating ? z.string().trim().min(1, props.validation.name) : z.string(),
+      email: z
+        .string()
+        .trim()
+        .pipe(z.email({ error: props.validation.email })),
+      password: creating
+        ? z
+            .string()
+            .min(8, props.validation.passwordLength)
+            .max(128, props.validation.passwordLength)
+        : z.string().min(1, props.validation.password),
+      confirmPassword: z.string(),
+    })
+    .refine((values) => !creating || values.password === values.confirmPassword, {
+      path: ["confirmPassword"],
+      message: props.validation.passwordMismatch,
+    });
+  const fields = [
+    ...(props.mode === "sign-up"
+      ? [
+          {
+            name: "name" as const,
+            label: props.nameLabel,
+            type: "text" as const,
+            autoComplete: "name",
+          },
+        ]
+      : []),
+    {
+      name: "email" as const,
+      label: props.emailLabel,
+      type: "email" as const,
+      autoComplete: "email",
+    },
+    {
+      name: "password" as const,
+      label: props.passwordLabel,
+      type: "password" as const,
+      autoComplete: creating ? "new-password" : "current-password",
+    },
+    ...(props.mode === "sign-up"
+      ? [
+          {
+            name: "confirmPassword" as const,
+            label: props.confirmPasswordLabel,
+            type: "password" as const,
+            autoComplete: "new-password",
+          },
+        ]
+      : []),
+  ];
 
   return (
-    <div className="mx-auto max-w-md space-y-4">
-      <h1 className="text-2xl font-semibold">{props.title}</h1>
-      <form
-        className="space-y-3"
-        onSubmit={(event) => {
-          event.preventDefault();
-          if (props.pending) return;
-          const credentials = { email: email.trim(), password };
-          if (props.mode === "sign-up") props.onSubmit({ ...credentials, name: name.trim() });
-          else props.onSubmit(credentials);
+    <FormShell className="mx-auto w-full max-w-md gap-4">
+      <FormHeader heading="h1" title={props.title} />
+      <FormKit
+        key={props.mode}
+        schema={schema}
+        defaultValues={{ name: "", email: "", password: "", confirmPassword: "" }}
+        isPending={props.pending}
+        lang={props.locale}
+        dir={props.locale === "ur-IN" ? "rtl" : "ltr"}
+        onSubmit={async ({ name, email, password }) => {
+          const credentials = { email, password };
+          if (props.mode === "sign-up") await props.onSubmit({ ...credentials, name });
+          else await props.onSubmit(credentials);
         }}
+        className="space-y-3"
       >
-        {props.mode === "sign-up" ? (
-          <label className="block space-y-1 text-sm">
-            <span>{props.nameLabel}</span>
-            <input
-              className="w-full rounded border border-neutral-300 px-3 py-2"
-              type="text"
-              autoComplete="name"
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-              required
-            />
-          </label>
-        ) : null}
-        <label className="block space-y-1 text-sm">
-          <span>{props.emailLabel}</span>
-          <input
-            className="w-full rounded border border-neutral-300 px-3 py-2"
-            type="email"
-            autoComplete="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            required
-          />
-        </label>
-        <label className="block space-y-1 text-sm">
-          <span>{props.passwordLabel}</span>
-          <input
-            className="w-full rounded border border-neutral-300 px-3 py-2"
-            type="password"
-            autoComplete={props.mode === "sign-up" ? "new-password" : "current-password"}
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            required
-          />
-        </label>
-        {props.feedback !== null ? (
-          <p className="text-sm text-red-700" role="alert">
-            {props.feedback}
-          </p>
-        ) : null}
-        <button
-          type="submit"
-          className="rounded bg-neutral-900 px-3 py-2 text-sm text-white disabled:opacity-50"
-          disabled={props.pending}
-        >
-          {props.submitLabel}
-        </button>
-      </form>
-      <p className="text-sm text-neutral-600">
-        {props.footerLabel} {props.renderFooterLink("underline")}
+        {({ control }) => (
+          <>
+            <FormBody className="gap-3">
+              <FormSection heading="h2" title={props.sectionLabel}>
+                {fields.map(({ name, label, type, autoComplete }) => (
+                  <FormKit.Field
+                    key={name}
+                    name={name}
+                    control={control}
+                    render={({ field, fieldState }) => {
+                      const binding = FormKit.bindField({ field, fieldState }, props.pending);
+                      const common = {
+                        ...binding,
+                        id: `auth-${name}`,
+                        label,
+                        autoComplete,
+                        required: true,
+                        locale: props.locale,
+                        dir: props.locale === "ur-IN" ? ("rtl" as const) : ("ltr" as const),
+                      };
+                      return type === "password" ? (
+                        <PasswordField
+                          {...common}
+                          showPasswordLabel={props.showPasswordLabel}
+                          hidePasswordLabel={props.hidePasswordLabel}
+                        />
+                      ) : (
+                        <TextField {...common} type={type} />
+                      );
+                    }}
+                  />
+                ))}
+              </FormSection>
+              {props.feedback !== null ? (
+                <p className="text-sm text-destructive" role="alert">
+                  {props.feedback}
+                </p>
+              ) : null}
+            </FormBody>
+            <FormFooter className="justify-start">
+              <FormKit.Submit pendingChildren={props.submittingLabel} className="w-full">
+                {props.submitLabel}
+              </FormKit.Submit>
+            </FormFooter>
+          </>
+        )}
+      </FormKit>
+      <p className="text-sm text-muted-foreground">
+        {props.footerLabel} {props.renderFooterLink({ className: "underline" })}
       </p>
-    </div>
+    </FormShell>
   );
 }
 
@@ -98,7 +183,7 @@ export type WebAccountPanelProps = {
   signOutLabel: string;
   pending: boolean;
   onSignOut: () => void;
-  renderHomeLink: (className: string) => ReactNode;
+  renderHomeLink: (linkProps: { className: string }) => ReactNode;
 };
 
 export function WebAccountPanel(props: WebAccountPanelProps) {
@@ -107,15 +192,16 @@ export function WebAccountPanel(props: WebAccountPanelProps) {
       <h1 className="text-2xl font-semibold">{props.title}</h1>
       <p className="text-neutral-700">{props.signedInAs}</p>
       <p className="text-sm text-neutral-500">roles: {props.roles.join(", ")}</p>
-      <button
+      <Button
         type="button"
-        className="rounded bg-neutral-900 px-3 py-2 text-sm text-white"
+        variant="default"
+        size="sm"
         onClick={props.onSignOut}
         disabled={props.pending}
       >
         {props.signOutLabel}
-      </button>
-      <p className="text-sm">{props.renderHomeLink("underline")}</p>
+      </Button>
+      <p className="text-sm">{props.renderHomeLink({ className: "underline" })}</p>
     </div>
   );
 }

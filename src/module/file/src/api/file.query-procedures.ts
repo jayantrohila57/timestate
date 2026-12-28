@@ -19,38 +19,33 @@ export function fileQueryProcedures() {
       .meta(
         restRoute(
           "GET",
-          "/files",
-          "Files",
+          "/library/files",
+          "Library · Files",
           routeDocs("List files", examples.fileListSchema, false),
         ),
       )
       .input(inputs.fileList.clientSchema)
       .output(timestateResponseSchema(fileListSchema))
       .handler(({ context, input }) =>
-        runEnvelope(
-          context,
-          { procedure: "privateFiles.fileList" },
-          inputs.fileList,
-          input,
-          (req) =>
-            privateFilesAction(context, "list.file", undefined, () =>
-              privateFilesService.listFiles(context, fileFilter.parse(req.query)),
-            ),
+        runEnvelope(context, { procedure: "library.fileList" }, inputs.fileList, input, (req) =>
+          privateFilesAction(context, "list.file", undefined, () =>
+            privateFilesService.listFiles(context, fileFilter.parse(req.query)),
+          ),
         ),
       ),
     fileGet: authenticatedProcedure
       .meta(
         restRoute(
           "GET",
-          "/files/{id}",
-          "Files",
+          "/library/files/{id}",
+          "Library · Files",
           routeDocs("Get file", examples.fileRecordSchema, false),
         ),
       )
       .input(inputs.fileGet.clientSchema)
       .output(timestateResponseSchema(fileRecordSchema))
       .handler(({ context, input }) =>
-        runEnvelope(context, { procedure: "privateFiles.fileGet" }, inputs.fileGet, input, (req) =>
+        runEnvelope(context, { procedure: "library.fileGet" }, inputs.fileGet, input, (req) =>
           privateFilesAction(context, "get.file", params.parse(req.params).id, () =>
             privateFilesService.getFile(context, params.parse(req.params).id),
           ),
@@ -60,8 +55,8 @@ export function fileQueryProcedures() {
       .meta(
         restRoute(
           "GET",
-          "/files/{id}/download",
-          "Files",
+          "/library/files/{id}/download",
+          "Library · Files",
           routeDocs("Download file", examples.downloadSchema, false),
         ),
       )
@@ -70,7 +65,7 @@ export function fileQueryProcedures() {
       .handler(({ context, input }) =>
         runEnvelope(
           context,
-          { procedure: "privateFiles.fileDownload" },
+          { procedure: "library.fileDownload" },
           inputs.fileDownload,
           input,
           (req) =>

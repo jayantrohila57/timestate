@@ -30,7 +30,8 @@
     "fastify": "catalog:",
     "@timestate/feature-query-kit": "workspace:*",
     "@tanstack/react-query": "catalog:",
-    "react": "catalog:"
+    "react": "catalog:",
+    "@timestate/feature-metrics": "workspace:*"
   },
   "devDependencies": {
     "@timestate/packages-typescript-config": "workspace:*",

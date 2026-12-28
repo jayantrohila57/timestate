@@ -12,6 +12,7 @@ import {
   dbSummaryQueryOptions,
   storageSummaryQueryOptions,
 } from "./index.js";
+
 export function useApiHealth(scope: QueryScope) {
   const empty = { query: {}, params: {}, body: {} };
   const database = useQuery(dbSummaryQueryOptions(scope, empty));

@@ -1,4 +1,5 @@
 import { defineModuleActions } from "@timestate/feature-actions";
+
 export const auditActions = defineModuleActions("audit", [
   {
     id: "list.audit",
@@ -27,5 +28,14 @@ export const auditActions = defineModuleActions("audit", [
       readOnly: true,
       rpcPath: ["activity", "auditGet"],
     },
+  },
+  {
+    id: "stats.audits",
+    name: "Audits stats",
+    description: "Authenticated audits statistics",
+    resource: "audits",
+    operation: "stats",
+    audit: false,
+    mcp: { enabled: true, name: "stats_audits", readOnly: true, rpcPath: ["stats", "audits"] },
   },
 ]);

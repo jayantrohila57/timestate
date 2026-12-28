@@ -6,6 +6,7 @@ import {
   managementPaging,
 } from "@timestate/feature-auth/management-schemas";
 import { rpcProcedureInput } from "@timestate/packages-errors";
+
 export const sessionsFilter = z.strictObject({
   ...managementPaging,
   activeOnly: z.enum(["true", "false"]).default("true"),

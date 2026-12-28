@@ -13,46 +13,36 @@ export function uploadQueryProcedures() {
       .meta(
         restRoute(
           "GET",
-          "/uploads/{id}",
-          "Uploads",
+          "/library/uploads/{id}",
+          "Library · Uploads",
           routeDocs("Get upload progress", examples.uploadRecord, false),
         ),
       )
       .input(uploadInputs.get.clientSchema)
       .output(timestateResponseSchema(uploadRecord))
       .handler(({ context, input }) =>
-        runEnvelope(
-          context,
-          { procedure: "privateFiles.uploadGet" },
-          uploadInputs.get,
-          input,
-          (req) =>
-            privateFilesAction(context, "get.upload", params.parse(req.params).id, () =>
-              uploadService.get(context, params.parse(req.params).id),
-            ),
+        runEnvelope(context, { procedure: "library.uploadGet" }, uploadInputs.get, input, (req) =>
+          privateFilesAction(context, "get.upload", params.parse(req.params).id, () =>
+            uploadService.get(context, params.parse(req.params).id),
+          ),
         ),
       ),
     uploadList: authenticatedProcedure
       .meta(
         restRoute(
           "GET",
-          "/uploads",
-          "Uploads",
+          "/library/uploads",
+          "Library · Uploads",
           routeDocs("List uploads", examples.uploadList, false),
         ),
       )
       .input(uploadInputs.list.clientSchema)
       .output(timestateResponseSchema(uploadList))
       .handler(({ context, input }) =>
-        runEnvelope(
-          context,
-          { procedure: "privateFiles.uploadList" },
-          uploadInputs.list,
-          input,
-          (req) =>
-            privateFilesAction(context, "list.upload", undefined, () =>
-              uploadService.list(context, uploadFilter.parse(req.query)),
-            ),
+        runEnvelope(context, { procedure: "library.uploadList" }, uploadInputs.list, input, (req) =>
+          privateFilesAction(context, "list.upload", undefined, () =>
+            uploadService.list(context, uploadFilter.parse(req.query)),
+          ),
         ),
       ),
   };
