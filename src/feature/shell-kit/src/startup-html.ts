@@ -3,7 +3,7 @@ import { spinnerDuration, spinnerSegments } from "@timestate/packages-ui/compone
 import { shellViewTransitionCss } from "./view-transition.js";
 
 /** Static pre-React presentation; no session assumptions, data, or interactive links. */
-export type StartupApp = "web" | "auth" | "console";
+export type StartupApp = "web" | "auth";
 
 const startupStyle = `<style id="timestate-startup-css">
   body:has(#timestate-startup){margin:0;background:#fafafa}
@@ -54,7 +54,7 @@ const startupMarkup = `<div id="timestate-startup" aria-busy="true">
 
 function startupHead(app: StartupApp) {
   // This inline script runs before any module requests, without fetching data or persisting settings.
-  return `<script>;(function(){try{var parts=location.pathname.split('/').filter(Boolean);var locale=parts.find(function(p){return ['en-IN','en-US','ur-IN','hi-IN'].includes(p)})||'en-IN';var root=document.documentElement;root.lang=locale;root.dir=locale==='ur-IN'?'rtl':'ltr';var app=${JSON.stringify(app)};root.dataset.tsStartupApp=app;var publicRoute=(app==='auth'&&!parts.includes('account'))||(app==='console'&&parts.includes('forbidden'));root.dataset.tsStartupLayout=publicRoute?'public':'protected';var cookie=document.cookie.split(';').map(function(x){return x.trim()}).find(function(x){return x.startsWith('timestate.theme=')});var mode=cookie?cookie.slice('timestate.theme='.length):null;if(!cookie){try{mode=localStorage.getItem('timestate.theme')||localStorage.getItem('timestate.workspace.theme')}catch(_){}}root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(_){}})();</script>`;
+  return `<script>;(function(){try{var parts=location.pathname.split('/').filter(Boolean);var locale=parts.find(function(p){return ['en-IN','en-US','ur-IN','hi-IN'].includes(p)})||'en-IN';var root=document.documentElement;root.lang=locale;root.dir=locale==='ur-IN'?'rtl':'ltr';var app=${JSON.stringify(app)};root.dataset.tsStartupApp=app;var publicRoute=app==='auth'&&!parts.includes('account');root.dataset.tsStartupLayout=publicRoute?'public':'protected';var cookie=document.cookie.split(';').map(function(x){return x.trim()}).find(function(x){return x.startsWith('timestate.theme=')});var mode=cookie?cookie.slice('timestate.theme='.length):null;if(!cookie){try{mode=localStorage.getItem('timestate.theme')||localStorage.getItem('timestate.workspace.theme')}catch(_){}}root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(_){}})();</script>`;
 }
 
 /** Used by Vite in all three SPAs. React replaces the static root contents at first render. */

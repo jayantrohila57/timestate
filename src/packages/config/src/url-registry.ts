@@ -4,7 +4,7 @@
  */
 export const urlLocales = ["en-IN", "en-US", "ur-IN", "hi-IN"] as const;
 export type UrlLocale = (typeof urlLocales)[number];
-export type UrlApp = "web" | "auth" | "console";
+export type UrlApp = "web" | "auth";
 export type RouteAccess = "public" | "session" | "admin";
 export type RouteIcon =
   | "layout-dashboard"
@@ -47,10 +47,7 @@ export type RouteCountSource =
   | "library.files.total"
   | "library.uploads.total"
   | "auth.notifications.unread"
-  | "auth.activity.total"
-  | "console.users.total"
-  | "console.roles.total"
-  | "console.audits.total";
+  | "auth.activity.total";
 export type RouteCountPlacement = "sidebar" | "tab" | "breadcrumb" | "search";
 export type RouteCountSnapshot = Readonly<Partial<Record<RouteCountSource, number | undefined>>>;
 export type RouteCountCapability = {
@@ -1084,239 +1081,6 @@ export const urlRegistry = {
       searchable: true,
     },
   },
-  console: {
-    root: {
-      path: "/",
-      labelKey: "Console.brand",
-      titleKey: "Console.brand",
-      access: "public",
-      searchable: false,
-    },
-    signIn: {
-      path: "/sign-in",
-      labelKey: "Auth.signIn",
-      titleKey: "Auth.signIn",
-      access: "public",
-      searchable: false,
-    },
-    forbidden: {
-      path: "/forbidden",
-      labelKey: "RouteStates.forbidden.title",
-      titleKey: "RouteStates.forbidden.title",
-      access: "public",
-      searchable: false,
-    },
-    dashboard: {
-      path: "/dashboard",
-      labelKey: "Console.dashboard",
-      titleKey: "Console.dashboard",
-      access: "admin",
-      descriptionKey: "Console.dashboardDescription",
-      icon: "layout-dashboard",
-      group: "console.main",
-      order: 0,
-      sidebar: true,
-      searchAliases: ["overview", "operator"],
-      searchable: true,
-      roles: ["admin"],
-    },
-    management: {
-      path: "/management",
-      labelKey: "Console.groups.management",
-      titleKey: "Console.managementTitle",
-      access: "admin",
-      descriptionKey: "Console.managementDescription",
-      icon: "users",
-      group: "console.management",
-      order: 0,
-      searchable: false,
-      roles: ["admin"],
-    },
-    users: {
-      path: "/management/users",
-      count: {
-        source: "console.users.total",
-        placements: ["sidebar", "tab", "breadcrumb", "search"],
-        labelKey: "Shell.itemCount",
-      },
-      labelKey: "Console.users",
-      titleKey: "Console.users",
-      access: "admin",
-      descriptionKey: "Console.usersDescription",
-      icon: "users",
-      parent: "console.management",
-      group: "console.management",
-      order: 1,
-      sidebar: true,
-      tab: true,
-      searchAliases: ["accounts", "users"],
-      searchable: true,
-      roles: ["admin"],
-    },
-    userDetail: {
-      path: "/management/users/$userId",
-      labelKey: "Console.userDetail",
-      titleKey: "Console.userDetail",
-      access: "admin",
-      descriptionKey: "Console.userDetailDescription",
-      icon: "user",
-      parent: "console.users",
-      searchable: false,
-      roles: ["admin"],
-    },
-    userRoles: {
-      path: "/management/users/$userId/roles",
-      labelKey: "Console.userRoles",
-      titleKey: "Console.userRoles",
-      access: "admin",
-      descriptionKey: "Console.userRolesDescription",
-      icon: "shield",
-      parent: "console.userDetail",
-      searchable: false,
-      roles: ["admin"],
-    },
-    userStatus: {
-      path: "/management/users/$userId/status",
-      labelKey: "Console.userStatus",
-      titleKey: "Console.userStatus",
-      access: "admin",
-      descriptionKey: "Console.userStatusDescription",
-      icon: "user",
-      parent: "console.userDetail",
-      searchable: false,
-      roles: ["admin"],
-    },
-    userSessions: {
-      path: "/management/users/$userId/sessions",
-      labelKey: "Console.userSessions",
-      titleKey: "Console.userSessions",
-      access: "admin",
-      descriptionKey: "Console.userSessionsDescription",
-      icon: "user",
-      parent: "console.userDetail",
-      searchable: false,
-      roles: ["admin"],
-    },
-    roles: {
-      path: "/management/roles",
-      count: {
-        source: "console.roles.total",
-        placements: ["sidebar", "tab", "breadcrumb", "search"],
-        labelKey: "Shell.itemCount",
-      },
-      labelKey: "Console.roles",
-      titleKey: "Console.roles",
-      access: "admin",
-      descriptionKey: "Console.rolesDescription",
-      icon: "shield",
-      parent: "console.management",
-      group: "console.management",
-      order: 2,
-      sidebar: true,
-      tab: true,
-      searchAliases: ["permissions", "access"],
-      searchable: true,
-      roles: ["admin"],
-    },
-    roleDetail: {
-      path: "/management/roles/$roleId",
-      labelKey: "Console.roleDetail",
-      titleKey: "Console.roleDetail",
-      access: "admin",
-      descriptionKey: "Console.roleDetailDescription",
-      icon: "shield",
-      parent: "console.roles",
-      searchable: false,
-      roles: ["admin"],
-    },
-    sessions: {
-      path: "/management/sessions",
-      labelKey: "Console.sessions",
-      titleKey: "Console.sessions",
-      access: "admin",
-      descriptionKey: "Console.sessionsDescription",
-      icon: "user",
-      parent: "console.management",
-      group: "console.management",
-      order: 3,
-      sidebar: true,
-      tab: true,
-      searchAliases: ["login sessions"],
-      searchable: true,
-      roles: ["admin"],
-    },
-    system: {
-      path: "/system",
-      labelKey: "Console.groups.system",
-      titleKey: "Console.systemTitle",
-      access: "admin",
-      descriptionKey: "Console.systemDescription",
-      icon: "activity",
-      group: "console.system",
-      order: 0,
-      searchable: false,
-      roles: ["admin"],
-    },
-    audits: {
-      path: "/system/audits",
-      count: {
-        source: "console.audits.total",
-        placements: ["sidebar", "tab", "breadcrumb", "search"],
-        labelKey: "Shell.itemCount",
-      },
-      labelKey: "Console.audits",
-      titleKey: "Console.audits",
-      access: "admin",
-      descriptionKey: "Console.auditsDescription",
-      icon: "clipboard-list",
-      parent: "console.system",
-      group: "console.system",
-      order: 1,
-      sidebar: true,
-      tab: true,
-      searchAliases: ["audit log", "history"],
-      searchable: true,
-      roles: ["admin"],
-    },
-    auditDetail: {
-      path: "/system/audits/$auditId",
-      labelKey: "Console.auditDetail",
-      titleKey: "Console.auditDetail",
-      access: "admin",
-      descriptionKey: "Console.auditDetailDescription",
-      icon: "clipboard-list",
-      parent: "console.audits",
-      searchable: false,
-      roles: ["admin"],
-    },
-    health: {
-      path: "/system/health",
-      labelKey: "Console.health",
-      titleKey: "Console.health",
-      access: "admin",
-      descriptionKey: "Console.healthDescription",
-      icon: "activity",
-      parent: "console.system",
-      group: "console.system",
-      order: 2,
-      sidebar: true,
-      tab: true,
-      searchAliases: ["monitoring", "status"],
-      searchable: true,
-      roles: ["admin"],
-    },
-    stats: {
-      path: "/system/stats",
-      labelKey: "Console.stats",
-      titleKey: "Console.stats",
-      access: "admin",
-      descriptionKey: "Console.statsDescription",
-      icon: "activity",
-      parent: "console.system",
-      searchable: false,
-      roles: ["admin"],
-    },
-  },
 } as const satisfies Record<UrlApp, Record<string, RouteDefinition>>;
 
 // Freeze definitions recursively as well as typing them readonly. Runtime presentation overlays
@@ -1520,15 +1284,6 @@ export const urlNavigation = {
       },
     ],
   },
-  console: {
-    main: [urlRegistry.console.dashboard],
-    management: [
-      urlRegistry.console.users,
-      urlRegistry.console.roles,
-      urlRegistry.console.sessions,
-    ],
-    system: [urlRegistry.console.audits, urlRegistry.console.health],
-  },
 } as const;
 
 export const urlNavigationGroups = {
@@ -1544,9 +1299,6 @@ export const urlNavigationGroups = {
   "auth.languageRegion": { labelKey: "AuthSections.languageRegion", order: 3 },
   "auth.privacyData": { labelKey: "AuthSections.privacyData", order: 4 },
   "auth.helpSupport": { labelKey: "AuthSections.helpSupport", order: 5 },
-  "console.main": { labelKey: "Console.operatorTools", order: 0 },
-  "console.management": { labelKey: "Console.groups.management", order: 1 },
-  "console.system": { labelKey: "Console.groups.system", order: 2 },
 } as const;
 
 /** Historical URL families remain safe return destinations but are not canonical navigation. */
@@ -1566,7 +1318,6 @@ export const legacyUrlFamilies = {
     "notifications",
   ],
   auth: ["activity", "notifications"],
-  console: ["users", "roles", "sessions", "audits", "health", "stats"],
 } as const;
 
 /** Absent count stays absent; a genuine zero is preserved. Host modules supply snapshots. */
@@ -1668,17 +1419,6 @@ export function routeBreadcrumbTrail(app: UrlApp, pathname: string) {
 
 export function isProtectedReturnPath(app: UrlApp, pathname: string): boolean {
   const segments = pathname.split("/").filter(Boolean);
-  if (app === "console") {
-    const root = segments[0];
-    const roots = Object.values(urlRegistry.console)
-      .filter((item) => item.access === "admin")
-      .map((item) => item.path.split("/")[1]);
-    return Boolean(
-      root &&
-        (roots.some((item) => item === root) ||
-          legacyUrlFamilies.console.some((item) => item === root)),
-    );
-  }
   if (!urlLocales.some((item) => item === segments[0])) return false;
   const root = segments[1];
   if (app === "auth") {

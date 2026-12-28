@@ -15,11 +15,6 @@ export {
   parseAuthClientEnv,
 } from "./apps/timestate-auth.env.js";
 export {
-  type ConsoleClientEnv,
-  consoleClientEnvSchema,
-  parseConsoleClientEnv,
-} from "./apps/timestate-console.env.js";
-export {
   parseWebClientEnv,
   type WebClientEnv,
   webClientEnvSchema,

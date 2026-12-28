@@ -4,6 +4,16 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.41.0-alpha.5 - 2026-12-28
+
+### Removed
+
+- Retire the standalone Console browser application and its build, registry, navigation, locale strings, browser origin and gateway proxy integration. Old Console browser URLs now return HTTP 410 rather than forwarding into Web.
+
+### Preserved
+
+- User, role, session and administrative management APIs, action and permission enforcement, audit, reusable domain management components, all database schema and migrations, and existing data. Web and Auth remain separate SPAs.
+
 ## 0.41.0-alpha.4 - 2026-12-28
 
 ### Fixed

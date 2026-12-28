@@ -126,8 +126,6 @@ function homeHref(app: UrlApp, locale: string) {
       return routeHref(urlRegistry.web.overview, { locale });
     case "auth":
       return routeHref(urlRegistry.auth.account, { locale });
-    case "console":
-      return routeHref(urlRegistry.console.dashboard, {});
   }
 }
 

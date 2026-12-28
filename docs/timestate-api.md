@@ -21,7 +21,7 @@ Production appRouter composes independent infrastructure domain routes and injec
 
 **MCP:** `createServer` registers **`/api/mcp`** with `collectMcpAllowedProcedurePaths(appActionRegistry)` and role-/scope-restricted discovery. The 62 eligible procedures use cookie-authenticated or local OAuth access. See [MCP](mcp.md).
 
-Local/Compose: set **`TIMESTATE_WEB_ORIGIN`** (default `http://localhost:4000`) **`TIMESTATE_CONSOLE_ORIGIN`** (default `http://localhost:4007`), and **`TIMESTATE_AUTH_ORIGIN`** (default `http://localhost:4008`) on the API for CORS and Better Auth `trustedOrigins` — see [Auth](auth.md#browser-spa-cross-origin) and [`timestate-api/.env.example`](../src/apps/timestate-api/.env.example).
+Local/Compose: set **`TIMESTATE_WEB_ORIGIN`** (default `http://localhost:4000`) and **`TIMESTATE_AUTH_ORIGIN`** (default `http://localhost:4008`) on the API for CORS and Better Auth `trustedOrigins` — see [Auth](auth.md#browser-spa-cross-origin) and [`timestate-api/.env.example`](../src/apps/timestate-api/.env.example).
 
 Fastify baseline + listen: [`@timestate/packages/fastify`](../src/packages/fastify). oRPC on Fastify: `registerRpcOnFastify` in [`@timestate/packages/rpc`](../src/packages/rpc).
 

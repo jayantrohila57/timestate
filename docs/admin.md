@@ -1,6 +1,6 @@
-# Administration API (Console foundation)
+# Administration API
 
-Timestate's Console is a separate SPA; build the backend first. Admin users authenticate through the existing Better Auth cookie session. Public self-registration always creates the default `user` role. The application action/permission registry defines the only supported roles (`admin`, `user`, `viewer`); Admin routes require explicit admin capabilities. All private files remain owner-scoped, including for administrators.
+The former Console browser application is retired; the administration API and reusable domain management components remain. Admin users authenticate through the existing Better Auth cookie session. Public self-registration always creates the default `user` role. The application action/permission registry defines the only supported roles (`admin`, `user`, `viewer`); Admin routes require explicit admin capabilities. All private files remain owner-scoped, including for administrators.
 
 ## Scope
 
@@ -12,7 +12,7 @@ Timestate's Console is a separate SPA; build the backend first. Admin users auth
 - DELETE /admin/users/{id}/sessions/{sessionId} and DELETE /admin/users/{id}/sessions — revoke one/all sessions belonging to target
 - GET /admin/roles and GET /admin/roles/{id} — live immutable registry definitions and granted action IDs
 
-No deleting accounts, impersonating users, changing passwords, editing role definitions, or remote deployments. The Console consumes these APIs through actor-scoped Query Kit hooks; see [Console app](console-app.md).
+No deleting accounts, impersonating users, changing passwords, editing role definitions, or remote deployments. These APIs remain available to authorized clients through actor-scoped Query Kit hooks and the REST/RPC surface.
 
 ## Authorization and atomic safeguards
 

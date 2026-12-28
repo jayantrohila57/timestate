@@ -180,7 +180,6 @@ function AuthenticatedShell() {
             {
               authOrigin: env.VITE_AUTH_ORIGIN,
               webOrigin: env.VITE_WEB_ORIGIN,
-              consoleOrigin: env.VITE_CONSOLE_ORIGIN,
               gatewayOrigin: env.VITE_GATEWAY_ORIGIN,
             },
             absoluteAppHref(

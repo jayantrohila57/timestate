@@ -15,7 +15,6 @@ export function parseWebClientEnv(raw: {
   VITE_API_ORIGIN?: string;
   VITE_AUTH_ORIGIN?: string;
   VITE_WEB_ORIGIN?: string;
-  VITE_CONSOLE_ORIGIN?: string;
 }): WebClientEnv {
   return withGatewayOrigins(webClientEnvSchema.parse(raw));
 }

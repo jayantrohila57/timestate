@@ -54,14 +54,13 @@ The auth feature delegates credential operations to Better Auth's HTTP handler s
 
 ### Browser SPA (cross-origin)
 
-The dedicated [Auth app](auth-app.md) on port **4008** owns browser sign-in, sign-up and personal account. Web (4000) and Console (4007) redirect protected destinations there; the central API remains on 4001. Configure:
+The dedicated [Auth app](auth-app.md) on port **4008** owns browser sign-in, sign-up and personal account. Web (4000) redirects protected destinations there; the central API remains on 4001. Configure:
 
-| Variable (API host)        | Role                                                          |
-| -------------------------- | ------------------------------------------------------------- |
-| `BETTER_AUTH_URL`          | Public API base (`http://localhost:4001`)                     |
-| `TIMESTATE_WEB_ORIGIN`     | Web CORS/trusted origin (default `http://localhost:4000`)     |
-| `TIMESTATE_CONSOLE_ORIGIN` | Console CORS/trusted origin (default `http://localhost:4007`) |
-| `TIMESTATE_AUTH_ORIGIN`    | Auth CORS/trusted origin (default `http://localhost:4008`)    |
+| Variable (API host)     | Role                                                       |
+| ----------------------- | ---------------------------------------------------------- |
+| `BETTER_AUTH_URL`       | Public API base (`http://localhost:4001`)                  |
+| `TIMESTATE_WEB_ORIGIN`  | Web CORS/trusted origin (default `http://localhost:4000`)  |
+| `TIMESTATE_AUTH_ORIGIN` | Auth CORS/trusted origin (default `http://localhost:4008`) |
 
 All three browser origins are explicitly validated and passed to CORS and Better Auth. RPC auth mutations reject untrusted origins; the browser uses credentialed fetch. Use a consistent `localhost` hostname so the existing HTTP-only API session is shared. Auth return targets are validated absolute URLs for configured app origins and protected paths, not arbitrary redirects. Sign-out revokes the central session; each app revalidates its own guard and cached identity. MCP OAuth uses its existing separate protected API consent flow.
 

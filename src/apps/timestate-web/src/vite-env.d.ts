@@ -6,7 +6,6 @@ interface ImportMetaEnv {
   readonly VITE_API_ORIGIN?: string;
   readonly VITE_AUTH_ORIGIN?: string;
   readonly VITE_WEB_ORIGIN?: string;
-  readonly VITE_CONSOLE_ORIGIN?: string;
 }
 
 interface ImportMeta {

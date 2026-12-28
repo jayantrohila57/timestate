@@ -12,10 +12,6 @@
       "types": "./dist/apps/timestate-web.env.d.ts",
       "default": "./dist/apps/timestate-web.env.js"
     },
-    "./timestate-console": {
-      "types": "./dist/apps/timestate-console.env.d.ts",
-      "default": "./dist/apps/timestate-console.env.js"
-    },
     "./timestate-worker": {
       "types": "./dist/apps/timestate-worker.env.d.ts",
       "default": "./dist/apps/timestate-worker.env.js"
