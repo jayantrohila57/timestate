@@ -31,9 +31,9 @@ Typed probe jobs for wiring verification live in [`@timestate/feature/queue-jobs
 
 Queue name: **`timestate.probe`**. Default retry: `retryLimit` 5, `retryDelay` 1s (see `probeQueueOptions` in the feature). Handlers treat `failUntilAttempt` on the payload as a transient failure until `job.retryCount` reaches that value. Re-delivery with an existing `runId` row does not insert a duplicate result.
 
-The worker app registers this handler on startup ([Worker app](worker.md)). Domain code in later phases should add new job modules beside `probe` in `feature/queue-jobs` or future domain features.
+The API host registers this handler once before listening; its queue consumer stops before the shared database pool is closed. The standalone worker app is retired. Domain code in later phases should add new job modules beside `probe` in `feature/queue-jobs` or future domain features.
 
-## Typical usage (worker or web)
+## Typical usage (API-hosted jobs and producers)
 
 ```ts
 import { createPgBoss, startPgBoss, stopPgBoss, type PgBoss } from "@timestate/packages/queue";
@@ -57,6 +57,6 @@ await stopPgBoss(boss);
 - **Unit tests** — `pnpm --filter @timestate/packages-queue test`
 - **Postgres integration** — the same command runs `queue.integration.test.ts` when Postgres is reachable (default URL `postgresql://timestate:localdev@localhost:4003/timestate`, or set `QUEUE_INTEGRATION_URL` / `DATABASE_URL`). The suite skips automatically if the database is down (CI without Postgres).
 - **Probe job** — `pnpm --filter @timestate/feature-queue-jobs test` runs `queue-jobs.probe.integration.test.ts` when Postgres is up and migrations include `queue_probe_result`.
-- **Worker app** — `pnpm --filter @timestate/timestate-worker test`
+- **API host lifecycle** — `pnpm --filter @timestate/timestate-api test`
 
 Run [verification](verification.md) after changing the queue package or wiring it in an app.

@@ -15,7 +15,7 @@ export async function registerProbeWorker(
 ): Promise<() => Promise<void>> {
   await ensureProbeQueue(boss);
   const handler = createProbeJobHandler({ db: options.db });
-  await boss.work(PROBE_QUEUE_NAME, handler);
+  await boss.work(PROBE_QUEUE_NAME, { batchSize: 1, localConcurrency: 1 }, handler);
   return async () => {
     await boss.offWork(PROBE_QUEUE_NAME);
   };

@@ -597,43 +597,6 @@ importers:
         specifier: 'catalog:'
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(jsdom@26.1.0)(vite@6.4.6(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15))
 
-  src/apps/timestate-worker:
-    dependencies:
-      '@timestate/feature':
-        specifier: workspace:*
-        version: link:../../feature
-      '@timestate/packages':
-        specifier: workspace:*
-        version: link:../../packages
-      '@timestate/packages-config':
-        specifier: workspace:*
-        version: link:../../packages/config
-      '@timestate/packages-errors':
-        specifier: workspace:*
-        version: link:../../packages/errors
-      '@timestate/packages-logger':
-        specifier: workspace:*
-        version: link:../../packages/logger
-    devDependencies:
-      '@timestate/packages-typescript-config':
-        specifier: workspace:*
-        version: link:../../packages/typescript-config
-      '@types/node':
-        specifier: 'catalog:'
-        version: 26.6.11
-      tsc-alias:
-        specifier: 'catalog:'
-        version: 1.9.12
-      tsx:
-        specifier: 'catalog:'
-        version: 4.23.15
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: 'catalog:'
-        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(jsdom@26.1.0)(vite@6.4.6(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15))
-
   src/feature:
     dependencies:
       '@timestate/feature-action-kit':

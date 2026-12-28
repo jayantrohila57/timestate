@@ -6,6 +6,6 @@ import { startServer } from "@/server";
 
 const appRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
-export function main(): void {
-  startServer(getTimestateApiRuntime({ rootDir: appRoot }));
+export async function main(): Promise<void> {
+  await startServer(getTimestateApiRuntime({ rootDir: appRoot }));
 }

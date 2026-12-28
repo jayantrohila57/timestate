@@ -22,3 +22,4 @@ export {
   type RegisterProbeWorkerOptions,
   registerProbeWorker,
 } from "./probe/queue-jobs.probe.worker.js";
+export { startQueueJobConsumer } from "./queue-jobs.runtime.js";

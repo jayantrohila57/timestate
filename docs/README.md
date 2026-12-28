@@ -24,7 +24,7 @@ Keep each guide focused on one topic. Capture only what someone needs to underst
 | Run or change the web SPA (`@timestate/timestate-web`)              | [Web app](web-app.md)                                                                 |
 | Run or change the central browser authentication SPA                | [Auth app](auth-app.md)                                                               |
 | Shared UI tokens, COSS/Base UI and Shell Kit                        | [UI shell](ui-shell.md)                                                               |
-| Add a runnable app (worker, UI, …)                                  | [Apps](apps.md), [Worker app](worker.md)                                              |
+| Add a runnable app                                                  | [Apps](apps.md)                                                                       |
 | Create a domain module, feature, or infrastructure library          | [Libraries](libraries.md)                                                             |
 | Change aliases, TypeScript settings, or imports                     | [TypeScript](typescript.md)                                                           |
 | Set up VS Code, format on save, or locate editor schemas            | [Editor](editor.md)                                                                   |
@@ -50,7 +50,7 @@ Keep each guide focused on one topic. Capture only what someone needs to underst
 | Explore the API, MCP, and infrastructure data flows                 | [Infrastructure data flows](data-flows.md)                                            |
 | RPC dependency health (`health.db.ok`, …)                           | [Health](health.md)                                                                   |
 | Add or run a local service                                          | [Local services](local-services.md)                                                   |
-| Build or run Web or Worker in Docker                                | [App containers](compose-apps.md)                                                     |
+| Build or run Web or API in Docker                                   | [App containers](compose-apps.md)                                                     |
 | Back up, verify, or restore Compose data                            | [Backups](backups.md)                                                                 |
 | Run, test, build, or verify a change                                | [Verification](verification.md)                                                       |
 | Commit changes, choose a version, or create a tag                   | [Semantic versioning](versioning.md)                                                  |

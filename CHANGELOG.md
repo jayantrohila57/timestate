@@ -4,6 +4,16 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.41.0-alpha.6 - 2026-12-28
+
+### Changed
+
+- Retire the standalone Worker browser-independent host, env parser and Compose worker profile. The API now starts the existing reusable pg-boss probe consumer before serving HTTP and drains HTTP/queue before closing shared resources. Queue registration is bounded to a one-job batch and one local consumer.
+
+### Preserved
+
+- Existing queue, probe schema and handler, retries, result records, storage, database, logging and administration APIs. No document processing or upload engine was introduced and no schema/data was deleted.
+
 ## 0.41.0-alpha.5 - 2026-12-28
 
 ### Removed

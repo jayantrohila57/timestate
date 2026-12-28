@@ -17,21 +17,33 @@ type ApiHostGlobal = typeof globalThis & {
   __timestateApiHostShutdownRegistered?: boolean;
 };
 
-function registerShutdown(runtime: ApiHostRuntime, hooks: readonly (() => void)[]): void {
+function registerShutdown(
+  runtime: ApiHostRuntime,
+  hooks: readonly (() => void | Promise<void>)[],
+): void {
   const g = globalThis as ApiHostGlobal;
   if (g.__timestateApiHostShutdownRegistered === true) {
     return;
   }
   g.__timestateApiHostShutdownRegistered = true;
 
+  let shuttingDown = false;
   const shutdown = (): void => {
-    for (const hook of hooks) {
-      hook();
-    }
-    runtime.s3.destroy();
-    void closeDb(runtime.database).finally(() => {
+    if (shuttingDown) return;
+    shuttingDown = true;
+    void (async () => {
+      // Latest registrations (HTTP/queue) stop first; resources remain available until drained.
+      for (const hook of [...hooks].reverse()) {
+        try {
+          await hook();
+        } catch (error) {
+          runtime.logger.error({ err: error }, "shutdown hook failed");
+        }
+      }
+      runtime.s3.destroy();
+      await closeDb(runtime.database);
       runtime.logger.info("database pool closed");
-    });
+    })().catch((error: unknown) => runtime.logger.error({ err: error }, "runtime shutdown failed"));
   };
   process.once("SIGINT", shutdown);
   process.once("SIGTERM", shutdown);
@@ -64,7 +76,7 @@ export function createApiHostRuntime(options: CreateApiHostRuntimeOptions): ApiH
     trustedOrigins: [env.BETTER_AUTH_URL, ...timestateApiBrowserOrigins(env)],
   });
 
-  const shutdownHooks: Array<() => void> = [];
+  const shutdownHooks: Array<() => void | Promise<void>> = [];
   const runtime: ApiHostRuntime = {
     env,
     logger,

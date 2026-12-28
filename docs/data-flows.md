@@ -15,7 +15,7 @@ The API host authenticates each request. Authorization checks the subject's curr
 
 ## Events and asynchronous work
 
-Module mutations persist required data, record audit outcomes and publish domain events according to their transaction boundary. The event bus can forward messages to the realtime hub; durable notifications use their own authenticated inbox and SSE subscription. Background queue capabilities and the worker app supply an independent asynchronous execution foundation. See [Events](events.md), [Audit](audit.md), [Realtime](realtime.md), [Queue](queue.md), and [Worker](worker.md).
+Module mutations persist required data, record audit outcomes and publish domain events according to their transaction boundary. The event bus can forward messages to the realtime hub; durable notifications use their own authenticated inbox and SSE subscription. Background queue capabilities and the API-hosted consumer supply an independent asynchronous execution foundation. See [Events](events.md), [Audit](audit.md), [Realtime](realtime.md), and [Queue](queue.md).
 
 The [AI](ai.md) and [Ollama](ollama.md) integration guides cover the separate local inference foundation. Future integrations should preserve module boundaries rather than inventing a parallel authorization or storage path.
 

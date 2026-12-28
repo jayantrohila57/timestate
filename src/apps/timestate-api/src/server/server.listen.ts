@@ -1,18 +1,38 @@
 import type { TimestateApiRuntime } from "@/runtime/runtime.types";
 
+import { startQueueJobConsumer } from "@timestate/feature/queue-jobs";
 import { listenFastify } from "@timestate/packages/fastify";
 
 import { createServer } from "@/server/server.client";
 
-export function startServer(runtime: TimestateApiRuntime): void {
+export async function startServer(runtime: TimestateApiRuntime): Promise<void> {
   const server = createServer(runtime);
-
-  void listenFastify(server, {
-    port: runtime.env.PORT,
-    host: runtime.env.HOSTNAME,
-    logger: runtime.logger,
-  }).catch((err: unknown) => {
-    runtime.logger.fatal({ err }, "listen failed");
-    process.exit(1);
+  const consumer = await startQueueJobConsumer({
+    connectionString: runtime.env.DATABASE_URL,
+    db: runtime.database.db,
+    onError: (error) => runtime.logger.error({ err: error }, "queue consumer error"),
   });
+  runtime.logger.info("pg-boss probe consumer ready");
+  runtime.addShutdownHook(async () => {
+    try {
+      await server.close();
+    } finally {
+      await consumer.stop();
+      runtime.logger.info("queue consumer stopped");
+    }
+  });
+  try {
+    await listenFastify(server, {
+      port: runtime.env.PORT,
+      host: runtime.env.HOSTNAME,
+      logger: runtime.logger,
+    });
+  } catch (error) {
+    await consumer
+      .stop()
+      .catch((stopError: unknown) =>
+        runtime.logger.error({ err: stopError }, "queue consumer stop failed"),
+      );
+    throw error;
+  }
 }

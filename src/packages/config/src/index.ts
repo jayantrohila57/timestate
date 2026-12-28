@@ -19,7 +19,6 @@ export {
   type WebClientEnv,
   webClientEnvSchema,
 } from "./apps/timestate-web.env.js";
-export { type WorkerEnv, workerEnv, workerEnvSchema } from "./apps/timestate-worker.env.js";
 export { type AuthAppOrigins, buildAuthUrl, safeAppReturnTo } from "./auth-redirect.js";
 export { loadAppEnv } from "./config.client.js";
 export { type AppEnv, defineAppEnv } from "./env.manager.js";

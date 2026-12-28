@@ -5,7 +5,7 @@ import { main } from "@/main";
 const bootstrapLogger = createLogger({ name: "timestate-api", level: "error" });
 
 try {
-  main();
+  await main();
 } catch (err: unknown) {
   bootstrapLogger.fatal({ err }, "startup failed");
   process.exit(1);

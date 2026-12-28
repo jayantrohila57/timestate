@@ -2,12 +2,11 @@
 
 Runnable packages live under `src/apps/`.
 
-| Package                       | Role                                                                   |
-| ----------------------------- | ---------------------------------------------------------------------- |
-| `@timestate/timestate-api`    | Public HTTP API (auth, oRPC, REST) — [Timestate API](timestate-api.md) |
-| `@timestate/timestate-web`    | Browser SPA (Vite, TanStack Router) — [Web app](web-app.md)            |
-| `@timestate/timestate-auth`   | Central sign-in and personal account CSR SPA — [Auth app](auth-app.md) |
-| `@timestate/timestate-worker` | Background jobs (pg-boss) — [Worker app](worker.md)                    |
+| Package                     | Role                                                                   |
+| --------------------------- | ---------------------------------------------------------------------- |
+| `@timestate/timestate-api`  | Public HTTP API (auth, oRPC, REST) — [Timestate API](timestate-api.md) |
+| `@timestate/timestate-web`  | Browser SPA (Vite, TanStack Router) — [Web app](web-app.md)            |
+| `@timestate/timestate-auth` | Central sign-in and personal account CSR SPA — [Auth app](auth-app.md) |
 
 To add another app:
 
@@ -19,7 +18,7 @@ To add another app:
 
 ### Timestate API (`@timestate/timestate-api`)
 
-Thin **Fastify host**. Domain code stays in `@timestate/module`, `@timestate/feature`, and `@timestate/packages`; the app creates the server and registers plugins/routes. Name files by **role** (`main.ts`, …). Do not prefix symbols with `timestate` or `api` in code — the package name is enough.
+Thin **Fastify host** with the reusable queue job lifecycle. Domain code stays in `@timestate/module`, `@timestate/feature`, and `@timestate/packages`; the app creates the server and registers plugins/routes. Name files by **role** (`main.ts`, …). Do not prefix symbols with `timestate` or `api` in code — the package name is enough.
 
 | File / folder  | Role                                                                          |
 | -------------- | ----------------------------------------------------------------------------- |
@@ -52,3 +51,5 @@ See [Web app](web-app.md).
 Central Vite CSR SPA on port 4008. Owns sign-in, sign-up and personal Account/Activity/Notifications routes. Web and Auth use the same API cookie and validate cross-app return targets. No SSR or separate authentication backend. See [Auth app](auth-app.md).
 
 The separate Console browser application is retired. User, role, session, audit and management APIs remain on the existing authorized API host; no data or permission policy changes.
+
+The standalone Worker app is retired; the API starts and drains the shared probe job consumer without duplicating any infrastructure packages. See [Queue](queue.md).

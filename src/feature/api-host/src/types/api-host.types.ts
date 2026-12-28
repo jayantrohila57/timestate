@@ -16,5 +16,5 @@ export type ApiHostRuntime = {
   ollama: OllamaClient;
   auth: TimestateAuth;
   /** Register cleanup before DB pool and S3 client shutdown (idempotent hooks only). */
-  addShutdownHook(hook: () => void): void;
+  addShutdownHook(hook: () => void | Promise<void>): void;
 };
