@@ -1,6 +1,6 @@
 # Permissions (authorization policy)
 
-Server-only **who may run which action** checks. Permission strings match action IDs from the [Actions](actions.md) registry (`permission` defaults to `id`, e.g. `create.bank`).
+Server-only **who may run which action** checks. Permission strings match action IDs from the [Actions](actions.md) registry (`permission` defaults to `id`, e.g. `create.folder`).
 
 **Library:** [`@timestate/feature/permissions`](../src/feature/permissions/)
 
@@ -26,25 +26,28 @@ import { appActionRegistry } from "./app-actions";
 
 export const appPermissionPolicy = createPermissionPolicy({
   registry: appActionRegistry,
-  roles: [defineRole("admin", ["create.bank", "list.bank"]), defineRole("viewer", ["list.bank"])],
+  roles: [
+    defineRole("admin", ["create.folder", "list.folder"]),
+    defineRole("viewer", ["list.folder"]),
+  ],
 });
 ```
 
-`@timestate/timestate-api` composes module actions and `bankRoles` in `src/actions/actions.catalog.ts` ([Timestate API](timestate-api.md)).
+`@timestate/timestate-api` composes module actions and static role definitions in `src/actions/actions.catalog.ts` ([Timestate API](timestate-api.md)).
 
 ### Better Auth default role
 
-New accounts get Better Auth role **`user`** ([Auth](auth.md)). That string is **not** a permission role until you add it to `appPermissionPolicy`. Domain roles such as `admin` / `viewer` must be assigned on `user.role` (comma-separated) or mapped explicitly — otherwise signed-in users hit `FORBIDDEN` on domain procedures.
+New accounts get Better Auth role **`user`** ([Auth](auth.md)). That string is **not** a permission role until you add it to `appPermissionPolicy`. Platform roles such as `admin` / `viewer` must be assigned on `user.role` (comma-separated) or mapped explicitly — otherwise signed-in users hit `FORBIDDEN` on domain procedures.
 
 ## Check in handlers
 
 ```ts
-if (!appPermissionPolicy.can(context.user, "create.bank")) {
+if (!appPermissionPolicy.can(context.user, "create.folder")) {
   return forbiddenResponse(context);
 }
 ```
 
-Or `assertCan(user, "create.bank")` when throwing-style flow is preferred inside server-only code.
+Or `assertCan(user, "create.folder")` when throwing-style flow is preferred inside server-only code.
 
 ## Build order
 

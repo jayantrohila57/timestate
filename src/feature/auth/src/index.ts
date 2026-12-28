@@ -1,4 +1,11 @@
-export { createAuthRpcRouter } from "./api/auth.rpc.js";
+export {
+  mcpAuthChallenge,
+  mcpResource,
+  mcpScopes,
+  oauthProviderAuthServerMetadata,
+  protectMcpBearer,
+  verifyOAuthQueryParams,
+} from "./core/auth.mcp-oauth.js";
 export { createAuthNodeHandler } from "./core/auth.node.js";
 export { BETTER_AUTH_DEFAULT_ROLE, parseBetterAuthRoles } from "./core/auth.roles.js";
 export { createTimestateAuth, type TimestateAuth } from "./core/auth.server.js";

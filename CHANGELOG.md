@@ -4,6 +4,24 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.37.0 - 2026-12-28
+
+### Added
+
+- Independent infrastructure domains for files, folders, durable staged uploads, metadata inspection, categories, tags, activity, audit, notifications, ten statistics views, users, roles, and sessions. Authentication API owns its own domain while shared Better Auth remains a feature.
+- Owner-scoped data, checksum verification, bounded metadata inspection, audited administrator mutations, session revocation, and scoped notification SSE.
+- 62 local MCP tools using existing domain handlers, typed schemas, role-filtered discovery and Better Auth authorization code PKCE with explicit consent, resource-bound short-lived JWTs, and live session/client/consent checks.
+- Shared browser-only typed query/mutation foundation and minimal authenticated file workspace, using existing React Query and oRPC transport.
+
+### Changed
+
+- Remove the former active sample business module and its obsolete documentation, without deleting stored database records or historical migration files. Infrastructure is the active product scope.
+- All API envelopes have contextual nonempty messages; OpenAPI has validated response and request examples. Fix cross-compiler Promise envelope inference.
+
+### Migration
+
+- Apply the additive Timestate Drizzle migrations before starting the new API. For MCP bearer clients, explicitly register a local native client and complete the consent/PKCE flow; anonymous requests receive an OAuth challenge. No public dynamic registration.
+
 ## 0.36.0 - 2026-12-07
 
 ### Added

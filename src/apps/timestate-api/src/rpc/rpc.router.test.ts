@@ -1,14 +1,10 @@
-import { createPermissionPolicy } from "@timestate/feature/permissions";
-import { bankActionRegistry, bankRoles } from "@timestate/module/bank";
 import { describe, expect, it } from "vitest";
+import { appPermissionPolicy } from "@/actions/actions.catalog.js";
 import { createAppRouter } from "@/rpc/rpc.router";
 import type { TimestateApiRuntime } from "@/runtime/runtime.types";
 
 function testRouterRuntime(): TimestateApiRuntime {
-  const permissionPolicy = createPermissionPolicy({
-    registry: bankActionRegistry,
-    roles: bankRoles,
-  });
+  const permissionPolicy = appPermissionPolicy;
 
   return {
     auth: {} as TimestateApiRuntime["auth"],
@@ -22,12 +18,13 @@ function testRouterRuntime(): TimestateApiRuntime {
 }
 
 describe("appRouter", () => {
-  it("mounts module/health on health and bank domain router", () => {
+  it("mounts health and infrastructure domain routers, not bank", () => {
     const router = createAppRouter(testRouterRuntime());
 
     expect(router.health.db.ok).toBeDefined();
     expect(router.health.storage.ok).toBeDefined();
-    expect(router.bank.create).toBeDefined();
-    expect(router.bank.list).toBeDefined();
+    expect(router.privateFiles.folderCreate).toBeDefined();
+    expect(router.privateFiles.fileList).toBeDefined();
+    expect("bank" in router).toBe(false);
   });
 });

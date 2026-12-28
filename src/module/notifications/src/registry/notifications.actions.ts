@@ -1,0 +1,67 @@
+import { defineModuleActions } from "@timestate/feature-actions";
+export const notificationActions = defineModuleActions("notifications", [
+  {
+    id: "list.notification",
+    name: "List notifications",
+    description: "List own inbox",
+    resource: "notification",
+    operation: "list",
+    audit: false,
+    mcp: {
+      enabled: true,
+      name: "notifications_list",
+      readOnly: true,
+      rpcPath: ["notifications", "list"],
+    },
+  },
+  {
+    id: "count.notification",
+    name: "Count unread notifications",
+    description: "Count own unread inbox",
+    resource: "notification",
+    operation: "count",
+    audit: false,
+    mcp: {
+      enabled: true,
+      name: "notifications_unreadCount",
+      readOnly: true,
+      rpcPath: ["notifications", "unreadCount"],
+    },
+  },
+  {
+    id: "read.notification",
+    name: "Mark notification read",
+    description: "Mark own notification read",
+    resource: "notification",
+    operation: "read",
+    audit: true,
+    mcp: {
+      enabled: true,
+      name: "notifications_markRead",
+      readOnly: false,
+      rpcPath: ["notifications", "markRead"],
+    },
+  },
+  {
+    id: "readall.notification",
+    name: "Mark all notifications read",
+    description: "Mark all own notifications read",
+    resource: "notification",
+    operation: "readall",
+    audit: true,
+    mcp: {
+      enabled: true,
+      name: "notifications_markAllRead",
+      readOnly: false,
+      rpcPath: ["notifications", "markAllRead"],
+    },
+  },
+  {
+    id: "stream.notification",
+    name: "Stream notifications",
+    description: "Subscribe to own durable inbox",
+    resource: "notification",
+    operation: "stream",
+    audit: false,
+  },
+]);

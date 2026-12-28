@@ -1,0 +1,88 @@
+import { defineModuleActions } from "@timestate/feature-actions";
+export const tagActions = defineModuleActions("tag", [
+  {
+    id: "list.tag",
+    name: "List tags",
+    description: "List tags scoped to owner",
+    resource: "tag",
+    operation: "list",
+    audit: false,
+    mcp: {
+      enabled: true,
+      name: "privateFiles_tagsList",
+      readOnly: true,
+      rpcPath: ["privateFiles", "tagsList"],
+    },
+  },
+  {
+    id: "create.tag",
+    name: "Create tag",
+    description: "Create tag scoped to owner",
+    resource: "tag",
+    operation: "create",
+    audit: true,
+    mcp: {
+      enabled: true,
+      name: "privateFiles_tagsCreate",
+      readOnly: false,
+      rpcPath: ["privateFiles", "tagsCreate"],
+    },
+  },
+  {
+    id: "update.tag",
+    name: "Update tag",
+    description: "Update tag scoped to owner",
+    resource: "tag",
+    operation: "update",
+    audit: true,
+    mcp: {
+      enabled: true,
+      name: "privateFiles_tagsUpdate",
+      readOnly: false,
+      rpcPath: ["privateFiles", "tagsUpdate"],
+    },
+  },
+  {
+    id: "delete.tag",
+    name: "Delete tag and assignments",
+    description: "Delete tag and assignments scoped to owner",
+    resource: "tag",
+    operation: "delete",
+    audit: true,
+    mcp: {
+      enabled: true,
+      name: "privateFiles_tagsDelete",
+      readOnly: false,
+      rpcPath: ["privateFiles", "tagsDelete"],
+    },
+  },
+  {
+    id: "get.filetags",
+    name: "Get file tags",
+    description: "Get file tags scoped to owner",
+    resource: "filetags",
+    operation: "get",
+    audit: false,
+    mcp: {
+      enabled: true,
+      name: "privateFiles_fileTagsGet",
+      readOnly: true,
+      rpcPath: ["privateFiles", "fileTagsGet"],
+    },
+  },
+  {
+    id: "set.filetags",
+    name: "Replace file tags",
+    description: "Replace file tags scoped to owner",
+    resource: "filetags",
+    operation: "set",
+    audit: true,
+    mcp: {
+      enabled: true,
+      name: "privateFiles_fileTagsSet",
+      readOnly: false,
+      rpcPath: ["privateFiles", "fileTagsSet"],
+    },
+  },
+]);
+export const tagReadActions = ["list.tag", "get.filetags"] as const;

@@ -1,0 +1,12 @@
+import { defineProcedure } from "@timestate/feature-query-kit";
+import { statsData, statsInput } from "./schema/stats.schema.js";
+export const files = defineProcedure("stats", "stats/files", statsInput, statsData);
+export const folders = defineProcedure("stats", "stats/folders", statsInput, statsData);
+export const uploads = defineProcedure("stats", "stats/uploads", statsInput, statsData);
+export const activities = defineProcedure("stats", "stats/activities", statsInput, statsData);
+export const notifications = defineProcedure("stats", "stats/notifications", statsInput, statsData);
+export const auth = defineProcedure("stats", "stats/auth", statsInput, statsData);
+export const categories = defineProcedure("stats", "stats/categories", statsInput, statsData);
+export const tags = defineProcedure("stats", "stats/tags", statsInput, statsData);
+export const metadata = defineProcedure("stats", "stats/metadata", statsInput, statsData);
+export const audits = defineProcedure("stats", "stats/audits", statsInput, statsData);

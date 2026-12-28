@@ -2,4 +2,8 @@ export * from "./db.app-meta.schema.js";
 export * from "./db.audit.schema.js";
 export * from "./db.auth.schema.js";
 export * from "./db.bank.schema.js";
+export * from "./db.file-taxonomy.schema.js";
+export * from "./db.oauth.schema.js";
+export * from "./db.private-files.schema.js";
 export * from "./db.queue-probe.schema.js";
+export * from "./db.upload.schema.js";

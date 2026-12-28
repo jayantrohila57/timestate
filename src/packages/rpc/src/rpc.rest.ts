@@ -12,12 +12,14 @@ import { ResponseHeadersHandlerPlugin } from "@orpc/server/plugins";
 import { ZodToJsonSchemaConverter } from "@orpc/zod";
 import {
   ERROR_CODES,
+  error,
   failed,
   getRpcInputShape,
   isTimestateResponse,
   type TimestateResponse,
 } from "@timestate/packages-errors";
 import type { FastifyInstance, FastifyRequest } from "fastify";
+import { operationForRoute, withResponseMessage } from "./rpc.response-messages.js";
 import type { TimestateRpcContext } from "./rpc.types.js";
 
 export const REST_PREFIX = "/api/rest";
@@ -61,6 +63,40 @@ function restStatus<T extends number>(
   }
 }
 
+const sampleId = "00000000-0000-4000-8000-000000000001";
+const sampleSha256 = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
+const requestExamples: Record<string, object> = {
+  "POST /auth/sign-up": {
+    name: "Example User",
+    email: "user@example.com",
+    password: "Example-only-123!",
+  },
+  "POST /auth/sign-in": { email: "user@example.com", password: "Example-only-123!" },
+  "POST /files/upload": {
+    fileName: "sample.txt",
+    mimeType: "text/plain",
+    folderId: null,
+    contentBase64: "YWJj",
+  },
+  "PATCH /files/{id}": { fileName: "renamed.txt" },
+  "POST /folders": { name: "Example folder", parentId: null },
+  "PATCH /folders/{id}": { name: "Renamed folder" },
+  "POST /uploads": {
+    idempotencyKey: "example-upload-key",
+    fileName: "sample.txt",
+    mimeType: "text/plain",
+    totalBytes: 3,
+    sha256Hex: sampleSha256,
+    folderId: null,
+  },
+  "POST /uploads/{id}/chunks": { offset: 0, sha256Hex: sampleSha256, contentBase64: "YWJj" },
+  "PUT /files/{id}/category": { category: "bank_statement" },
+  "POST /tags": { name: "Example tag" },
+  "PATCH /tags/{id}": { name: "Renamed tag" },
+  "PUT /files/{id}/tags": { tagIds: [sampleId] },
+  "POST /admin/users/{id}/suspend": { reason: "Synthetic example suspension" },
+  "PUT /admin/users/{id}/roles": { roles: ["viewer"] },
+};
 export function restRoute(
   method: NonNullable<OpenAPIMeta["method"]>,
   path: NonNullable<OpenAPIMeta["path"]>,
@@ -88,7 +124,22 @@ export function restRoute(
 
       type ResponseStatus = keyof typeof statusDescriptions;
       const examplesByStatus = new Map<ResponseStatus, typeof responseExamples>();
-      for (const [name, example] of Object.entries(responseExamples)) {
+      const procedure = operationForRoute(method, path);
+      const allExamples = { ...responseExamples };
+      if (
+        !Object.values(allExamples).some(
+          ({ value }) => restStatus(path, value, successStatus) === 500,
+        )
+      ) {
+        allExamples["unexpected"] = {
+          summary: "Unexpected error",
+          value: error(`${docs.summary}: an unexpected error occurred.`, {
+            code: ERROR_CODES.UNEXPECTED,
+          }),
+        };
+      }
+      for (const [name, rawExample] of Object.entries(allExamples)) {
+        const example = { ...rawExample, value: withResponseMessage(procedure, rawExample.value) };
         const status = restStatus(path, example.value, successStatus);
         const examples = examplesByStatus.get(status) ?? {};
         examples[name] = example;
@@ -101,7 +152,35 @@ export function restRoute(
           content: { "application/json": { ...json, examples } },
         };
       }
-      return { ...operation, responses };
+      const requestBody = operation.requestBody;
+      const example = requestExamples[`${method} ${path}`];
+      const body =
+        requestBody && !("$ref" in requestBody) && example
+          ? {
+              ...requestBody,
+              content: {
+                ...requestBody.content,
+                "application/json": { ...requestBody.content["application/json"], example },
+              },
+            }
+          : requestBody;
+      const parameters = operation.parameters?.map((parameter) => {
+        if ("$ref" in parameter || parameter.in !== "path") return parameter;
+        const isRole = path === "/admin/roles/{id}";
+        return {
+          ...parameter,
+          description: isRole
+            ? "Use an existing role ID."
+            : "Replace the example with a real ID returned by the corresponding list or create operation.",
+          example: isRole ? "viewer" : "00000000-0000-4000-8000-000000000001",
+        };
+      });
+      return {
+        ...operation,
+        responses,
+        ...(parameters ? { parameters } : {}),
+        ...(body ? { requestBody: body } : {}),
+      };
     },
   });
 }
@@ -128,6 +207,7 @@ type RestOptions = {
   router: Router<TimestateRpcContext>;
   createContext: (request: FastifyRequest) => Promise<TimestateRpcContext>;
   onError: (error: unknown) => void;
+  largeBodyRoutes?: readonly { path: string; bodyLimit: number }[];
 };
 
 export function registerRestOnFastify(server: FastifyInstance, options: RestOptions): void {
@@ -206,7 +286,7 @@ export function registerRestOnFastify(server: FastifyInstance, options: RestOpti
     });
   }
 
-  server.all(`${REST_PREFIX}/*`, async (request, reply) => {
+  const delegate = async (request: FastifyRequest, reply: import("fastify").FastifyReply) => {
     reply.header("cache-control", "no-store");
     const { matched } = await handler.handle(request, reply, {
       prefix: REST_PREFIX,
@@ -216,5 +296,9 @@ export function registerRestOnFastify(server: FastifyInstance, options: RestOpti
     if (!matched) {
       return reply.code(404).send(failed("REST route not found", { code: ERROR_CODES.NOT_FOUND }));
     }
-  });
+  };
+  for (const { path, bodyLimit } of options.largeBodyRoutes ?? []) {
+    server.post(`${REST_PREFIX}${path}`, { bodyLimit }, delegate);
+  }
+  server.all(`${REST_PREFIX}/*`, delegate);
 }

@@ -1,20 +1,20 @@
 # Events (domain facts)
 
-After successful work, publish **domain events** with names like `bank.created`. These are **not** action IDs (`create.bank`). See [Actions](actions.md).
+After successful work, publish **domain events** with names like `folder.created`. These are **not** action IDs (`create.folder`). See [Actions](actions.md).
 
 **Library:** [`@timestate/feature/events`](../src/feature/events/)
 
 ## Decisions
 
-| Topic       | Choice                                                         |
-| ----------- | -------------------------------------------------------------- |
-| Name format | `resource.verb` (past-tense verb segment, e.g. `bank.created`) |
-| Definitions | Per business **module** (`defineModuleEvents`)                 |
-| Catalog     | `createEventRegistry` merges modules                           |
-| Payload     | Per-event **Zod** schema                                       |
-| Bus         | In-process `createEventBus` — sync handlers in v1              |
-| Metadata    | Optional `actionId`, `executionId`, `actorId` on publish       |
-| Persistence | None — events are messages, not an event store                 |
+| Topic       | Choice                                                           |
+| ----------- | ---------------------------------------------------------------- |
+| Name format | `resource.verb` (past-tense verb segment, e.g. `folder.created`) |
+| Definitions | Per domain **module** (`defineModuleEvents`)                     |
+| Catalog     | `createEventRegistry` merges modules                             |
+| Payload     | Per-event **Zod** schema                                         |
+| Bus         | In-process `createEventBus` — sync handlers in v1                |
+| Metadata    | Optional `actionId`, `executionId`, `actorId` on publish         |
+| Persistence | None — events are messages, not an event store                   |
 
 ## Module definitions
 
@@ -22,14 +22,14 @@ After successful work, publish **domain events** with names like `bank.created`.
 import { z } from "zod";
 import { defineModuleEvents } from "@timestate/feature/events";
 
-export const bankEvents = defineModuleEvents("bank", [
+export const folderEvents = defineModuleEvents("folder", [
   {
-    id: "bank.created",
-    name: "Bank created",
-    description: "A bank record was created",
-    resource: "bank",
+    id: "folder.created",
+    name: "Folder created",
+    description: "A folder was created",
+    resource: "folder",
     verb: "created",
-    payload: z.object({ bankId: z.string() }),
+    payload: z.object({ targetId: z.string() }),
   },
 ]);
 ```
@@ -39,7 +39,11 @@ export const bankEvents = defineModuleEvents("bank", [
 ## Publish after success
 
 ```ts
-eventBus.publish("bank.created", { bankId: row.id }, { actionId: "create.bank", actorId: user.id });
+eventBus.publish(
+  "folder.created",
+  { targetId: row.id },
+  { actionId: "create.folder", actorId: user.id },
+);
 ```
 
 Publish only **after** the mutation’s database transaction commits. If the transaction rolls back, do not publish.
@@ -53,7 +57,7 @@ Publish only **after** the mutation’s database transaction commits. If the tra
 | Startup      | `getTimestateApiRuntime` merges the catalog, bus, hub, and bus→hub bridge |
 | Shutdown     | `runtime.addShutdownHook(() => events.dispose())` drops the bridge        |
 
-Module event catalogs will merge into the same factory during [core app integration](data-flows.md). Until then the fixture catalog exercises the same types and lifecycle hooks as production wiring.
+Module event catalogs merge into the same factory; the fixture catalog exercises the same types and lifecycle hooks as production wiring.
 
 ### Verification (phase 5 harness)
 

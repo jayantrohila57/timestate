@@ -20,4 +20,4 @@ Canonical list: `src/packages/errors/src/errors.codes.ts` (`ERROR_CODES`). Docum
 
 ## Docs vs code
 
-- Domain guides (e.g. `docs/bank.md`) must match `runEnvelope` and route `restRoute` examples. If docs and code disagree, fix both in the same change.
+- Domain guides (e.g. `docs/infrastructure-capabilities.md`) must match `runEnvelope` and route `restRoute` examples. If docs and code disagree, fix both in the same change.

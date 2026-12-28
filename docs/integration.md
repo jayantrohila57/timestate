@@ -1,13 +1,13 @@
-# App integration (completed)
+# Infrastructure integration
 
-Core wiring is documented in the permanent guides — start with [Timestate API](timestate-api.md) and [Web app](web-app.md).
+Timestate is an offline-first infrastructure foundation. Independent domain-owned procedures share the host's identity, action registry, permission policy, event bus and durable audit recorder.
 
-| Area                                                       | Status                                                                                                                                                      |
-| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bank domain on `/api/rpc` + web RPC client                 | Shipped — [Bank domain](bank.md)                                                                                                                            |
-| Action registry, permissions, audit, events on RPC context | Shipped — [Actions](actions.md), [Audit](audit.md), [Events](events.md)                                                                                     |
-| MCP on `/api/mcp` (bank list + health whoami)              | Shipped — [MCP](mcp.md)                                                                                                                                     |
-| Private files → domain ownership                           | **Deferred** — phase 6 isolated endpoint remains; mount a production ownership model when a domain owns file metadata ([Object storage](object-storage.md)) |
-| Queue probe from product API                               | **Deferred** — worker + pg-boss verified via `@timestate/feature/queue-jobs`; enqueue from a domain trigger is a follow-up ([Queue](queue.md))              |
+| Area                                                | Status                                                                                  |
+| --------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Auth, user, role, session, admin composition        | Better Auth sessions and ten administrator operations.                                  |
+| Files, folders, uploads, metadata, categories, tags | Separate owner-scoped APIs with private object storage.                                 |
+| Notifications, activity, audit, stats               | Durable infrastructure APIs, bounded authenticated SSE and UTC analytics.               |
+| Action, permission, audit, event contexts           | Shared app wiring; domain-owned registries and events.                                  |
+| MCP                                                 | 62 eligible tools, cookie role restrictions and local OAuth PKCE with explicit consent. |
 
-Verification: repo root `pnpm verify`; Postgres integration `pnpm --filter @timestate/timestate-api exec vitest run src/wiring/wiring.phase9.integration.test.ts`; Compose smoke `src/infra/scripts/compose-smoke-i18n-deploy.sh` when stacks are up.
+Verification snapshot: 67 REST operations / 338 responses, 341 OpenAPI examples, 62 MCP tools / 75 schema checks, 21/21 OAuth synthetic checks. See [Infrastructure capabilities](infrastructure-capabilities.md), [Timestate API](timestate-api.md), [MCP](mcp.md), and [Admin](admin.md).

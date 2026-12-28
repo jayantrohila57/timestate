@@ -3,25 +3,101 @@ import { describe, expect, it } from "vitest";
 import { appActionRegistry, appPermissionPolicy } from "./actions.catalog.js";
 
 describe("app action catalog", () => {
-  it("merges bank + health catalogs and validates role permissions", () => {
+  it("merges platform, health, and infrastructure catalogs and validates role permissions", () => {
     expect(appActionRegistry.ids().sort()).toEqual(
-      ["create.bank", "list.bank", "whoami.session"].sort(),
+      [
+        "whoami.session",
+        "ok.db",
+        "summary.db",
+        "ok.storage",
+        "summary.storage",
+        "create.folder",
+        "get.metadata",
+        "signup.auth",
+        "signin.auth",
+        "session.auth",
+        "signout.auth",
+        "list.user",
+        "get.user",
+        "set.userroles",
+        "suspend.user",
+        "unsuspend.user",
+        "list.usersessions",
+        "revoke.usersession",
+        "revoke.usersessions",
+        "list.role",
+        "get.role",
+
+        "stats.files",
+        "stats.folders",
+        "stats.uploads",
+        "stats.activities",
+        "stats.notifications",
+        "stats.auth",
+        "stats.categories",
+        "stats.tags",
+        "stats.metadata",
+        "stats.audits",
+
+        "initiate.upload",
+        "stage.upload",
+        "complete.upload",
+        "cancel.upload",
+        "get.upload",
+        "list.upload",
+        "list.notification",
+        "count.notification",
+        "read.notification",
+        "readall.notification",
+        "stream.notification",
+
+        "list.activity",
+        "get.activity",
+        "list.audit",
+        "get.audit",
+        "list.category",
+        "get.category",
+        "set.category",
+        "list.tag",
+        "create.tag",
+        "update.tag",
+        "delete.tag",
+        "get.filetags",
+        "set.filetags",
+
+        "inspect.metadata",
+        "list.folder",
+        "get.folder",
+        "update.folder",
+        "delete.folder",
+        "upload.file",
+        "list.file",
+        "get.file",
+        "update.file",
+        "delete.file",
+        "download.file",
+      ].sort(),
     );
-    expect(appActionRegistry.require("create.bank").audit).toBe(true);
-    expect(appActionRegistry.require("list.bank").audit).toBe(false);
+    expect(appActionRegistry.require("create.folder").audit).toBe(true);
+    expect(appActionRegistry.require("list.folder").audit).toBe(false);
 
     const admin = { id: "admin-1", roles: ["admin"] as const };
     const viewer = { id: "viewer-1", roles: ["viewer"] as const };
 
-    expect(appPermissionPolicy.can(admin, "create.bank")).toBe(true);
-    expect(appPermissionPolicy.can(viewer, "create.bank")).toBe(false);
-    expect(appPermissionPolicy.can(viewer, "list.bank")).toBe(true);
+    expect(appPermissionPolicy.can(admin, "create.folder")).toBe(true);
+    expect(appPermissionPolicy.can(viewer, "create.folder")).toBe(false);
+    expect(appPermissionPolicy.can(viewer, "list.folder")).toBe(true);
+    expect(appPermissionPolicy.can(viewer, "upload.file")).toBe(false);
+    expect(appPermissionPolicy.can(viewer, "download.file")).toBe(true);
+    expect(appPermissionPolicy.can({ id: "user-1", roles: ["user"] }, "upload.file")).toBe(true);
   });
 
-  it("opts bank list and health whoami into MCP", () => {
+  it("opts in applicable domain tools and excludes credential and AI operations", () => {
     const paths = collectMcpAllowedProcedurePaths(appActionRegistry);
-    expect(paths.has("bank/list")).toBe(true);
-    expect(appActionRegistry.require("list.bank").mcp?.name).toBe("list_banks");
+    expect(paths.has("bank/list")).toBe(false);
     expect(paths.has("health/session/whoami")).toBe(true);
+    expect(paths.size).toBe(62);
+    expect(paths.has("auth/signIn")).toBe(false);
+    expect(paths.has("health/ai/ok")).toBe(false);
   });
 });

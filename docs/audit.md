@@ -15,11 +15,11 @@ Durable **who did which action when** records for operations marked `audit: true
 | Stores  | `createMemoryAuditStore` (tests); `createDrizzleAuditStore` (Postgres) |
 | Events  | Separate — audit is storage; [Events](events.md) are bus messages      |
 
-`@timestate/timestate-api` constructs `createDrizzleAuditStore` + `createAuditRecorder` at startup and passes `auditRecorder` on `TimestateRpcContext` ([Timestate API](timestate-api.md)). Phase-local permission checks use `src/wiring/`; domain mutations such as `bank.create` record audit in the module service after the Postgres write commits.
+`@timestate/timestate-api` constructs `createDrizzleAuditStore` + `createAuditRecorder` at startup and passes `auditRecorder` on `TimestateRpcContext` ([Timestate API](timestate-api.md)). Domain mutations such as folder creation record outcomes in the audit log; administrator identity changes and their safe before/after audit records commit atomically.
 
 ## Audit failure after commit
 
-Domain mutations **do not roll back** when audit append fails after the database transaction commits. The default policy is:
+For non-atomic audit records, domain mutations **do not roll back** when audit append fails after the database transaction commits. This policy does not apply to administrator identity changes, whose audit records commit atomically. The default post-commit policy is:
 
 1. Log a **warning** on the API logger with `actionId`, target id, and the error.
 2. Return the successful mutation envelope to the caller (the row or side effect already persisted).
@@ -31,10 +31,10 @@ Operators should alert on repeated audit warnings and repair `audit_log` from ap
 
 ```ts
 await auditRecorder.record({
-  actionId: "create.bank",
+  actionId: "create.folder",
   actorId: user?.id,
   executionId,
-  targetType: "bank",
+  targetType: "folder",
   targetId: row.id,
 });
 ```

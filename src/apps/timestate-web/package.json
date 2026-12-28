@@ -14,13 +14,15 @@
     "@tanstack/react-query": "catalog:",
     "@tanstack/react-router": "catalog:",
     "@timestate/feature-intl": "workspace:*",
-    "@timestate/module-bank": "workspace:*",
     "@timestate/packages-config": "workspace:*",
     "@timestate/packages-errors": "workspace:*",
     "use-intl": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "zod": "catalog:"
+    "zod": "catalog:",
+    "@timestate/module-private-files": "workspace:*",
+    "@timestate/module-upload": "workspace:*",
+    "@timestate/feature-query-kit": "workspace:*"
   },
   "devDependencies": {
     "@tailwindcss/vite": "catalog:",

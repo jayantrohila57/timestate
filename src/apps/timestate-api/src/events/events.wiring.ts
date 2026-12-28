@@ -10,7 +10,21 @@ import {
   createRealtimeHub,
   type RealtimeHub,
 } from "@timestate/feature/realtime";
-import { bankEvents } from "@timestate/module/bank";
+import { categoryEvents } from "@timestate/module/category";
+import { fileEvents } from "@timestate/module/file";
+import { folderEvents } from "@timestate/module/folder";
+import { metadataEvents } from "@timestate/module/metadata";
+import { roleEvents } from "@timestate/module/role";
+import { sessionEvents } from "@timestate/module/session";
+import { tagEvents } from "@timestate/module/tag";
+import { uploadEvents } from "@timestate/module/upload";
+import { userEvents } from "@timestate/module/user";
+
+type AdminEventId =
+  | (typeof userEvents.events)[number]["id"]
+  | (typeof roleEvents.events)[number]["id"]
+  | (typeof sessionEvents.events)[number]["id"];
+
 import { wiringFixtureEvents } from "@timestate/module/wiring-fixture";
 
 export type AppEventsRuntime<TIds extends string = string> = {
@@ -44,6 +58,32 @@ export function createWiringFixtureEventsRuntime(): AppEventsRuntime<"fixture.mu
 }
 
 /** Production event stack (domain modules on `appRouter`). */
-export function createProductionAppEventsRuntime(): AppEventsRuntime<"bank.created"> {
-  return createAppEventsRuntime(bankEvents) as AppEventsRuntime<"bank.created">;
+export function createProductionAppEventsRuntime(): AppEventsRuntime<
+  | AdminEventId
+  | (typeof fileEvents.events)[number]["id"]
+  | (typeof folderEvents.events)[number]["id"]
+  | (typeof uploadEvents.events)[number]["id"]
+  | (typeof metadataEvents.events)[number]["id"]
+  | (typeof categoryEvents.events)[number]["id"]
+  | (typeof tagEvents.events)[number]["id"]
+> {
+  return createAppEventsRuntime(
+    userEvents,
+    roleEvents,
+    sessionEvents,
+    fileEvents,
+    folderEvents,
+    uploadEvents,
+    metadataEvents,
+    categoryEvents,
+    tagEvents,
+  ) as AppEventsRuntime<
+    | AdminEventId
+    | (typeof fileEvents.events)[number]["id"]
+    | (typeof folderEvents.events)[number]["id"]
+    | (typeof uploadEvents.events)[number]["id"]
+    | (typeof metadataEvents.events)[number]["id"]
+    | (typeof categoryEvents.events)[number]["id"]
+    | (typeof tagEvents.events)[number]["id"]
+  >;
 }

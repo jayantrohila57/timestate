@@ -1,6 +1,16 @@
-import { createAuthRpcRouter } from "@timestate/feature/auth";
-import { createBankRouter } from "@timestate/module/bank";
+import { activityRoutes } from "@timestate/module/activity";
+import { createAdminRouter } from "@timestate/module/admin";
+import { auditRoutes } from "@timestate/module/audit";
+import { createAuthRpcRouter } from "@timestate/module/auth";
+import { categoryRoutes } from "@timestate/module/category";
+import { fileRoutes } from "@timestate/module/file";
+import { folderRoutes } from "@timestate/module/folder";
 import { healthRouter } from "@timestate/module/health";
+import { metadataRoutes } from "@timestate/module/metadata";
+import { createNotificationsRouter } from "@timestate/module/notifications";
+import { createStatsRouter } from "@timestate/module/stats";
+import { tagRoutes } from "@timestate/module/tag";
+import { uploadRoutes } from "@timestate/module/upload";
 import { timestateApiBrowserOrigins } from "@timestate/packages/config";
 import { rpcBase } from "@timestate/packages/rpc";
 import type { TimestateApiRuntime } from "@/runtime/runtime.types.js";
@@ -11,7 +21,18 @@ export function createAppRouter(runtime: TimestateApiRuntime) {
       clientOrigins: timestateApiBrowserOrigins(runtime.env),
     }),
     health: healthRouter,
-    bank: createBankRouter({ policy: runtime.permissionPolicy }),
+    privateFiles: rpcBase.router({
+      ...fileRoutes(),
+      ...folderRoutes(),
+      ...uploadRoutes(),
+      ...metadataRoutes(),
+      ...categoryRoutes(),
+      ...tagRoutes(),
+    }),
+    activity: rpcBase.router({ ...activityRoutes(), ...auditRoutes() }),
+    notifications: createNotificationsRouter(),
+    stats: createStatsRouter(),
+    admin: createAdminRouter(runtime.permissionPolicy),
   });
 }
 

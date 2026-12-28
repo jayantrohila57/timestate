@@ -18,7 +18,8 @@
     "@timestate/packages-errors": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "zod": "catalog:"
+    "zod": "catalog:",
+    "@timestate/feature-query-kit": "workspace:*"
   },
   "devDependencies": {
     "@tailwindcss/vite": "catalog:",

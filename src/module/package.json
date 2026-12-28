@@ -5,19 +5,29 @@
   "type": "module",
   "dependencies": {
     "@timestate/module-health": "workspace:*",
-    "@timestate/module-bank": "workspace:*",
     "@timestate/module-mcp": "workspace:*",
     "@timestate/module-private-files": "workspace:*",
-    "@timestate/module-wiring-fixture": "workspace:*"
+    "@timestate/module-wiring-fixture": "workspace:*",
+    "@timestate/module-activity": "workspace:*",
+    "@timestate/module-notifications": "workspace:*",
+    "@timestate/module-stats": "workspace:*",
+    "@timestate/module-admin": "workspace:*",
+    "@timestate/module-user": "workspace:*",
+    "@timestate/module-role": "workspace:*",
+    "@timestate/module-session": "workspace:*",
+    "@timestate/module-file": "workspace:*",
+    "@timestate/module-folder": "workspace:*",
+    "@timestate/module-upload": "workspace:*",
+    "@timestate/module-metadata": "workspace:*",
+    "@timestate/module-category": "workspace:*",
+    "@timestate/module-tag": "workspace:*",
+    "@timestate/module-auth": "workspace:*",
+    "@timestate/module-audit": "workspace:*"
   },
   "exports": {
     "./health": {
       "types": "./health/dist/index.d.ts",
       "default": "./health/dist/index.js"
-    },
-    "./bank": {
-      "types": "./bank/dist/index.d.ts",
-      "default": "./bank/dist/index.js"
     },
     "./mcp/fixture": {
       "types": "./mcp/fixture/dist/index.d.ts",
@@ -34,6 +44,66 @@
     "./wiring-fixture": {
       "types": "./wiring-fixture/dist/index.d.ts",
       "default": "./wiring-fixture/dist/index.js"
+    },
+    "./activity": {
+      "types": "./activity/dist/index.d.ts",
+      "default": "./activity/dist/index.js"
+    },
+    "./notifications": {
+      "types": "./notifications/dist/index.d.ts",
+      "default": "./notifications/dist/index.js"
+    },
+    "./stats": {
+      "types": "./stats/dist/index.d.ts",
+      "default": "./stats/dist/index.js"
+    },
+    "./admin": {
+      "types": "./admin/dist/index.d.ts",
+      "default": "./admin/dist/index.js"
+    },
+    "./user": {
+      "types": "./user/dist/index.d.ts",
+      "default": "./user/dist/index.js"
+    },
+    "./role": {
+      "types": "./role/dist/index.d.ts",
+      "default": "./role/dist/index.js"
+    },
+    "./session": {
+      "types": "./session/dist/index.d.ts",
+      "default": "./session/dist/index.js"
+    },
+    "./file": {
+      "types": "./file/dist/index.d.ts",
+      "default": "./file/dist/index.js"
+    },
+    "./folder": {
+      "types": "./folder/dist/index.d.ts",
+      "default": "./folder/dist/index.js"
+    },
+    "./upload": {
+      "types": "./upload/dist/index.d.ts",
+      "default": "./upload/dist/index.js"
+    },
+    "./metadata": {
+      "types": "./metadata/dist/index.d.ts",
+      "default": "./metadata/dist/index.js"
+    },
+    "./category": {
+      "types": "./category/dist/index.d.ts",
+      "default": "./category/dist/index.js"
+    },
+    "./tag": {
+      "types": "./tag/dist/index.d.ts",
+      "default": "./tag/dist/index.js"
+    },
+    "./auth": {
+      "types": "./auth/dist/index.d.ts",
+      "default": "./auth/dist/index.js"
+    },
+    "./audit": {
+      "types": "./audit/dist/index.d.ts",
+      "default": "./audit/dist/index.js"
     }
   }
 }

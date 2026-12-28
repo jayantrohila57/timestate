@@ -3,7 +3,14 @@ import { randomUUID } from "node:crypto";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createTimestateAuth } from "@timestate/feature/auth";
-import { auditLog, authUser, bank, closeDb, createDb, pingDb } from "@timestate/packages/db";
+import {
+  auditLog,
+  authUser,
+  closeDb,
+  createDb,
+  pingDb,
+  privateFolder,
+} from "@timestate/packages/db";
 import { isOk } from "@timestate/packages/errors";
 import { createLogger } from "@timestate/packages/logger";
 import { eq } from "drizzle-orm";
@@ -58,7 +65,7 @@ function createIntegrationRuntime(database: ReturnType<typeof createDb>): Timest
 }
 
 describe("phase 9 — core app integration (Postgres)", () => {
-  it("creates a bank with audit + event, scopes list, and denies forbidden roles", async ({
+  it("creates a folder with audit + event, scopes list, and denies forbidden roles", async ({
     skip,
   }) => {
     if (!integrationEnabled) {
@@ -66,7 +73,6 @@ describe("phase 9 — core app integration (Postgres)", () => {
     }
 
     const database = createDb({ connectionString: integrationUrl });
-    await database.db.delete(bank);
 
     const origin = "http://localhost:4001";
     const webOrigin = "http://localhost:4000";
@@ -129,43 +135,46 @@ describe("phase 9 — core app integration (Postgres)", () => {
       const adminCookie = await signUpAndPromote(adminCredentials, "admin");
       const viewerCookie = await signUpAndPromote(viewerCredentials, "viewer");
 
-      const created = await rpc("bank/create", { name: "Integrated Bank" }, adminCookie);
+      const created = await rpc(
+        "privateFiles/folderCreate",
+        { name: "Integrated Folder" },
+        adminCookie,
+      );
       expect(created.json().json).toMatchObject({
         status: "success",
-        data: { name: "Integrated Bank" },
+        data: { name: "Integrated Folder" },
       });
-      const bankId = created.json().json.data.id as string;
+      const folderId = created.json().json.data.id as string;
       const ownerId = created.json().json.data.ownerId as string;
 
       const auditRows = await database.db
         .select()
         .from(auditLog)
-        .where(eq(auditLog.targetId, bankId));
+        .where(eq(auditLog.targetId, folderId));
       expect(auditRows).toHaveLength(1);
       expect(auditRows[0]).toMatchObject({
-        actionId: "create.bank",
+        actionId: "create.folder",
         actorId: ownerId,
-        targetType: "bank",
-        targetId: bankId,
+        targetType: "folder",
+        targetId: folderId,
       });
 
-      expect(events.some((event) => event.id === "bank.created")).toBe(true);
+      expect(events.some((event) => event.id === "folder.created")).toBe(true);
 
-      const adminList = await rpc("bank/list", {}, adminCookie);
+      const adminList = await rpc("privateFiles/folderList", {}, adminCookie);
       expect(adminList.json().json.data.items).toEqual([
-        expect.objectContaining({ id: bankId, name: "Integrated Bank" }),
+        expect.objectContaining({ id: folderId, name: "Integrated Folder" }),
       ]);
 
-      const forbidden = await rpc("bank/create", { name: "Denied" }, viewerCookie);
+      const forbidden = await rpc("privateFiles/folderCreate", { name: "Denied" }, viewerCookie);
       expect(forbidden.json().json.error?.code).toBe("FORBIDDEN");
 
-      const viewerList = await rpc("bank/list", {}, viewerCookie);
+      const viewerList = await rpc("privateFiles/folderList", {}, viewerCookie);
       expect(viewerList.json().json.data.items).toEqual([]);
     } finally {
       unsubscribe();
       runtime.events.dispose();
       await server.close();
-      await database.db.delete(bank);
       await closeDb(database);
     }
   }, 90_000);
@@ -178,8 +187,6 @@ describe("phase 9 — core app integration (Postgres)", () => {
     }
 
     const database = createDb({ connectionString: integrationUrl });
-    await database.db.delete(bank);
-    await database.db.delete(auditLog);
 
     const runtime = createIntegrationRuntime(database);
     const auth = createTimestateAuth({
@@ -241,22 +248,28 @@ describe("phase 9 — core app integration (Postgres)", () => {
 
       const created = await server.inject({
         method: "POST",
-        url: "/api/rpc/bank/create",
+        url: "/api/rpc/privateFiles/folderCreate",
         headers: { cookie, origin: "http://localhost:4000" },
         payload: { json: { body: { name: "Still Created" } } },
       });
       expect(created.json().json.status).toBe("success");
 
-      const rows = await database.db.select().from(bank);
+      const rows = await database.db
+        .select()
+        .from(privateFolder)
+        .where(eq(privateFolder.ownerId, userId));
       expect(rows).toHaveLength(1);
       expect(warnSpy).toHaveBeenCalled();
-      const auditCount = await database.db.select().from(auditLog);
+      const auditCount = await database.db
+        .select()
+        .from(auditLog)
+        .where(eq(auditLog.targetId, rows[0]?.id ?? "missing"));
       expect(auditCount).toHaveLength(0);
+      if (rows[0]) await database.db.delete(privateFolder).where(eq(privateFolder.id, rows[0].id));
     } finally {
       warnSpy.mockRestore();
       runtime.events.dispose();
       await server.close();
-      await database.db.delete(bank);
       await closeDb(database);
     }
   }, 60_000);

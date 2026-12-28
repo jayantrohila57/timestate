@@ -22,11 +22,12 @@ function HomePage() {
       </p>
       <p>
         <Link
-          to="/$locale/banks"
+          to="/$locale/workspace"
           params={{ locale }}
-          className="text-sm font-medium text-neutral-900 underline"
+          search={{}}
+          className="inline-flex rounded bg-neutral-900 px-3 py-2 text-sm text-white"
         >
-          {t("banksNav")}
+          Get started
         </Link>
       </p>
       <nav className="flex flex-wrap gap-3 text-sm">

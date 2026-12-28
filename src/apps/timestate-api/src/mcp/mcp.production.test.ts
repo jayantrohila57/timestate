@@ -47,7 +47,7 @@ function parseMcpResponseBody(body: string): JsonRpcResponse {
 }
 
 describe("production MCP mount", () => {
-  it("lists opted-in bank and health tools on /api/mcp", async () => {
+  it("challenges unauthenticated MCP clients without exposing tool discovery", async () => {
     const server = createServer(testRuntime());
     try {
       const response = await server.inject({
@@ -59,12 +59,10 @@ describe("production MCP mount", () => {
         },
         payload: { jsonrpc: "2.0", id: 1, method: "tools/list", params: {} },
       });
-      expect(response.statusCode).toBe(200);
+      expect(response.statusCode).toBe(401);
+      expect(response.headers["www-authenticate"]).toContain("resource_metadata");
       const payload = parseMcpResponseBody(response.body);
-      expect(payload.error, JSON.stringify(payload)).toBeUndefined();
-      const tools = (payload.result as { tools: Array<{ name: string }> }).tools;
-      const names = tools.map((tool) => tool.name).sort();
-      expect(names).toEqual(["bank_list", "session_whoami"]);
+      expect(payload.error).toBeDefined();
     } finally {
       await server.close();
     }

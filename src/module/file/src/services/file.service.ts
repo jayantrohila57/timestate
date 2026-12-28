@@ -1,0 +1,129 @@
+import { createObjectStorageService } from "@timestate/feature-object-storage";
+import type { PrivateFileStore } from "@timestate/module-private-files";
+import {
+  createPrivateFileService,
+  defaultPrivateFileUploadPolicy,
+  fileKind,
+  type PrivateFilesExecutor,
+  privateFilesRepository as repo,
+  toFileRecord,
+  validateStatementFormat,
+} from "@timestate/module-private-files";
+import {
+  type FileListFilter,
+  fileListSchema,
+  maxInlineBytes,
+  type UpdateFile,
+  type UploadBody,
+} from "@timestate/module-private-files/schemas";
+import { failed, success } from "@timestate/packages-errors";
+import type { TimestateRpcContext } from "@timestate/packages-rpc";
+import { fileRepository } from "../repositories/file.repository.js";
+
+const notFound = () => failed("Record not found", { code: "NOT_FOUND" });
+const invalid = (message: string) => failed(message, { code: "VALIDATION_FAILED" });
+const owner = (ctx: TimestateRpcContext) => {
+  if (!ctx.user) throw new Error("Authenticated user required");
+  return ctx.user.id;
+};
+const objectService = (ctx: TimestateRpcContext) =>
+  createObjectStorageService({ client: ctx.s3, bucket: ctx.objectStorage.bucket });
+
+async function folderValid(db: PrivateFilesExecutor, ownerId: string, folderId?: string | null) {
+  return folderId == null || (await repo.findFolder(db, ownerId, folderId)) !== undefined;
+}
+function fileStore(
+  db: PrivateFilesExecutor,
+  ownerId: string,
+  folderId: string | null,
+): PrivateFileStore {
+  return {
+    async save(record) {
+      await repo.insertFile(db, { ...record, ownerId, folderId });
+    },
+    findById(id) {
+      return repo.findFile(db, ownerId, id);
+    },
+  };
+}
+function fileService(ctx: TimestateRpcContext, db: PrivateFilesExecutor, folderId: string | null) {
+  return createPrivateFileService({
+    objectStorage: objectService(ctx),
+    store: fileStore(db, owner(ctx), folderId),
+    policy: { ...defaultPrivateFileUploadPolicy, maxSizeBytes: maxInlineBytes },
+    validate: validateStatementFormat,
+  });
+}
+
+export const privateFilesService = {
+  async uploadFile(ctx: TimestateRpcContext, body: UploadBody) {
+    const ownerId = owner(ctx);
+    const bytes = Buffer.from(body.contentBase64, "base64");
+    if (
+      bytes.length === 0 ||
+      bytes.length > maxInlineBytes ||
+      bytes.toString("base64") !== body.contentBase64
+    )
+      return invalid("Invalid or oversized file data");
+    return repo.transaction(ctx.database, ownerId, async (tx) => {
+      if (!(await folderValid(tx, ownerId, body.folderId))) return notFound();
+      const result = await fileService(ctx, tx, body.folderId ?? null).upload({
+        ownerId,
+        fileName: body.fileName,
+        declaredMimeType: body.mimeType,
+        body: bytes,
+      });
+      if (!result.ok) return failed(result.problem.message, { code: result.problem.code });
+      const row = await repo.findFile(tx, ownerId, result.value.id);
+      if (!row) throw new Error("Uploaded file record missing");
+      return success(toFileRecord(row));
+    });
+  },
+  async listFiles(ctx: TimestateRpcContext, filter: FileListFilter) {
+    if (!(await folderValid(ctx.database.db, owner(ctx), filter.folderId))) return notFound();
+    return success(
+      fileListSchema.parse(await fileRepository.listFiles(ctx.database.db, owner(ctx), filter)),
+    );
+  },
+  async getFile(ctx: TimestateRpcContext, id: string) {
+    const row = await repo.findFile(ctx.database.db, owner(ctx), id);
+    return row ? success(toFileRecord(row)) : notFound();
+  },
+  async updateFile(ctx: TimestateRpcContext, id: string, body: UpdateFile) {
+    const ownerId = owner(ctx);
+    return repo.transaction(ctx.database, ownerId, async (tx) => {
+      const current = await repo.findFile(tx, ownerId, id);
+      if (!current || !(await folderValid(tx, ownerId, body.folderId))) return notFound();
+      if (body.fileName !== undefined && fileKind(body.fileName) !== fileKind(current.fileName))
+        return invalid("Renaming cannot change the file kind");
+      const row = await fileRepository.updateFile(tx, ownerId, id, {
+        ...(body.fileName === undefined ? {} : { fileName: body.fileName }),
+        ...(body.folderId === undefined ? {} : { folderId: body.folderId }),
+      });
+      return row ? success(toFileRecord(row)) : notFound();
+    });
+  },
+  async deleteFile(ctx: TimestateRpcContext, id: string) {
+    const row = await repo.transaction(ctx.database, owner(ctx), (tx) =>
+      fileRepository.updateFile(tx, owner(ctx), id, { deletedAt: new Date() }),
+    );
+    return row ? success({ id, deleted: true as const }) : notFound();
+  },
+  async downloadFile(ctx: TimestateRpcContext, id: string) {
+    const ownerId = owner(ctx);
+    const row = await repo.findFile(ctx.database.db, ownerId, id);
+    if (!row) return notFound();
+    const result = await fileService(ctx, ctx.database.db, null).read({
+      requesterId: ownerId,
+      fileId: id,
+    });
+    if (!result.ok)
+      return failed(result.problem.message, {
+        code: result.problem.code === "FILE_NOT_FOUND" ? "NOT_FOUND" : result.problem.code,
+      });
+    return success({
+      file: toFileRecord(row),
+      contentBase64: Buffer.from(result.value.body).toString("base64"),
+    });
+  },
+};

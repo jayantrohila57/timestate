@@ -1,0 +1,88 @@
+import { defineModuleActions } from "@timestate/feature-actions";
+export const fileActions = defineModuleActions("file", [
+  {
+    id: "upload.file",
+    name: "Upload file",
+    description: "Upload file scoped to authenticated owner",
+    resource: "file",
+    operation: "upload",
+    audit: true,
+    mcp: {
+      enabled: true,
+      name: "privateFiles_fileUpload",
+      readOnly: false,
+      rpcPath: ["privateFiles", "fileUpload"],
+    },
+  },
+  {
+    id: "list.file",
+    name: "List files",
+    description: "List files scoped to authenticated owner",
+    resource: "file",
+    operation: "list",
+    audit: false,
+    mcp: {
+      enabled: true,
+      name: "privateFiles_fileList",
+      readOnly: true,
+      rpcPath: ["privateFiles", "fileList"],
+    },
+  },
+  {
+    id: "get.file",
+    name: "Get file",
+    description: "Get file scoped to authenticated owner",
+    resource: "file",
+    operation: "get",
+    audit: false,
+    mcp: {
+      enabled: true,
+      name: "privateFiles_fileGet",
+      readOnly: true,
+      rpcPath: ["privateFiles", "fileGet"],
+    },
+  },
+  {
+    id: "update.file",
+    name: "Update file",
+    description: "Update file scoped to authenticated owner",
+    resource: "file",
+    operation: "update",
+    audit: true,
+    mcp: {
+      enabled: true,
+      name: "privateFiles_fileUpdate",
+      readOnly: false,
+      rpcPath: ["privateFiles", "fileUpdate"],
+    },
+  },
+  {
+    id: "delete.file",
+    name: "Delete file",
+    description: "Delete file scoped to authenticated owner",
+    resource: "file",
+    operation: "delete",
+    audit: true,
+    mcp: {
+      enabled: true,
+      name: "privateFiles_fileDelete",
+      readOnly: false,
+      rpcPath: ["privateFiles", "fileDelete"],
+    },
+  },
+  {
+    id: "download.file",
+    name: "Download file",
+    description: "Download file scoped to authenticated owner",
+    resource: "file",
+    operation: "download",
+    audit: false,
+    mcp: {
+      enabled: true,
+      name: "privateFiles_fileDownload",
+      readOnly: true,
+      rpcPath: ["privateFiles", "fileDownload"],
+    },
+  },
+]);
+export const fileReadActions = ["list.file", "get.file", "download.file"] as const;

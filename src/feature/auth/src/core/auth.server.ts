@@ -1,13 +1,22 @@
+import { mcp } from "@better-auth/mcp";
 import {
   authAccount,
   authSession,
   authUser,
   authVerification,
   type Db,
+  jwks,
+  oauthAccessToken,
+  oauthClient,
+  oauthClientAssertion,
+  oauthClientResource,
+  oauthConsent,
+  oauthRefreshToken,
+  oauthResource,
 } from "@timestate/packages-db";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { admin } from "better-auth/plugins";
+import { admin, jwt } from "better-auth/plugins";
 import type { CreateTimestateAuthOptions } from "../types/auth.types.js";
 import { BETTER_AUTH_DEFAULT_ROLE } from "./auth.roles.js";
 
@@ -26,7 +35,26 @@ export function createTimestateAuth(params: CreateTimestateAuthParams) {
     emailAndPassword: {
       enabled: true,
     },
+    disabledPaths: ["/token"],
     plugins: [
+      jwt({ disableSettingJwtHeader: true }),
+      mcp({
+        resource: new URL("/api/mcp", baseURL).href,
+        loginPage: "/mcp-auth/login",
+        consentPage: "/mcp-auth/consent",
+        scopes: ["mcp:read", "mcp:write", "mcp:admin"],
+        grantTypes: ["authorization_code"],
+        allowDynamicClientRegistration: false,
+        allowUnauthenticatedClientRegistration: false,
+        refreshTokenReuseInterval: 0,
+        accessTokenExpiresIn: 300,
+        clientPrivileges: ({ user }) =>
+          typeof user?.["role"] === "string" &&
+          user["role"]
+            .split(",")
+            .map((s) => s.trim())
+            .includes("admin"),
+      }),
       admin({
         defaultRole: BETTER_AUTH_DEFAULT_ROLE,
         adminRoles: ["admin"],
@@ -39,6 +67,14 @@ export function createTimestateAuth(params: CreateTimestateAuthParams) {
         session: authSession,
         account: authAccount,
         verification: authVerification,
+        jwks,
+        oauthClient,
+        oauthResource,
+        oauthClientResource,
+        oauthRefreshToken,
+        oauthAccessToken,
+        oauthConsent,
+        oauthClientAssertion,
       },
     }),
   });

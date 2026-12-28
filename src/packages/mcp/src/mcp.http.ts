@@ -38,8 +38,24 @@ export async function sendWebResponseToFastify(
 ): Promise<void> {
   reply.status(response.status);
   for (const [key, value] of response.headers.entries()) {
-    reply.header(key, value);
+    if (key !== "set-cookie") reply.header(key, value);
   }
+  const cookies = response.headers.getSetCookie();
+  if (cookies.length) reply.header("set-cookie", cookies);
   const body = Buffer.from(await response.arrayBuffer());
   reply.send(body.length === 0 ? undefined : body);
+}
+
+export function isTrustedLocalMcpRequest(
+  request: FastifyRequest,
+  allowedOrigins: readonly string[] = [],
+): boolean {
+  const peer = request.raw.socket.remoteAddress;
+  const host = request.headers.host ?? "";
+  const origin = request.headers.origin;
+  return (
+    (peer === "::1" || peer === "127.0.0.1" || peer === "::ffff:127.0.0.1") &&
+    /^(?:localhost|127\.0\.0\.1|\[::1\])(?::[0-9]{1,5})?$/u.test(host) &&
+    (!origin || allowedOrigins.includes(origin) || origin === `${request.protocol}://${host}`)
+  );
 }

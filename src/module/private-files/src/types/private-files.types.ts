@@ -1,5 +1,5 @@
 import type { ObjectStorageService } from "@timestate/feature-object-storage";
-import type { UploadedFilePolicy } from "@timestate/packages-files";
+import type { FileValidationResult, UploadedFilePolicy } from "@timestate/packages-files";
 
 export type PrivateFileRecord = {
   readonly id: string;
@@ -13,12 +13,17 @@ export type PrivateFileRecord = {
 };
 
 export type PrivateFileStore = {
-  save(record: PrivateFileRecord): void;
-  findById(fileId: string): PrivateFileRecord | undefined;
+  save(record: PrivateFileRecord): void | Promise<void>;
+  findById(fileId: string): PrivateFileRecord | undefined | Promise<PrivateFileRecord | undefined>;
 };
 
 export type CreatePrivateFileServiceOptions = {
   readonly objectStorage: ObjectStorageService;
   readonly store: PrivateFileStore;
   readonly policy: UploadedFilePolicy;
+  readonly validate?: (input: {
+    fileName: string;
+    declaredMimeType: string;
+    body: Uint8Array;
+  }) => Promise<FileValidationResult>;
 };

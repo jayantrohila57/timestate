@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { RouterProvider } from "@tanstack/react-router";
+import { MutationFeedbackProvider } from "@timestate/feature-query-kit";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { createAppRouter } from "@/router";
@@ -16,7 +17,9 @@ if (rootElement === null) {
 createRoot(rootElement).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router} />
+      <MutationFeedbackProvider>
+        <RouterProvider router={router} />
+      </MutationFeedbackProvider>
     </QueryClientProvider>
   </StrictMode>,
 );

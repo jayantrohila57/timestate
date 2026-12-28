@@ -104,7 +104,7 @@ describe("publicProcedure", () => {
 
     await expect(call(route, {}, { context: baseContext() })).resolves.toEqual({
       status: "success",
-      message: "",
+      message: "Request completed successfully.",
       data: { pong: true },
       error: null,
     });

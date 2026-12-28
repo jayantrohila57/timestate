@@ -69,13 +69,13 @@ describe("createServer", () => {
       expect(spec.paths["/auth/session"].get.description).toContain("data.roles");
       expect(spec.paths["/auth/sign-in"].get).toBeUndefined();
       const signInResponses = spec.paths["/auth/sign-in"].post.responses;
-      expect(Object.keys(signInResponses)).toEqual(["200", "400", "401", "429", "503"]);
+      expect(Object.keys(signInResponses)).toEqual(["200", "400", "401", "429", "500", "503"]);
       expect(
         signInResponses["401"].content["application/json"].examples.rejected.value,
       ).toMatchObject({ status: "failed", error: { code: "AUTH_REJECTED" } });
       expect(spec.paths["/auth/sign-up"].post.responses["201"]).toBeDefined();
-      expect(spec.paths["/banks"].get).toBeDefined();
-      expect(spec.paths["/banks"].post).toBeDefined();
+      expect(spec.paths["/banks"]).toBeUndefined();
+      expect(spec.paths["/folders"].post).toBeDefined();
       expect(spec.paths["/health/db/ok"].get.responses["503"]).toBeDefined();
       const healthExamples =
         spec.paths["/health/db/summary"].get.responses["200"].content["application/json"].examples;

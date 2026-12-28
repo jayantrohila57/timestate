@@ -2,7 +2,8 @@ import { auditLog, type Db } from "@timestate/packages-db";
 import { desc } from "drizzle-orm";
 import type { AuditStore } from "../types/audit.types.js";
 
-export function createDrizzleAuditStore(db: Db): AuditStore {
+type AuditExecutor = Db | Parameters<Parameters<Db["transaction"]>[0]>[0];
+export function createDrizzleAuditStore(db: AuditExecutor): AuditStore {
   return {
     async append(record) {
       await db.insert(auditLog).values({

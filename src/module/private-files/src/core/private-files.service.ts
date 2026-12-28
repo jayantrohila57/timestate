@@ -21,13 +21,15 @@ export function createPrivateFileService(options: CreatePrivateFileServiceOption
       declaredMimeType: string;
       body: Uint8Array;
     }): Promise<Result<PrivateFileRecord>> {
-      const validation = await validateUploadedFile({
-        fileName: input.fileName,
-        sizeBytes: input.body.byteLength,
-        declaredMimeType: input.declaredMimeType,
-        data: input.body,
-        policy,
-      });
+      const validation = options.validate
+        ? await options.validate(input)
+        : await validateUploadedFile({
+            fileName: input.fileName,
+            sizeBytes: input.body.byteLength,
+            declaredMimeType: input.declaredMimeType,
+            data: input.body,
+            policy,
+          });
       if (!validation.valid) {
         return fail({
           code: "FILE_VALIDATION_FAILED",
@@ -59,7 +61,7 @@ export function createPrivateFileService(options: CreatePrivateFileServiceOption
         sha256Hex: sha256Hex(input.body),
         createdAt: new Date(),
       };
-      store.save(record);
+      await store.save(record);
       return ok(record);
     },
 
@@ -67,7 +69,7 @@ export function createPrivateFileService(options: CreatePrivateFileServiceOption
       requesterId: string;
       fileId: string;
     }): Promise<Result<{ record: PrivateFileRecord; body: Uint8Array }>> {
-      const record = store.findById(input.fileId);
+      const record = await store.findById(input.fileId);
       if (record === undefined) {
         return fail({ code: "FILE_NOT_FOUND", message: "File not found" });
       }

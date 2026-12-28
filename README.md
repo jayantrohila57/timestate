@@ -1,16 +1,11 @@
 # timestate
 
-Offline-first monorepo with pnpm, Turborepo, strict TypeScript, Biome, and Vitest.
+Offline-first infrastructure foundation built as a pnpm/Turborepo monorepo with strict TypeScript, Biome and Vitest. Shared authentication, authorization, private storage, uploads, notifications, audit, statistics, API contracts and MCP serve independent modules.
 
 Use Node 26+ and run `pnpm install` from the repo root. Run `pnpm verify` for the local quality gate.
 
-Start with the [docs index](docs/README.md) before making changes. The public API app is [Timestate API](docs/timestate-api.md) (`pnpm --filter @timestate/timestate-api dev`).
+Start with the [docs index](docs/README.md) before making changes. Run the [Timestate API](docs/timestate-api.md) with `pnpm --filter @timestate/timestate-api dev`.
 
+## Infrastructure status
 
-## Project completion
-
-**MVP: 60% (3/5)** · **Overall: 30% (3/10)** — milestone-based estimate, 2026-12-28.
-
-The [integration status](docs/integration.md) lists three shipped wiring areas (bank RPC/web client; action, permission, audit and event context; MCP) and two deferred areas (domain-owned files and product-triggered queue). The broader offline-first application estimate adds statement import, parsing/normalization, financial analysis, full user flows, and release/operations acceptance as outstanding milestones.
-
-Milestones are equally weighted; this is an evidence-based scope snapshot, not a time estimate or certification of untested functionality.
+See [Integration](docs/integration.md) and [Infrastructure capabilities](docs/infrastructure-capabilities.md) for verified surfaces, constraints and follow-up work. Verification covers 67 REST operations and 62 MCP tools, with scoped local OAuth. These checks are not a claim of production readiness or a completion percentage for an unspecified application.

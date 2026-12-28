@@ -1,13 +1,21 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
 import type { SupportedLocale } from "@timestate/feature-intl";
 import { useState } from "react";
 import { useTranslations } from "use-intl";
 import { signUp } from "@/lib/auth-api";
-import { authSessionQueryKey } from "@/lib/auth-query";
+import { authSessionQueryKey, authSessionQueryOptions } from "@/lib/auth-query";
 import { envelopeFeedbackMessage } from "@/lib/envelope-feedback";
+import type { RouterContext } from "@/router-context";
 
 export const Route = createFileRoute("/$locale/sign-up")({
+  beforeLoad: async ({ context, params }) => {
+    const session = await (context as RouterContext).queryClient.fetchQuery(
+      authSessionQueryOptions(params.locale as SupportedLocale),
+    );
+    if (session)
+      throw redirect({ to: "/$locale/workspace", params: { locale: params.locale }, search: {} });
+  },
   component: SignUpPage,
 });
 
@@ -35,7 +43,7 @@ function SignUpPage() {
         return;
       }
       await queryClient.invalidateQueries({ queryKey: authSessionQueryKey(supportedLocale) });
-      await navigate({ to: "/$locale/account", params: { locale } });
+      await navigate({ to: "/$locale/workspace", params: { locale }, search: {} });
     },
   });
 

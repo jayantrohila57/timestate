@@ -1,20 +1,20 @@
 # Auth (Better Auth)
 
-Identity for humans (later SSO, MCP, and service actors) lives in **`@timestate/feature/auth`**. Authorization stays in [Permissions](permissions.md). Database tables are in [Database](database.md) (`db.auth.schema.ts`).
+Identity for humans and authorized local MCP clients lives in **`@timestate/feature/auth`**. Authorization stays in [Permissions](permissions.md). Database tables are in [Database](database.md) (`db.auth.schema.ts`, `db.oauth.schema.ts`).
 
 ## Decisions
 
 | Topic          | Choice                                                                                                                        |
 | -------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Library        | [Better Auth](https://www.better-auth.com/)                                                                                   |
+| Library        | [Better Auth](https://www.better-auth.com/) 1.7.29                                                                            |
 | Layer          | **`feature/auth`** — not `packages` (product mechanics on top of `packages/db`)                                               |
-| Persistence    | Drizzle adapter → Postgres (`user`, `session`, `account`, `verification`)                                                     |
+| Persistence    | Drizzle adapter → Postgres (`user`, `session`, `account`, `verification`, OAuth provider tables and JWKS)                     |
 | Roles          | Better Auth **Admin** plugin — `user.role` (comma-separated); default `user`; product policy in [Permissions](permissions.md) |
 | HTTP           | `createAuthNodeHandler` from `feature/auth` — Node adapter available for hosts that mount native Better Auth routes           |
 | Browser client | `@timestate/timestate-web` → `timestateRpcCall` + `auth-api.ts` on `auth.*` oRPC procedures                                   |
-| Server session | `auth.api.getSession` with request headers (RPC/MCP)                                                                          |
+| Server session | `auth.api.getSession` with request headers (RPC and cookie-authenticated MCP)                                                 |
 | RPC            | `auth.api.getSession` + `fromNodeHeaders` → `TimestateRpcContext.user`                                                        |
-| Future         | SSO / MCP / AI as extra **actor strategies** inside `feature/auth` (not separate packages)                                    |
+| MCP OAuth      | Better Auth MCP/OAuth provider, S256 PKCE code flow, explicit local client registration and consent; no DCR or refresh grant. |
 
 ## Environment
 
@@ -79,6 +79,10 @@ const user = await resolveRpcUser(auth, request.headers);
 `user` includes **`id`** and **`roles`** parsed from Better Auth. Use directly with `appPermissionPolicy.can(context.user, …)` — same shape as `PermissionSubject`.
 
 **Smoke:** `POST /api/rpc/health/session/whoami` with oRPC body `{"json":{"query":{},"params":{},"body":{}}}` and a session cookie should return `data.authenticated` and `data.userId`.
+
+## Local MCP OAuth actor
+
+The Better Auth MCP plugin provides OAuth discovery, login/consent and authorization-code PKCE exchange for the canonical local resource `http://localhost:4001/api/mcp`. The provider issues five-minute JWTs, verified against local JWKS and restricted to the resource, an active session/user/client, matching consent, current role, and requested scopes. Direct administrator-only registration at `/mcp-auth/clients` accepts native loopback callback URLs. Public dynamic registration and the session JWT endpoint are disabled; no refresh grant is issued. Individual JWT revocation is not supported upstream, but revocation of the underlying session stops access immediately. See [MCP](mcp.md) for setup and tool counts.
 
 ## Regenerate schema
 

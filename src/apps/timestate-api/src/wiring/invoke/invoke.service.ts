@@ -17,7 +17,7 @@ export async function invokeFixtureAction(
     actionId,
     actorId: subject.id,
     executionId,
-    targetType: "bank",
+    targetType: "folder",
     targetId,
   });
 

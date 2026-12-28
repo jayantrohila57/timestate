@@ -11,10 +11,13 @@ export function defaultRpcPathForAction(action: RegisteredAction): readonly stri
   return [action.module, action.resource, action.operation];
 }
 
-export function collectMcpAllowedProcedurePaths(registry: ActionRegistry): ReadonlySet<string> {
+export function collectMcpAllowedProcedurePaths(
+  registry: ActionRegistry,
+  permits: (action: RegisteredAction) => boolean = () => true,
+): ReadonlySet<string> {
   const paths = new Set<string>();
   for (const action of registry.list()) {
-    if (action.mcp?.enabled !== true) {
+    if (action.mcp?.enabled !== true || !permits(action)) {
       continue;
     }
     paths.add(defaultRpcPathForAction(action).join("/"));

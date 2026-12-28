@@ -8,7 +8,15 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./query-store": {
+      "types": "./dist/query-store.d.ts",
+      "default": "./dist/query-store.js"
+    },
+    "./read-schema": {
+      "types": "./dist/schema/audit.read.schema.d.ts",
+      "default": "./dist/schema/audit.read.schema.js"
+    }
   },
   "scripts": {
     "build": "tsc",

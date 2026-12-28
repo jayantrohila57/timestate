@@ -1,13 +1,13 @@
 ---
 
 description: Better Auth roles vs product permission roles
-globs: src/module/**/*.{ts,tsx},src/apps/**/actions/**/*,src/feature/auth/**/_,src/feature/permissions/**/_,src/apps/timestate-web/src/routes/**/*.{ts,tsx},docs/{auth,permissions,bank}.md
+globs: src/module/**/*.{ts,tsx},src/apps/**/actions/**/*,src/feature/auth/**/_,src/feature/permissions/**/_,src/apps/timestate-web/src/routes/**/*.{ts,tsx},docs/{auth,permissions,infrastructure-capabilities}.md
 alwaysApply: false
 ---
 
 # Auth roles and permissions
 
-Read `docs/auth.md`, `docs/permissions.md`, and domain guides (e.g. `docs/bank.md`).
+Read `docs/auth.md`, `docs/permissions.md`, and domain guides (e.g. `docs/infrastructure-capabilities.md`).
 
 ## Two layers
 

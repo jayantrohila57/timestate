@@ -55,29 +55,13 @@ Open `http://localhost:4000`. Ensure API `.env` includes `TIMESTATE_WEB_ORIGIN=h
 4. **Invalid credentials** — sign-in with wrong password shows localized rejection (not a generic network error).
 5. **Protected route** — visit `/en-IN/account` while signed out → redirect to sign-in with `redirect` search param.
 
-## Bank screens
+## Infrastructure workspace
 
-See [Bank domain](bank.md).
+`/$locale/workspace` is a session-guarded file/folder workspace with upload progress and download. Domain APIs use the shared oRPC client.
 
-| Route                | Role                                     |
-| -------------------- | ---------------------------------------- |
-| `/$locale/banks`     | List via `bank/list` RPC + session       |
-| `/$locale/banks/new` | Create via `bank/create` (admin session) |
+## Browser verification (infrastructure)
 
-| Piece            | Location                                                                       |
-| ---------------- | ------------------------------------------------------------------------------ |
-| RPC client       | `src/lib/bank-api.ts` — `timestateRpcCall` to `bank/list` and `bank/create`    |
-| Optional fixture | `VITE_ENABLE_BANK_FIXTURE=true` → `src/fixture/*` and role switcher (dev only) |
-
-### Browser verification (bank)
-
-1. Run API + Postgres migrations and web dev (`TIMESTATE_WEB_ORIGIN` on API, `VITE_API_ORIGIN` on web).
-2. Sign up / sign in; set **`admin`** on the user’s `role` in Postgres (or via Better Auth Admin) for create.
-3. Create a bank at `/en-IN/banks/new` → list at `/en-IN/banks` shows the row after refresh.
-4. User without `admin` sees forbidden on create; anonymous users redirect to sign-in on `/banks/new`.
-5. Locale switch (`/hi-IN/banks`) keeps `Timestate-Locale` on RPC calls.
-
-**Automated:** `pnpm --filter @timestate/timestate-web test` (`banks.route.test.tsx`, fixture handler tests when fixture enabled).
+Sign in, open `/en-IN/workspace`, create a folder, upload a small synthetic file, check progress and download it. Verify a second account cannot read it.
 
 ## Scripts
 
@@ -112,4 +96,4 @@ Smoke: `src/infra/scripts/compose-verify-timestate-web.sh`
 
 ## Related
 
-- [Apps](apps.md) · [Environment](environment.md) · [App containers](compose-apps.md) · [Internationalization](i18n.md) · [Auth](auth.md) · [Errors](errors.md) · [Bank domain](bank.md)
+- [Apps](apps.md) · [Environment](environment.md) · [App containers](compose-apps.md) · [Internationalization](i18n.md) · [Auth](auth.md) · [Errors](errors.md)

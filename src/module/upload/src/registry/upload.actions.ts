@@ -1,0 +1,88 @@
+import { defineModuleActions } from "@timestate/feature-actions";
+export const uploadActions = defineModuleActions("upload", [
+  {
+    id: "initiate.upload",
+    name: "Initiate upload",
+    description: "Initiate upload scoped to owner",
+    resource: "upload",
+    operation: "initiate",
+    audit: true,
+    mcp: {
+      enabled: true,
+      name: "privateFiles_uploadInitiate",
+      readOnly: false,
+      rpcPath: ["privateFiles", "uploadInitiate"],
+    },
+  },
+  {
+    id: "stage.upload",
+    name: "Stage upload chunk",
+    description: "Stage upload chunk scoped to owner",
+    resource: "upload",
+    operation: "stage",
+    audit: true,
+    mcp: {
+      enabled: true,
+      name: "privateFiles_uploadStage",
+      readOnly: false,
+      rpcPath: ["privateFiles", "uploadStage"],
+    },
+  },
+  {
+    id: "complete.upload",
+    name: "Complete upload",
+    description: "Complete upload scoped to owner",
+    resource: "upload",
+    operation: "complete",
+    audit: true,
+    mcp: {
+      enabled: true,
+      name: "privateFiles_uploadComplete",
+      readOnly: false,
+      rpcPath: ["privateFiles", "uploadComplete"],
+    },
+  },
+  {
+    id: "cancel.upload",
+    name: "Cancel upload",
+    description: "Cancel upload scoped to owner",
+    resource: "upload",
+    operation: "cancel",
+    audit: true,
+    mcp: {
+      enabled: true,
+      name: "privateFiles_uploadCancel",
+      readOnly: false,
+      rpcPath: ["privateFiles", "uploadCancel"],
+    },
+  },
+  {
+    id: "get.upload",
+    name: "Get upload progress",
+    description: "Get upload progress scoped to owner",
+    resource: "upload",
+    operation: "get",
+    audit: false,
+    mcp: {
+      enabled: true,
+      name: "privateFiles_uploadGet",
+      readOnly: true,
+      rpcPath: ["privateFiles", "uploadGet"],
+    },
+  },
+  {
+    id: "list.upload",
+    name: "List uploads",
+    description: "List uploads scoped to owner",
+    resource: "upload",
+    operation: "list",
+    audit: false,
+    mcp: {
+      enabled: true,
+      name: "privateFiles_uploadList",
+      readOnly: true,
+      rpcPath: ["privateFiles", "uploadList"],
+    },
+  },
+]);
+export const uploadReadActions = ["get.upload", "list.upload"] as const;

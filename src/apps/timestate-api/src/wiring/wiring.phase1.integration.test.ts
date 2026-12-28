@@ -60,7 +60,7 @@ describe("phase 1 — permissions and audit (Postgres)", () => {
     const runtime = createIntegrationRuntime();
     const server = createWiringTestServer(runtime);
     const executionId = randomUUID();
-    const targetId = `bank-${randomUUID()}`;
+    const targetId = `folder-${randomUUID()}`;
 
     try {
       const before = await countAuditRowsByExecution(runtime.database.db, executionId);
@@ -71,7 +71,7 @@ describe("phase 1 — permissions and audit (Postgres)", () => {
         payload: {
           json: {
             body: {
-              actionId: "create.bank",
+              actionId: "create.folder",
               executionId,
               targetId,
               subject: { id: "actor-admin", roles: ["admin"] },
@@ -83,7 +83,7 @@ describe("phase 1 — permissions and audit (Postgres)", () => {
       expect(response.statusCode, response.body).toBe(200);
       expect(response.json().json).toMatchObject({
         status: "success",
-        data: { actionId: "create.bank", executionId, targetId, audited: true },
+        data: { actionId: "create.folder", executionId, targetId, audited: true },
         error: null,
       });
 
@@ -96,10 +96,10 @@ describe("phase 1 — permissions and audit (Postgres)", () => {
         .where(eq(auditLog.executionId, executionId));
 
       expect(row).toMatchObject({
-        actionId: "create.bank",
+        actionId: "create.folder",
         actorId: "actor-admin",
         executionId,
-        targetType: "bank",
+        targetType: "folder",
         targetId,
       });
     } finally {
@@ -126,9 +126,9 @@ describe("phase 1 — permissions and audit (Postgres)", () => {
         payload: {
           json: {
             body: {
-              actionId: "create.bank",
+              actionId: "create.folder",
               executionId,
-              targetId: "bank-denied",
+              targetId: "folder-denied",
               subject: { id: "actor-viewer", roles: ["viewer"] },
             },
           },
@@ -167,9 +167,9 @@ describe("phase 1 — permissions and audit (Postgres)", () => {
         payload: {
           json: {
             body: {
-              actionId: "list.bank",
+              actionId: "list.folder",
               executionId,
-              targetId: "bank-list",
+              targetId: "folder-list",
               subject: { id: "actor-viewer", roles: ["viewer"] },
             },
           },
@@ -178,7 +178,7 @@ describe("phase 1 — permissions and audit (Postgres)", () => {
 
       expect(response.json().json).toMatchObject({
         status: "success",
-        data: { actionId: "list.bank", audited: false },
+        data: { actionId: "list.folder", audited: false },
       });
 
       const after = await countAuditRowsByExecution(runtime.database.db, executionId);

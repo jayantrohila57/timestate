@@ -62,6 +62,8 @@ export type TimestateRpcContext = {
   objectStorage: RpcObjectStorage;
   ollama: OllamaClient;
   user: RpcUser | null;
+  /** OAuth scopes apply only to bearer-authenticated MCP requests. */
+  mcpScopes?: readonly string[];
   requestId: string;
   /** Response headers provided by the HTTP adapter. */
   resHeaders?: Headers;

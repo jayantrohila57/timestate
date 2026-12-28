@@ -8,7 +8,15 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./management": {
+      "types": "./dist/management.d.ts",
+      "default": "./dist/management.js"
+    },
+    "./management-schemas": {
+      "types": "./dist/management/management.schemas.d.ts",
+      "default": "./dist/management/management.schemas.js"
+    }
   },
   "scripts": {
     "build": "tsc",
@@ -16,12 +24,16 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@better-auth/mcp": "1.7.29",
+    "@better-auth/oauth-provider": "1.7.29",
+    "@timestate/feature-audit": "workspace:*",
     "@timestate/feature-permissions": "workspace:*",
     "@timestate/packages-config": "workspace:*",
     "@timestate/packages-db": "workspace:*",
     "@timestate/packages-errors": "workspace:*",
     "@timestate/packages-rpc": "workspace:*",
     "better-auth": "catalog:",
+    "drizzle-orm": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {

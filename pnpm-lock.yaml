@@ -396,6 +396,9 @@ importers:
       '@timestate/feature-intl':
         specifier: workspace:*
         version: link:../../feature/intl
+      '@timestate/feature-query-kit':
+        specifier: workspace:*
+        version: link:../../feature/query-kit
       '@timestate/packages-config':
         specifier: workspace:*
         version: link:../../packages/config
@@ -460,9 +463,15 @@ importers:
       '@timestate/feature-intl':
         specifier: workspace:*
         version: link:../../feature/intl
-      '@timestate/module-bank':
+      '@timestate/feature-query-kit':
         specifier: workspace:*
-        version: link:../../module/bank
+        version: link:../../feature/query-kit
+      '@timestate/module-private-files':
+        specifier: workspace:*
+        version: link:../../module/private-files
+      '@timestate/module-upload':
+        specifier: workspace:*
+        version: link:../../module/upload
       '@timestate/packages-config':
         specifier: workspace:*
         version: link:../../packages/config
@@ -687,6 +696,15 @@ importers:
 
   src/feature/auth:
     dependencies:
+      '@better-auth/mcp':
+        specifier: 1.7.29
+        version: 1.7.29(@better-auth/core@1.7.29(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.10.0)(better-call@1.4.6(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-auth@1.7.29(@opentelemetry/api@1.10.0)(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1))(pg@8.23.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(jsdom@26.1.0)(vite@6.4.6(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15))))(better-call@1.4.6(zod@4.6.7))
+      '@better-auth/oauth-provider':
+        specifier: 1.7.29
+        version: 1.7.29(@better-auth/core@1.7.29(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.10.0)(better-call@1.4.6(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-auth@1.7.29(@opentelemetry/api@1.10.0)(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1))(pg@8.23.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(jsdom@26.1.0)(vite@6.4.6(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15))))(better-call@1.4.6(zod@4.6.7))
+      '@timestate/feature-audit':
+        specifier: workspace:*
+        version: link:../audit
       '@timestate/feature-permissions':
         specifier: workspace:*
         version: link:../permissions
@@ -705,6 +723,9 @@ importers:
       better-auth:
         specifier: 'catalog:'
         version: 1.7.29(@opentelemetry/api@1.10.0)(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1))(pg@8.23.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(jsdom@26.1.0)(vite@6.4.6(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)))
+      drizzle-orm:
+        specifier: 'catalog:'
+        version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1)
       zod:
         specifier: 'catalog:'
         version: 4.6.7
@@ -837,6 +858,37 @@ importers:
         specifier: 'catalog:'
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(jsdom@26.1.0)(vite@6.4.6(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15))
 
+  src/feature/query-kit:
+    dependencies:
+      '@tanstack/react-query':
+        specifier: 'catalog:'
+        version: 5.108.4(@types/react@19.3.3)(react@19.3.1)
+      '@timestate/feature-intl':
+        specifier: workspace:*
+        version: link:../intl
+      '@timestate/packages-errors':
+        specifier: workspace:*
+        version: link:../../packages/errors
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@timestate/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+
   src/feature/queue-jobs:
     dependencies:
       '@timestate/packages-crypto':
@@ -903,48 +955,84 @@ importers:
 
   src/module:
     dependencies:
-      '@timestate/module-bank':
+      '@timestate/module-activity':
         specifier: workspace:*
-        version: link:bank
+        version: link:activity
+      '@timestate/module-admin':
+        specifier: workspace:*
+        version: link:admin
+      '@timestate/module-audit':
+        specifier: workspace:*
+        version: link:audit
+      '@timestate/module-auth':
+        specifier: workspace:*
+        version: link:auth
+      '@timestate/module-category':
+        specifier: workspace:*
+        version: link:category
+      '@timestate/module-file':
+        specifier: workspace:*
+        version: link:file
+      '@timestate/module-folder':
+        specifier: workspace:*
+        version: link:folder
       '@timestate/module-health':
         specifier: workspace:*
         version: link:health
       '@timestate/module-mcp':
         specifier: workspace:*
         version: link:mcp
+      '@timestate/module-metadata':
+        specifier: workspace:*
+        version: link:metadata
+      '@timestate/module-notifications':
+        specifier: workspace:*
+        version: link:notifications
       '@timestate/module-private-files':
         specifier: workspace:*
         version: link:private-files
+      '@timestate/module-role':
+        specifier: workspace:*
+        version: link:role
+      '@timestate/module-session':
+        specifier: workspace:*
+        version: link:session
+      '@timestate/module-stats':
+        specifier: workspace:*
+        version: link:stats
+      '@timestate/module-tag':
+        specifier: workspace:*
+        version: link:tag
+      '@timestate/module-upload':
+        specifier: workspace:*
+        version: link:upload
+      '@timestate/module-user':
+        specifier: workspace:*
+        version: link:user
       '@timestate/module-wiring-fixture':
         specifier: workspace:*
         version: link:wiring-fixture
 
-  src/module/bank:
+  src/module/activity:
     dependencies:
-      '@orpc/server':
-        specifier: 'catalog:'
-        version: 2.0.0-beta.55(fastify@5.12.8)
       '@timestate/feature-actions':
         specifier: workspace:*
         version: link:../../feature/actions
-      '@timestate/feature-events':
+      '@timestate/feature-audit':
         specifier: workspace:*
-        version: link:../../feature/events
+        version: link:../../feature/audit
       '@timestate/feature-permissions':
         specifier: workspace:*
         version: link:../../feature/permissions
+      '@timestate/feature-query-kit':
+        specifier: workspace:*
+        version: link:../../feature/query-kit
       '@timestate/packages-db':
         specifier: workspace:*
         version: link:../../packages/db
       '@timestate/packages-errors':
         specifier: workspace:*
         version: link:../../packages/errors
-      '@timestate/packages-fastify':
-        specifier: workspace:*
-        version: link:../../packages/fastify
-      '@timestate/packages-logger':
-        specifier: workspace:*
-        version: link:../../packages/logger
       '@timestate/packages-rpc':
         specifier: workspace:*
         version: link:../../packages/rpc
@@ -961,21 +1049,243 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
-      '@types/pg':
-        specifier: 'catalog:'
-        version: 8.23.1
-      fastify:
-        specifier: 'catalog:'
-        version: 5.12.8
-      pg:
-        specifier: 'catalog:'
-        version: 8.23.1
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
-      vitest:
+
+  src/module/admin:
+    dependencies:
+      '@timestate/feature-permissions':
+        specifier: workspace:*
+        version: link:../../feature/permissions
+      '@timestate/module-role':
+        specifier: workspace:*
+        version: link:../role
+      '@timestate/module-session':
+        specifier: workspace:*
+        version: link:../session
+      '@timestate/module-user':
+        specifier: workspace:*
+        version: link:../user
+      '@timestate/packages-rpc':
+        specifier: workspace:*
+        version: link:../../packages/rpc
+    devDependencies:
+      '@timestate/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+      '@types/node':
         specifier: 'catalog:'
-        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(jsdom@26.1.0)(vite@6.4.6(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15))
+        version: 26.6.11
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+
+  src/module/audit:
+    dependencies:
+      '@timestate/feature-actions':
+        specifier: workspace:*
+        version: link:../../feature/actions
+      '@timestate/feature-audit':
+        specifier: workspace:*
+        version: link:../../feature/audit
+      '@timestate/feature-permissions':
+        specifier: workspace:*
+        version: link:../../feature/permissions
+      '@timestate/feature-query-kit':
+        specifier: workspace:*
+        version: link:../../feature/query-kit
+      '@timestate/packages-db':
+        specifier: workspace:*
+        version: link:../../packages/db
+      '@timestate/packages-errors':
+        specifier: workspace:*
+        version: link:../../packages/errors
+      '@timestate/packages-rpc':
+        specifier: workspace:*
+        version: link:../../packages/rpc
+      drizzle-orm:
+        specifier: 'catalog:'
+        version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1)
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@timestate/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+
+  src/module/auth:
+    dependencies:
+      '@timestate/feature-actions':
+        specifier: workspace:*
+        version: link:../../feature/actions
+      '@timestate/feature-auth':
+        specifier: workspace:*
+        version: link:../../feature/auth
+      '@timestate/feature-query-kit':
+        specifier: workspace:*
+        version: link:../../feature/query-kit
+      '@timestate/packages-errors':
+        specifier: workspace:*
+        version: link:../../packages/errors
+      '@timestate/packages-rpc':
+        specifier: workspace:*
+        version: link:../../packages/rpc
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@timestate/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+
+  src/module/category:
+    dependencies:
+      '@timestate/feature-actions':
+        specifier: workspace:*
+        version: link:../../feature/actions
+      '@timestate/feature-events':
+        specifier: workspace:*
+        version: link:../../feature/events
+      '@timestate/feature-permissions':
+        specifier: workspace:*
+        version: link:../../feature/permissions
+      '@timestate/feature-query-kit':
+        specifier: workspace:*
+        version: link:../../feature/query-kit
+      '@timestate/module-private-files':
+        specifier: workspace:*
+        version: link:../private-files
+      '@timestate/packages-db':
+        specifier: workspace:*
+        version: link:../../packages/db
+      '@timestate/packages-errors':
+        specifier: workspace:*
+        version: link:../../packages/errors
+      '@timestate/packages-rpc':
+        specifier: workspace:*
+        version: link:../../packages/rpc
+      drizzle-orm:
+        specifier: 'catalog:'
+        version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1)
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@timestate/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+
+  src/module/file:
+    dependencies:
+      '@timestate/feature-actions':
+        specifier: workspace:*
+        version: link:../../feature/actions
+      '@timestate/feature-events':
+        specifier: workspace:*
+        version: link:../../feature/events
+      '@timestate/feature-object-storage':
+        specifier: workspace:*
+        version: link:../../feature/object-storage
+      '@timestate/feature-permissions':
+        specifier: workspace:*
+        version: link:../../feature/permissions
+      '@timestate/feature-query-kit':
+        specifier: workspace:*
+        version: link:../../feature/query-kit
+      '@timestate/module-private-files':
+        specifier: workspace:*
+        version: link:../private-files
+      '@timestate/packages-crypto':
+        specifier: workspace:*
+        version: link:../../packages/crypto
+      '@timestate/packages-db':
+        specifier: workspace:*
+        version: link:../../packages/db
+      '@timestate/packages-errors':
+        specifier: workspace:*
+        version: link:../../packages/errors
+      '@timestate/packages-rpc':
+        specifier: workspace:*
+        version: link:../../packages/rpc
+      drizzle-orm:
+        specifier: 'catalog:'
+        version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1)
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@timestate/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+
+  src/module/folder:
+    dependencies:
+      '@timestate/feature-actions':
+        specifier: workspace:*
+        version: link:../../feature/actions
+      '@timestate/feature-events':
+        specifier: workspace:*
+        version: link:../../feature/events
+      '@timestate/feature-permissions':
+        specifier: workspace:*
+        version: link:../../feature/permissions
+      '@timestate/feature-query-kit':
+        specifier: workspace:*
+        version: link:../../feature/query-kit
+      '@timestate/module-private-files':
+        specifier: workspace:*
+        version: link:../private-files
+      '@timestate/packages-db':
+        specifier: workspace:*
+        version: link:../../packages/db
+      '@timestate/packages-errors':
+        specifier: workspace:*
+        version: link:../../packages/errors
+      '@timestate/packages-rpc':
+        specifier: workspace:*
+        version: link:../../packages/rpc
+      drizzle-orm:
+        specifier: 'catalog:'
+        version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1)
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@timestate/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
 
   src/module/health:
     dependencies:
@@ -988,6 +1298,9 @@ importers:
       '@timestate/feature-actions':
         specifier: workspace:*
         version: link:../../feature/actions
+      '@timestate/feature-query-kit':
+        specifier: workspace:*
+        version: link:../../feature/query-kit
       '@timestate/packages-db':
         specifier: workspace:*
         version: link:../../packages/db
@@ -1063,14 +1376,115 @@ importers:
         specifier: 'catalog:'
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(jsdom@26.1.0)(vite@6.4.6(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15))
 
+  src/module/metadata:
+    dependencies:
+      '@timestate/feature-actions':
+        specifier: workspace:*
+        version: link:../../feature/actions
+      '@timestate/feature-events':
+        specifier: workspace:*
+        version: link:../../feature/events
+      '@timestate/feature-object-storage':
+        specifier: workspace:*
+        version: link:../../feature/object-storage
+      '@timestate/feature-permissions':
+        specifier: workspace:*
+        version: link:../../feature/permissions
+      '@timestate/feature-query-kit':
+        specifier: workspace:*
+        version: link:../../feature/query-kit
+      '@timestate/module-private-files':
+        specifier: workspace:*
+        version: link:../private-files
+      '@timestate/packages-crypto':
+        specifier: workspace:*
+        version: link:../../packages/crypto
+      '@timestate/packages-db':
+        specifier: workspace:*
+        version: link:../../packages/db
+      '@timestate/packages-errors':
+        specifier: workspace:*
+        version: link:../../packages/errors
+      '@timestate/packages-rpc':
+        specifier: workspace:*
+        version: link:../../packages/rpc
+      drizzle-orm:
+        specifier: 'catalog:'
+        version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1)
+      pdfjs-dist:
+        specifier: 5.4.149
+        version: 5.4.149
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@timestate/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+
+  src/module/notifications:
+    dependencies:
+      '@timestate/feature-actions':
+        specifier: workspace:*
+        version: link:../../feature/actions
+      '@timestate/feature-permissions':
+        specifier: workspace:*
+        version: link:../../feature/permissions
+      '@timestate/feature-query-kit':
+        specifier: workspace:*
+        version: link:../../feature/query-kit
+      '@timestate/packages-db':
+        specifier: workspace:*
+        version: link:../../packages/db
+      '@timestate/packages-errors':
+        specifier: workspace:*
+        version: link:../../packages/errors
+      '@timestate/packages-fastify':
+        specifier: workspace:*
+        version: link:../../packages/fastify
+      '@timestate/packages-rpc':
+        specifier: workspace:*
+        version: link:../../packages/rpc
+      drizzle-orm:
+        specifier: 'catalog:'
+        version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1)
+      fastify:
+        specifier: 'catalog:'
+        version: 5.12.8
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@timestate/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+
   src/module/private-files:
     dependencies:
       '@timestate/feature-object-storage':
         specifier: workspace:*
         version: link:../../feature/object-storage
+      '@timestate/feature-permissions':
+        specifier: workspace:*
+        version: link:../../feature/permissions
       '@timestate/packages-crypto':
         specifier: workspace:*
         version: link:../../packages/crypto
+      '@timestate/packages-db':
+        specifier: workspace:*
+        version: link:../../packages/db
       '@timestate/packages-errors':
         specifier: workspace:*
         version: link:../../packages/errors
@@ -1080,6 +1494,12 @@ importers:
       '@timestate/packages-files':
         specifier: workspace:*
         version: link:../../packages/files
+      '@timestate/packages-rpc':
+        specifier: workspace:*
+        version: link:../../packages/rpc
+      drizzle-orm:
+        specifier: 'catalog:'
+        version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1)
       zod:
         specifier: 'catalog:'
         version: 4.6.7
@@ -1102,6 +1522,267 @@ importers:
       vitest:
         specifier: 'catalog:'
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(jsdom@26.1.0)(vite@6.4.6(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15))
+
+  src/module/role:
+    dependencies:
+      '@timestate/feature-actions':
+        specifier: workspace:*
+        version: link:../../feature/actions
+      '@timestate/feature-auth':
+        specifier: workspace:*
+        version: link:../../feature/auth
+      '@timestate/feature-events':
+        specifier: workspace:*
+        version: link:../../feature/events
+      '@timestate/feature-permissions':
+        specifier: workspace:*
+        version: link:../../feature/permissions
+      '@timestate/feature-query-kit':
+        specifier: workspace:*
+        version: link:../../feature/query-kit
+      '@timestate/packages-db':
+        specifier: workspace:*
+        version: link:../../packages/db
+      '@timestate/packages-errors':
+        specifier: workspace:*
+        version: link:../../packages/errors
+      '@timestate/packages-rpc':
+        specifier: workspace:*
+        version: link:../../packages/rpc
+      drizzle-orm:
+        specifier: 'catalog:'
+        version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1)
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@timestate/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+
+  src/module/session:
+    dependencies:
+      '@timestate/feature-actions':
+        specifier: workspace:*
+        version: link:../../feature/actions
+      '@timestate/feature-auth':
+        specifier: workspace:*
+        version: link:../../feature/auth
+      '@timestate/feature-events':
+        specifier: workspace:*
+        version: link:../../feature/events
+      '@timestate/feature-permissions':
+        specifier: workspace:*
+        version: link:../../feature/permissions
+      '@timestate/feature-query-kit':
+        specifier: workspace:*
+        version: link:../../feature/query-kit
+      '@timestate/packages-db':
+        specifier: workspace:*
+        version: link:../../packages/db
+      '@timestate/packages-errors':
+        specifier: workspace:*
+        version: link:../../packages/errors
+      '@timestate/packages-rpc':
+        specifier: workspace:*
+        version: link:../../packages/rpc
+      drizzle-orm:
+        specifier: 'catalog:'
+        version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1)
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@timestate/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+
+  src/module/stats:
+    dependencies:
+      '@timestate/feature-actions':
+        specifier: workspace:*
+        version: link:../../feature/actions
+      '@timestate/feature-permissions':
+        specifier: workspace:*
+        version: link:../../feature/permissions
+      '@timestate/feature-query-kit':
+        specifier: workspace:*
+        version: link:../../feature/query-kit
+      '@timestate/packages-db':
+        specifier: workspace:*
+        version: link:../../packages/db
+      '@timestate/packages-errors':
+        specifier: workspace:*
+        version: link:../../packages/errors
+      '@timestate/packages-rpc':
+        specifier: workspace:*
+        version: link:../../packages/rpc
+      drizzle-orm:
+        specifier: 'catalog:'
+        version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1)
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@timestate/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+
+  src/module/tag:
+    dependencies:
+      '@timestate/feature-actions':
+        specifier: workspace:*
+        version: link:../../feature/actions
+      '@timestate/feature-events':
+        specifier: workspace:*
+        version: link:../../feature/events
+      '@timestate/feature-permissions':
+        specifier: workspace:*
+        version: link:../../feature/permissions
+      '@timestate/feature-query-kit':
+        specifier: workspace:*
+        version: link:../../feature/query-kit
+      '@timestate/module-private-files':
+        specifier: workspace:*
+        version: link:../private-files
+      '@timestate/packages-db':
+        specifier: workspace:*
+        version: link:../../packages/db
+      '@timestate/packages-errors':
+        specifier: workspace:*
+        version: link:../../packages/errors
+      '@timestate/packages-rpc':
+        specifier: workspace:*
+        version: link:../../packages/rpc
+      drizzle-orm:
+        specifier: 'catalog:'
+        version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1)
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@timestate/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+
+  src/module/upload:
+    dependencies:
+      '@timestate/feature-actions':
+        specifier: workspace:*
+        version: link:../../feature/actions
+      '@timestate/feature-events':
+        specifier: workspace:*
+        version: link:../../feature/events
+      '@timestate/feature-object-storage':
+        specifier: workspace:*
+        version: link:../../feature/object-storage
+      '@timestate/feature-permissions':
+        specifier: workspace:*
+        version: link:../../feature/permissions
+      '@timestate/feature-query-kit':
+        specifier: workspace:*
+        version: link:../../feature/query-kit
+      '@timestate/module-notifications':
+        specifier: workspace:*
+        version: link:../notifications
+      '@timestate/module-private-files':
+        specifier: workspace:*
+        version: link:../private-files
+      '@timestate/packages-crypto':
+        specifier: workspace:*
+        version: link:../../packages/crypto
+      '@timestate/packages-db':
+        specifier: workspace:*
+        version: link:../../packages/db
+      '@timestate/packages-errors':
+        specifier: workspace:*
+        version: link:../../packages/errors
+      '@timestate/packages-rpc':
+        specifier: workspace:*
+        version: link:../../packages/rpc
+      drizzle-orm:
+        specifier: 'catalog:'
+        version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1)
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@timestate/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+
+  src/module/user:
+    dependencies:
+      '@timestate/feature-actions':
+        specifier: workspace:*
+        version: link:../../feature/actions
+      '@timestate/feature-auth':
+        specifier: workspace:*
+        version: link:../../feature/auth
+      '@timestate/feature-events':
+        specifier: workspace:*
+        version: link:../../feature/events
+      '@timestate/feature-permissions':
+        specifier: workspace:*
+        version: link:../../feature/permissions
+      '@timestate/feature-query-kit':
+        specifier: workspace:*
+        version: link:../../feature/query-kit
+      '@timestate/packages-db':
+        specifier: workspace:*
+        version: link:../../packages/db
+      '@timestate/packages-errors':
+        specifier: workspace:*
+        version: link:../../packages/errors
+      '@timestate/packages-rpc':
+        specifier: workspace:*
+        version: link:../../packages/rpc
+      drizzle-orm:
+        specifier: 'catalog:'
+        version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1)
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@timestate/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
 
   src/module/wiring-fixture:
     dependencies:
@@ -1755,6 +2436,13 @@ packages:
       kysely:
         optional: true
 
+  '@better-auth/mcp@1.7.29':
+    resolution: {integrity: sha512-rAdYzC0u0Jmp4nfLYNJVD8zsmB1H+Y4cRW+lypbxlirD/yR6srh7s/Ydwq07pb6rOYd8s20oHPTyaeO32yl4Jg==}
+    peerDependencies:
+      '@better-auth/core': ^1.7.29
+      better-auth: ^1.7.29
+      better-call: ~1.4.5
+
   '@better-auth/memory-adapter@1.7.29':
     resolution: {integrity: sha512-uMqyezB5wNuB+E0MjDQwh8XxnJgrYB3kw4eDIWCeFDhxwEI/Vxop8Qz8MIu31BN21ivP01FAwuuTvegmRVRjuQ==}
     peerDependencies:
@@ -1770,6 +2458,15 @@ packages:
     peerDependenciesMeta:
       mongodb:
         optional: true
+
+  '@better-auth/oauth-provider@1.7.29':
+    resolution: {integrity: sha512-uY+jUZ+0uKclgaqH0TWbb9/h/O0Pa1S+h6gGH6NFMwF0yVard8kSjAPJcm6px4ox0OHRS215wPX1XBt4oxyjkA==}
+    peerDependencies:
+      '@better-auth/core': ^1.7.29
+      '@better-auth/utils': ^0.4.2 || ^0.5.0
+      '@better-fetch/fetch': 1.3.3
+      better-auth: ^1.7.29
+      better-call: ~1.4.5
 
   '@better-auth/prisma-adapter@1.7.29':
     resolution: {integrity: sha512-0hslQE28c8CF3p1hIf1D/vVBQOm8DO40JLPV4uGLXSZlB1wqmuLOBOZ7wbPiw2NHggJm8WBRbO1WJ9JYL7ROYQ==}
@@ -2405,6 +3102,81 @@ packages:
   '@modelcontextprotocol/server@2.4.0':
     resolution: {integrity: sha512-rgR9yxSaAJ+bcsi/XroT/S2AfPiIWloXAnrdfYSCms9ivVju0ishu/wW0J21Ho6+ZOR1r7RyeRbjiRuF87ix5Q==}
     engines: {node: '>=20'}
+
+  '@napi-rs/canvas-android-arm64@0.1.100':
+    resolution: {integrity: sha512-hjhCKhntPv9+t4ckHymdx0phYNcVW+GKQR6Lzw2zE+pOVjOplSmtx9nNNknTjbEDLcuLZqA1y8ufKg1XfgftzQ==}
+    engines: {node: '>= 10'}
+    cpu: [arm64]
+    os: [android]
+
+  '@napi-rs/canvas-darwin-arm64@0.1.100':
+    resolution: {integrity: sha512-2PcswRaC7Ly645DGt88///zuFDhJxJYdKAs1uU3mfk1atYkXufgcgLfBpk6Tm12nCQBaNt1wpybuPZ4qOhTo8A==}
+    engines: {node: '>= 10'}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@napi-rs/canvas-darwin-x64@0.1.100':
+    resolution: {integrity: sha512-ePNZtj7pNIva/siZMg+HmbeozkIjqUIYdoymH8HaA3qK7LfzFN4WMBM8G6HQ9ZC+H3+Dnn5pqtiXpgLykaPOhw==}
+    engines: {node: '>= 10'}
+    cpu: [x64]
+    os: [darwin]
+
+  '@napi-rs/canvas-linux-arm-gnueabihf@0.1.100':
+    resolution: {integrity: sha512-d5cDB48oWFGU8/XPhUOFAlySgb/VAu7D+s8fi55K1Pcfg8aPplHWqMgibhVLU8ky7Pyg/fuiVLz4Nf3JrSTuUA==}
+    engines: {node: '>= 10'}
+    cpu: [arm]
+    os: [linux]
+
+  '@napi-rs/canvas-linux-arm64-gnu@0.1.100':
+    resolution: {integrity: sha512-rDxgxRu69RvDlX/bh9o22DxLsGr8EqsNgotL9+RwQE1S0b0cqeatqsw6aW45mukm0B42DIAaAacKaYQ8cqS1nw==}
+    engines: {node: '>= 10'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@napi-rs/canvas-linux-arm64-musl@0.1.100':
+    resolution: {integrity: sha512-K3mDW66N+xT2/V439u1alFANiBUjdEx2gLiNYnCmUsva5jZMxWTjafBYwTzYK+EMFMHrUoabuU+T1BIP5CgbYQ==}
+    engines: {node: '>= 10'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
+  '@napi-rs/canvas-linux-riscv64-gnu@0.1.100':
+    resolution: {integrity: sha512-mooqUBTIsccZpnoQC4NgrC1v6C1vof39etLNMnBwCY+p0gajWJvAHLGQ6g/gGyS5YrpDW+GefSN4+Cvcr08UWw==}
+    engines: {node: '>= 10'}
+    cpu: [riscv64]
+    os: [linux]
+    libc: [glibc]
+
+  '@napi-rs/canvas-linux-x64-gnu@0.1.100':
+    resolution: {integrity: sha512-1eCvkDCazm7FFhsT7DfGOdSaHgZVK3bt/dSBl5EWHOWmnz+I7j8tPseJqqD81NF+MH21jKUK4wQSDjN0mdhnTg==}
+    engines: {node: '>= 10'}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@napi-rs/canvas-linux-x64-musl@0.1.100':
+    resolution: {integrity: sha512-20arT6lnI19S68qNlii73TSEDbECNgzMz2EpldC1V3mZFuRkeujXkcebRk0LRJe9SEUAooYiLokfMViY8IX7yA==}
+    engines: {node: '>= 10'}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
+  '@napi-rs/canvas-win32-arm64-msvc@0.1.100':
+    resolution: {integrity: sha512-DZFFT1wIAg37LJw37yhMRFfjATd3vTQzjZ1Yki8u2vhO6Hi5VE6BVaGQ1aaDu7xb4iMErz+9EOwjpS7xcxFeBw==}
+    engines: {node: '>= 10'}
+    cpu: [arm64]
+    os: [win32]
+
+  '@napi-rs/canvas-win32-x64-msvc@0.1.100':
+    resolution: {integrity: sha512-MyT1j3mHC2+Lu4pBi9mKyMJhtP6U7k7EldY7sj/uS5gJA65gTXt8MefJQXLJo5d/vZbuWmfxzkEUNc/urV3pHA==}
+    engines: {node: '>= 10'}
+    cpu: [x64]
+    os: [win32]
+
+  '@napi-rs/canvas@0.1.100':
+    resolution: {integrity: sha512-xglYA6q3XO5P3BNJYxVZ1IV7DLVjp1Py6nwag88YntrS+3vKHyYcMqXVS4ZztJmwz2uGvz1FWhI/4LgbR5uQDA==}
+    engines: {node: '>= 10'}
 
   '@noble/ciphers@2.4.0':
     resolution: {integrity: sha512-AnjFn0Jv92laAkvMrghlFZq4qQCIN/4DxFV/eooqtC2YTjB7kBeLMS2T9KJX4Dn+ZVXLOwK0lSgqDtx9gvxtiw==}
@@ -3851,6 +4623,10 @@ packages:
   pathe@2.0.3:
     resolution: {integrity: sha512-WUjGcAqP1gQacoQe+OBJsFA7Ld4DyXuUIjZ5cc75cLHvJ7dtNsTugphxIADwspS+AraAUePCKrSVtPLFj/F88w==}
 
+  pdfjs-dist@5.4.149:
+    resolution: {integrity: sha512-Xe8/1FMJEQPUVSti25AlDpwpUm2QAVmNOpFP0SIahaPIOKBKICaefbzogLdwey3XGGoaP4Lb9wqiw2e9Jqp0LA==}
+    engines: {node: '>=20.16.0 || >=22.3.0'}
+
   pg-boss@12.41.0:
     resolution: {integrity: sha512-ZYkxHbBmgMOD7WnTtkJFAQmHJa9B8DPy2zJdLCiiXH1Q0Cw+EdbQcosMzg8ElI+Y4+PAiOFaRvn+6A7YpDD4Cg==}
     engines: {node: '>=22.12.0'}
@@ -4718,6 +5494,17 @@ snapshots:
     optionalDependencies:
       kysely: 0.29.9
 
+  '@better-auth/mcp@1.7.29(@better-auth/core@1.7.29(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.10.0)(better-call@1.4.6(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-auth@1.7.29(@opentelemetry/api@1.10.0)(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1))(pg@8.23.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(jsdom@26.1.0)(vite@6.4.6(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15))))(better-call@1.4.6(zod@4.6.7))':
+    dependencies:
+      '@better-auth/core': 1.7.29(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.10.0)(better-call@1.4.6(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5)
+      '@better-auth/oauth-provider': 1.7.29(@better-auth/core@1.7.29(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.10.0)(better-call@1.4.6(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-auth@1.7.29(@opentelemetry/api@1.10.0)(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1))(pg@8.23.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(jsdom@26.1.0)(vite@6.4.6(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15))))(better-call@1.4.6(zod@4.6.7))
+      better-auth: 1.7.29(@opentelemetry/api@1.10.0)(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1))(pg@8.23.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(jsdom@26.1.0)(vite@6.4.6(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)))
+      better-call: 1.4.6(zod@4.6.7)
+      jose: 6.2.19
+    transitivePeerDependencies:
+      - '@better-auth/utils'
+      - '@better-fetch/fetch'
+
   '@better-auth/memory-adapter@1.7.29(@better-auth/core@1.7.29(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.10.0)(better-call@1.4.6(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.1)':
     dependencies:
       '@better-auth/core': 1.7.29(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.10.0)(better-call@1.4.6(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5)
@@ -4727,6 +5514,16 @@ snapshots:
     dependencies:
       '@better-auth/core': 1.7.29(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.10.0)(better-call@1.4.6(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5)
       '@better-auth/utils': 0.5.1
+
+  '@better-auth/oauth-provider@1.7.29(@better-auth/core@1.7.29(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.10.0)(better-call@1.4.6(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-auth@1.7.29(@opentelemetry/api@1.10.0)(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1))(pg@8.23.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(jsdom@26.1.0)(vite@6.4.6(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15))))(better-call@1.4.6(zod@4.6.7))':
+    dependencies:
+      '@better-auth/core': 1.7.29(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.10.0)(better-call@1.4.6(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5)
+      '@better-auth/utils': 0.5.1
+      '@better-fetch/fetch': 1.3.3
+      better-auth: 1.7.29(@opentelemetry/api@1.10.0)(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1))(pg@8.23.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(jsdom@26.1.0)(vite@6.4.6(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)))
+      better-call: 1.4.6(zod@4.6.7)
+      jose: 6.2.19
+      zod: 4.6.7
 
   '@better-auth/prisma-adapter@1.7.29(@better-auth/core@1.7.29(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.10.0)(better-call@1.4.6(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.1)':
     dependencies:
@@ -5104,6 +5901,54 @@ snapshots:
     dependencies:
       '@modelcontextprotocol/core': 2.4.0
       zod: 4.6.7
+
+  '@napi-rs/canvas-android-arm64@0.1.100':
+    optional: true
+
+  '@napi-rs/canvas-darwin-arm64@0.1.100':
+    optional: true
+
+  '@napi-rs/canvas-darwin-x64@0.1.100':
+    optional: true
+
+  '@napi-rs/canvas-linux-arm-gnueabihf@0.1.100':
+    optional: true
+
+  '@napi-rs/canvas-linux-arm64-gnu@0.1.100':
+    optional: true
+
+  '@napi-rs/canvas-linux-arm64-musl@0.1.100':
+    optional: true
+
+  '@napi-rs/canvas-linux-riscv64-gnu@0.1.100':
+    optional: true
+
+  '@napi-rs/canvas-linux-x64-gnu@0.1.100':
+    optional: true
+
+  '@napi-rs/canvas-linux-x64-musl@0.1.100':
+    optional: true
+
+  '@napi-rs/canvas-win32-arm64-msvc@0.1.100':
+    optional: true
+
+  '@napi-rs/canvas-win32-x64-msvc@0.1.100':
+    optional: true
+
+  '@napi-rs/canvas@0.1.100':
+    optionalDependencies:
+      '@napi-rs/canvas-android-arm64': 0.1.100
+      '@napi-rs/canvas-darwin-arm64': 0.1.100
+      '@napi-rs/canvas-darwin-x64': 0.1.100
+      '@napi-rs/canvas-linux-arm-gnueabihf': 0.1.100
+      '@napi-rs/canvas-linux-arm64-gnu': 0.1.100
+      '@napi-rs/canvas-linux-arm64-musl': 0.1.100
+      '@napi-rs/canvas-linux-riscv64-gnu': 0.1.100
+      '@napi-rs/canvas-linux-x64-gnu': 0.1.100
+      '@napi-rs/canvas-linux-x64-musl': 0.1.100
+      '@napi-rs/canvas-win32-arm64-msvc': 0.1.100
+      '@napi-rs/canvas-win32-x64-msvc': 0.1.100
+    optional: true
 
   '@noble/ciphers@2.4.0': {}
 
@@ -6365,6 +7210,10 @@ snapshots:
   path-type@4.0.0: {}
 
   pathe@2.0.3: {}
+
+  pdfjs-dist@5.4.149:
+    optionalDependencies:
+      '@napi-rs/canvas': 0.1.100
 
   pg-boss@12.41.0(@opentelemetry/api@1.10.0):
     dependencies:

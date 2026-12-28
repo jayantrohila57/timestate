@@ -19,7 +19,6 @@ Keep each guide focused on one topic. Capture only what someone needs to underst
 | Choose where code belongs or add a dependency                       | [Workspace](workspace.md)                                                             |
 | Create an app                                                       | [Apps](apps.md), then [TypeScript](typescript.md) and [Verification](verification.md) |
 | Plan or add UI locales (`@timestate/feature/intl`, future use-intl) | [Internationalization](i18n.md)                                                       |
-| Bank create/list contract (API + web)                               | [Bank domain](bank.md)                                                                |
 | End-to-end app integration status                                   | [Integration](integration.md)                                                         |
 | Run or change the Timestate API (`timestate-api`)                   | [Timestate API](timestate-api.md)                                                     |
 | Run or change the web SPA (`@timestate/timestate-web`)              | [Web app](web-app.md)                                                                 |
@@ -47,8 +46,7 @@ Keep each guide focused on one topic. Capture only what someone needs to underst
 | S3 / MinIO client and object helpers                                | [Object storage](object-storage.md)                                                   |
 | oRPC API (host app `/api/rpc`)                                      | [oRPC](rpc.md)                                                                        |
 | MCP tools (host app `/api/mcp`)                                     | [MCP](mcp.md)                                                                         |
-| Explore the proposed API, MCP, and AI data flows                    | [Proposed data flows](data-flows.md)                                                  |
-| First domain module (`bank`) — create/list contract                 | [Bank domain](bank.md)                                                                |
+| Explore the API, MCP, and infrastructure data flows                 | [Infrastructure data flows](data-flows.md)                                            |
 | RPC dependency health (`health.db.ok`, …)                           | [Health](health.md)                                                                   |
 | Add or run a local service                                          | [Local services](local-services.md)                                                   |
 | Build or run Web or Worker in Docker                                | [App containers](compose-apps.md)                                                     |
@@ -56,3 +54,9 @@ Keep each guide focused on one topic. Capture only what someone needs to underst
 | Run, test, build, or verify a change                                | [Verification](verification.md)                                                       |
 | Commit changes, choose a version, or create a tag                   | [Semantic versioning](versioning.md)                                                  |
 | Find AI and Cursor instructions                                     | [AGENTS.md](../AGENTS.md) and [Cursor rules](../.cursor/rules/)                       |
+
+- [Infrastructure capabilities](infrastructure-capabilities.md) — platform contracts, verification snapshot and remaining work.
+
+- [Administration API](admin.md) — admin-only users, roles, suspensions, sessions and audit.
+
+- [Infrastructure integration](integration.md) — active infrastructure modules.

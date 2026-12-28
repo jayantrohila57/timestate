@@ -22,6 +22,7 @@ export type RegisterRpcOnFastifyOptions = {
     request: FastifyRequest<RouteGenericInterface, RawServerDefault>,
   ) => Promise<unknown> | unknown;
   onError?: (error: unknown) => void;
+  largeBodyRoutes?: readonly { path: string; bodyLimit: number }[];
 };
 
 export function registerRpcOnFastify(
@@ -57,6 +58,9 @@ export function registerRpcOnFastify(
     }
   };
 
+  for (const { path, bodyLimit } of options.largeBodyRoutes ?? []) {
+    server.post(`${prefix}${path}`, { bodyLimit }, delegate);
+  }
   server.all(prefix, delegate);
   server.all(`${prefix}/*`, delegate);
 }

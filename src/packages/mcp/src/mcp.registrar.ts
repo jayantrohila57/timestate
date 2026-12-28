@@ -2,9 +2,21 @@ import { SmartCoercionHandlerPlugin } from "@orpc/json-schema";
 import { McpRegistrar, type McpRegistrarOptions } from "@orpc/mcp";
 import type { AnyRouter, Context } from "@orpc/server";
 import { ZodToJsonSchemaConverter } from "@orpc/zod";
+import { getRpcInputShape } from "@timestate/packages-errors";
 import { createMcpProcedureFilter } from "./mcp.filter.js";
 
-const converters = [new ZodToJsonSchemaConverter()];
+const schemaConverter = new ZodToJsonSchemaConverter();
+const converters = [
+  new ZodToJsonSchemaConverter({
+    override({ zodSchema, jsonSchema }) {
+      const shape = getRpcInputShape(zodSchema);
+      if (shape !== undefined) {
+        const [converted] = schemaConverter.convert(shape, "input");
+        Object.assign(jsonSchema, converted);
+      }
+    },
+  }),
+];
 
 export type CreateTimestateMcpRegistrarOptions<TContext extends Context> = Omit<
   McpRegistrarOptions<TContext>,

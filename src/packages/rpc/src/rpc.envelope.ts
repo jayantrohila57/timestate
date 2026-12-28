@@ -17,6 +17,7 @@ import {
 } from "@timestate/packages-errors";
 import type { Logger } from "@timestate/packages-logger";
 import type { z } from "zod";
+import { withResponseMessage } from "./rpc.response-messages.js";
 import type { TimestateRpcContext } from "./rpc.types.js";
 
 export type EnvelopeMeta = {
@@ -60,6 +61,33 @@ type EnvelopeRun<TData> =
  * Always returns `{ status, message, data, error }`.
  * Use `.input(inputDef.clientSchema)` on the procedure for oRPC client typing.
  */
+export function runEnvelope<TInputDef extends RpcProcedureInputDef, TData>(
+  context: TimestateRpcContext,
+  meta: EnvelopeMeta,
+  inputDef: TInputDef,
+  rawInput: unknown,
+  run: (
+    request: RpcProcedureRequest<z.infer<TInputDef["schema"]> & RpcClientInput>,
+  ) => Promise<TimestateResponse<TData>>,
+): Promise<TimestateResponse<TData>>;
+export function runEnvelope<TInputDef extends RpcProcedureInputDef, TData>(
+  context: TimestateRpcContext,
+  meta: EnvelopeMeta,
+  inputDef: TInputDef,
+  rawInput: unknown,
+  run: (
+    request: RpcProcedureRequest<z.infer<TInputDef["schema"]> & RpcClientInput>,
+  ) => Promise<Result<TData>>,
+): Promise<TimestateResponse<TData>>;
+export function runEnvelope<TInputDef extends RpcProcedureInputDef, TData>(
+  context: TimestateRpcContext,
+  meta: EnvelopeMeta,
+  inputDef: TInputDef,
+  rawInput: unknown,
+  run: (
+    request: RpcProcedureRequest<z.infer<TInputDef["schema"]> & RpcClientInput>,
+  ) => Promise<TData>,
+): Promise<TimestateResponse<TData>>;
 export async function runEnvelope<TInputDef extends RpcProcedureInputDef, TData>(
   context: TimestateRpcContext,
   meta: EnvelopeMeta,
@@ -71,7 +99,7 @@ export async function runEnvelope<TInputDef extends RpcProcedureInputDef, TData>
 ): Promise<TimestateResponse<TData>> {
   const parsed = inputDef.schema.safeParse(rawInput);
   if (!parsed.success) {
-    const response = validationFailedFromZod(parsed.error);
+    const response = withResponseMessage(meta.procedure, validationFailedFromZod(parsed.error));
     logTimestateResponse(context.logger, response, { ...meta, requestId: context.requestId });
     return response;
   }
@@ -91,6 +119,7 @@ export async function runEnvelope<TInputDef extends RpcProcedureInputDef, TData>
       typeof output === "object" &&
       output !== null &&
       "ok" in output &&
+      "problem" in output &&
       isFail(output as Result<TData>)
     ) {
       response = problemToFailed((output as Extract<Result<TData>, { ok: false }>).problem);
@@ -98,6 +127,7 @@ export async function runEnvelope<TInputDef extends RpcProcedureInputDef, TData>
       typeof output === "object" &&
       output !== null &&
       "ok" in output &&
+      "value" in output &&
       isOk(output as Result<TData>)
     ) {
       response = success((output as { ok: true; value: TData }).value);
@@ -109,6 +139,7 @@ export async function runEnvelope<TInputDef extends RpcProcedureInputDef, TData>
     response = error(problem.message, { code: problem.code });
   }
 
+  response = withResponseMessage(meta.procedure, response);
   logTimestateResponse(context.logger, response, { ...meta, requestId: context.requestId });
   return response;
 }

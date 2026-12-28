@@ -2,7 +2,11 @@ import { createMcpHandler, McpServer, type ServerContext } from "@modelcontextpr
 import type { AnyRouter, Context } from "@orpc/server";
 import { onError } from "@orpc/server";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
-import { fastifyRequestToWebRequest, sendWebResponseToFastify } from "./mcp.http.js";
+import {
+  fastifyRequestToWebRequest,
+  isTrustedLocalMcpRequest,
+  sendWebResponseToFastify,
+} from "./mcp.http.js";
 import { createTimestateMcpRegistrar } from "./mcp.registrar.js";
 
 export const MCP_PREFIX = "/api/mcp" as const;
@@ -14,6 +18,14 @@ export type RegisterMcpOnFastifyOptions<TContext extends Context> = {
   allowedProcedurePaths: ReadonlySet<string>;
   createContext: (serverContext: ServerContext) => Promise<TContext> | TContext;
   prefix?: McpPrefix;
+  localOnly?: boolean;
+  allowedOrigins?: readonly string[];
+  requestContext?: (request: Request) => Promise<TContext> | TContext;
+  discover?: (context: TContext) => ReadonlySet<string>;
+  authorizeRequest?: (
+    request: Request,
+    execute: (context: TContext) => Promise<Response>,
+  ) => Promise<Response>;
   serverName?: string;
   serverVersion?: string;
   onError?: (error: unknown) => void;
@@ -24,40 +36,107 @@ export function registerMcpOnFastify<TContext extends Context>(
   options: RegisterMcpOnFastifyOptions<TContext>,
 ): void {
   const prefix: McpPrefix = options.prefix ?? MCP_PREFIX;
-  const registrar = createTimestateMcpRegistrar(options.router, {
-    allowedProcedurePaths: options.allowedProcedurePaths,
-    clientInterceptors:
-      options.onError === undefined
-        ? undefined
-        : [
-            onError((error) => {
-              options.onError?.(error);
-            }),
-          ],
-  });
+  if (options.discover && !options.requestContext && !options.authorizeRequest)
+    throw new Error("Per-request discovery requires a request context");
+  const makeRegistrar = (allowedPaths: ReadonlySet<string>) =>
+    createTimestateMcpRegistrar(options.router, {
+      allowedProcedurePaths: allowedPaths,
+      clientInterceptors:
+        options.onError === undefined
+          ? undefined
+          : [
+              onError((error) => {
+                options.onError?.(error);
+              }),
+            ],
+    });
 
+  const authorizedContexts = new WeakMap<Request, TContext>();
   const mcpHttp = createMcpHandler(
-    async () => {
+    async ({ requestInfo }) => {
       const mcpServer = new McpServer({
         name: options.serverName ?? "timestate",
         version: options.serverVersion ?? "0.0.0",
       });
+      if (options.requestContext && !requestInfo)
+        throw new Error("MCP request context unavailable");
+      const authorized = requestInfo ? authorizedContexts.get(requestInfo) : undefined;
+      if (options.authorizeRequest && !authorized)
+        throw new Error("MCP request was not authorized");
+      const context =
+        authorized ??
+        (options.requestContext && requestInfo
+          ? await options.requestContext(requestInfo)
+          : undefined);
+      const allowedPaths =
+        context && options.discover
+          ? new Set(
+              [...options.discover(context)].filter((path) =>
+                options.allowedProcedurePaths.has(path),
+              ),
+            )
+          : options.allowedProcedurePaths;
+      const registrar = makeRegistrar(allowedPaths);
       await registrar.register(mcpServer, {
-        context: (serverContext: ServerContext) => options.createContext(serverContext),
+        context: (serverContext: ServerContext) => context ?? options.createContext(serverContext),
       });
       return mcpServer;
     },
-    { responseMode: "json" },
+    { responseMode: "json", maxRequestBodySize: 15 * 1024 * 1024 },
   );
 
   const delegate = async (request: FastifyRequest, reply: FastifyReply): Promise<void> => {
+    if (options.localOnly) {
+      if (!isTrustedLocalMcpRequest(request, options.allowedOrigins)) {
+        reply.code(403).send({
+          jsonrpc: "2.0",
+          id: null,
+          error: { code: -32000, message: "MCP is restricted to trusted local requests." },
+        });
+        return;
+      }
+      if (
+        request.method !== "POST" ||
+        (typeof request.body === "object" &&
+          request.body !== null &&
+          "method" in request.body &&
+          request.body.method === "subscriptions/listen")
+      ) {
+        reply.code(405).send({
+          jsonrpc: "2.0",
+          id: null,
+          error: {
+            code: -32601,
+            message: "Only local MCP request/response operations are supported.",
+          },
+        });
+        return;
+      }
+    }
+    reply.header("cache-control", "no-store");
     const webRequest = fastifyRequestToWebRequest(request);
     const parsedBody =
       request.method === "POST" && request.body !== undefined ? request.body : undefined;
-    const webResponse = await mcpHttp.fetch(webRequest, { parsedBody });
+    const execute = (context: TContext) => {
+      authorizedContexts.set(webRequest, context);
+      return mcpHttp.fetch(webRequest, { parsedBody });
+    };
+    const webResponse = options.authorizeRequest
+      ? await options.authorizeRequest(webRequest, execute)
+      : await mcpHttp.fetch(webRequest, { parsedBody });
     await sendWebResponseToFastify(reply, webResponse);
   };
 
-  server.route({ method: ["GET", "POST", "DELETE"], url: prefix, handler: delegate });
-  server.route({ method: ["GET", "POST", "DELETE"], url: `${prefix}/*`, handler: delegate });
+  server.route({
+    method: ["GET", "POST", "DELETE"],
+    url: prefix,
+    bodyLimit: 15 * 1024 * 1024,
+    handler: delegate,
+  });
+  server.route({
+    method: ["GET", "POST", "DELETE"],
+    url: `${prefix}/*`,
+    bodyLimit: 15 * 1024 * 1024,
+    handler: delegate,
+  });
 }

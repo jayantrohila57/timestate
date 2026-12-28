@@ -1,0 +1,40 @@
+import { rpcProcedureInput } from "@timestate/packages-errors";
+import { z } from "zod";
+export const notificationKinds = [
+  "upload.initiated",
+  "upload.staged",
+  "upload.completed",
+  "upload.canceled",
+  "upload.failed",
+] as const;
+export const notificationKindSchema = z.enum(notificationKinds);
+export const notificationRecord = z.object({
+  id: z.uuid(),
+  kind: notificationKindSchema,
+  message: z.string(),
+  targetId: z.string().nullable(),
+  createdAt: z.iso.datetime(),
+  readAt: z.iso.datetime().nullable(),
+});
+export const notificationList = z.object({
+  items: z.array(notificationRecord),
+  total: z.number().int().nonnegative(),
+  limit: z.number().int(),
+  offset: z.number().int(),
+});
+export const countData = z.object({ count: z.number().int().nonnegative() });
+export const notificationFilter = z.strictObject({
+  limit: z.coerce.number().int().min(1).max(100).default(25),
+  offset: z.coerce.number().int().min(0).max(1000000).default(0),
+  unread: z.enum(["true", "false"]).optional(),
+});
+export const notificationParams = z.strictObject({ id: z.uuid() });
+const empty = z.strictObject({});
+export const notificationInputs = {
+  list: rpcProcedureInput({ body: empty, query: notificationFilter }),
+  unreadCount: rpcProcedureInput({ body: empty }),
+  markRead: rpcProcedureInput({ body: empty, params: notificationParams }),
+  markAllRead: rpcProcedureInput({ body: empty }),
+};
+export type NotificationKind = z.infer<typeof notificationKindSchema>;
+export type NotificationFilter = z.infer<typeof notificationFilter>;

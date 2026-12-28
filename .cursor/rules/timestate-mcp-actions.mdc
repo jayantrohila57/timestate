@@ -16,7 +16,7 @@ Read `docs/actions.md` and `docs/mcp.md`.
 
 ## Tool names clients see
 
-- oRPC MCP registrar exposes tools from **procedure paths** (default `module/operation` → tool id like `bank_list`). Custom paths need explicit `mcp.rpcPath` (e.g. `health/session/whoami` → `session_whoami`).
+- oRPC MCP registrar exposes tools from **procedure paths** (default `module/operation` → tool id like `privateFiles_fileList`). Custom paths need explicit `mcp.rpcPath` (e.g. `health/session/whoami` → `session_whoami`).
 - **`mcp.name` in the action catalog is not the wire tool id** unless you verify registration behavior. Source of truth for shipped tools: **`mcp.production.test.ts`** (or equivalent) asserting the list returned by `tools/list`.
 
 ## When adding a tool

@@ -1,11 +1,20 @@
-# Proposed data flows
+# Infrastructure data flows
 
-These diagrams capture a proposed architecture discussed for Timestate. They are not a description of the current implementation; authentication, delegation, service boundaries, and execution tracking still need design and implementation.
+## API request and storage
 
-- [Architecture overview](assets/data-flows/architecture.svg)
-- [Inbound MCP authorization and tool call](assets/data-flows/inbound-mcp.svg)
-- [Browser AI and WebMCP](assets/data-flows/webmcp.svg)
-- [Timestate consuming an external MCP server](assets/data-flows/outbound-mcp.svg)
-- [Website and worker operations](assets/data-flows/web-worker.svg)
+```text
+Browser SPA or local MCP client
+  → Fastify host → REST / oRPC / MCP transport
+  → authenticated request context → action and permission checks
+  → independent module handler → repository / shared feature
+  → PostgreSQL or private object storage
+  → typed response envelope
+```
 
-Current implementation: [Auth](auth.md), [oRPC](rpc.md), [MCP](mcp.md), and [AI](ai.md).
+The API host authenticates each request. Authorization checks the subject's current role and resource ownership; MCP also checks consented OAuth scopes for bearer access. Procedures use the same underlying domain handlers across the three transports. See [Auth](auth.md), [oRPC](rpc.md), [MCP](mcp.md), [Permissions](permissions.md) and [Object storage](object-storage.md).
+
+## Events and asynchronous work
+
+Module mutations persist required data, record audit outcomes and publish domain events according to their transaction boundary. The event bus can forward messages to the realtime hub; durable notifications use their own authenticated inbox and SSE subscription. Background queue capabilities and the worker app supply an independent asynchronous execution foundation. See [Events](events.md), [Audit](audit.md), [Realtime](realtime.md), [Queue](queue.md), and [Worker](worker.md).
+
+The [AI](ai.md) and [Ollama](ollama.md) integration guides cover the separate local inference foundation. Future integrations should preserve module boundaries rather than inventing a parallel authorization or storage path.

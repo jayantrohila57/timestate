@@ -12,7 +12,11 @@
       "types": "./dist/wiring.d.ts",
       "default": "./dist/wiring.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./schemas": {
+      "types": "./dist/schemas.d.ts",
+      "default": "./dist/schemas.js"
+    }
   },
   "scripts": {
     "build": "tsc",
@@ -21,10 +25,14 @@
   },
   "dependencies": {
     "@timestate/feature-object-storage": "workspace:*",
+    "@timestate/feature-permissions": "workspace:*",
     "@timestate/packages-crypto": "workspace:*",
+    "@timestate/packages-db": "workspace:*",
     "@timestate/packages-errors": "workspace:*",
-    "@timestate/packages-files": "workspace:*",
     "@timestate/packages-fastify": "workspace:*",
+    "@timestate/packages-files": "workspace:*",
+    "@timestate/packages-rpc": "workspace:*",
+    "drizzle-orm": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {

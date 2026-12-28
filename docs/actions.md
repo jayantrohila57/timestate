@@ -8,13 +8,13 @@ A single vocabulary of **action IDs** (`verb.resource`) for permissions, audit, 
 
 | Topic         | Choice                                                                                                                                              |
 | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID format     | `verb.resource` (e.g. `create.bank`, `list.bank`)                                                                                                   |
-| Definitions   | Per business **module** file (e.g. `bank.actions.ts`; uses `defineModuleActions`)                                                                   |
+| ID format     | `verb.resource` (e.g. `create.folder`, `list.folder`)                                                                                               |
+| Definitions   | Per domain **module** file (e.g. `folder.actions.ts`; uses `defineModuleActions`)                                                                   |
 | App catalog   | `createActionRegistry` merges modules                                                                                                               |
 | Types         | `ActionId` union inferred from registered definitions                                                                                               |
 | Permission    | Same string as action `id`                                                                                                                          |
 | RPC           | Explicit `actionId` metadata on procedures (later)                                                                                                  |
-| Execution ID  | Unique per business execution (later; separate from action id)                                                                                      |
+| Execution ID  | Unique per action execution (later; separate from action id)                                                                                        |
 | Worker        | `actionId` on job context (later)                                                                                                                   |
 | Audit         | `audit: boolean` per action                                                                                                                         |
 | Domain events | Explicit event names — **not** the same as action IDs ([Events](events.md))                                                                         |
@@ -26,12 +26,12 @@ A single vocabulary of **action IDs** (`verb.resource`) for permissions, audit, 
 ```ts
 import { defineModuleActions } from "@timestate/feature/actions";
 
-export const bankActions = defineModuleActions("bank", [
+export const folderActions = defineModuleActions("folder", [
   {
-    id: "create.bank",
-    name: "Create Bank",
-    description: "Create a new bank record",
-    resource: "bank",
+    id: "create.folder",
+    name: "Create Folder",
+    description: "Create a new folder",
+    resource: "folder",
     operation: "create",
     audit: true,
   },
@@ -44,9 +44,9 @@ export const bankActions = defineModuleActions("bank", [
 
 ```ts
 import { createActionRegistry } from "@timestate/feature/actions";
-import { bankActions } from "@timestate/module/bank";
+import { folderActions } from "@timestate/module/folder";
 
-export const appActionRegistry = createActionRegistry(bankActions);
+export const appActionRegistry = createActionRegistry(folderActions);
 ```
 
 `@timestate/timestate-api` merges module catalogs in `src/actions/actions.catalog.ts` via `createActionRegistry` (see [Timestate API](timestate-api.md)). Add each domain module’s `*.actions.ts` export there as modules ship.
