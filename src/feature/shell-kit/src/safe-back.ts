@@ -5,11 +5,12 @@ import { navigateAcrossApps } from "./document-navigation.js";
 export type ShellBackNavigation = {
   fallbackHref: string;
   isTrustedHref: (href: string) => boolean;
+  trustedHref: (href: string) => string | undefined;
   isSameAppHref: (href: string) => boolean;
   onLocalFallback: (href: string) => void;
 };
 
-type HistoryEntry = { index: number; key: string; url?: string | null };
+type HistoryEntry = { index: number; key: string; url?: string | null; sameDocument?: boolean };
 type BrowserNavigation = EventTarget & {
   currentEntry?: HistoryEntry | null;
   entries: () => HistoryEntry[];
@@ -28,9 +29,15 @@ export function navigateBackSafely(config: ShellBackNavigation) {
   const previous = current
     ? browser?.entries().find((entry) => entry.index === current.index - 1)
     : undefined;
-  const href = previous?.url;
-  if (href && href !== location.href && config.isTrustedHref(href)) {
-    if (browser && previous && new URL(href).origin === location.origin) {
+  const href = previous?.url ? config.trustedHref(previous.url) : undefined;
+  if (href && href !== location.href) {
+    if (
+      browser &&
+      previous &&
+      href === previous.url &&
+      new URL(href).origin === location.origin &&
+      (config.isSameAppHref(href) || previous.sameDocument === false)
+    ) {
       void browser.traverseTo(previous.key).finished.catch(() => fallback(config));
     } else {
       navigateAcrossApps(href, true);
@@ -39,8 +46,8 @@ export function navigateBackSafely(config: ShellBackNavigation) {
   }
 
   // Referrer is only used as an explicit, validated URL; never traverse unknown browser history.
-  const referrer = document.referrer;
-  if (referrer && referrer !== location.href && config.isTrustedHref(referrer)) {
+  const referrer = config.trustedHref(document.referrer);
+  if (referrer && referrer !== location.href) {
     if (config.isSameAppHref(referrer)) config.onLocalFallback(referrer);
     else navigateAcrossApps(referrer, true);
     return;
@@ -53,13 +60,9 @@ function forwardEntry(config: ShellBackNavigation) {
   const current = browser?.currentEntry;
   if (!(browser && current)) return undefined;
   const next = browser.entries().find((entry) => entry.index === current.index + 1);
-  const href = next?.url;
-  return next &&
-    href &&
-    href !== location.href &&
-    config.isTrustedHref(href) &&
-    new URL(href).origin === location.origin
-    ? { browser, next }
+  const href = next?.url ? config.trustedHref(next.url) : undefined;
+  return next && href && href !== location.href && new URL(href).origin === location.origin
+    ? { browser, next, href }
     : undefined;
 }
 export function canNavigateForward(config: ShellBackNavigation) {
@@ -78,8 +81,13 @@ export function subscribeNavigation(listener: () => void) {
 }
 export function navigateForwardSafely(config: ShellBackNavigation) {
   const destination = forwardEntry(config);
-  if (destination)
-    void destination.browser.traverseTo(destination.next.key).finished.catch(() => undefined);
+  if (!destination) return;
+  const { browser, next, href } = destination;
+  if (href !== next.url || (!config.isSameAppHref(href) && next.sameDocument !== false)) {
+    navigateAcrossApps(href);
+    return;
+  }
+  void browser.traverseTo(next.key).finished.catch(() => undefined);
 }
 
 function fallback(config: ShellBackNavigation) {

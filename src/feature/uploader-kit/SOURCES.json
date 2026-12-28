@@ -1,0 +1,35 @@
+{
+  "registryUrl": "http://localhost:3021/r/uploader-kit-workspace.json",
+  "registrySha256": "20a901f528d49beb0854c7dbb60a81464176d36de63803621c1e5b1735f83781",
+  "files": [
+    {
+      "source": "features/uploader-kit/src/uploader.store.ts",
+      "target": "src/uploader.store.ts",
+      "upstreamSha256": "c648bb6119d47bc7cf359331a69d06f0f50e21084c5fb209bc3263dbbe493a65",
+      "mappedSha256": "c648bb6119d47bc7cf359331a69d06f0f50e21084c5fb209bc3263dbbe493a65"
+    },
+    {
+      "source": "features/uploader-kit/src/uploader.provider.tsx",
+      "target": "src/uploader.provider.tsx",
+      "upstreamSha256": "993fadbcd42593a0565a39772f154e206faf9c8ebcb0f131941d62f04a3e595e",
+      "mappedSha256": "f68a8ff908be1775a0eda2832c175c90de4dc2e77d469da40a977e5a7ad6ce27"
+    },
+    {
+      "source": "features/uploader-kit/src/uploader-layout.tsx",
+      "target": "src/uploader-layout.tsx",
+      "upstreamSha256": "8b49e555356351dd8379e9bedbced096c9f856b9c6a54b49a1ad2e6fc1d908eb",
+      "mappedSha256": "99ae76675322b797ba3fdadf367ddba6e65bf35bc5fa3670bdec77fddec2d462"
+    },
+    {
+      "source": "features/uploader-kit/src/index.ts",
+      "target": "src/index.ts",
+      "upstreamSha256": "0570aae7b18de3fac4d9272f9de4523a12ffd788e061b91622404a7d3d2a0ea5",
+      "mappedSha256": "5f5ed72400c7f37ee45ba6221891579be7aa2c97f113f71e280ab56f77f36ba1"
+    }
+  ],
+  "adaptations": [
+    "Map COSS UI imports to the existing shared package; NodeNext relative .js specifiers.",
+    "Host supplies the original native COSS inset Sheet geometry and gentle motion through sheetProps.",
+    "Biome formatting in the consuming workspace."
+  ]
+}

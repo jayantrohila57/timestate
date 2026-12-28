@@ -2,7 +2,7 @@ import { createFileRoute, Outlet } from "@tanstack/react-router";
 
 import { RouteNotFound } from "@/lib/route-states";
 
-export const Route = createFileRoute("/$locale/_authenticated/account/notifications")({
+export const Route = createFileRoute("/$locale/_authenticated/account/_personal/activity")({
   component: Outlet,
   notFoundComponent: RouteNotFound,
 });

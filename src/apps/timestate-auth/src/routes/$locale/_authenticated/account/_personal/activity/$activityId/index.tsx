@@ -7,7 +7,9 @@ import { PersonalActivityDetail, useActivityGet } from "@timestate/module-activi
 
 import { authScope } from "@/lib/auth-scope";
 
-export const Route = createFileRoute("/$locale/_authenticated/account/activity/$activityId/")({
+export const Route = createFileRoute(
+  "/$locale/_authenticated/account/_personal/activity/$activityId/",
+)({
   component: ActivityDetail,
 });
 function ActivityDetail() {

@@ -1,6 +1,12 @@
 import { z } from "zod";
 
-import { isProtectedReturnPath, routeHref, type UrlApp, urlRegistry } from "./url-registry.js";
+import {
+  isProtectedReturnPath,
+  routeHref,
+  type UrlApp,
+  urlLocales,
+  urlRegistry,
+} from "./url-registry.js";
 
 export const browserOriginSchema = z
   .url()
@@ -76,6 +82,19 @@ function internalReturnPath(app: UrlApp, pathname: string, gatewayOrigin?: strin
   return pathname.slice(basepath.length);
 }
 
+/** Legacy URLs once placed a Web locale before the Console mount. Console itself is unlocalized. */
+export function canonicalConsoleGatewayPath(pathname: string): string {
+  const segments = pathname.split("/");
+  const beforeMount =
+    urlLocales.some((locale) => locale === segments[1]) && segments[2] === "console";
+  const afterMount =
+    segments[1] === "console" && urlLocales.some((locale) => locale === segments[2]);
+  if (!(beforeMount || afterMount)) return pathname;
+  const suffix = `/${segments.slice(3).join("/")}`;
+  if (suffix === "/") return `/console${urlRegistry.console.dashboard.path}`;
+  return isProtectedReturnPath("console", suffix) ? `/console${suffix}` : pathname;
+}
+
 function trustedReturnTo(value: string, origins: AuthAppOrigins): string | undefined {
   try {
     if (
@@ -95,6 +114,9 @@ function trustedReturnTo(value: string, origins: AuthAppOrigins): string | undef
       url.pathname.includes("//")
     )
       return undefined;
+    if (origins.gatewayOrigin === url.origin) {
+      url.pathname = canonicalConsoleGatewayPath(url.pathname);
+    }
     const rules = [
       { origin: browserOriginSchema.parse(origins.authOrigin), app: "auth" },
       { origin: browserOriginSchema.parse(origins.webOrigin), app: "web" },
@@ -143,9 +165,11 @@ export function createAppBackNavigation(
   return {
     fallbackHref: fallback,
     isTrustedHref: (href: string) => trustedReturnTo(href, origins) !== undefined,
+    trustedHref: (href: string) => trustedReturnTo(href, origins),
     isSameAppHref: (href: string) => {
-      if (!trustedReturnTo(href, origins)) return false;
-      const url = new URL(href);
+      const trusted = trustedReturnTo(href, origins);
+      if (!trusted) return false;
+      const url = new URL(trusted);
       const pathname = internalReturnPath(app, url.pathname, origins.gatewayOrigin);
       return (
         url.origin === browserOriginSchema.parse(appOrigin) &&

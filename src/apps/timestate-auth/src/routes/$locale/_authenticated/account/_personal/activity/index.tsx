@@ -8,7 +8,7 @@ import { PersonalActivityList, useActivityList } from "@timestate/module-activit
 
 import { authScope } from "@/lib/auth-scope";
 
-export const Route = createFileRoute("/$locale/_authenticated/account/activity/")({
+export const Route = createFileRoute("/$locale/_authenticated/account/_personal/activity/")({
   component: ActivityPage,
 });
 function ActivityPage() {

@@ -18,6 +18,32 @@ function withinSection(pathname: string, sectionPath: string) {
 function sameTabSection(fromPath: string, toPath: string): boolean {
   const section = document.querySelector<HTMLElement>("[data-shell-section-path]");
   if (!section?.querySelector("[data-shell-section-outlet=true]")) return false;
+  const members = section.getAttribute("data-shell-section-members");
+  if (members !== null) {
+    try {
+      const parsed: unknown = JSON.parse(members);
+      if (!Array.isArray(parsed)) return false;
+      const matches = (pathname: string) =>
+        parsed.some((member: unknown) => {
+          if (
+            !member ||
+            typeof member !== "object" ||
+            !("path" in member) ||
+            typeof member.path !== "string" ||
+            !member.path.startsWith("/")
+          )
+            return false;
+          if ("exact" in member && member.exact === true)
+            return (
+              (pathname.replace(/\/+$/, "") || "/") === (member.path.replace(/\/+$/, "") || "/")
+            );
+          return withinSection(pathname, member.path);
+        });
+      return matches(fromPath) && matches(toPath);
+    } catch {
+      return false;
+    }
+  }
   const paths = [
     section.getAttribute("data-shell-section-path"),
     section.getAttribute("data-shell-section-public-path"),
@@ -57,14 +83,14 @@ const contentTransitionDurationMs = 350;
 /** Cross-document opt-in must be visible before the first paint on both sides of navigation. */
 export const shellViewTransitionCss = `
   @view-transition{navigation:auto}
-  :root{view-transition-name:none}
+  :root{view-transition-name:none;--timestate-view-transition-duration:${contentTransitionDurationMs}ms}
   .app-shell-content,.app-public-content,.ts-startup-content{view-transition-name:timestate-content}
   ::view-transition{pointer-events:none}
   ::view-transition-group(root),::view-transition-group(timestate-content){animation:none}
   ::view-transition-old(root){display:none}
   ::view-transition-new(root){animation:none}
-  ::view-transition-old(timestate-content){animation:${contentTransitionDurationMs}ms ease-in-out both ts-view-fade-out;mix-blend-mode:normal}
-  ::view-transition-new(timestate-content){animation:${contentTransitionDurationMs}ms ease-in-out both ts-view-fade-in;mix-blend-mode:normal}
+  ::view-transition-old(timestate-content){animation:var(--timestate-view-transition-duration) ease-in-out both ts-view-fade-out;mix-blend-mode:normal}
+  ::view-transition-new(timestate-content){animation:var(--timestate-view-transition-duration) ease-in-out both ts-view-fade-in;mix-blend-mode:normal}
   @keyframes ts-view-fade-out{from{opacity:1}to{opacity:0}}
   @keyframes ts-view-fade-in{from{opacity:0}to{opacity:1}}
   @media(prefers-reduced-motion:reduce){

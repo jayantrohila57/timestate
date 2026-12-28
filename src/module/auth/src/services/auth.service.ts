@@ -49,7 +49,14 @@ export function createAuthService(
   ]);
 
   async function mutate(
-    path: "sign-up/email" | "sign-in/email" | "sign-out" | "update-user" | "revoke-session",
+    path:
+      | "sign-up/email"
+      | "sign-in/email"
+      | "sign-out"
+      | "update-user"
+      | "revoke-session"
+      | "change-password"
+      | "revoke-other-sessions",
     requestHeaders: Readonly<Record<string, string>>,
     responseHeaders: Headers | undefined,
     body: object,

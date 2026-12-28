@@ -6,6 +6,7 @@ export {
   RoutePlaceholder,
 } from "./application-shell.js";
 export { navigateAcrossApps, useDocumentNavigationPending } from "./document-navigation.js";
+export { useNavAccordion } from "./nav-accordion.js";
 export {
   PublicFrame,
   PublicHomeFrame,

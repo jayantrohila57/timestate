@@ -15,3 +15,16 @@ export const revokePersonalSession = defineMutationProcedure(
   personalInputs.revoke,
   mutationOutput.shape.data,
 );
+
+export const changePersonalPassword = defineMutationProcedure(
+  "auth",
+  "auth/changePassword",
+  personalInputs.changePassword,
+  mutationOutput.shape.data,
+);
+export const revokeOtherPersonalSessions = defineMutationProcedure(
+  "auth",
+  "auth/revokeOtherSessions",
+  personalInputs.revokeOthers,
+  mutationOutput.shape.data,
+);

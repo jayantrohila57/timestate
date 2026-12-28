@@ -27,13 +27,13 @@
     "@timestate/module-folder": "workspace:*",
     "@timestate/packages-ui": "workspace:*",
     "@timestate/feature-shell-kit": "workspace:*",
-    "@timestate/feature-sheet-manager": "workspace:*",
     "lucide-react": "1.96.0",
     "@timestate/feature-font-kit": "workspace:*",
     "@timestate/feature-url-registry": "workspace:*",
     "zustand": "catalog:",
     "@timestate/feature-explorer-kit": "workspace:*",
-    "@timestate/module-tag": "workspace:*"
+    "@timestate/module-tag": "workspace:*",
+    "@timestate/feature-uploader-kit": "workspace:*"
   },
   "devDependencies": {
     "@tailwindcss/vite": "catalog:",

@@ -7,12 +7,17 @@ import {
   redirect,
   useLocation,
   useNavigate,
+  useRouterState,
 } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { useTranslations } from "use-intl";
 
 import { ApplicationShell, navigateAcrossApps } from "@timestate/feature-shell-kit";
-import { RegistryBreadcrumbs, UrlPresentationProvider } from "@timestate/feature-url-registry";
+import {
+  committedRoutePathname,
+  RegistryBreadcrumbs,
+  UrlPresentationProvider,
+} from "@timestate/feature-url-registry";
 import { useAuthSignOut } from "@timestate/module-auth/client";
 import {
   absoluteAppHref,
@@ -67,11 +72,12 @@ function AdminLayout() {
 function AdminShell() {
   const navigate = useNavigate();
   const location = useLocation();
+  const committedPath = useRouterState({ select: committedRoutePathname });
   const queryClient = useQueryClient();
   const t = useTranslations("Console");
   const nav = useTranslations("Web.nav");
   const shell = useTranslations("Shell");
-  const title = useConsoleRouteTitle(location.pathname);
+  const title = useConsoleRouteTitle(committedPath);
   const sessionQuery = useQuery({
     ...authSessionQueryOptions(),
     refetchOnWindowFocus: "always",
@@ -153,7 +159,7 @@ function AdminShell() {
           roles={session.roles}
           app="console"
           basepath={appBasepath("console", env.VITE_GATEWAY_ORIGIN)}
-          pathname={location.pathname}
+          pathname={committedPath}
           fallbackLabel={title}
           onNavigate={(href) => void navigate({ href })}
         />

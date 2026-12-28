@@ -140,5 +140,67 @@ export function personalProcedures(
             ),
         ),
       ),
+    changePassword: authenticatedProcedure
+      .meta(
+        restRoute(
+          "POST",
+          "/auth/change-password",
+          "Auth",
+          docs("Change own password and revoke other sessions", null),
+        ),
+      )
+      .input(personalInputs.changePassword.clientSchema)
+      .output(mutationOutput)
+      .handler(({ context, input }) =>
+        runEnvelope(
+          context,
+          { procedure: "auth.changePassword" },
+          personalInputs.changePassword,
+          input,
+          (request) =>
+            trackAuth(context, "change.password", () =>
+              !allowed(context, "change.password")
+                ? Promise.resolve(failed("Access denied", { code: "FORBIDDEN" }))
+                : mutate(
+                    "change-password",
+                    request.headers,
+                    context.resHeaders,
+                    { ...request.body, revokeOtherSessions: true },
+                    context.clientIp,
+                  ),
+            ),
+        ),
+      ),
+    revokeOtherSessions: authenticatedProcedure
+      .meta(
+        restRoute(
+          "POST",
+          "/auth/sessions/revoke-others",
+          "Auth",
+          docs("Revoke all own other sessions", null),
+        ),
+      )
+      .input(personalInputs.revokeOthers.clientSchema)
+      .output(mutationOutput)
+      .handler(({ context, input }) =>
+        runEnvelope(
+          context,
+          { procedure: "auth.revokeOtherSessions" },
+          personalInputs.revokeOthers,
+          input,
+          (request) =>
+            trackAuth(context, "revoke.ownsessions", () =>
+              !allowed(context, "revoke.ownsessions")
+                ? Promise.resolve(failed("Access denied", { code: "FORBIDDEN" }))
+                : mutate(
+                    "revoke-other-sessions",
+                    request.headers,
+                    context.resHeaders,
+                    {},
+                    context.clientIp,
+                  ),
+            ),
+        ),
+      ),
   };
 }

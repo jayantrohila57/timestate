@@ -1,24 +1,37 @@
-import type { QueryScope } from "@timestate/feature-query-kit";
 import type { UploadSheetLabels } from "./upload-sheet-labels.js";
 
-import { SheetDescription, SheetHeader, SheetTitle } from "@timestate/packages-ui/components/sheet";
+import { UploaderLayout } from "@timestate/feature-uploader-kit/layout";
 
 export type { UploadSheetLabels } from "./upload-sheet-labels.js";
 
-export type UploadSheetControllerProps = {
-  scope: QueryScope;
+/** No transfer exists until the real uploader is connected; never fabricate progress or jobs. */
+export function UploadSheetController({
+  labels,
+  direction,
+}: {
   labels: UploadSheetLabels;
-  folderId?: string | undefined;
-  onRequestClose: () => void;
-  onBusyChange: (busy: boolean) => void;
-};
-
-/** Lazy route scaffold only. Actual upload form and metadata assignment are deferred. */
-export function UploadSheetController({ labels }: UploadSheetControllerProps) {
+  direction: "ltr" | "rtl";
+}) {
   return (
-    <SheetHeader>
-      <SheetTitle>{labels.title}</SheetTitle>
-      <SheetDescription>{labels.description}</SheetDescription>
-    </SheetHeader>
+    <UploaderLayout
+      title={labels.title}
+      description={labels.description}
+      status={{ phase: "idle", label: labels.idle }}
+      idleLabel={labels.idle}
+      sheetProps={{
+        variant: "inset",
+        motion: "gentle",
+        dir: direction,
+        portalProps: { dir: "ltr", keepMounted: true },
+      }}
+      sheetClassName="max-w-lg"
+      headerClassName="[&>div:first-child]:flex [&>div:first-child]:flex-col [&>div:first-child]:gap-2"
+      closeLabel={labels.close}
+      minimizeLabel={labels.minimize}
+      restoreLabel={labels.restore}
+      progressLabel={labels.progress}
+      stepLabel={labels.step}
+      draftLabel={labels.draft}
+    />
   );
 }

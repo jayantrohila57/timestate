@@ -52,7 +52,8 @@
     "@tanstack/react-query": "catalog:",
     "@timestate/feature-metrics": "workspace:*",
     "@timestate/packages-ui": "workspace:*",
-    "lucide-react": "1.96.0"
+    "lucide-react": "1.96.0",
+    "@timestate/feature-uploader-kit": "workspace:*"
   },
   "devDependencies": {
     "@timestate/packages-typescript-config": "workspace:*",

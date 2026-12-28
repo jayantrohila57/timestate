@@ -18,18 +18,48 @@ import { Route as LocaleAuthenticatedAccountRouteRouteImport } from './routes/$l
 import { Route as LocalePublicIndexRouteImport } from './routes/$locale/_public/index'
 import { Route as LocalePublicSignInRouteRouteImport } from './routes/$locale/_public/sign-in/route'
 import { Route as LocalePublicSignUpRouteRouteImport } from './routes/$locale/_public/sign-up/route'
-import { Route as LocaleAuthenticatedAccountIndexRouteImport } from './routes/$locale/_authenticated/account/index'
 import { Route as LocaleAuthenticatedAccountSplatRouteImport } from './routes/$locale/_authenticated/account/$'
-import { Route as LocaleAuthenticatedAccountActivityRouteRouteImport } from './routes/$locale/_authenticated/account/activity/route'
-import { Route as LocaleAuthenticatedAccountNotificationsRouteRouteImport } from './routes/$locale/_authenticated/account/notifications/route'
+import { Route as LocaleAuthenticatedAccountPersonalRouteRouteImport } from './routes/$locale/_authenticated/account/_personal/route'
+import { Route as LocaleAuthenticatedAccountAppearanceRouteRouteImport } from './routes/$locale/_authenticated/account/appearance/route'
+import { Route as LocaleAuthenticatedAccountHelpSupportRouteRouteImport } from './routes/$locale/_authenticated/account/help-support/route'
+import { Route as LocaleAuthenticatedAccountLanguageRegionRouteRouteImport } from './routes/$locale/_authenticated/account/language-region/route'
+import { Route as LocaleAuthenticatedAccountPrivacyDataRouteRouteImport } from './routes/$locale/_authenticated/account/privacy-data/route'
+import { Route as LocaleAuthenticatedAccountSecurityRouteRouteImport } from './routes/$locale/_authenticated/account/security/route'
 import { Route as LocalePublicSignInIndexRouteImport } from './routes/$locale/_public/sign-in/index'
 import { Route as LocalePublicSignUpIndexRouteImport } from './routes/$locale/_public/sign-up/index'
-import { Route as LocaleAuthenticatedAccountActivityIndexRouteImport } from './routes/$locale/_authenticated/account/activity/index'
-import { Route as LocaleAuthenticatedAccountActivityActivityIdRouteRouteImport } from './routes/$locale/_authenticated/account/activity/$activityId/route'
+import { Route as LocaleAuthenticatedAccountPersonalIndexRouteImport } from './routes/$locale/_authenticated/account/_personal/index'
+import { Route as LocaleAuthenticatedAccountPersonalActivityRouteRouteImport } from './routes/$locale/_authenticated/account/_personal/activity/route'
+import { Route as LocaleAuthenticatedAccountPersonalNotificationsRouteRouteImport } from './routes/$locale/_authenticated/account/_personal/notifications/route'
 import { Route as LocaleAuthenticatedAccountAppearanceIndexRouteImport } from './routes/$locale/_authenticated/account/appearance/index'
-import { Route as LocaleAuthenticatedAccountNotificationsIndexRouteImport } from './routes/$locale/_authenticated/account/notifications/index'
+import { Route as LocaleAuthenticatedAccountHelpSupportIndexRouteImport } from './routes/$locale/_authenticated/account/help-support/index'
+import { Route as LocaleAuthenticatedAccountLanguageRegionIndexRouteImport } from './routes/$locale/_authenticated/account/language-region/index'
+import { Route as LocaleAuthenticatedAccountPrivacyDataIndexRouteImport } from './routes/$locale/_authenticated/account/privacy-data/index'
 import { Route as LocaleAuthenticatedAccountSecurityIndexRouteImport } from './routes/$locale/_authenticated/account/security/index'
-import { Route as LocaleAuthenticatedAccountActivityActivityIdIndexRouteImport } from './routes/$locale/_authenticated/account/activity/$activityId/index'
+import { Route as LocaleAuthenticatedAccountPersonalActivityIndexRouteImport } from './routes/$locale/_authenticated/account/_personal/activity/index'
+import { Route as LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRouteImport } from './routes/$locale/_authenticated/account/_personal/activity/$activityId/route'
+import { Route as LocaleAuthenticatedAccountPersonalNotificationsIndexRouteImport } from './routes/$locale/_authenticated/account/_personal/notifications/index'
+import { Route as LocaleAuthenticatedAccountPersonalProfileIndexRouteImport } from './routes/$locale/_authenticated/account/_personal/profile/index'
+import { Route as LocaleAuthenticatedAccountAppearanceDensityIndexRouteImport } from './routes/$locale/_authenticated/account/appearance/density/index'
+import { Route as LocaleAuthenticatedAccountAppearanceSidebarIndexRouteImport } from './routes/$locale/_authenticated/account/appearance/sidebar/index'
+import { Route as LocaleAuthenticatedAccountAppearanceThemeIndexRouteImport } from './routes/$locale/_authenticated/account/appearance/theme/index'
+import { Route as LocaleAuthenticatedAccountAppearanceZoomIndexRouteImport } from './routes/$locale/_authenticated/account/appearance/zoom/index'
+import { Route as LocaleAuthenticatedAccountHelpSupportOverviewIndexRouteImport } from './routes/$locale/_authenticated/account/help-support/overview/index'
+import { Route as LocaleAuthenticatedAccountHelpSupportSupportTicketsIndexRouteImport } from './routes/$locale/_authenticated/account/help-support/support-tickets/index'
+import { Route as LocaleAuthenticatedAccountLanguageRegionCurrencyIndexRouteImport } from './routes/$locale/_authenticated/account/language-region/currency/index'
+import { Route as LocaleAuthenticatedAccountLanguageRegionDateTimeIndexRouteImport } from './routes/$locale/_authenticated/account/language-region/date-time/index'
+import { Route as LocaleAuthenticatedAccountLanguageRegionLanguageIndexRouteImport } from './routes/$locale/_authenticated/account/language-region/language/index'
+import { Route as LocaleAuthenticatedAccountLanguageRegionNumbersIndexRouteImport } from './routes/$locale/_authenticated/account/language-region/numbers/index'
+import { Route as LocaleAuthenticatedAccountLanguageRegionRegionIndexRouteImport } from './routes/$locale/_authenticated/account/language-region/region/index'
+import { Route as LocaleAuthenticatedAccountPrivacyDataAccountDeletionIndexRouteImport } from './routes/$locale/_authenticated/account/privacy-data/account-deletion/index'
+import { Route as LocaleAuthenticatedAccountPrivacyDataConsentsIndexRouteImport } from './routes/$locale/_authenticated/account/privacy-data/consents/index'
+import { Route as LocaleAuthenticatedAccountPrivacyDataDataExportIndexRouteImport } from './routes/$locale/_authenticated/account/privacy-data/data-export/index'
+import { Route as LocaleAuthenticatedAccountPrivacyDataLegalAcceptanceIndexRouteImport } from './routes/$locale/_authenticated/account/privacy-data/legal-acceptance/index'
+import { Route as LocaleAuthenticatedAccountSecurityConnectedAccountsIndexRouteImport } from './routes/$locale/_authenticated/account/security/connected-accounts/index'
+import { Route as LocaleAuthenticatedAccountSecurityDeviceAuthorizationIndexRouteImport } from './routes/$locale/_authenticated/account/security/device-authorization/index'
+import { Route as LocaleAuthenticatedAccountSecurityPasswordIndexRouteImport } from './routes/$locale/_authenticated/account/security/password/index'
+import { Route as LocaleAuthenticatedAccountSecurityPermissionsIndexRouteImport } from './routes/$locale/_authenticated/account/security/permissions/index'
+import { Route as LocaleAuthenticatedAccountSecuritySessionsIndexRouteImport } from './routes/$locale/_authenticated/account/security/sessions/index'
+import { Route as LocaleAuthenticatedAccountPersonalActivityActivityIdIndexRouteImport } from './routes/$locale/_authenticated/account/_personal/activity/$activityId/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -76,28 +106,45 @@ const LocalePublicSignUpRouteRoute = LocalePublicSignUpRouteRouteImport.update({
   path: '/sign-up',
   getParentRoute: () => LocalePublicRouteRoute,
 } as any)
-const LocaleAuthenticatedAccountIndexRoute =
-  LocaleAuthenticatedAccountIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => LocaleAuthenticatedAccountRouteRoute,
-  } as any)
 const LocaleAuthenticatedAccountSplatRoute =
   LocaleAuthenticatedAccountSplatRouteImport.update({
     id: '/$',
     path: '/$',
     getParentRoute: () => LocaleAuthenticatedAccountRouteRoute,
   } as any)
-const LocaleAuthenticatedAccountActivityRouteRoute =
-  LocaleAuthenticatedAccountActivityRouteRouteImport.update({
-    id: '/activity',
-    path: '/activity',
+const LocaleAuthenticatedAccountPersonalRouteRoute =
+  LocaleAuthenticatedAccountPersonalRouteRouteImport.update({
+    id: '/_personal',
     getParentRoute: () => LocaleAuthenticatedAccountRouteRoute,
   } as any)
-const LocaleAuthenticatedAccountNotificationsRouteRoute =
-  LocaleAuthenticatedAccountNotificationsRouteRouteImport.update({
-    id: '/notifications',
-    path: '/notifications',
+const LocaleAuthenticatedAccountAppearanceRouteRoute =
+  LocaleAuthenticatedAccountAppearanceRouteRouteImport.update({
+    id: '/appearance',
+    path: '/appearance',
+    getParentRoute: () => LocaleAuthenticatedAccountRouteRoute,
+  } as any)
+const LocaleAuthenticatedAccountHelpSupportRouteRoute =
+  LocaleAuthenticatedAccountHelpSupportRouteRouteImport.update({
+    id: '/help-support',
+    path: '/help-support',
+    getParentRoute: () => LocaleAuthenticatedAccountRouteRoute,
+  } as any)
+const LocaleAuthenticatedAccountLanguageRegionRouteRoute =
+  LocaleAuthenticatedAccountLanguageRegionRouteRouteImport.update({
+    id: '/language-region',
+    path: '/language-region',
+    getParentRoute: () => LocaleAuthenticatedAccountRouteRoute,
+  } as any)
+const LocaleAuthenticatedAccountPrivacyDataRouteRoute =
+  LocaleAuthenticatedAccountPrivacyDataRouteRouteImport.update({
+    id: '/privacy-data',
+    path: '/privacy-data',
+    getParentRoute: () => LocaleAuthenticatedAccountRouteRoute,
+  } as any)
+const LocaleAuthenticatedAccountSecurityRouteRoute =
+  LocaleAuthenticatedAccountSecurityRouteRouteImport.update({
+    id: '/security',
+    path: '/security',
     getParentRoute: () => LocaleAuthenticatedAccountRouteRoute,
   } as any)
 const LocalePublicSignInIndexRoute = LocalePublicSignInIndexRouteImport.update({
@@ -110,42 +157,205 @@ const LocalePublicSignUpIndexRoute = LocalePublicSignUpIndexRouteImport.update({
   path: '/',
   getParentRoute: () => LocalePublicSignUpRouteRoute,
 } as any)
-const LocaleAuthenticatedAccountActivityIndexRoute =
-  LocaleAuthenticatedAccountActivityIndexRouteImport.update({
+const LocaleAuthenticatedAccountPersonalIndexRoute =
+  LocaleAuthenticatedAccountPersonalIndexRouteImport.update({
     id: '/',
     path: '/',
-    getParentRoute: () => LocaleAuthenticatedAccountActivityRouteRoute,
+    getParentRoute: () => LocaleAuthenticatedAccountPersonalRouteRoute,
   } as any)
-const LocaleAuthenticatedAccountActivityActivityIdRouteRoute =
-  LocaleAuthenticatedAccountActivityActivityIdRouteRouteImport.update({
-    id: '/$activityId',
-    path: '/$activityId',
-    getParentRoute: () => LocaleAuthenticatedAccountActivityRouteRoute,
+const LocaleAuthenticatedAccountPersonalActivityRouteRoute =
+  LocaleAuthenticatedAccountPersonalActivityRouteRouteImport.update({
+    id: '/activity',
+    path: '/activity',
+    getParentRoute: () => LocaleAuthenticatedAccountPersonalRouteRoute,
+  } as any)
+const LocaleAuthenticatedAccountPersonalNotificationsRouteRoute =
+  LocaleAuthenticatedAccountPersonalNotificationsRouteRouteImport.update({
+    id: '/notifications',
+    path: '/notifications',
+    getParentRoute: () => LocaleAuthenticatedAccountPersonalRouteRoute,
   } as any)
 const LocaleAuthenticatedAccountAppearanceIndexRoute =
   LocaleAuthenticatedAccountAppearanceIndexRouteImport.update({
-    id: '/appearance/',
-    path: '/appearance/',
-    getParentRoute: () => LocaleAuthenticatedAccountRouteRoute,
-  } as any)
-const LocaleAuthenticatedAccountNotificationsIndexRoute =
-  LocaleAuthenticatedAccountNotificationsIndexRouteImport.update({
     id: '/',
     path: '/',
-    getParentRoute: () => LocaleAuthenticatedAccountNotificationsRouteRoute,
+    getParentRoute: () => LocaleAuthenticatedAccountAppearanceRouteRoute,
+  } as any)
+const LocaleAuthenticatedAccountHelpSupportIndexRoute =
+  LocaleAuthenticatedAccountHelpSupportIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => LocaleAuthenticatedAccountHelpSupportRouteRoute,
+  } as any)
+const LocaleAuthenticatedAccountLanguageRegionIndexRoute =
+  LocaleAuthenticatedAccountLanguageRegionIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => LocaleAuthenticatedAccountLanguageRegionRouteRoute,
+  } as any)
+const LocaleAuthenticatedAccountPrivacyDataIndexRoute =
+  LocaleAuthenticatedAccountPrivacyDataIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => LocaleAuthenticatedAccountPrivacyDataRouteRoute,
   } as any)
 const LocaleAuthenticatedAccountSecurityIndexRoute =
   LocaleAuthenticatedAccountSecurityIndexRouteImport.update({
-    id: '/security/',
-    path: '/security/',
-    getParentRoute: () => LocaleAuthenticatedAccountRouteRoute,
+    id: '/',
+    path: '/',
+    getParentRoute: () => LocaleAuthenticatedAccountSecurityRouteRoute,
   } as any)
-const LocaleAuthenticatedAccountActivityActivityIdIndexRoute =
-  LocaleAuthenticatedAccountActivityActivityIdIndexRouteImport.update({
+const LocaleAuthenticatedAccountPersonalActivityIndexRoute =
+  LocaleAuthenticatedAccountPersonalActivityIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => LocaleAuthenticatedAccountPersonalActivityRouteRoute,
+  } as any)
+const LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRoute =
+  LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRouteImport.update({
+    id: '/$activityId',
+    path: '/$activityId',
+    getParentRoute: () => LocaleAuthenticatedAccountPersonalActivityRouteRoute,
+  } as any)
+const LocaleAuthenticatedAccountPersonalNotificationsIndexRoute =
+  LocaleAuthenticatedAccountPersonalNotificationsIndexRouteImport.update({
     id: '/',
     path: '/',
     getParentRoute: () =>
-      LocaleAuthenticatedAccountActivityActivityIdRouteRoute,
+      LocaleAuthenticatedAccountPersonalNotificationsRouteRoute,
+  } as any)
+const LocaleAuthenticatedAccountPersonalProfileIndexRoute =
+  LocaleAuthenticatedAccountPersonalProfileIndexRouteImport.update({
+    id: '/profile/',
+    path: '/profile/',
+    getParentRoute: () => LocaleAuthenticatedAccountPersonalRouteRoute,
+  } as any)
+const LocaleAuthenticatedAccountAppearanceDensityIndexRoute =
+  LocaleAuthenticatedAccountAppearanceDensityIndexRouteImport.update({
+    id: '/density/',
+    path: '/density/',
+    getParentRoute: () => LocaleAuthenticatedAccountAppearanceRouteRoute,
+  } as any)
+const LocaleAuthenticatedAccountAppearanceSidebarIndexRoute =
+  LocaleAuthenticatedAccountAppearanceSidebarIndexRouteImport.update({
+    id: '/sidebar/',
+    path: '/sidebar/',
+    getParentRoute: () => LocaleAuthenticatedAccountAppearanceRouteRoute,
+  } as any)
+const LocaleAuthenticatedAccountAppearanceThemeIndexRoute =
+  LocaleAuthenticatedAccountAppearanceThemeIndexRouteImport.update({
+    id: '/theme/',
+    path: '/theme/',
+    getParentRoute: () => LocaleAuthenticatedAccountAppearanceRouteRoute,
+  } as any)
+const LocaleAuthenticatedAccountAppearanceZoomIndexRoute =
+  LocaleAuthenticatedAccountAppearanceZoomIndexRouteImport.update({
+    id: '/zoom/',
+    path: '/zoom/',
+    getParentRoute: () => LocaleAuthenticatedAccountAppearanceRouteRoute,
+  } as any)
+const LocaleAuthenticatedAccountHelpSupportOverviewIndexRoute =
+  LocaleAuthenticatedAccountHelpSupportOverviewIndexRouteImport.update({
+    id: '/overview/',
+    path: '/overview/',
+    getParentRoute: () => LocaleAuthenticatedAccountHelpSupportRouteRoute,
+  } as any)
+const LocaleAuthenticatedAccountHelpSupportSupportTicketsIndexRoute =
+  LocaleAuthenticatedAccountHelpSupportSupportTicketsIndexRouteImport.update({
+    id: '/support-tickets/',
+    path: '/support-tickets/',
+    getParentRoute: () => LocaleAuthenticatedAccountHelpSupportRouteRoute,
+  } as any)
+const LocaleAuthenticatedAccountLanguageRegionCurrencyIndexRoute =
+  LocaleAuthenticatedAccountLanguageRegionCurrencyIndexRouteImport.update({
+    id: '/currency/',
+    path: '/currency/',
+    getParentRoute: () => LocaleAuthenticatedAccountLanguageRegionRouteRoute,
+  } as any)
+const LocaleAuthenticatedAccountLanguageRegionDateTimeIndexRoute =
+  LocaleAuthenticatedAccountLanguageRegionDateTimeIndexRouteImport.update({
+    id: '/date-time/',
+    path: '/date-time/',
+    getParentRoute: () => LocaleAuthenticatedAccountLanguageRegionRouteRoute,
+  } as any)
+const LocaleAuthenticatedAccountLanguageRegionLanguageIndexRoute =
+  LocaleAuthenticatedAccountLanguageRegionLanguageIndexRouteImport.update({
+    id: '/language/',
+    path: '/language/',
+    getParentRoute: () => LocaleAuthenticatedAccountLanguageRegionRouteRoute,
+  } as any)
+const LocaleAuthenticatedAccountLanguageRegionNumbersIndexRoute =
+  LocaleAuthenticatedAccountLanguageRegionNumbersIndexRouteImport.update({
+    id: '/numbers/',
+    path: '/numbers/',
+    getParentRoute: () => LocaleAuthenticatedAccountLanguageRegionRouteRoute,
+  } as any)
+const LocaleAuthenticatedAccountLanguageRegionRegionIndexRoute =
+  LocaleAuthenticatedAccountLanguageRegionRegionIndexRouteImport.update({
+    id: '/region/',
+    path: '/region/',
+    getParentRoute: () => LocaleAuthenticatedAccountLanguageRegionRouteRoute,
+  } as any)
+const LocaleAuthenticatedAccountPrivacyDataAccountDeletionIndexRoute =
+  LocaleAuthenticatedAccountPrivacyDataAccountDeletionIndexRouteImport.update({
+    id: '/account-deletion/',
+    path: '/account-deletion/',
+    getParentRoute: () => LocaleAuthenticatedAccountPrivacyDataRouteRoute,
+  } as any)
+const LocaleAuthenticatedAccountPrivacyDataConsentsIndexRoute =
+  LocaleAuthenticatedAccountPrivacyDataConsentsIndexRouteImport.update({
+    id: '/consents/',
+    path: '/consents/',
+    getParentRoute: () => LocaleAuthenticatedAccountPrivacyDataRouteRoute,
+  } as any)
+const LocaleAuthenticatedAccountPrivacyDataDataExportIndexRoute =
+  LocaleAuthenticatedAccountPrivacyDataDataExportIndexRouteImport.update({
+    id: '/data-export/',
+    path: '/data-export/',
+    getParentRoute: () => LocaleAuthenticatedAccountPrivacyDataRouteRoute,
+  } as any)
+const LocaleAuthenticatedAccountPrivacyDataLegalAcceptanceIndexRoute =
+  LocaleAuthenticatedAccountPrivacyDataLegalAcceptanceIndexRouteImport.update({
+    id: '/legal-acceptance/',
+    path: '/legal-acceptance/',
+    getParentRoute: () => LocaleAuthenticatedAccountPrivacyDataRouteRoute,
+  } as any)
+const LocaleAuthenticatedAccountSecurityConnectedAccountsIndexRoute =
+  LocaleAuthenticatedAccountSecurityConnectedAccountsIndexRouteImport.update({
+    id: '/connected-accounts/',
+    path: '/connected-accounts/',
+    getParentRoute: () => LocaleAuthenticatedAccountSecurityRouteRoute,
+  } as any)
+const LocaleAuthenticatedAccountSecurityDeviceAuthorizationIndexRoute =
+  LocaleAuthenticatedAccountSecurityDeviceAuthorizationIndexRouteImport.update({
+    id: '/device-authorization/',
+    path: '/device-authorization/',
+    getParentRoute: () => LocaleAuthenticatedAccountSecurityRouteRoute,
+  } as any)
+const LocaleAuthenticatedAccountSecurityPasswordIndexRoute =
+  LocaleAuthenticatedAccountSecurityPasswordIndexRouteImport.update({
+    id: '/password/',
+    path: '/password/',
+    getParentRoute: () => LocaleAuthenticatedAccountSecurityRouteRoute,
+  } as any)
+const LocaleAuthenticatedAccountSecurityPermissionsIndexRoute =
+  LocaleAuthenticatedAccountSecurityPermissionsIndexRouteImport.update({
+    id: '/permissions/',
+    path: '/permissions/',
+    getParentRoute: () => LocaleAuthenticatedAccountSecurityRouteRoute,
+  } as any)
+const LocaleAuthenticatedAccountSecuritySessionsIndexRoute =
+  LocaleAuthenticatedAccountSecuritySessionsIndexRouteImport.update({
+    id: '/sessions/',
+    path: '/sessions/',
+    getParentRoute: () => LocaleAuthenticatedAccountSecurityRouteRoute,
+  } as any)
+const LocaleAuthenticatedAccountPersonalActivityActivityIdIndexRoute =
+  LocaleAuthenticatedAccountPersonalActivityActivityIdIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () =>
+      LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -156,32 +366,85 @@ export interface FileRoutesByFullPath {
   '/$locale/sign-in': typeof LocalePublicSignInRouteRouteWithChildren
   '/$locale/sign-up': typeof LocalePublicSignUpRouteRouteWithChildren
   '/$locale/': typeof LocalePublicIndexRoute
-  '/$locale/account/activity': typeof LocaleAuthenticatedAccountActivityRouteRouteWithChildren
-  '/$locale/account/notifications': typeof LocaleAuthenticatedAccountNotificationsRouteRouteWithChildren
+  '/$locale/account/appearance': typeof LocaleAuthenticatedAccountAppearanceRouteRouteWithChildren
+  '/$locale/account/help-support': typeof LocaleAuthenticatedAccountHelpSupportRouteRouteWithChildren
+  '/$locale/account/language-region': typeof LocaleAuthenticatedAccountLanguageRegionRouteRouteWithChildren
+  '/$locale/account/privacy-data': typeof LocaleAuthenticatedAccountPrivacyDataRouteRouteWithChildren
+  '/$locale/account/security': typeof LocaleAuthenticatedAccountSecurityRouteRouteWithChildren
   '/$locale/account/$': typeof LocaleAuthenticatedAccountSplatRoute
-  '/$locale/account/': typeof LocaleAuthenticatedAccountIndexRoute
   '/$locale/sign-in/': typeof LocalePublicSignInIndexRoute
   '/$locale/sign-up/': typeof LocalePublicSignUpIndexRoute
-  '/$locale/account/activity/$activityId': typeof LocaleAuthenticatedAccountActivityActivityIdRouteRouteWithChildren
-  '/$locale/account/activity/': typeof LocaleAuthenticatedAccountActivityIndexRoute
+  '/$locale/account/activity': typeof LocaleAuthenticatedAccountPersonalActivityRouteRouteWithChildren
+  '/$locale/account/notifications': typeof LocaleAuthenticatedAccountPersonalNotificationsRouteRouteWithChildren
+  '/$locale/account/': typeof LocaleAuthenticatedAccountPersonalIndexRoute
   '/$locale/account/appearance/': typeof LocaleAuthenticatedAccountAppearanceIndexRoute
-  '/$locale/account/notifications/': typeof LocaleAuthenticatedAccountNotificationsIndexRoute
+  '/$locale/account/help-support/': typeof LocaleAuthenticatedAccountHelpSupportIndexRoute
+  '/$locale/account/language-region/': typeof LocaleAuthenticatedAccountLanguageRegionIndexRoute
+  '/$locale/account/privacy-data/': typeof LocaleAuthenticatedAccountPrivacyDataIndexRoute
   '/$locale/account/security/': typeof LocaleAuthenticatedAccountSecurityIndexRoute
-  '/$locale/account/activity/$activityId/': typeof LocaleAuthenticatedAccountActivityActivityIdIndexRoute
+  '/$locale/account/activity/$activityId': typeof LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRouteWithChildren
+  '/$locale/account/activity/': typeof LocaleAuthenticatedAccountPersonalActivityIndexRoute
+  '/$locale/account/notifications/': typeof LocaleAuthenticatedAccountPersonalNotificationsIndexRoute
+  '/$locale/account/profile/': typeof LocaleAuthenticatedAccountPersonalProfileIndexRoute
+  '/$locale/account/appearance/density/': typeof LocaleAuthenticatedAccountAppearanceDensityIndexRoute
+  '/$locale/account/appearance/sidebar/': typeof LocaleAuthenticatedAccountAppearanceSidebarIndexRoute
+  '/$locale/account/appearance/theme/': typeof LocaleAuthenticatedAccountAppearanceThemeIndexRoute
+  '/$locale/account/appearance/zoom/': typeof LocaleAuthenticatedAccountAppearanceZoomIndexRoute
+  '/$locale/account/help-support/overview/': typeof LocaleAuthenticatedAccountHelpSupportOverviewIndexRoute
+  '/$locale/account/help-support/support-tickets/': typeof LocaleAuthenticatedAccountHelpSupportSupportTicketsIndexRoute
+  '/$locale/account/language-region/currency/': typeof LocaleAuthenticatedAccountLanguageRegionCurrencyIndexRoute
+  '/$locale/account/language-region/date-time/': typeof LocaleAuthenticatedAccountLanguageRegionDateTimeIndexRoute
+  '/$locale/account/language-region/language/': typeof LocaleAuthenticatedAccountLanguageRegionLanguageIndexRoute
+  '/$locale/account/language-region/numbers/': typeof LocaleAuthenticatedAccountLanguageRegionNumbersIndexRoute
+  '/$locale/account/language-region/region/': typeof LocaleAuthenticatedAccountLanguageRegionRegionIndexRoute
+  '/$locale/account/privacy-data/account-deletion/': typeof LocaleAuthenticatedAccountPrivacyDataAccountDeletionIndexRoute
+  '/$locale/account/privacy-data/consents/': typeof LocaleAuthenticatedAccountPrivacyDataConsentsIndexRoute
+  '/$locale/account/privacy-data/data-export/': typeof LocaleAuthenticatedAccountPrivacyDataDataExportIndexRoute
+  '/$locale/account/privacy-data/legal-acceptance/': typeof LocaleAuthenticatedAccountPrivacyDataLegalAcceptanceIndexRoute
+  '/$locale/account/security/connected-accounts/': typeof LocaleAuthenticatedAccountSecurityConnectedAccountsIndexRoute
+  '/$locale/account/security/device-authorization/': typeof LocaleAuthenticatedAccountSecurityDeviceAuthorizationIndexRoute
+  '/$locale/account/security/password/': typeof LocaleAuthenticatedAccountSecurityPasswordIndexRoute
+  '/$locale/account/security/permissions/': typeof LocaleAuthenticatedAccountSecurityPermissionsIndexRoute
+  '/$locale/account/security/sessions/': typeof LocaleAuthenticatedAccountSecuritySessionsIndexRoute
+  '/$locale/account/activity/$activityId/': typeof LocaleAuthenticatedAccountPersonalActivityActivityIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$locale': typeof LocalePublicIndexRoute
   '/$locale/$': typeof LocaleSplatRoute
+  '/$locale/account': typeof LocaleAuthenticatedAccountPersonalIndexRoute
   '/$locale/account/$': typeof LocaleAuthenticatedAccountSplatRoute
-  '/$locale/account': typeof LocaleAuthenticatedAccountIndexRoute
   '/$locale/sign-in': typeof LocalePublicSignInIndexRoute
   '/$locale/sign-up': typeof LocalePublicSignUpIndexRoute
-  '/$locale/account/activity': typeof LocaleAuthenticatedAccountActivityIndexRoute
   '/$locale/account/appearance': typeof LocaleAuthenticatedAccountAppearanceIndexRoute
-  '/$locale/account/notifications': typeof LocaleAuthenticatedAccountNotificationsIndexRoute
+  '/$locale/account/help-support': typeof LocaleAuthenticatedAccountHelpSupportIndexRoute
+  '/$locale/account/language-region': typeof LocaleAuthenticatedAccountLanguageRegionIndexRoute
+  '/$locale/account/privacy-data': typeof LocaleAuthenticatedAccountPrivacyDataIndexRoute
   '/$locale/account/security': typeof LocaleAuthenticatedAccountSecurityIndexRoute
-  '/$locale/account/activity/$activityId': typeof LocaleAuthenticatedAccountActivityActivityIdIndexRoute
+  '/$locale/account/activity': typeof LocaleAuthenticatedAccountPersonalActivityIndexRoute
+  '/$locale/account/notifications': typeof LocaleAuthenticatedAccountPersonalNotificationsIndexRoute
+  '/$locale/account/profile': typeof LocaleAuthenticatedAccountPersonalProfileIndexRoute
+  '/$locale/account/appearance/density': typeof LocaleAuthenticatedAccountAppearanceDensityIndexRoute
+  '/$locale/account/appearance/sidebar': typeof LocaleAuthenticatedAccountAppearanceSidebarIndexRoute
+  '/$locale/account/appearance/theme': typeof LocaleAuthenticatedAccountAppearanceThemeIndexRoute
+  '/$locale/account/appearance/zoom': typeof LocaleAuthenticatedAccountAppearanceZoomIndexRoute
+  '/$locale/account/help-support/overview': typeof LocaleAuthenticatedAccountHelpSupportOverviewIndexRoute
+  '/$locale/account/help-support/support-tickets': typeof LocaleAuthenticatedAccountHelpSupportSupportTicketsIndexRoute
+  '/$locale/account/language-region/currency': typeof LocaleAuthenticatedAccountLanguageRegionCurrencyIndexRoute
+  '/$locale/account/language-region/date-time': typeof LocaleAuthenticatedAccountLanguageRegionDateTimeIndexRoute
+  '/$locale/account/language-region/language': typeof LocaleAuthenticatedAccountLanguageRegionLanguageIndexRoute
+  '/$locale/account/language-region/numbers': typeof LocaleAuthenticatedAccountLanguageRegionNumbersIndexRoute
+  '/$locale/account/language-region/region': typeof LocaleAuthenticatedAccountLanguageRegionRegionIndexRoute
+  '/$locale/account/privacy-data/account-deletion': typeof LocaleAuthenticatedAccountPrivacyDataAccountDeletionIndexRoute
+  '/$locale/account/privacy-data/consents': typeof LocaleAuthenticatedAccountPrivacyDataConsentsIndexRoute
+  '/$locale/account/privacy-data/data-export': typeof LocaleAuthenticatedAccountPrivacyDataDataExportIndexRoute
+  '/$locale/account/privacy-data/legal-acceptance': typeof LocaleAuthenticatedAccountPrivacyDataLegalAcceptanceIndexRoute
+  '/$locale/account/security/connected-accounts': typeof LocaleAuthenticatedAccountSecurityConnectedAccountsIndexRoute
+  '/$locale/account/security/device-authorization': typeof LocaleAuthenticatedAccountSecurityDeviceAuthorizationIndexRoute
+  '/$locale/account/security/password': typeof LocaleAuthenticatedAccountSecurityPasswordIndexRoute
+  '/$locale/account/security/permissions': typeof LocaleAuthenticatedAccountSecurityPermissionsIndexRoute
+  '/$locale/account/security/sessions': typeof LocaleAuthenticatedAccountSecuritySessionsIndexRoute
+  '/$locale/account/activity/$activityId': typeof LocaleAuthenticatedAccountPersonalActivityActivityIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -194,18 +457,48 @@ export interface FileRoutesById {
   '/$locale/_public/sign-in': typeof LocalePublicSignInRouteRouteWithChildren
   '/$locale/_public/sign-up': typeof LocalePublicSignUpRouteRouteWithChildren
   '/$locale/_public/': typeof LocalePublicIndexRoute
-  '/$locale/_authenticated/account/activity': typeof LocaleAuthenticatedAccountActivityRouteRouteWithChildren
-  '/$locale/_authenticated/account/notifications': typeof LocaleAuthenticatedAccountNotificationsRouteRouteWithChildren
+  '/$locale/_authenticated/account/_personal': typeof LocaleAuthenticatedAccountPersonalRouteRouteWithChildren
+  '/$locale/_authenticated/account/appearance': typeof LocaleAuthenticatedAccountAppearanceRouteRouteWithChildren
+  '/$locale/_authenticated/account/help-support': typeof LocaleAuthenticatedAccountHelpSupportRouteRouteWithChildren
+  '/$locale/_authenticated/account/language-region': typeof LocaleAuthenticatedAccountLanguageRegionRouteRouteWithChildren
+  '/$locale/_authenticated/account/privacy-data': typeof LocaleAuthenticatedAccountPrivacyDataRouteRouteWithChildren
+  '/$locale/_authenticated/account/security': typeof LocaleAuthenticatedAccountSecurityRouteRouteWithChildren
   '/$locale/_authenticated/account/$': typeof LocaleAuthenticatedAccountSplatRoute
-  '/$locale/_authenticated/account/': typeof LocaleAuthenticatedAccountIndexRoute
   '/$locale/_public/sign-in/': typeof LocalePublicSignInIndexRoute
   '/$locale/_public/sign-up/': typeof LocalePublicSignUpIndexRoute
-  '/$locale/_authenticated/account/activity/$activityId': typeof LocaleAuthenticatedAccountActivityActivityIdRouteRouteWithChildren
-  '/$locale/_authenticated/account/activity/': typeof LocaleAuthenticatedAccountActivityIndexRoute
+  '/$locale/_authenticated/account/_personal/activity': typeof LocaleAuthenticatedAccountPersonalActivityRouteRouteWithChildren
+  '/$locale/_authenticated/account/_personal/notifications': typeof LocaleAuthenticatedAccountPersonalNotificationsRouteRouteWithChildren
+  '/$locale/_authenticated/account/_personal/': typeof LocaleAuthenticatedAccountPersonalIndexRoute
   '/$locale/_authenticated/account/appearance/': typeof LocaleAuthenticatedAccountAppearanceIndexRoute
-  '/$locale/_authenticated/account/notifications/': typeof LocaleAuthenticatedAccountNotificationsIndexRoute
+  '/$locale/_authenticated/account/help-support/': typeof LocaleAuthenticatedAccountHelpSupportIndexRoute
+  '/$locale/_authenticated/account/language-region/': typeof LocaleAuthenticatedAccountLanguageRegionIndexRoute
+  '/$locale/_authenticated/account/privacy-data/': typeof LocaleAuthenticatedAccountPrivacyDataIndexRoute
   '/$locale/_authenticated/account/security/': typeof LocaleAuthenticatedAccountSecurityIndexRoute
-  '/$locale/_authenticated/account/activity/$activityId/': typeof LocaleAuthenticatedAccountActivityActivityIdIndexRoute
+  '/$locale/_authenticated/account/_personal/activity/$activityId': typeof LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRouteWithChildren
+  '/$locale/_authenticated/account/_personal/activity/': typeof LocaleAuthenticatedAccountPersonalActivityIndexRoute
+  '/$locale/_authenticated/account/_personal/notifications/': typeof LocaleAuthenticatedAccountPersonalNotificationsIndexRoute
+  '/$locale/_authenticated/account/_personal/profile/': typeof LocaleAuthenticatedAccountPersonalProfileIndexRoute
+  '/$locale/_authenticated/account/appearance/density/': typeof LocaleAuthenticatedAccountAppearanceDensityIndexRoute
+  '/$locale/_authenticated/account/appearance/sidebar/': typeof LocaleAuthenticatedAccountAppearanceSidebarIndexRoute
+  '/$locale/_authenticated/account/appearance/theme/': typeof LocaleAuthenticatedAccountAppearanceThemeIndexRoute
+  '/$locale/_authenticated/account/appearance/zoom/': typeof LocaleAuthenticatedAccountAppearanceZoomIndexRoute
+  '/$locale/_authenticated/account/help-support/overview/': typeof LocaleAuthenticatedAccountHelpSupportOverviewIndexRoute
+  '/$locale/_authenticated/account/help-support/support-tickets/': typeof LocaleAuthenticatedAccountHelpSupportSupportTicketsIndexRoute
+  '/$locale/_authenticated/account/language-region/currency/': typeof LocaleAuthenticatedAccountLanguageRegionCurrencyIndexRoute
+  '/$locale/_authenticated/account/language-region/date-time/': typeof LocaleAuthenticatedAccountLanguageRegionDateTimeIndexRoute
+  '/$locale/_authenticated/account/language-region/language/': typeof LocaleAuthenticatedAccountLanguageRegionLanguageIndexRoute
+  '/$locale/_authenticated/account/language-region/numbers/': typeof LocaleAuthenticatedAccountLanguageRegionNumbersIndexRoute
+  '/$locale/_authenticated/account/language-region/region/': typeof LocaleAuthenticatedAccountLanguageRegionRegionIndexRoute
+  '/$locale/_authenticated/account/privacy-data/account-deletion/': typeof LocaleAuthenticatedAccountPrivacyDataAccountDeletionIndexRoute
+  '/$locale/_authenticated/account/privacy-data/consents/': typeof LocaleAuthenticatedAccountPrivacyDataConsentsIndexRoute
+  '/$locale/_authenticated/account/privacy-data/data-export/': typeof LocaleAuthenticatedAccountPrivacyDataDataExportIndexRoute
+  '/$locale/_authenticated/account/privacy-data/legal-acceptance/': typeof LocaleAuthenticatedAccountPrivacyDataLegalAcceptanceIndexRoute
+  '/$locale/_authenticated/account/security/connected-accounts/': typeof LocaleAuthenticatedAccountSecurityConnectedAccountsIndexRoute
+  '/$locale/_authenticated/account/security/device-authorization/': typeof LocaleAuthenticatedAccountSecurityDeviceAuthorizationIndexRoute
+  '/$locale/_authenticated/account/security/password/': typeof LocaleAuthenticatedAccountSecurityPasswordIndexRoute
+  '/$locale/_authenticated/account/security/permissions/': typeof LocaleAuthenticatedAccountSecurityPermissionsIndexRoute
+  '/$locale/_authenticated/account/security/sessions/': typeof LocaleAuthenticatedAccountSecuritySessionsIndexRoute
+  '/$locale/_authenticated/account/_personal/activity/$activityId/': typeof LocaleAuthenticatedAccountPersonalActivityActivityIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -217,31 +510,84 @@ export interface FileRouteTypes {
     | '/$locale/sign-in'
     | '/$locale/sign-up'
     | '/$locale/'
-    | '/$locale/account/activity'
-    | '/$locale/account/notifications'
+    | '/$locale/account/appearance'
+    | '/$locale/account/help-support'
+    | '/$locale/account/language-region'
+    | '/$locale/account/privacy-data'
+    | '/$locale/account/security'
     | '/$locale/account/$'
-    | '/$locale/account/'
     | '/$locale/sign-in/'
     | '/$locale/sign-up/'
+    | '/$locale/account/activity'
+    | '/$locale/account/notifications'
+    | '/$locale/account/'
+    | '/$locale/account/appearance/'
+    | '/$locale/account/help-support/'
+    | '/$locale/account/language-region/'
+    | '/$locale/account/privacy-data/'
+    | '/$locale/account/security/'
     | '/$locale/account/activity/$activityId'
     | '/$locale/account/activity/'
-    | '/$locale/account/appearance/'
     | '/$locale/account/notifications/'
-    | '/$locale/account/security/'
+    | '/$locale/account/profile/'
+    | '/$locale/account/appearance/density/'
+    | '/$locale/account/appearance/sidebar/'
+    | '/$locale/account/appearance/theme/'
+    | '/$locale/account/appearance/zoom/'
+    | '/$locale/account/help-support/overview/'
+    | '/$locale/account/help-support/support-tickets/'
+    | '/$locale/account/language-region/currency/'
+    | '/$locale/account/language-region/date-time/'
+    | '/$locale/account/language-region/language/'
+    | '/$locale/account/language-region/numbers/'
+    | '/$locale/account/language-region/region/'
+    | '/$locale/account/privacy-data/account-deletion/'
+    | '/$locale/account/privacy-data/consents/'
+    | '/$locale/account/privacy-data/data-export/'
+    | '/$locale/account/privacy-data/legal-acceptance/'
+    | '/$locale/account/security/connected-accounts/'
+    | '/$locale/account/security/device-authorization/'
+    | '/$locale/account/security/password/'
+    | '/$locale/account/security/permissions/'
+    | '/$locale/account/security/sessions/'
     | '/$locale/account/activity/$activityId/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/$locale'
     | '/$locale/$'
-    | '/$locale/account/$'
     | '/$locale/account'
+    | '/$locale/account/$'
     | '/$locale/sign-in'
     | '/$locale/sign-up'
-    | '/$locale/account/activity'
     | '/$locale/account/appearance'
-    | '/$locale/account/notifications'
+    | '/$locale/account/help-support'
+    | '/$locale/account/language-region'
+    | '/$locale/account/privacy-data'
     | '/$locale/account/security'
+    | '/$locale/account/activity'
+    | '/$locale/account/notifications'
+    | '/$locale/account/profile'
+    | '/$locale/account/appearance/density'
+    | '/$locale/account/appearance/sidebar'
+    | '/$locale/account/appearance/theme'
+    | '/$locale/account/appearance/zoom'
+    | '/$locale/account/help-support/overview'
+    | '/$locale/account/help-support/support-tickets'
+    | '/$locale/account/language-region/currency'
+    | '/$locale/account/language-region/date-time'
+    | '/$locale/account/language-region/language'
+    | '/$locale/account/language-region/numbers'
+    | '/$locale/account/language-region/region'
+    | '/$locale/account/privacy-data/account-deletion'
+    | '/$locale/account/privacy-data/consents'
+    | '/$locale/account/privacy-data/data-export'
+    | '/$locale/account/privacy-data/legal-acceptance'
+    | '/$locale/account/security/connected-accounts'
+    | '/$locale/account/security/device-authorization'
+    | '/$locale/account/security/password'
+    | '/$locale/account/security/permissions'
+    | '/$locale/account/security/sessions'
     | '/$locale/account/activity/$activityId'
   id:
     | '__root__'
@@ -254,18 +600,48 @@ export interface FileRouteTypes {
     | '/$locale/_public/sign-in'
     | '/$locale/_public/sign-up'
     | '/$locale/_public/'
-    | '/$locale/_authenticated/account/activity'
-    | '/$locale/_authenticated/account/notifications'
+    | '/$locale/_authenticated/account/_personal'
+    | '/$locale/_authenticated/account/appearance'
+    | '/$locale/_authenticated/account/help-support'
+    | '/$locale/_authenticated/account/language-region'
+    | '/$locale/_authenticated/account/privacy-data'
+    | '/$locale/_authenticated/account/security'
     | '/$locale/_authenticated/account/$'
-    | '/$locale/_authenticated/account/'
     | '/$locale/_public/sign-in/'
     | '/$locale/_public/sign-up/'
-    | '/$locale/_authenticated/account/activity/$activityId'
-    | '/$locale/_authenticated/account/activity/'
+    | '/$locale/_authenticated/account/_personal/activity'
+    | '/$locale/_authenticated/account/_personal/notifications'
+    | '/$locale/_authenticated/account/_personal/'
     | '/$locale/_authenticated/account/appearance/'
-    | '/$locale/_authenticated/account/notifications/'
+    | '/$locale/_authenticated/account/help-support/'
+    | '/$locale/_authenticated/account/language-region/'
+    | '/$locale/_authenticated/account/privacy-data/'
     | '/$locale/_authenticated/account/security/'
-    | '/$locale/_authenticated/account/activity/$activityId/'
+    | '/$locale/_authenticated/account/_personal/activity/$activityId'
+    | '/$locale/_authenticated/account/_personal/activity/'
+    | '/$locale/_authenticated/account/_personal/notifications/'
+    | '/$locale/_authenticated/account/_personal/profile/'
+    | '/$locale/_authenticated/account/appearance/density/'
+    | '/$locale/_authenticated/account/appearance/sidebar/'
+    | '/$locale/_authenticated/account/appearance/theme/'
+    | '/$locale/_authenticated/account/appearance/zoom/'
+    | '/$locale/_authenticated/account/help-support/overview/'
+    | '/$locale/_authenticated/account/help-support/support-tickets/'
+    | '/$locale/_authenticated/account/language-region/currency/'
+    | '/$locale/_authenticated/account/language-region/date-time/'
+    | '/$locale/_authenticated/account/language-region/language/'
+    | '/$locale/_authenticated/account/language-region/numbers/'
+    | '/$locale/_authenticated/account/language-region/region/'
+    | '/$locale/_authenticated/account/privacy-data/account-deletion/'
+    | '/$locale/_authenticated/account/privacy-data/consents/'
+    | '/$locale/_authenticated/account/privacy-data/data-export/'
+    | '/$locale/_authenticated/account/privacy-data/legal-acceptance/'
+    | '/$locale/_authenticated/account/security/connected-accounts/'
+    | '/$locale/_authenticated/account/security/device-authorization/'
+    | '/$locale/_authenticated/account/security/password/'
+    | '/$locale/_authenticated/account/security/permissions/'
+    | '/$locale/_authenticated/account/security/sessions/'
+    | '/$locale/_authenticated/account/_personal/activity/$activityId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -338,13 +714,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocalePublicSignUpRouteRouteImport
       parentRoute: typeof LocalePublicRouteRoute
     }
-    '/$locale/_authenticated/account/': {
-      id: '/$locale/_authenticated/account/'
-      path: '/'
-      fullPath: '/$locale/account/'
-      preLoaderRoute: typeof LocaleAuthenticatedAccountIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedAccountRouteRoute
-    }
     '/$locale/_authenticated/account/$': {
       id: '/$locale/_authenticated/account/$'
       path: '/$'
@@ -352,18 +721,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleAuthenticatedAccountSplatRouteImport
       parentRoute: typeof LocaleAuthenticatedAccountRouteRoute
     }
-    '/$locale/_authenticated/account/activity': {
-      id: '/$locale/_authenticated/account/activity'
-      path: '/activity'
-      fullPath: '/$locale/account/activity'
-      preLoaderRoute: typeof LocaleAuthenticatedAccountActivityRouteRouteImport
+    '/$locale/_authenticated/account/_personal': {
+      id: '/$locale/_authenticated/account/_personal'
+      path: ''
+      fullPath: '/$locale/account'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountPersonalRouteRouteImport
       parentRoute: typeof LocaleAuthenticatedAccountRouteRoute
     }
-    '/$locale/_authenticated/account/notifications': {
-      id: '/$locale/_authenticated/account/notifications'
-      path: '/notifications'
-      fullPath: '/$locale/account/notifications'
-      preLoaderRoute: typeof LocaleAuthenticatedAccountNotificationsRouteRouteImport
+    '/$locale/_authenticated/account/appearance': {
+      id: '/$locale/_authenticated/account/appearance'
+      path: '/appearance'
+      fullPath: '/$locale/account/appearance'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountAppearanceRouteRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountRouteRoute
+    }
+    '/$locale/_authenticated/account/help-support': {
+      id: '/$locale/_authenticated/account/help-support'
+      path: '/help-support'
+      fullPath: '/$locale/account/help-support'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountHelpSupportRouteRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountRouteRoute
+    }
+    '/$locale/_authenticated/account/language-region': {
+      id: '/$locale/_authenticated/account/language-region'
+      path: '/language-region'
+      fullPath: '/$locale/account/language-region'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountLanguageRegionRouteRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountRouteRoute
+    }
+    '/$locale/_authenticated/account/privacy-data': {
+      id: '/$locale/_authenticated/account/privacy-data'
+      path: '/privacy-data'
+      fullPath: '/$locale/account/privacy-data'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountPrivacyDataRouteRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountRouteRoute
+    }
+    '/$locale/_authenticated/account/security': {
+      id: '/$locale/_authenticated/account/security'
+      path: '/security'
+      fullPath: '/$locale/account/security'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountSecurityRouteRouteImport
       parentRoute: typeof LocaleAuthenticatedAccountRouteRoute
     }
     '/$locale/_public/sign-in/': {
@@ -380,120 +777,472 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocalePublicSignUpIndexRouteImport
       parentRoute: typeof LocalePublicSignUpRouteRoute
     }
-    '/$locale/_authenticated/account/activity/': {
-      id: '/$locale/_authenticated/account/activity/'
+    '/$locale/_authenticated/account/_personal/': {
+      id: '/$locale/_authenticated/account/_personal/'
       path: '/'
-      fullPath: '/$locale/account/activity/'
-      preLoaderRoute: typeof LocaleAuthenticatedAccountActivityIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedAccountActivityRouteRoute
+      fullPath: '/$locale/account/'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountPersonalIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountPersonalRouteRoute
     }
-    '/$locale/_authenticated/account/activity/$activityId': {
-      id: '/$locale/_authenticated/account/activity/$activityId'
-      path: '/$activityId'
-      fullPath: '/$locale/account/activity/$activityId'
-      preLoaderRoute: typeof LocaleAuthenticatedAccountActivityActivityIdRouteRouteImport
-      parentRoute: typeof LocaleAuthenticatedAccountActivityRouteRoute
+    '/$locale/_authenticated/account/_personal/activity': {
+      id: '/$locale/_authenticated/account/_personal/activity'
+      path: '/activity'
+      fullPath: '/$locale/account/activity'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountPersonalActivityRouteRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountPersonalRouteRoute
+    }
+    '/$locale/_authenticated/account/_personal/notifications': {
+      id: '/$locale/_authenticated/account/_personal/notifications'
+      path: '/notifications'
+      fullPath: '/$locale/account/notifications'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountPersonalNotificationsRouteRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountPersonalRouteRoute
     }
     '/$locale/_authenticated/account/appearance/': {
       id: '/$locale/_authenticated/account/appearance/'
-      path: '/appearance'
+      path: '/'
       fullPath: '/$locale/account/appearance/'
       preLoaderRoute: typeof LocaleAuthenticatedAccountAppearanceIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedAccountRouteRoute
+      parentRoute: typeof LocaleAuthenticatedAccountAppearanceRouteRoute
     }
-    '/$locale/_authenticated/account/notifications/': {
-      id: '/$locale/_authenticated/account/notifications/'
+    '/$locale/_authenticated/account/help-support/': {
+      id: '/$locale/_authenticated/account/help-support/'
       path: '/'
-      fullPath: '/$locale/account/notifications/'
-      preLoaderRoute: typeof LocaleAuthenticatedAccountNotificationsIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedAccountNotificationsRouteRoute
+      fullPath: '/$locale/account/help-support/'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountHelpSupportIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountHelpSupportRouteRoute
+    }
+    '/$locale/_authenticated/account/language-region/': {
+      id: '/$locale/_authenticated/account/language-region/'
+      path: '/'
+      fullPath: '/$locale/account/language-region/'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountLanguageRegionIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountLanguageRegionRouteRoute
+    }
+    '/$locale/_authenticated/account/privacy-data/': {
+      id: '/$locale/_authenticated/account/privacy-data/'
+      path: '/'
+      fullPath: '/$locale/account/privacy-data/'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountPrivacyDataIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountPrivacyDataRouteRoute
     }
     '/$locale/_authenticated/account/security/': {
       id: '/$locale/_authenticated/account/security/'
-      path: '/security'
+      path: '/'
       fullPath: '/$locale/account/security/'
       preLoaderRoute: typeof LocaleAuthenticatedAccountSecurityIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedAccountRouteRoute
+      parentRoute: typeof LocaleAuthenticatedAccountSecurityRouteRoute
     }
-    '/$locale/_authenticated/account/activity/$activityId/': {
-      id: '/$locale/_authenticated/account/activity/$activityId/'
+    '/$locale/_authenticated/account/_personal/activity/': {
+      id: '/$locale/_authenticated/account/_personal/activity/'
+      path: '/'
+      fullPath: '/$locale/account/activity/'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountPersonalActivityIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountPersonalActivityRouteRoute
+    }
+    '/$locale/_authenticated/account/_personal/activity/$activityId': {
+      id: '/$locale/_authenticated/account/_personal/activity/$activityId'
+      path: '/$activityId'
+      fullPath: '/$locale/account/activity/$activityId'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountPersonalActivityRouteRoute
+    }
+    '/$locale/_authenticated/account/_personal/notifications/': {
+      id: '/$locale/_authenticated/account/_personal/notifications/'
+      path: '/'
+      fullPath: '/$locale/account/notifications/'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountPersonalNotificationsIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountPersonalNotificationsRouteRoute
+    }
+    '/$locale/_authenticated/account/_personal/profile/': {
+      id: '/$locale/_authenticated/account/_personal/profile/'
+      path: '/profile'
+      fullPath: '/$locale/account/profile/'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountPersonalProfileIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountPersonalRouteRoute
+    }
+    '/$locale/_authenticated/account/appearance/density/': {
+      id: '/$locale/_authenticated/account/appearance/density/'
+      path: '/density'
+      fullPath: '/$locale/account/appearance/density/'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountAppearanceDensityIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountAppearanceRouteRoute
+    }
+    '/$locale/_authenticated/account/appearance/sidebar/': {
+      id: '/$locale/_authenticated/account/appearance/sidebar/'
+      path: '/sidebar'
+      fullPath: '/$locale/account/appearance/sidebar/'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountAppearanceSidebarIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountAppearanceRouteRoute
+    }
+    '/$locale/_authenticated/account/appearance/theme/': {
+      id: '/$locale/_authenticated/account/appearance/theme/'
+      path: '/theme'
+      fullPath: '/$locale/account/appearance/theme/'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountAppearanceThemeIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountAppearanceRouteRoute
+    }
+    '/$locale/_authenticated/account/appearance/zoom/': {
+      id: '/$locale/_authenticated/account/appearance/zoom/'
+      path: '/zoom'
+      fullPath: '/$locale/account/appearance/zoom/'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountAppearanceZoomIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountAppearanceRouteRoute
+    }
+    '/$locale/_authenticated/account/help-support/overview/': {
+      id: '/$locale/_authenticated/account/help-support/overview/'
+      path: '/overview'
+      fullPath: '/$locale/account/help-support/overview/'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountHelpSupportOverviewIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountHelpSupportRouteRoute
+    }
+    '/$locale/_authenticated/account/help-support/support-tickets/': {
+      id: '/$locale/_authenticated/account/help-support/support-tickets/'
+      path: '/support-tickets'
+      fullPath: '/$locale/account/help-support/support-tickets/'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountHelpSupportSupportTicketsIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountHelpSupportRouteRoute
+    }
+    '/$locale/_authenticated/account/language-region/currency/': {
+      id: '/$locale/_authenticated/account/language-region/currency/'
+      path: '/currency'
+      fullPath: '/$locale/account/language-region/currency/'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountLanguageRegionCurrencyIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountLanguageRegionRouteRoute
+    }
+    '/$locale/_authenticated/account/language-region/date-time/': {
+      id: '/$locale/_authenticated/account/language-region/date-time/'
+      path: '/date-time'
+      fullPath: '/$locale/account/language-region/date-time/'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountLanguageRegionDateTimeIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountLanguageRegionRouteRoute
+    }
+    '/$locale/_authenticated/account/language-region/language/': {
+      id: '/$locale/_authenticated/account/language-region/language/'
+      path: '/language'
+      fullPath: '/$locale/account/language-region/language/'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountLanguageRegionLanguageIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountLanguageRegionRouteRoute
+    }
+    '/$locale/_authenticated/account/language-region/numbers/': {
+      id: '/$locale/_authenticated/account/language-region/numbers/'
+      path: '/numbers'
+      fullPath: '/$locale/account/language-region/numbers/'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountLanguageRegionNumbersIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountLanguageRegionRouteRoute
+    }
+    '/$locale/_authenticated/account/language-region/region/': {
+      id: '/$locale/_authenticated/account/language-region/region/'
+      path: '/region'
+      fullPath: '/$locale/account/language-region/region/'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountLanguageRegionRegionIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountLanguageRegionRouteRoute
+    }
+    '/$locale/_authenticated/account/privacy-data/account-deletion/': {
+      id: '/$locale/_authenticated/account/privacy-data/account-deletion/'
+      path: '/account-deletion'
+      fullPath: '/$locale/account/privacy-data/account-deletion/'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountPrivacyDataAccountDeletionIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountPrivacyDataRouteRoute
+    }
+    '/$locale/_authenticated/account/privacy-data/consents/': {
+      id: '/$locale/_authenticated/account/privacy-data/consents/'
+      path: '/consents'
+      fullPath: '/$locale/account/privacy-data/consents/'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountPrivacyDataConsentsIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountPrivacyDataRouteRoute
+    }
+    '/$locale/_authenticated/account/privacy-data/data-export/': {
+      id: '/$locale/_authenticated/account/privacy-data/data-export/'
+      path: '/data-export'
+      fullPath: '/$locale/account/privacy-data/data-export/'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountPrivacyDataDataExportIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountPrivacyDataRouteRoute
+    }
+    '/$locale/_authenticated/account/privacy-data/legal-acceptance/': {
+      id: '/$locale/_authenticated/account/privacy-data/legal-acceptance/'
+      path: '/legal-acceptance'
+      fullPath: '/$locale/account/privacy-data/legal-acceptance/'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountPrivacyDataLegalAcceptanceIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountPrivacyDataRouteRoute
+    }
+    '/$locale/_authenticated/account/security/connected-accounts/': {
+      id: '/$locale/_authenticated/account/security/connected-accounts/'
+      path: '/connected-accounts'
+      fullPath: '/$locale/account/security/connected-accounts/'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountSecurityConnectedAccountsIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountSecurityRouteRoute
+    }
+    '/$locale/_authenticated/account/security/device-authorization/': {
+      id: '/$locale/_authenticated/account/security/device-authorization/'
+      path: '/device-authorization'
+      fullPath: '/$locale/account/security/device-authorization/'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountSecurityDeviceAuthorizationIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountSecurityRouteRoute
+    }
+    '/$locale/_authenticated/account/security/password/': {
+      id: '/$locale/_authenticated/account/security/password/'
+      path: '/password'
+      fullPath: '/$locale/account/security/password/'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountSecurityPasswordIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountSecurityRouteRoute
+    }
+    '/$locale/_authenticated/account/security/permissions/': {
+      id: '/$locale/_authenticated/account/security/permissions/'
+      path: '/permissions'
+      fullPath: '/$locale/account/security/permissions/'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountSecurityPermissionsIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountSecurityRouteRoute
+    }
+    '/$locale/_authenticated/account/security/sessions/': {
+      id: '/$locale/_authenticated/account/security/sessions/'
+      path: '/sessions'
+      fullPath: '/$locale/account/security/sessions/'
+      preLoaderRoute: typeof LocaleAuthenticatedAccountSecuritySessionsIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountSecurityRouteRoute
+    }
+    '/$locale/_authenticated/account/_personal/activity/$activityId/': {
+      id: '/$locale/_authenticated/account/_personal/activity/$activityId/'
       path: '/'
       fullPath: '/$locale/account/activity/$activityId/'
-      preLoaderRoute: typeof LocaleAuthenticatedAccountActivityActivityIdIndexRouteImport
-      parentRoute: typeof LocaleAuthenticatedAccountActivityActivityIdRouteRoute
+      preLoaderRoute: typeof LocaleAuthenticatedAccountPersonalActivityActivityIdIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRoute
     }
   }
 }
 
-interface LocaleAuthenticatedAccountActivityActivityIdRouteRouteChildren {
-  LocaleAuthenticatedAccountActivityActivityIdIndexRoute: typeof LocaleAuthenticatedAccountActivityActivityIdIndexRoute
+interface LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRouteChildren {
+  LocaleAuthenticatedAccountPersonalActivityActivityIdIndexRoute: typeof LocaleAuthenticatedAccountPersonalActivityActivityIdIndexRoute
 }
 
-const LocaleAuthenticatedAccountActivityActivityIdRouteRouteChildren: LocaleAuthenticatedAccountActivityActivityIdRouteRouteChildren =
+const LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRouteChildren: LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRouteChildren =
   {
-    LocaleAuthenticatedAccountActivityActivityIdIndexRoute:
-      LocaleAuthenticatedAccountActivityActivityIdIndexRoute,
+    LocaleAuthenticatedAccountPersonalActivityActivityIdIndexRoute:
+      LocaleAuthenticatedAccountPersonalActivityActivityIdIndexRoute,
   }
 
-const LocaleAuthenticatedAccountActivityActivityIdRouteRouteWithChildren =
-  LocaleAuthenticatedAccountActivityActivityIdRouteRoute._addFileChildren(
-    LocaleAuthenticatedAccountActivityActivityIdRouteRouteChildren,
+const LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRouteWithChildren =
+  LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRoute._addFileChildren(
+    LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRouteChildren,
   )
 
-interface LocaleAuthenticatedAccountActivityRouteRouteChildren {
-  LocaleAuthenticatedAccountActivityActivityIdRouteRoute: typeof LocaleAuthenticatedAccountActivityActivityIdRouteRouteWithChildren
-  LocaleAuthenticatedAccountActivityIndexRoute: typeof LocaleAuthenticatedAccountActivityIndexRoute
+interface LocaleAuthenticatedAccountPersonalActivityRouteRouteChildren {
+  LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRoute: typeof LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRouteWithChildren
+  LocaleAuthenticatedAccountPersonalActivityIndexRoute: typeof LocaleAuthenticatedAccountPersonalActivityIndexRoute
 }
 
-const LocaleAuthenticatedAccountActivityRouteRouteChildren: LocaleAuthenticatedAccountActivityRouteRouteChildren =
+const LocaleAuthenticatedAccountPersonalActivityRouteRouteChildren: LocaleAuthenticatedAccountPersonalActivityRouteRouteChildren =
   {
-    LocaleAuthenticatedAccountActivityActivityIdRouteRoute:
-      LocaleAuthenticatedAccountActivityActivityIdRouteRouteWithChildren,
-    LocaleAuthenticatedAccountActivityIndexRoute:
-      LocaleAuthenticatedAccountActivityIndexRoute,
+    LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRoute:
+      LocaleAuthenticatedAccountPersonalActivityActivityIdRouteRouteWithChildren,
+    LocaleAuthenticatedAccountPersonalActivityIndexRoute:
+      LocaleAuthenticatedAccountPersonalActivityIndexRoute,
   }
 
-const LocaleAuthenticatedAccountActivityRouteRouteWithChildren =
-  LocaleAuthenticatedAccountActivityRouteRoute._addFileChildren(
-    LocaleAuthenticatedAccountActivityRouteRouteChildren,
+const LocaleAuthenticatedAccountPersonalActivityRouteRouteWithChildren =
+  LocaleAuthenticatedAccountPersonalActivityRouteRoute._addFileChildren(
+    LocaleAuthenticatedAccountPersonalActivityRouteRouteChildren,
   )
 
-interface LocaleAuthenticatedAccountNotificationsRouteRouteChildren {
-  LocaleAuthenticatedAccountNotificationsIndexRoute: typeof LocaleAuthenticatedAccountNotificationsIndexRoute
+interface LocaleAuthenticatedAccountPersonalNotificationsRouteRouteChildren {
+  LocaleAuthenticatedAccountPersonalNotificationsIndexRoute: typeof LocaleAuthenticatedAccountPersonalNotificationsIndexRoute
 }
 
-const LocaleAuthenticatedAccountNotificationsRouteRouteChildren: LocaleAuthenticatedAccountNotificationsRouteRouteChildren =
+const LocaleAuthenticatedAccountPersonalNotificationsRouteRouteChildren: LocaleAuthenticatedAccountPersonalNotificationsRouteRouteChildren =
   {
-    LocaleAuthenticatedAccountNotificationsIndexRoute:
-      LocaleAuthenticatedAccountNotificationsIndexRoute,
+    LocaleAuthenticatedAccountPersonalNotificationsIndexRoute:
+      LocaleAuthenticatedAccountPersonalNotificationsIndexRoute,
   }
 
-const LocaleAuthenticatedAccountNotificationsRouteRouteWithChildren =
-  LocaleAuthenticatedAccountNotificationsRouteRoute._addFileChildren(
-    LocaleAuthenticatedAccountNotificationsRouteRouteChildren,
+const LocaleAuthenticatedAccountPersonalNotificationsRouteRouteWithChildren =
+  LocaleAuthenticatedAccountPersonalNotificationsRouteRoute._addFileChildren(
+    LocaleAuthenticatedAccountPersonalNotificationsRouteRouteChildren,
+  )
+
+interface LocaleAuthenticatedAccountPersonalRouteRouteChildren {
+  LocaleAuthenticatedAccountPersonalActivityRouteRoute: typeof LocaleAuthenticatedAccountPersonalActivityRouteRouteWithChildren
+  LocaleAuthenticatedAccountPersonalNotificationsRouteRoute: typeof LocaleAuthenticatedAccountPersonalNotificationsRouteRouteWithChildren
+  LocaleAuthenticatedAccountPersonalIndexRoute: typeof LocaleAuthenticatedAccountPersonalIndexRoute
+  LocaleAuthenticatedAccountPersonalProfileIndexRoute: typeof LocaleAuthenticatedAccountPersonalProfileIndexRoute
+}
+
+const LocaleAuthenticatedAccountPersonalRouteRouteChildren: LocaleAuthenticatedAccountPersonalRouteRouteChildren =
+  {
+    LocaleAuthenticatedAccountPersonalActivityRouteRoute:
+      LocaleAuthenticatedAccountPersonalActivityRouteRouteWithChildren,
+    LocaleAuthenticatedAccountPersonalNotificationsRouteRoute:
+      LocaleAuthenticatedAccountPersonalNotificationsRouteRouteWithChildren,
+    LocaleAuthenticatedAccountPersonalIndexRoute:
+      LocaleAuthenticatedAccountPersonalIndexRoute,
+    LocaleAuthenticatedAccountPersonalProfileIndexRoute:
+      LocaleAuthenticatedAccountPersonalProfileIndexRoute,
+  }
+
+const LocaleAuthenticatedAccountPersonalRouteRouteWithChildren =
+  LocaleAuthenticatedAccountPersonalRouteRoute._addFileChildren(
+    LocaleAuthenticatedAccountPersonalRouteRouteChildren,
+  )
+
+interface LocaleAuthenticatedAccountAppearanceRouteRouteChildren {
+  LocaleAuthenticatedAccountAppearanceIndexRoute: typeof LocaleAuthenticatedAccountAppearanceIndexRoute
+  LocaleAuthenticatedAccountAppearanceDensityIndexRoute: typeof LocaleAuthenticatedAccountAppearanceDensityIndexRoute
+  LocaleAuthenticatedAccountAppearanceSidebarIndexRoute: typeof LocaleAuthenticatedAccountAppearanceSidebarIndexRoute
+  LocaleAuthenticatedAccountAppearanceThemeIndexRoute: typeof LocaleAuthenticatedAccountAppearanceThemeIndexRoute
+  LocaleAuthenticatedAccountAppearanceZoomIndexRoute: typeof LocaleAuthenticatedAccountAppearanceZoomIndexRoute
+}
+
+const LocaleAuthenticatedAccountAppearanceRouteRouteChildren: LocaleAuthenticatedAccountAppearanceRouteRouteChildren =
+  {
+    LocaleAuthenticatedAccountAppearanceIndexRoute:
+      LocaleAuthenticatedAccountAppearanceIndexRoute,
+    LocaleAuthenticatedAccountAppearanceDensityIndexRoute:
+      LocaleAuthenticatedAccountAppearanceDensityIndexRoute,
+    LocaleAuthenticatedAccountAppearanceSidebarIndexRoute:
+      LocaleAuthenticatedAccountAppearanceSidebarIndexRoute,
+    LocaleAuthenticatedAccountAppearanceThemeIndexRoute:
+      LocaleAuthenticatedAccountAppearanceThemeIndexRoute,
+    LocaleAuthenticatedAccountAppearanceZoomIndexRoute:
+      LocaleAuthenticatedAccountAppearanceZoomIndexRoute,
+  }
+
+const LocaleAuthenticatedAccountAppearanceRouteRouteWithChildren =
+  LocaleAuthenticatedAccountAppearanceRouteRoute._addFileChildren(
+    LocaleAuthenticatedAccountAppearanceRouteRouteChildren,
+  )
+
+interface LocaleAuthenticatedAccountHelpSupportRouteRouteChildren {
+  LocaleAuthenticatedAccountHelpSupportIndexRoute: typeof LocaleAuthenticatedAccountHelpSupportIndexRoute
+  LocaleAuthenticatedAccountHelpSupportOverviewIndexRoute: typeof LocaleAuthenticatedAccountHelpSupportOverviewIndexRoute
+  LocaleAuthenticatedAccountHelpSupportSupportTicketsIndexRoute: typeof LocaleAuthenticatedAccountHelpSupportSupportTicketsIndexRoute
+}
+
+const LocaleAuthenticatedAccountHelpSupportRouteRouteChildren: LocaleAuthenticatedAccountHelpSupportRouteRouteChildren =
+  {
+    LocaleAuthenticatedAccountHelpSupportIndexRoute:
+      LocaleAuthenticatedAccountHelpSupportIndexRoute,
+    LocaleAuthenticatedAccountHelpSupportOverviewIndexRoute:
+      LocaleAuthenticatedAccountHelpSupportOverviewIndexRoute,
+    LocaleAuthenticatedAccountHelpSupportSupportTicketsIndexRoute:
+      LocaleAuthenticatedAccountHelpSupportSupportTicketsIndexRoute,
+  }
+
+const LocaleAuthenticatedAccountHelpSupportRouteRouteWithChildren =
+  LocaleAuthenticatedAccountHelpSupportRouteRoute._addFileChildren(
+    LocaleAuthenticatedAccountHelpSupportRouteRouteChildren,
+  )
+
+interface LocaleAuthenticatedAccountLanguageRegionRouteRouteChildren {
+  LocaleAuthenticatedAccountLanguageRegionIndexRoute: typeof LocaleAuthenticatedAccountLanguageRegionIndexRoute
+  LocaleAuthenticatedAccountLanguageRegionCurrencyIndexRoute: typeof LocaleAuthenticatedAccountLanguageRegionCurrencyIndexRoute
+  LocaleAuthenticatedAccountLanguageRegionDateTimeIndexRoute: typeof LocaleAuthenticatedAccountLanguageRegionDateTimeIndexRoute
+  LocaleAuthenticatedAccountLanguageRegionLanguageIndexRoute: typeof LocaleAuthenticatedAccountLanguageRegionLanguageIndexRoute
+  LocaleAuthenticatedAccountLanguageRegionNumbersIndexRoute: typeof LocaleAuthenticatedAccountLanguageRegionNumbersIndexRoute
+  LocaleAuthenticatedAccountLanguageRegionRegionIndexRoute: typeof LocaleAuthenticatedAccountLanguageRegionRegionIndexRoute
+}
+
+const LocaleAuthenticatedAccountLanguageRegionRouteRouteChildren: LocaleAuthenticatedAccountLanguageRegionRouteRouteChildren =
+  {
+    LocaleAuthenticatedAccountLanguageRegionIndexRoute:
+      LocaleAuthenticatedAccountLanguageRegionIndexRoute,
+    LocaleAuthenticatedAccountLanguageRegionCurrencyIndexRoute:
+      LocaleAuthenticatedAccountLanguageRegionCurrencyIndexRoute,
+    LocaleAuthenticatedAccountLanguageRegionDateTimeIndexRoute:
+      LocaleAuthenticatedAccountLanguageRegionDateTimeIndexRoute,
+    LocaleAuthenticatedAccountLanguageRegionLanguageIndexRoute:
+      LocaleAuthenticatedAccountLanguageRegionLanguageIndexRoute,
+    LocaleAuthenticatedAccountLanguageRegionNumbersIndexRoute:
+      LocaleAuthenticatedAccountLanguageRegionNumbersIndexRoute,
+    LocaleAuthenticatedAccountLanguageRegionRegionIndexRoute:
+      LocaleAuthenticatedAccountLanguageRegionRegionIndexRoute,
+  }
+
+const LocaleAuthenticatedAccountLanguageRegionRouteRouteWithChildren =
+  LocaleAuthenticatedAccountLanguageRegionRouteRoute._addFileChildren(
+    LocaleAuthenticatedAccountLanguageRegionRouteRouteChildren,
+  )
+
+interface LocaleAuthenticatedAccountPrivacyDataRouteRouteChildren {
+  LocaleAuthenticatedAccountPrivacyDataIndexRoute: typeof LocaleAuthenticatedAccountPrivacyDataIndexRoute
+  LocaleAuthenticatedAccountPrivacyDataAccountDeletionIndexRoute: typeof LocaleAuthenticatedAccountPrivacyDataAccountDeletionIndexRoute
+  LocaleAuthenticatedAccountPrivacyDataConsentsIndexRoute: typeof LocaleAuthenticatedAccountPrivacyDataConsentsIndexRoute
+  LocaleAuthenticatedAccountPrivacyDataDataExportIndexRoute: typeof LocaleAuthenticatedAccountPrivacyDataDataExportIndexRoute
+  LocaleAuthenticatedAccountPrivacyDataLegalAcceptanceIndexRoute: typeof LocaleAuthenticatedAccountPrivacyDataLegalAcceptanceIndexRoute
+}
+
+const LocaleAuthenticatedAccountPrivacyDataRouteRouteChildren: LocaleAuthenticatedAccountPrivacyDataRouteRouteChildren =
+  {
+    LocaleAuthenticatedAccountPrivacyDataIndexRoute:
+      LocaleAuthenticatedAccountPrivacyDataIndexRoute,
+    LocaleAuthenticatedAccountPrivacyDataAccountDeletionIndexRoute:
+      LocaleAuthenticatedAccountPrivacyDataAccountDeletionIndexRoute,
+    LocaleAuthenticatedAccountPrivacyDataConsentsIndexRoute:
+      LocaleAuthenticatedAccountPrivacyDataConsentsIndexRoute,
+    LocaleAuthenticatedAccountPrivacyDataDataExportIndexRoute:
+      LocaleAuthenticatedAccountPrivacyDataDataExportIndexRoute,
+    LocaleAuthenticatedAccountPrivacyDataLegalAcceptanceIndexRoute:
+      LocaleAuthenticatedAccountPrivacyDataLegalAcceptanceIndexRoute,
+  }
+
+const LocaleAuthenticatedAccountPrivacyDataRouteRouteWithChildren =
+  LocaleAuthenticatedAccountPrivacyDataRouteRoute._addFileChildren(
+    LocaleAuthenticatedAccountPrivacyDataRouteRouteChildren,
+  )
+
+interface LocaleAuthenticatedAccountSecurityRouteRouteChildren {
+  LocaleAuthenticatedAccountSecurityIndexRoute: typeof LocaleAuthenticatedAccountSecurityIndexRoute
+  LocaleAuthenticatedAccountSecurityConnectedAccountsIndexRoute: typeof LocaleAuthenticatedAccountSecurityConnectedAccountsIndexRoute
+  LocaleAuthenticatedAccountSecurityDeviceAuthorizationIndexRoute: typeof LocaleAuthenticatedAccountSecurityDeviceAuthorizationIndexRoute
+  LocaleAuthenticatedAccountSecurityPasswordIndexRoute: typeof LocaleAuthenticatedAccountSecurityPasswordIndexRoute
+  LocaleAuthenticatedAccountSecurityPermissionsIndexRoute: typeof LocaleAuthenticatedAccountSecurityPermissionsIndexRoute
+  LocaleAuthenticatedAccountSecuritySessionsIndexRoute: typeof LocaleAuthenticatedAccountSecuritySessionsIndexRoute
+}
+
+const LocaleAuthenticatedAccountSecurityRouteRouteChildren: LocaleAuthenticatedAccountSecurityRouteRouteChildren =
+  {
+    LocaleAuthenticatedAccountSecurityIndexRoute:
+      LocaleAuthenticatedAccountSecurityIndexRoute,
+    LocaleAuthenticatedAccountSecurityConnectedAccountsIndexRoute:
+      LocaleAuthenticatedAccountSecurityConnectedAccountsIndexRoute,
+    LocaleAuthenticatedAccountSecurityDeviceAuthorizationIndexRoute:
+      LocaleAuthenticatedAccountSecurityDeviceAuthorizationIndexRoute,
+    LocaleAuthenticatedAccountSecurityPasswordIndexRoute:
+      LocaleAuthenticatedAccountSecurityPasswordIndexRoute,
+    LocaleAuthenticatedAccountSecurityPermissionsIndexRoute:
+      LocaleAuthenticatedAccountSecurityPermissionsIndexRoute,
+    LocaleAuthenticatedAccountSecuritySessionsIndexRoute:
+      LocaleAuthenticatedAccountSecuritySessionsIndexRoute,
+  }
+
+const LocaleAuthenticatedAccountSecurityRouteRouteWithChildren =
+  LocaleAuthenticatedAccountSecurityRouteRoute._addFileChildren(
+    LocaleAuthenticatedAccountSecurityRouteRouteChildren,
   )
 
 interface LocaleAuthenticatedAccountRouteRouteChildren {
-  LocaleAuthenticatedAccountActivityRouteRoute: typeof LocaleAuthenticatedAccountActivityRouteRouteWithChildren
-  LocaleAuthenticatedAccountNotificationsRouteRoute: typeof LocaleAuthenticatedAccountNotificationsRouteRouteWithChildren
+  LocaleAuthenticatedAccountPersonalRouteRoute: typeof LocaleAuthenticatedAccountPersonalRouteRouteWithChildren
+  LocaleAuthenticatedAccountAppearanceRouteRoute: typeof LocaleAuthenticatedAccountAppearanceRouteRouteWithChildren
+  LocaleAuthenticatedAccountHelpSupportRouteRoute: typeof LocaleAuthenticatedAccountHelpSupportRouteRouteWithChildren
+  LocaleAuthenticatedAccountLanguageRegionRouteRoute: typeof LocaleAuthenticatedAccountLanguageRegionRouteRouteWithChildren
+  LocaleAuthenticatedAccountPrivacyDataRouteRoute: typeof LocaleAuthenticatedAccountPrivacyDataRouteRouteWithChildren
+  LocaleAuthenticatedAccountSecurityRouteRoute: typeof LocaleAuthenticatedAccountSecurityRouteRouteWithChildren
   LocaleAuthenticatedAccountSplatRoute: typeof LocaleAuthenticatedAccountSplatRoute
-  LocaleAuthenticatedAccountIndexRoute: typeof LocaleAuthenticatedAccountIndexRoute
-  LocaleAuthenticatedAccountAppearanceIndexRoute: typeof LocaleAuthenticatedAccountAppearanceIndexRoute
-  LocaleAuthenticatedAccountSecurityIndexRoute: typeof LocaleAuthenticatedAccountSecurityIndexRoute
 }
 
 const LocaleAuthenticatedAccountRouteRouteChildren: LocaleAuthenticatedAccountRouteRouteChildren =
   {
-    LocaleAuthenticatedAccountActivityRouteRoute:
-      LocaleAuthenticatedAccountActivityRouteRouteWithChildren,
-    LocaleAuthenticatedAccountNotificationsRouteRoute:
-      LocaleAuthenticatedAccountNotificationsRouteRouteWithChildren,
+    LocaleAuthenticatedAccountPersonalRouteRoute:
+      LocaleAuthenticatedAccountPersonalRouteRouteWithChildren,
+    LocaleAuthenticatedAccountAppearanceRouteRoute:
+      LocaleAuthenticatedAccountAppearanceRouteRouteWithChildren,
+    LocaleAuthenticatedAccountHelpSupportRouteRoute:
+      LocaleAuthenticatedAccountHelpSupportRouteRouteWithChildren,
+    LocaleAuthenticatedAccountLanguageRegionRouteRoute:
+      LocaleAuthenticatedAccountLanguageRegionRouteRouteWithChildren,
+    LocaleAuthenticatedAccountPrivacyDataRouteRoute:
+      LocaleAuthenticatedAccountPrivacyDataRouteRouteWithChildren,
+    LocaleAuthenticatedAccountSecurityRouteRoute:
+      LocaleAuthenticatedAccountSecurityRouteRouteWithChildren,
     LocaleAuthenticatedAccountSplatRoute: LocaleAuthenticatedAccountSplatRoute,
-    LocaleAuthenticatedAccountIndexRoute: LocaleAuthenticatedAccountIndexRoute,
-    LocaleAuthenticatedAccountAppearanceIndexRoute:
-      LocaleAuthenticatedAccountAppearanceIndexRoute,
-    LocaleAuthenticatedAccountSecurityIndexRoute:
-      LocaleAuthenticatedAccountSecurityIndexRoute,
   }
 
 const LocaleAuthenticatedAccountRouteRouteWithChildren =

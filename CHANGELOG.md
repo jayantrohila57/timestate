@@ -4,6 +4,19 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.41.0-alpha.2 - 2026-12-28
+
+### Added
+
+- Reusable lazy Uploader Layout with scoped Zustand visibility, native inset sheet, explicit minimize/restore, readable square card and synchronized backdrop/surface animation. Real upload processing remains deferred.
+- Auth account navigation follows six grouped sections with 25 accessible leaf/detail destinations, functional profile, password, sessions, notifications, appearance and read-only locale values; unsupported workflows remain honest scaffolds.
+
+### Changed
+
+- Reuse the pinned-active sidebar accordion across Web Finance and Auth; exact section-family constraints preserve shared tab headers during sibling transitions.
+- Rename the existing Resources History route to Import History without changing its URL or introducing an import listing.
+- Synchronize breadcrumb snapshots with committed route matches and canonicalize legacy locale-prefixed Console history URLs through the local gateway; preserve safe return destinations.
+
 ## 0.41.0-alpha.1 - 2026-12-28
 
 ### Added

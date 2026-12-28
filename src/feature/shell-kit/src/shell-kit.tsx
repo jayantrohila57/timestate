@@ -358,7 +358,10 @@ export function ShellHeader({
       )}
       <div data-slot="shell-header-context" className="flex min-w-0 flex-1 items-center gap-2">
         {breadcrumbs && outlineBreadcrumb ? (
-          <GroupText className="h-7 w-max min-w-[min(18.25rem,100%)] max-w-full overflow-hidden rounded-md bg-background px-[5px] dark:bg-input/32 [&_svg]:mx-0 [&_[data-slot=breadcrumb-item]:first-child]:shrink-0 [&_[data-slot=breadcrumb-item]:first-child_a]:px-0 [&_[data-slot=breadcrumb-item]:first-child_a]:shrink-0 [&_[data-slot=breadcrumb-item]:first-child_svg]:size-4 [&_[data-slot=breadcrumb-separator]]:shrink-0 [&_[data-slot=breadcrumb-item]:last-child]:min-w-0 [&_[data-slot=breadcrumb-page]]:truncate">
+          <GroupText
+            data-shell-breadcrumb-transition
+            className="h-7 w-max min-w-[min(18.25rem,100%)] max-w-full overflow-hidden rounded-md bg-background px-[5px] dark:bg-input/32 [&_svg]:mx-0 [&_[data-slot=breadcrumb-item]:first-child]:shrink-0 [&_[data-slot=breadcrumb-item]:first-child_a]:px-0 [&_[data-slot=breadcrumb-item]:first-child_a]:shrink-0 [&_[data-slot=breadcrumb-item]:first-child_svg]:size-4 [&_[data-slot=breadcrumb-separator]]:shrink-0 [&_[data-slot=breadcrumb-item]:last-child]:min-w-0 [&_[data-slot=breadcrumb-page]]:truncate"
+          >
             {breadcrumbs}
           </GroupText>
         ) : (

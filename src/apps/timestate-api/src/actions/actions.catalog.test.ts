@@ -22,6 +22,8 @@ describe("app action catalog", () => {
         "update.profile",
         "list.ownsessions",
         "revoke.ownsession",
+        "change.password",
+        "revoke.ownsessions",
         "signout.auth",
         "list.user",
         "get.user",

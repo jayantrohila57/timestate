@@ -29,16 +29,14 @@ import {
   WalletCardsIcon,
   WalletIcon,
 } from "lucide-react";
-import { useEffect, useState } from "react";
 import { useTranslations } from "use-intl";
-import { useStore } from "zustand";
-import { createStore } from "zustand/vanilla";
 
 import {
   ShellNavDisclosure,
   ShellNavGroup,
   ShellNavIcon,
   ShellNavLink,
+  useNavAccordion,
   useShellKit,
 } from "@timestate/feature-shell-kit";
 import {
@@ -190,29 +188,13 @@ function MastersNavigation({ locale }: { locale: string }) {
 }
 
 type FinanceDomain = (typeof urlNavigation.web.finance)[number];
-type FinanceDomainPath = FinanceDomain["parent"]["path"];
 
 function FinanceNavigationGroup({ locale }: { locale: string }) {
   const pathname = useLocation().pathname;
   const active = urlNavigation.web.finance.find(({ children }) =>
     children.some((route) => isRoutePath(pathname, routeHref(route, { locale }), true)),
   )?.parent.path;
-  const [store] = useState(() =>
-    createStore<{
-      preview?: FinanceDomainPath | undefined;
-      active?: FinanceDomainPath | undefined;
-    }>(() => ({})),
-  );
-  const preview = useStore(store, (state) => (state.active === active ? state.preview : undefined));
-
-  useEffect(() => {
-    if (store.getState().active !== active) store.setState({ active, preview: undefined });
-  }, [active, store]);
-
-  function toggle(domain: FinanceDomainPath) {
-    if (domain === active) return;
-    store.setState({ active, preview: preview === domain ? undefined : domain });
-  }
+  const { preview, toggle } = useNavAccordion(active);
 
   return (
     <>

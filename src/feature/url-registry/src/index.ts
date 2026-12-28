@@ -1,3 +1,4 @@
+export { committedRoutePathname } from "./committed-path.js";
 export {
   UrlPresentationProvider,
   useRoutePresentation,

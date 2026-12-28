@@ -34,6 +34,22 @@ export const authActions = defineModuleActions("auth", [
     audit: true,
   },
   {
+    id: "change.password",
+    name: "Change password",
+    description: "Change own password using the current credential",
+    resource: "password",
+    operation: "change",
+    audit: true,
+  },
+  {
+    id: "revoke.ownsessions",
+    name: "Revoke other personal sessions",
+    description: "Revoke all other sessions owned by the current account",
+    resource: "ownsessions",
+    operation: "revoke",
+    audit: true,
+  },
+  {
     id: "signup.auth",
     name: "Sign up",
     description: "Public self-registration with default role",

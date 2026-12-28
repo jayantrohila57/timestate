@@ -1077,3 +1077,30 @@ button.app-shell-brand-icon:focus-visible {
     view-transition-name: none;
   }
 }
+
+/* The breadcrumb tracks the same native transition as the page, while the containing header remains live. */
+:root:active-view-transition-type(timestate-page) [data-shell-breadcrumb-transition],
+:root:active-view-transition-type(timestate-section) [data-shell-breadcrumb-transition] {
+  view-transition-name: timestate-breadcrumb;
+}
+::view-transition-group(timestate-breadcrumb) {
+  animation: none;
+}
+::view-transition-old(timestate-breadcrumb) {
+  animation: var(--timestate-view-transition-duration, 350ms) ease-in-out both ts-view-fade-out;
+  mix-blend-mode: normal;
+}
+::view-transition-new(timestate-breadcrumb) {
+  animation: var(--timestate-view-transition-duration, 350ms) ease-in-out both ts-view-fade-in;
+  mix-blend-mode: normal;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:active-view-transition-type(timestate-page) [data-shell-breadcrumb-transition],
+  :root:active-view-transition-type(timestate-section) [data-shell-breadcrumb-transition] {
+    view-transition-name: none;
+  }
+  ::view-transition-old(timestate-breadcrumb),
+  ::view-transition-new(timestate-breadcrumb) {
+    animation: none;
+  }
+}

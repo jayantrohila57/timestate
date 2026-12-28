@@ -1,5 +1,4 @@
 import type { SupportedLocale } from "@timestate/feature-intl";
-import type { QueryScope } from "@timestate/feature-query-kit";
 import type { UploadSheetLabels } from "@timestate/module-upload/sheet";
 import type { RouterContext } from "@/router-context";
 
@@ -10,14 +9,18 @@ import {
   redirect,
   useLocation,
   useNavigate,
+  useRouterState,
 } from "@tanstack/react-router";
-import { lazy, useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useTranslations } from "use-intl";
 
-import { defaultDisplayPreferences } from "@timestate/feature-intl";
-import { createSheetManager } from "@timestate/feature-sheet-manager";
 import { ApplicationShell, navigateAcrossApps, useShellKit } from "@timestate/feature-shell-kit";
-import { RegistryBreadcrumbs, UrlPresentationProvider } from "@timestate/feature-url-registry";
+import { UploaderProvider, useUploaderKit } from "@timestate/feature-uploader-kit/provider";
+import {
+  committedRoutePathname,
+  RegistryBreadcrumbs,
+  UrlPresentationProvider,
+} from "@timestate/feature-url-registry";
 import { useAuthSignOut } from "@timestate/module-auth/client";
 import { UploadSidebarAction } from "@timestate/module-upload/trigger";
 import {
@@ -41,7 +44,6 @@ import {
   useLibraryRouteTitle,
 } from "@/lib/library-navigation";
 
-const sheets = createSheetManager<{ upload: Record<string, never> }>();
 const LazyUploadSheet = lazy(() =>
   import("@timestate/module-upload/sheet").then((module) => ({
     default: module.UploadSheetController,
@@ -91,9 +93,9 @@ function AuthenticatedLayout() {
   const actorKey = `${session.id}:${[...session.roles].sort().join(",")}`;
   return (
     <UrlPresentationProvider actorKey={actorKey}>
-      <sheets.Provider key={actorKey}>
+      <UploaderProvider key={actorKey}>
         <AuthenticatedShell />
-      </sheets.Provider>
+      </UploaderProvider>
     </UrlPresentationProvider>
   );
 }
@@ -108,31 +110,37 @@ function AuthenticatedShell() {
   const supportedLocale = locale as SupportedLocale;
   const queryClient = useQueryClient();
   const location = useLocation();
+  const committedPath = useRouterState({ select: committedRoutePathname });
   const navigate = useNavigate();
   const { session } = Route.useRouteContext();
-  const title = useLibraryRouteTitle(location.pathname);
+  const title = useLibraryRouteTitle(committedPath);
   const canUpload = session.roles.includes("user") || session.roles.includes("admin");
-  const openSheet = sheets.useManager((state) => state.open);
-  const uploadOpen = sheets.useManager((state) => state.active?.id === "upload");
+  const { visibility, open: openSheet } = useUploaderKit();
+  const uploadOpen = visibility === "open";
+  const [uploaderActivated, setUploaderActivated] = useState(false);
+  useEffect(() => {
+    if (visibility !== "closed") setUploaderActivated(true);
+  }, [visibility]);
   const legacyOpen = new URLSearchParams(location.searchStr).get("upload") === "1";
   const consumedLegacy = useRef<string | null>(null);
   useEffect(() => {
     if (!legacyOpen || consumedLegacy.current === location.href) return;
     consumedLegacy.current = location.href;
-    if (canUpload) openSheet("upload", {});
+    if (canUpload) openSheet();
     const next = new URL(location.href, env.VITE_WEB_ORIGIN);
     next.searchParams.delete("upload");
     void navigate({ href: `${next.pathname}${next.search}${next.hash}`, replace: true });
   }, [legacyOpen, location.href, canUpload, openSheet, navigate]);
-  const uploadScope: QueryScope = {
-    actorId: session.id,
-    preferences: defaultDisplayPreferences(supportedLocale),
-    config: { apiOrigin: env.VITE_API_ORIGIN },
-  };
   const uploadLabels: UploadSheetLabels = {
     title: sheetCopy("title"),
     description: sheetCopy("description"),
     close: sheetCopy("close"),
+    idle: sheetCopy("idle"),
+    minimize: sheetCopy("minimize"),
+    restore: sheetCopy("restore"),
+    progress: sheetCopy("progress"),
+    step: (current, total) => sheetCopy("step", { current, total }),
+    draft: (count) => sheetCopy("draft", { count }),
   };
   const scope = authScope(supportedLocale);
   const sessionQuery = useQuery(authSessionQueryOptions(supportedLocale));
@@ -190,7 +198,7 @@ function AuthenticatedShell() {
           <RegistryBreadcrumbs
             roles={session.roles}
             app="web"
-            pathname={location.pathname}
+            pathname={committedPath}
             fallbackLabel={title}
             onNavigate={(href) => void navigate({ href })}
           />
@@ -221,7 +229,7 @@ function AuthenticatedShell() {
             <WebUploadAction
               label={actions("upload")}
               open={uploadOpen}
-              onOpen={() => openSheet("upload", {})}
+              onOpen={() => openSheet()}
             />
           )
         }
@@ -237,17 +245,10 @@ function AuthenticatedShell() {
       >
         <Outlet />
       </ApplicationShell>
-      {canUpload && (
-        <sheets.Host
-          loadingTitle={uploadLabels.title}
-          loadingDescription={uploadLabels.description}
-          closeLabel={uploadLabels.close}
-          direction={locale === "ur-IN" ? "rtl" : "ltr"}
-          popupClassName="max-w-lg"
-          render={(_entry, controls) => (
-            <LazyUploadSheet scope={uploadScope} labels={uploadLabels} {...controls} />
-          )}
-        />
+      {canUpload && (uploaderActivated || visibility !== "closed") && (
+        <Suspense fallback={null}>
+          <LazyUploadSheet labels={uploadLabels} direction={locale === "ur-IN" ? "rtl" : "ltr"} />
+        </Suspense>
       )}
     </>
   );

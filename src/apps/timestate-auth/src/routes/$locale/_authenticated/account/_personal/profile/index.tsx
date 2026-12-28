@@ -11,7 +11,7 @@ import {
 
 import { authScope } from "@/lib/auth-scope";
 
-export const Route = createFileRoute("/$locale/_authenticated/account/")({
+export const Route = createFileRoute("/$locale/_authenticated/account/_personal/profile/")({
   component: AccountPage,
 });
 

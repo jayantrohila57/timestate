@@ -14,7 +14,7 @@ import {
 
 import { authScope } from "@/lib/auth-scope";
 
-export const Route = createFileRoute("/$locale/_authenticated/account/notifications/")({
+export const Route = createFileRoute("/$locale/_authenticated/account/_personal/notifications/")({
   component: NotificationsPage,
 });
 function NotificationsPage() {

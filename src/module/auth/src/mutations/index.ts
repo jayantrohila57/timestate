@@ -22,9 +22,19 @@ export const useAuthSignOut = useSignOutMutation;
 
 export * from "./personal.contracts.js";
 
-import { revokePersonalSession, updateProfile } from "./personal.contracts.js";
+import {
+  changePersonalPassword,
+  revokeOtherPersonalSessions,
+  revokePersonalSession,
+  updateProfile,
+} from "./personal.contracts.js";
 
 export const useUpdatePersonalProfile = (scope: QueryScope) =>
   useKitMutation(scope, updateProfile, ["auth", "activity"]);
 export const useRevokePersonalSession = (scope: QueryScope) =>
   useKitMutation(scope, revokePersonalSession, ["auth", "activity"]);
+
+export const useChangePersonalPassword = (scope: QueryScope) =>
+  useKitMutation(scope, changePersonalPassword, ["auth", "activity"]);
+export const useRevokeOtherPersonalSessions = (scope: QueryScope) =>
+  useKitMutation(scope, revokeOtherPersonalSessions, ["auth", "activity"]);

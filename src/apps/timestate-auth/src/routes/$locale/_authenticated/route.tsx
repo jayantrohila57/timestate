@@ -7,25 +7,28 @@ import {
   Link,
   Outlet,
   redirect,
-  useLocation,
   useNavigate,
+  useRouterState,
 } from "@tanstack/react-router";
-import { UserCircleIcon } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { useTranslations } from "use-intl";
 
 import {
   ApplicationShell,
   navigateAcrossApps,
+  ShellNavDisclosure,
   ShellNavGroup,
   ShellNavIcon,
+  useNavAccordion,
   useShellKit,
 } from "@timestate/feature-shell-kit";
 import {
+  committedRoutePathname,
   LocalizedRouteIndicators,
   RegistryBreadcrumbs,
   UrlPresentationProvider,
   useRoutePresentation,
+  useRoutePresentationList,
 } from "@timestate/feature-url-registry";
 import { useAuthSignOut } from "@timestate/module-auth/client";
 import {
@@ -34,7 +37,9 @@ import {
   createAppBackNavigation,
 } from "@timestate/packages-config/auth-redirect";
 import {
+  isRoutePath,
   routeHref,
+  routeIdOf,
   urlNavigation,
   urlNavigationGroups,
   urlRegistry,
@@ -47,6 +52,7 @@ import {
   authSessionQueryOptions,
   clearAuthCache,
 } from "@/lib/auth-query";
+import { authRouteIcons } from "@/lib/auth-section";
 
 export const Route = createFileRoute("/$locale/_authenticated")({
   beforeLoad: async ({ context, params, location }) => {
@@ -81,7 +87,7 @@ function AuthenticatedShell() {
   const supportedLocale = locale as SupportedLocale;
   const queryClient = useQueryClient();
   const navigate = useNavigate();
-  const location = useLocation();
+  const committedPath = useRouterState({ select: committedRoutePathname });
   const { session } = Route.useRouteContext();
   const t = useTranslations();
   const accountPresentation = useRoutePresentation("auth.account", "breadcrumb");
@@ -162,7 +168,7 @@ function AuthenticatedShell() {
             onNavigate: navigateAcrossApps,
           }}
           basepath={appBasepath("auth", env.VITE_GATEWAY_ORIGIN)}
-          pathname={location.pathname}
+          pathname={committedPath}
           fallbackLabel={title}
           onNavigate={(href) => void navigate({ href })}
         />
@@ -181,7 +187,7 @@ function AuthenticatedShell() {
         systemTheme: labels("systemTheme"),
         actions: labels("headerActions"),
         themeError: labels("themeError"),
-        account: t(urlRegistry.auth.account.labelKey),
+        account: t("Web.nav.account"),
         accountMenu: labels("accountMenu"),
         signOutError: labels("signOutError"),
         signOut: labels("signOut"),
@@ -207,25 +213,70 @@ function AuthenticatedShell() {
 }
 
 function AuthSidebarNavigation({ locale }: { locale: string }) {
-  const t = useTranslations();
-  const { closeMobile } = useShellKit();
-  const presentation = useRoutePresentation("auth.account", "sidebar");
-  const icons = { "user-circle": UserCircleIcon } as const;
+  const t = useTranslations(),
+    { closeMobile } = useShellKit();
+  const pathname = useRouterState({ select: committedRoutePathname });
+  const groups = [
+    {
+      id: "personal",
+      labelKey: urlNavigationGroups["auth.personal"].labelKey,
+      icon: "user-circle" as const,
+      items: urlNavigation.auth.personal,
+    },
+    ...urlNavigation.auth.sections.map((section) => ({
+      id: section.parent.path,
+      labelKey: section.parent.labelKey,
+      icon: section.parent.icon,
+      items: section.children,
+    })),
+  ];
+  const active = groups.find((group) =>
+    group.items.some((route) =>
+      isRoutePath(
+        pathname,
+        routeHref(route, { locale }),
+        route.path !== urlRegistry.auth.account.path,
+      ),
+    ),
+  )?.id;
+  const { preview, toggle } = useNavAccordion(active);
+  const views = useRoutePresentationList(
+    urlNavigation.auth.sidebar.map((route) => routeIdOf("auth", route)),
+    "sidebar",
+  );
   return (
-    <ShellNavGroup label={t(urlNavigationGroups["auth.personal"].labelKey)}>
-      {urlNavigation.auth.sidebar.map((route) => (
-        <Link
-          key={route.path}
-          to={route.path}
-          title={t(presentation.labelKey)}
-          params={{ locale }}
-          activeProps={{ "aria-current": "page" }}
-          onClick={closeMobile}
+    <ShellNavGroup label={t("Web.nav.account")}>
+      {groups.map((group) => (
+        <ShellNavDisclosure
+          key={group.id}
+          label={t(group.labelKey)}
+          icon={authRouteIcons[group.icon]}
+          open={active === group.id || preview === group.id}
+          pinned={active === group.id}
+          onToggle={() => toggle(group.id)}
         >
-          <ShellNavIcon icon={icons[route.icon]} />
-          <span className="shell-nav-label">{t(presentation.labelKey)}</span>
-          <LocalizedRouteIndicators presentation={presentation} />
-        </Link>
+          {group.items.map((route) => {
+            const view = views.find((item) => item.route.path === route.path);
+            return (
+              <Link
+                key={route.path}
+                to={route.path}
+                title={t(view?.labelKey ?? route.labelKey)}
+                params={{ locale }}
+                activeOptions={{
+                  exact: route.path === urlRegistry.auth.account.path,
+                  includeSearch: false,
+                }}
+                activeProps={{ "aria-current": "page" }}
+                onClick={closeMobile}
+              >
+                <ShellNavIcon icon={authRouteIcons[route.icon]} />
+                <span className="shell-nav-label">{t(view?.labelKey ?? route.labelKey)}</span>
+                {view && <LocalizedRouteIndicators presentation={view} />}
+              </Link>
+            );
+          })}
+        </ShellNavDisclosure>
       ))}
     </ShellNavGroup>
   );

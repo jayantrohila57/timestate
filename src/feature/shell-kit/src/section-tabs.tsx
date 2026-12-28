@@ -16,6 +16,8 @@ export type SectionTabsProps = {
   label: string;
   sectionPath: string;
   publicSectionPath?: string;
+  /** Explicit tab families when a parent URL also contains independent section layouts. */
+  sectionMembers?: readonly { path: string; exact?: boolean }[];
   title: string;
   description: string;
   headingLevel?: 1 | 2;
@@ -31,6 +33,7 @@ export function SectionTabs({
   label,
   sectionPath,
   publicSectionPath,
+  sectionMembers,
   title,
   description,
   headingLevel = 1,
@@ -84,6 +87,7 @@ export function SectionTabs({
       className="app-section-panel"
       data-shell-section-path={sectionPath}
       data-shell-section-public-path={publicSectionPath}
+      data-shell-section-members={sectionMembers ? JSON.stringify(sectionMembers) : undefined}
     >
       <header className="app-section-heading">
         <div className="app-section-heading-text">

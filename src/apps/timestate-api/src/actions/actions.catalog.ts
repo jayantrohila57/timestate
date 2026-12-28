@@ -21,6 +21,8 @@ const authenticatedPlatformActions = [
   "update.profile",
   "list.ownsessions",
   "revoke.ownsession",
+  "change.password",
+  "revoke.ownsessions",
   "stats.auth",
   "ok.db",
   "summary.db",
