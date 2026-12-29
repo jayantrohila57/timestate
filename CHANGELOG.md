@@ -4,6 +4,12 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.41.0-alpha.27 - 2026-12-29
+
+### Changed
+
+- Reduce the enforced per-owner storage entitlement to decimal 512 MB for the hosted alpha. Existing files remain untouched; quota descriptions and API examples reflect the entitlement.
+
 ## 0.41.0-alpha.26 - 2026-12-29
 
 ### Fixed

@@ -1,4 +1,5 @@
 import { privateFilesAction, routeDocs } from "@timestate/module-private-files";
+import { resolveUserEntitlements } from "@timestate/packages-db";
 import { timestateResponseSchema } from "@timestate/packages-errors";
 import { authenticatedProcedure, restRoute, runEnvelope } from "@timestate/packages-rpc";
 
@@ -25,10 +26,10 @@ export function fileQueryProcedures() {
           routeDocs(
             "Get owner storage quota",
             {
-              limitBytes: 2000000000,
+              limitBytes: resolveUserEntitlements("example").storageBytes,
               usedBytes: 0,
               reservedBytes: 0,
-              remainingBytes: 2000000000,
+              remainingBytes: resolveUserEntitlements("example").storageBytes,
               segments: [],
               typeSegments: [],
             },

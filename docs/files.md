@@ -55,7 +55,7 @@ Checksums: use [@timestate/packages/crypto](crypto.md).
 
 ## Private storage entitlement
 
-The current default entitlement is 2,000,000,000 bytes per owner (decimal 2 GB). The shared `resolveUserEntitlements(ownerId)` policy in packages-db supplies this default and is the future subscription limit resolver. Quota accounting includes all persisted private file records, including soft-deleted files whose objects remain, and outstanding initiated/uploading reservations. Terminal staging chunks count only while their known object keys still exist; active staged bytes are already covered by their reservation. Untracked storage artifacts from a failed distributed commit require reconciliation; they are not represented as owned file records.
+The current default entitlement is 512,000,000 bytes per owner (decimal 512 MB). The shared `resolveUserEntitlements(ownerId)` policy in packages-db supplies this default and is the future subscription limit resolver. Quota accounting includes all persisted private file records, including soft-deleted files whose objects remain, and outstanding initiated/uploading reservations. Terminal staging chunks count only while their known object keys still exist; active staged bytes are already covered by their reservation. Untracked storage artifacts from a failed distributed commit require reconciliation; they are not represented as owned file records.
 
 Inline uploads, individual resumable initiation, and whole import-batch reservation check the same owner advisory transaction before any new object or reservation is created. Finalization converts an existing reservation to an owned file atomically. Existing idempotent requests do not reserve again; users over limit retain their existing data.
 

@@ -539,10 +539,10 @@ describe("single Web SPA route migration", () => {
         ],
       });
       queryClient.setQueryData(storageKey, {
-        limitBytes: 2000000000,
+        limitBytes: 512000000,
         usedBytes: 1000,
         reservedBytes: 0,
-        remainingBytes: 1999999000,
+        remainingBytes: 511999000,
         segments: [{ id: "uncategorized", bytes: 1000, count: 1 }],
         typeSegments: [{ id: "pdf", bytes: 1000, count: 1 }],
       });

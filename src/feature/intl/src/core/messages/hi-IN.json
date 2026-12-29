@@ -853,7 +853,7 @@
     "aiUsageUnavailable": "उपयोग लोड नहीं हो सका।",
     "aiRetry": "फिर कोशिश करें",
     "storageQuota": "स्टोरेज सीमा",
-    "storageQuotaDescription": "सहेजी गई मूल फ़ाइलें और आरक्षित अपलोड स्थान खाते की 2 GB सीमा में गिने जाते हैं।",
+    "storageQuotaDescription": "सहेजी गई मूल फ़ाइलें और आरक्षित अपलोड स्थान खाते की संग्रहण सीमा में गिने जाते हैं।",
     "storageUsed": "उपयोग किया",
     "storageReserved": "आरक्षित",
     "storageRemaining": "शेष",

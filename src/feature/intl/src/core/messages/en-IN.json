@@ -853,7 +853,7 @@
     "aiUsageUnavailable": "Usage could not be loaded.",
     "aiRetry": "Retry",
     "storageQuota": "Storage allowance",
-    "storageQuotaDescription": "Retained originals and reserved upload space count towards your 2 GB account limit.",
+    "storageQuotaDescription": "Retained originals and reserved upload space count towards your account storage limit.",
     "storageUsed": "Used",
     "storageReserved": "Reserved",
     "storageRemaining": "Remaining",

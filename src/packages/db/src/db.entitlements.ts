@@ -3,5 +3,5 @@ export function resolveUserEntitlements(_ownerId: string): {
   storageBytes: number;
   aiTokens: number;
 } {
-  return { storageBytes: 2_000_000_000, aiTokens: 2_000_000 };
+  return { storageBytes: 512_000_000, aiTokens: 2_000_000 };
 }

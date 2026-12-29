@@ -853,7 +853,7 @@
     "aiUsageUnavailable": "استعمال لوڈ نہیں ہو سکا۔",
     "aiRetry": "دوبارہ کوشش کریں",
     "storageQuota": "اسٹوریج حد",
-    "storageQuotaDescription": "محفوظ اصل فائلیں اور مختص اپ لوڈ جگہ اکاؤنٹ کی 2 GB حد میں شمار ہوتی ہیں۔",
+    "storageQuotaDescription": "محفوظ اصل فائلیں اور مختص اپ لوڈ جگہ اکاؤنٹ کی اسٹوریج حد میں شمار ہوتی ہیں۔",
     "storageUsed": "استعمال شدہ",
     "storageReserved": "مختص",
     "storageRemaining": "باقی",
