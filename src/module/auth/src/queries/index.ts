@@ -3,9 +3,11 @@ import type { QueryScope } from "@timestate/feature-query-kit";
 
 import { useQuery } from "@tanstack/react-query";
 
-import { session } from "./contracts.js";
+import { authProviders, session } from "./contracts.js";
 
 export const sessionQueryOptions = session.query;
+export const useAuthProviders = (...args: Parameters<typeof authProviders.query>) =>
+  useQuery(authProviders.query(...args));
 
 /** Do not carry a user's data or stale session into a different account. */
 export async function clearAuthCache(client: QueryClient, scope: QueryScope) {

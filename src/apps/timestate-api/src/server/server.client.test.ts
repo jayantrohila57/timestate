@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 import { betterAuth } from "better-auth";
 import { memoryAdapter } from "better-auth/adapters/memory";
-import { admin } from "better-auth/plugins";
+import { admin, magicLink } from "better-auth/plugins";
 import { describe, expect, it, vi } from "vitest";
 
 import { timestateApiEnv } from "@timestate/packages/config";
@@ -255,6 +255,96 @@ describe("Better Auth over oRPC", () => {
         expect.arrayContaining([expect.objectContaining({ name: restToken?.name, maxAge: 0 })]),
       );
       expect((await post("auth/session", {}, restCookie)).json().json.data).toBeNull();
+    } finally {
+      await server.close();
+    }
+  });
+});
+
+describe("passwordless magic link through the real Fastify callbacks", () => {
+  it("creates a session only after verification, hashes the link, rejects replay and limits redirects", async () => {
+    const runtime = testRuntime();
+    const apiOrigin = "http://localhost:4001",
+      webOrigin = "http://localhost:4000";
+    const records = { user: [], account: [], session: [], verification: [] } as Record<
+      string,
+      Record<string, unknown>[]
+    >;
+    let sent: string | undefined;
+    const auth = betterAuth({
+      baseURL: apiOrigin,
+      secret: runtime.env.BETTER_AUTH_SECRET,
+      trustedOrigins: [webOrigin, apiOrigin],
+      database: memoryAdapter(records),
+      emailAndPassword: { enabled: false },
+      plugins: [
+        admin(),
+        magicLink({
+          storeToken: "hashed",
+          expiresIn: 600,
+          sendMagicLink: async ({ url }) => {
+            sent = url;
+          },
+        }),
+      ],
+    });
+    const server = createServer({
+      ...runtime,
+      env: {
+        ...runtime.env,
+        NODE_ENV: "production",
+        BETTER_AUTH_URL: apiOrigin,
+        TIMESTATE_WEB_ORIGIN: webOrigin,
+        RESEND_API_KEY: "mock-only-key",
+        AUTH_EMAIL_FROM: "Timestate <signin@example.invalid>",
+      },
+      auth: auth as unknown as ApiHostRuntime["auth"],
+    });
+    try {
+      const start = await server.inject({
+        method: "POST",
+        url: "/api/rest/auth/magic-link",
+        headers: { origin: webOrigin },
+        payload: {
+          email: "synthetic@example.invalid",
+          name: "Test User",
+          locale: "en-IN",
+          returnTo: "https://unsafe.invalid",
+        },
+      });
+      expect(start.json()).toMatchObject({ status: "success", data: null });
+      expect(start.cookies).toHaveLength(0);
+      expect(records["user"]).toHaveLength(0);
+      expect(sent).toBeDefined();
+      if (!sent) throw new Error("No captured magic link");
+      const link = new URL(sent);
+      expect(link.searchParams.get("callbackURL")).toBe(`${webOrigin}/en-IN/overview`);
+      expect(JSON.stringify(records["verification"])).not.toContain(link.searchParams.get("token"));
+      const verified = await server.inject({ method: "GET", url: link.pathname + link.search });
+      expect(verified.statusCode).toBe(302);
+      expect(verified.headers.location).toBe(`${webOrigin}/en-IN/overview`);
+      expect(verified.cookies.some((cookie) => cookie.name.endsWith(".session_token"))).toBe(true);
+      const cookie = verified.cookies
+        .filter((c) => c.name.endsWith(".session_token"))
+        .map((c) => `${c.name}=${c.value}`)
+        .join("; ");
+      const session = await server.inject({
+        method: "GET",
+        url: "/api/rest/auth/session",
+        headers: { cookie },
+      });
+      expect(session.json()).toMatchObject({ status: "success", data: { roles: ["user"] } });
+      const replay = await server.inject({ method: "GET", url: link.pathname + link.search });
+      expect(replay.headers.location).toContain("INVALID_TOKEN");
+      expect(replay.cookies).toHaveLength(0);
+      expect(records["user"]).toHaveLength(1);
+      const pw = await server.inject({
+        method: "POST",
+        url: "/api/rest/auth/sign-in",
+        headers: { origin: webOrigin },
+        payload: { email: "synthetic@example.invalid", password: "not-password" },
+      });
+      expect(pw.json().status).toBe("failed");
     } finally {
       await server.close();
     }

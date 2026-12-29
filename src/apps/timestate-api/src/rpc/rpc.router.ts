@@ -21,6 +21,15 @@ export function createAppRouter(runtime: TimestateApiRuntime) {
   return rpcBase.router({
     auth: createAuthRpcRouter(runtime.auth, runtime.env.BETTER_AUTH_URL, {
       clientOrigins: timestateApiBrowserOrigins(runtime.env),
+      providers: {
+        google: Boolean(runtime.env.GOOGLE_CLIENT_ID && runtime.env.GOOGLE_CLIENT_SECRET),
+        github: Boolean(runtime.env.GITHUB_CLIENT_ID && runtime.env.GITHUB_CLIENT_SECRET),
+        magicLink:
+          (runtime.env.NODE_ENV === "production" &&
+            Boolean(runtime.env.RESEND_API_KEY && runtime.env.AUTH_EMAIL_FROM)) ||
+          (runtime.env.NODE_ENV === "development" &&
+            Boolean(runtime.env.AUTH_DEV_MAGIC_LINK_EMAIL)),
+      },
     }),
     health: healthRouter,
     library: rpcBase.router({

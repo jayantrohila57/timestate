@@ -9,7 +9,7 @@ import { createServer } from "@/server/server.client";
 export async function startServer(runtime: TimestateApiRuntime): Promise<void> {
   const server = createServer(runtime);
   const consumer = await startQueueJobConsumer({
-    connectionString: runtime.env.DATABASE_URL,
+    connectionString: runtime.env.DIRECT_DATABASE_URL ?? runtime.env.DATABASE_URL,
     db: runtime.database.db,
     registerDomainWorkers: (boss) => registerImportWorkflowWorker(boss, runtime),
     onError: (error) => runtime.logger.error({ err: error }, "queue consumer error"),

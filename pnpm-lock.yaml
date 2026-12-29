@@ -1472,6 +1472,9 @@ importers:
       '@timestate/packages-ai-provider':
         specifier: workspace:*
         version: link:../../packages/ai-provider
+      '@timestate/packages-config':
+        specifier: workspace:*
+        version: link:../../packages/config
       '@timestate/packages-db':
         specifier: workspace:*
         version: link:../../packages/db

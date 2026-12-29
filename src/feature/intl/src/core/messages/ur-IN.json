@@ -33,7 +33,7 @@
   "Errors": {
     "unauthorized": "جاری رکھنے کے لیے براہ کرم سائن ان کریں۔",
     "forbidden": "آپ کو یہ کرنے کی اجازت نہیں ہے۔",
-    "authRejected": "سائن ان ناکام۔ ای میل اور پاس ورڈ چیک کریں۔",
+    "authRejected": "سائن ان مکمل نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
     "rateLimited": "بہت زیادہ کوششیں۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔",
     "validationFailed": "فارم چیک کریں اور دوبارہ کوشش کریں۔",
     "authUnavailable": "سائن ان عارضی طور پر دستیاب نہیں۔",
@@ -49,8 +49,8 @@
     "signUpRejected": "اکاؤنٹ نہیں بن سکا۔ تفصیلات چیک کریں یا سائن ان کریں۔",
     "showPassword": "پاس ورڈ دکھائیں",
     "hidePassword": "پاس ورڈ چھپائیں",
-    "signInDescription": "اپنی ورک اسپیس تک رسائی کے لیے ای میل اور پاس ورڈ درج کریں۔",
-    "signUpDescription": "اپنے مالی ریکارڈ منظم کرنے کے لیے اکاؤنٹ بنائیں۔",
+    "signInDescription": "محفوظ سائن ان لنک کے لیے ای میل درج کریں، یا Google یا GitHub کے ساتھ جاری رکھیں۔",
+    "signUpDescription": "ای میل لنک، Google یا GitHub کے ساتھ اکاؤنٹ بنائیں۔",
     "credentialsSection": "اکاؤنٹ کی تفصیلات",
     "googleSignIn": "Google کے ساتھ جاری رکھیں",
     "githubSignIn": "GitHub کے ساتھ جاری رکھیں",
@@ -74,7 +74,13 @@
     "signedInAs": "سائن ان بطور {userId}",
     "submitSignIn": "سائن ان",
     "submitSignUp": "اکاؤنٹ بنائیں",
-    "protectedRedirect": "یہ صفحہ دیکھنے کے لیے سائن ان کریں۔"
+    "protectedRedirect": "یہ صفحہ دیکھنے کے لیے سائن ان کریں۔",
+    "sendMagicLink": "سائن ان لنک بھیجیں",
+    "magicLinkPending": "لنک بھیجا جا رہا ہے…",
+    "magicLinkSent": "ایک بار استعمال ہونے والے سائن ان لنک کے لیے ان باکس چیک کریں۔",
+    "magicLinkUnavailable": "اس ماحول میں ای میل لنک دستیاب نہیں ہے۔",
+    "passwordlessError": "سائن ان مکمل نہیں ہو سکا۔ دوبارہ کوشش کریں یا تصدیق شدہ ای میل استعمال کریں۔",
+    "accountLinkVerificationNeeded": "اس سائن ان فراہم کنندہ کو منسلک کرنے سے پہلے ای میل لنک سے ای میل کی تصدیق کریں۔"
   },
   "Shell": {
     "loadingNavigation": "لوڈ ہو رہا ہے…",
@@ -766,8 +772,8 @@
     "securityDescription": "آلات اور فعال سیشن دیکھیں۔",
     "sessions": "فعال سیشن",
     "sessionsDescription": "اپنے اکاؤنٹ میں سائن ان آلات دیکھیں۔",
-    "password": "Password",
-    "passwordDescription": "Manage your account password.",
+    "password": "سائن ان کے طریقے",
+    "passwordDescription": "پاس ورڈ کے بغیر سائن ان کا انتظام کریں۔",
     "connectedAccounts": "Connected accounts",
     "connectedAccountsDescription": "Manage linked sign-in providers when integrations are configured.",
     "deviceAuthorization": "Device authorization",
@@ -894,7 +900,9 @@
     "aiChat": "AI چیٹ",
     "aiUsageGroup": "AI اور استعمال",
     "aiSettingsTitle": "AI ترتیبات",
-    "aiSettingsDescription": "Time State میں AI کی دستیابی اور فراہم کنندہ کا انتظام کریں۔"
+    "aiSettingsDescription": "Time State میں AI کی دستیابی اور فراہم کنندہ کا انتظام کریں۔",
+    "passwordlessDescription": "Timestate پاس ورڈ کے بغیر سائن ان استعمال کرتا ہے۔",
+    "passwordlessEmail": "ای میل سائن ان لنک"
   },
   "LegalSupport": {
     "legal": "قانونی",

@@ -4,6 +4,15 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.41.0-alpha.11 - 2026-12-29
+
+### Added
+
+- Replace password-based Web sign-in and registration with Google and GitHub OAuth and one-use email magic links; securely bridge native callbacks, verify account linking, and deliver production mail through Resend. Legacy password routes are disabled outside explicitly synthetic tests.
+- Prepare separate cloud database connections and direct migrations/pg-boss configuration. Both Neon development and production branches have identical verified schemas, without copying any financial data.
+- Configure the explicit production Gateway-first AI policy and block unpaid direct Gemini use for private documents until approved data-safe terms are in place.
+- Add passwordless security regressions, real local Chrome social-login verification and a disabled-by-default local-only mailbox for synthetic tests. Store all real provider keys and database connection strings in ignored owner-only environment files.
+
 ## 0.41.0-alpha.10 - 2026-12-29
 
 ### Added

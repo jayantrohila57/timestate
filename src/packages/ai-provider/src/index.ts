@@ -8,6 +8,7 @@ export {
   type AiProvider,
   type AiProviderContext,
   aiProviderAvailability,
+  defaultAiProvider,
   getAiSettings,
   resolveAiProvider,
 } from "./provider.service.js";

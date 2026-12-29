@@ -9,6 +9,7 @@ import { fileKind, privateFilesRepository } from "@timestate/module-private-file
 import {
   AiPolicyError,
   type AiProvider,
+  defaultAiProvider,
   resolveAiModels,
   resolveAiProvider,
 } from "@timestate/packages-ai-provider";
@@ -95,7 +96,11 @@ export async function processDocumentRag(options: ProcessOptions): Promise<Proce
     if (!(await current())) return failed("ATTEMPT_CANCELLED");
     const row = await privateFilesRepository.findFile(ctx.database.db, ownerId, fileId);
     if (!row) return blocked("FILE_NOT_FOUND");
-    const preference = await getUserAiPreference(ctx.database.db, ownerId);
+    const preference = await getUserAiPreference(
+      ctx.database.db,
+      ownerId,
+      defaultAiProvider(ctx.env),
+    );
     const modelKey = resolveAiModels(preference.provider, preference.modelSelections).modelKey;
     const count = await indexedCount(ctx.database.db, row, modelKey);
     if (count) {

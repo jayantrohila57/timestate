@@ -28,6 +28,10 @@ export const timestateApiEnvSchema = z
     DATABASE_URL: databaseUrlSchema.default(
       "postgresql://timestate:localdev@localhost:4003/timestate",
     ),
+    DIRECT_DATABASE_URL: databaseUrlSchema.optional(),
+    AI_PROVIDER_DEFAULT: z.enum(["ollama", "gateway", "google"]).optional(),
+    AI_SHARED_CLOUD_ENABLED: z.enum(["true", "false"]).optional(),
+    AI_GOOGLE_PRIVATE_DATA_ALLOWED: z.enum(["true", "false"]).optional(),
     S3_ENDPOINT: s3ClientConfigSchema.shape.endpoint.default("http://localhost:4004"),
     S3_ACCESS_KEY_ID: s3ClientConfigSchema.shape.accessKeyId.default("timestate"),
     S3_SECRET_ACCESS_KEY: s3ClientConfigSchema.shape.secretAccessKey.default("localdev"),
@@ -41,10 +45,37 @@ export const timestateApiEnvSchema = z
     AI_GATEWAY_API_KEY: z.string().trim().min(1).optional(),
     GOOGLE_GENERATIVE_AI_API_KEY: z.string().trim().min(1).optional(),
     GEMINI_API_KEY: z.string().trim().min(1).optional(),
+    GOOGLE_CLIENT_ID: z.string().trim().min(1).optional(),
+    GOOGLE_CLIENT_SECRET: z.string().trim().min(1).optional(),
+    GITHUB_CLIENT_ID: z.string().trim().min(1).optional(),
+    GITHUB_CLIENT_SECRET: z.string().trim().min(1).optional(),
+    RESEND_API_KEY: z.string().trim().min(1).optional(),
+    AUTH_EMAIL_FROM: z.string().trim().min(1).optional(),
+    AUTH_DEV_MAGIC_LINK_EMAIL: z.email().optional(),
     BETTER_AUTH_SECRET: betterAuthSecretSchema.default(developmentAuthSecret),
     BETTER_AUTH_URL: betterAuthUrlSchema.default("http://localhost:4001"),
     /** Browser SPA origin (`@timestate/timestate-web`) — CORS and Better Auth trustedOrigins. */
     TIMESTATE_WEB_ORIGIN: browserOriginSchema.default("http://localhost:4000"),
+  })
+  .refine((env) => env.NODE_ENV !== "production" || env.AI_PROVIDER_DEFAULT !== "ollama", {
+    path: ["AI_PROVIDER_DEFAULT"],
+    message: "Ollama is development only",
+  })
+  .refine((env) => env.NODE_ENV !== "production" || !env.AUTH_DEV_MAGIC_LINK_EMAIL, {
+    path: ["AUTH_DEV_MAGIC_LINK_EMAIL"],
+    message: "Local test mailbox is forbidden in production",
+  })
+  .refine((env) => Boolean(env.GOOGLE_CLIENT_ID) === Boolean(env.GOOGLE_CLIENT_SECRET), {
+    path: ["GOOGLE_CLIENT_ID"],
+    message: "Configure both Google OAuth credentials",
+  })
+  .refine((env) => Boolean(env.GITHUB_CLIENT_ID) === Boolean(env.GITHUB_CLIENT_SECRET), {
+    path: ["GITHUB_CLIENT_ID"],
+    message: "Configure both GitHub OAuth credentials",
+  })
+  .refine((env) => Boolean(env.RESEND_API_KEY) === Boolean(env.AUTH_EMAIL_FROM), {
+    path: ["RESEND_API_KEY"],
+    message: "Configure Resend key and verified sender together",
   })
   .refine(
     (env) => env.NODE_ENV !== "production" || env.BETTER_AUTH_SECRET !== developmentAuthSecret,

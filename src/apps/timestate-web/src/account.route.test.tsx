@@ -16,7 +16,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { getMessages } from "@timestate/feature-intl";
 import { MutationFeedbackProvider } from "@timestate/feature-query-kit";
 import { createSettingsDialogStore, useNavAccordion } from "@timestate/feature-shell-kit";
-import { aiPreference, aiUsage } from "@timestate/module-auth/client";
+import { aiPreference, aiUsage, authProviders } from "@timestate/module-auth/client";
 import { fileStorageQuota } from "@timestate/module-file/client";
 import {
   isProtectedReturnPath,
@@ -45,6 +45,9 @@ import { fetchAuthSession } from "@/lib/auth-api";
 
 function renderAt(path: string) {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const providerKey = authProviders.key(authScope("en-IN"), { query: {}, params: {}, body: {} });
+  queryClient.setQueryDefaults(providerKey, { staleTime: Infinity });
+  queryClient.setQueryData(providerKey, { google: false, github: false, magicLink: false });
   const router = createAppRouter({ queryClient });
   const history = createMemoryHistory({ initialEntries: [path] });
   router.update({ history });
@@ -214,10 +217,13 @@ describe("single Web SPA route migration", () => {
     const { view } = renderAt("/en-IN/sign-in");
     expect(await view.findByRole("heading", { name: "Sign in" })).toBeTruthy();
     expect(view.container.querySelector(".app-shell-sidebar")).toBeNull();
+    expect(view.queryByLabelText("Password")).toBeNull();
+    expect(view.getByRole("button", { name: "Send magic link" })).toBeTruthy();
     cleanup();
     const signup = renderAt("/en-IN/sign-up");
     expect(await signup.view.findByRole("heading", { name: "Create account" })).toBeTruthy();
     expect(signup.view.container.querySelector(".app-shell-sidebar")).toBeNull();
+    expect(signup.view.queryByLabelText("Password")).toBeNull();
   });
   it("redirects an authenticated public sign-in to Web Overview", async () => {
     vi.mocked(fetchAuthSession).mockResolvedValue({ id: "user-1", roles: ["user"] });
@@ -550,7 +556,7 @@ describe("single Web SPA route migration", () => {
       );
       fireEvent.click(within(dialog).getByRole("button", { name: "Storage" }));
       expect(within(dialog).getByRole("meter", { name: "Storage allowance" })).toBeTruthy();
-      fireEvent.click(within(dialog).getByRole("button", { name: "Password" }));
+      fireEvent.click(within(dialog).getByRole("button", { name: "Sign-in methods" }));
       expect(dialog.querySelector("[data-settings-card]")?.getAttribute("data-settings-card")).toBe(
         settingsDialogItems.password.id,
       );

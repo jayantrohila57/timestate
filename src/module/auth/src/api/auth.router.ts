@@ -13,11 +13,11 @@ export function createAuthRpcRouter(
   baseUrl: string,
   options: CreateAuthRpcRouterOptions = {},
 ) {
-  const { mutate } = createAuthService(auth, baseUrl, options);
+  const service = createAuthService(auth, baseUrl, options);
   return rpcBase.router({
-    ...authQueryProcedures(),
-    ...authMutationProcedures(mutate),
-    ...personalProcedures(auth, mutate),
+    ...authQueryProcedures(options.providers),
+    ...authMutationProcedures(service, options.providers),
+    ...personalProcedures(auth, service.mutate),
     ...aiProcedures(),
   });
 }

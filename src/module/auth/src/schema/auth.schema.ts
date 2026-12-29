@@ -43,3 +43,20 @@ export const mutationOutput = timestateResponseSchema(z.null());
 export const sessionOutput = timestateResponseSchema(
   z.object({ id: z.string(), roles: z.array(z.string()) }).nullable(),
 );
+
+const loginDestination = z.object({
+  locale: z.enum(["en-IN", "en-US", "hi-IN", "ur-IN"]),
+  returnTo: z.string().max(2048).optional(),
+});
+export const magicLinkInput = rpcProcedureInput({
+  body: loginDestination
+    .extend({ email: z.email(), name: z.string().trim().min(1).max(100).optional() })
+    .strict(),
+});
+export const socialSignInInput = rpcProcedureInput({
+  body: loginDestination.extend({ provider: z.enum(["google", "github"]) }).strict(),
+});
+export const socialSignInOutput = timestateResponseSchema(z.object({ url: z.url() }));
+export const authProvidersOutput = timestateResponseSchema(
+  z.object({ google: z.boolean(), github: z.boolean(), magicLink: z.boolean() }),
+);

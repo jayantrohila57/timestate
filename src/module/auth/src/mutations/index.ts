@@ -1,6 +1,6 @@
 import { type QueryScope, useKitMutation } from "@timestate/feature-query-kit";
 
-import { signIn, signOut, signUp } from "./contracts.js";
+import { requestMagicLink, signIn, signOut, signUp, startSocialSignIn } from "./contracts.js";
 
 export const useSignUpMutation = (scope: QueryScope) =>
   useKitMutation(scope, signUp, ["auth", "activity", "stats"]);
@@ -47,3 +47,8 @@ export const useUpdateAiPreference = (scope: QueryScope) =>
   useKitMutation(scope, updateAiPreference, ["auth"]);
 
 export { updateAiCredential } from "./ai.contracts.js";
+
+export const useRequestMagicLink = (scope: QueryScope) =>
+  useKitMutation(scope, requestMagicLink, ["auth"]);
+export const useStartSocialSignIn = (scope: QueryScope) =>
+  useKitMutation(scope, startSocialSignIn, ["auth"]);

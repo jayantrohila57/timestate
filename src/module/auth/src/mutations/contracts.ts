@@ -1,6 +1,14 @@
 import { defineMutationProcedure } from "@timestate/feature-query-kit";
 
-import { emptyInput, mutationOutput, signInInput, signUpInput } from "../schema/auth.schema.js";
+import {
+  emptyInput,
+  magicLinkInput,
+  mutationOutput,
+  signInInput,
+  signUpInput,
+  socialSignInInput,
+  socialSignInOutput,
+} from "../schema/auth.schema.js";
 
 export const signUp = defineMutationProcedure(
   "auth",
@@ -21,4 +29,17 @@ export const signOut = defineMutationProcedure(
   "auth/signOut",
   emptyInput,
   mutationOutput.shape.data,
+);
+
+export const requestMagicLink = defineMutationProcedure(
+  "auth",
+  "auth/requestMagicLink",
+  magicLinkInput,
+  mutationOutput.shape.data,
+);
+export const startSocialSignIn = defineMutationProcedure(
+  "auth",
+  "auth/startSocialSignIn",
+  socialSignInInput,
+  socialSignInOutput.shape.data,
 );

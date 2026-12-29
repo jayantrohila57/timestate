@@ -63,12 +63,21 @@ const actualTokenCount = (value: unknown): number | null => {
 };
 const finiteVector = z.array(z.number().finite()).length(dimension);
 
+/** The unpaid Gemini API forbids confidential/personal input; production must explicitly approve data-safe Google terms. */
+function googlePrivateDataAllowed(env?: unknown) {
+  const config = typeof env === "object" && env !== null ? (env as Record<string, unknown>) : {};
+  return isDevelopment(env) || config["AI_GOOGLE_PRIVATE_DATA_ALLOWED"] === "true";
+}
 function credential(provider: AiProviderKey, env?: unknown) {
   const config = typeof env === "object" && env !== null ? (env as Record<string, unknown>) : {};
-  if (config["NODE_ENV"] === "production" || process.env["NODE_ENV"] === "production")
-    return undefined;
+  if (provider === "google" && !googlePrivateDataAllowed(env)) return undefined;
+  if (!isDevelopment(env) && config["AI_SHARED_CLOUD_ENABLED"] !== "true") return undefined;
   const value = (name: string) =>
-    typeof config[name] === "string" && config[name] ? (config[name] as string) : process.env[name];
+    typeof config[name] === "string" && config[name]
+      ? (config[name] as string)
+      : isDevelopment(env)
+        ? process.env[name]
+        : undefined;
   return provider === "google"
     ? value("GOOGLE_GENERATIVE_AI_API_KEY") || value("GEMINI_API_KEY")
     : provider === "gateway"
@@ -92,8 +101,14 @@ function isDevelopment(env?: unknown) {
     ) && process.env["NODE_ENV"] !== "production"
   );
 }
+export function defaultAiProvider(env?: unknown): AiProviderKey {
+  const config = typeof env === "object" && env !== null ? (env as Record<string, unknown>) : {};
+  const value = config["AI_PROVIDER_DEFAULT"];
+  if (value === "gateway" || value === "google") return value;
+  return isDevelopment(env) ? "ollama" : "gateway";
+}
 export async function getAiSettings(db: Db, ownerId: string, env?: unknown) {
-  const preference = await getUserAiPreference(db, ownerId);
+  const preference = await getUserAiPreference(db, ownerId, defaultAiProvider(env));
   const availability = aiProviderAvailability(env);
   const status = await Promise.all(
     (["google", "gateway"] as const).map(async (provider) => ({
@@ -101,7 +116,9 @@ export async function getAiSettings(db: Db, ownerId: string, env?: unknown) {
       ...(await getAiCredentialStatus(db, ownerId, provider)),
     })),
   );
-  for (const item of status) if (item.configured) availability[item.provider] = true;
+  for (const item of status)
+    if (item.configured && (item.provider !== "google" || googlePrivateDataAllowed(env)))
+      availability[item.provider] = true;
   return {
     ...preference,
     availability,
@@ -109,7 +126,8 @@ export async function getAiSettings(db: Db, ownerId: string, env?: unknown) {
     credentials: status.map((item) => ({
       provider: item.provider,
       configured: item.configured,
-      developmentFallback: !item.configured && availability[item.provider],
+      developmentFallback: isDevelopment(env) && !item.configured && availability[item.provider],
+      sharedCredential: !(isDevelopment(env) || item.configured) && availability[item.provider],
       updatedAt: item.updatedAt?.toISOString() ?? null,
     })),
     modelOptions: modelOptions[preference.provider],
@@ -171,7 +189,7 @@ async function metered<T>(
     workflowId: correlation.workflowId ?? null,
     itemId: correlation.itemId ?? null,
   };
-  const result = await reserveUserAiCall(ctx.database, call);
+  const result = await reserveUserAiCall(ctx.database, call, defaultAiProvider(ctx.env));
   if (result !== "reserved") throw new AiPolicyError(result);
   const timeout = AbortSignal.timeout(120_000);
   const signal = correlation.signal ? AbortSignal.any([correlation.signal, timeout]) : timeout;
@@ -216,9 +234,11 @@ export async function resolveAiProvider(
   ctx: AiProviderContext,
   ownerId: string,
 ): Promise<AiProvider> {
-  const preference = await getUserAiPreference(ctx.database, ownerId);
+  const preference = await getUserAiPreference(ctx.database, ownerId, defaultAiProvider(ctx.env));
   if (!preference.enabled) throw new AiPolicyError("AI_DISABLED");
   const id = preference.provider;
+  if (id === "google" && !googlePrivateDataAllowed(ctx.env))
+    throw new AiPolicyError("AI_PROVIDER_UNAVAILABLE");
   const model = resolveAiModels(id, preference.modelSelections);
   if (id === "ollama" && !isDevelopment(ctx.env))
     throw new AiPolicyError("AI_PROVIDER_UNAVAILABLE");

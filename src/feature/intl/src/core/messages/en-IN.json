@@ -9,7 +9,7 @@
   "Errors": {
     "unauthorized": "Please sign in to continue.",
     "forbidden": "You do not have permission to do that.",
-    "authRejected": "Sign-in failed. Check your email and password.",
+    "authRejected": "Sign-in failed. Try again or use a verified email.",
     "rateLimited": "Too many attempts. Wait a moment and try again.",
     "validationFailed": "Check the form and try again.",
     "authUnavailable": "Sign-in is temporarily unavailable.",
@@ -49,8 +49,8 @@
     "signUpRejected": "Could not create account. Check the details or sign in.",
     "showPassword": "Show password",
     "hidePassword": "Hide password",
-    "signInDescription": "Enter your email and password to access your workspace.",
-    "signUpDescription": "Create your account to organise your financial records.",
+    "signInDescription": "Enter your email for a secure sign-in link, or continue with Google or GitHub.",
+    "signUpDescription": "Create your account with an email link, Google or GitHub.",
     "credentialsSection": "Account details",
     "googleSignIn": "Continue with Google",
     "githubSignIn": "Continue with GitHub",
@@ -74,7 +74,13 @@
     "signedInAs": "Signed in as {userId}",
     "submitSignIn": "Sign in",
     "submitSignUp": "Create account",
-    "protectedRedirect": "Sign in to view this page."
+    "protectedRedirect": "Sign in to view this page.",
+    "sendMagicLink": "Send magic link",
+    "magicLinkPending": "Sending link…",
+    "magicLinkSent": "Check your inbox for a single-use sign-in link.",
+    "magicLinkUnavailable": "Email link delivery is not available in this environment.",
+    "passwordlessError": "Your sign-in could not be completed. Start again or use your verified email.",
+    "accountLinkVerificationNeeded": "Verify your email using a magic link before linking this sign-in provider."
   },
   "Shell": {
     "loadingNavigation": "Loading…",
@@ -766,8 +772,8 @@
     "securityDescription": "Review devices and active sessions.",
     "sessions": "Active sessions",
     "sessionsDescription": "Review devices signed into your account.",
-    "password": "Password",
-    "passwordDescription": "Manage your account password.",
+    "password": "Sign-in methods",
+    "passwordDescription": "Manage passwordless sign-in methods.",
     "connectedAccounts": "Connected accounts",
     "connectedAccountsDescription": "Manage linked sign-in providers when integrations are configured.",
     "deviceAuthorization": "Device authorization",
@@ -894,7 +900,9 @@
     "aiChat": "AI chat",
     "aiUsageGroup": "AI & Usage",
     "aiSettingsTitle": "AI Settings",
-    "aiSettingsDescription": "Manage AI availability and the provider used across Time State."
+    "aiSettingsDescription": "Manage AI availability and the provider used across Time State.",
+    "passwordlessDescription": "Timestate uses passwordless authentication. No password is required.",
+    "passwordlessEmail": "Email magic link"
   },
   "LegalSupport": {
     "legal": "Legal",

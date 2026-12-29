@@ -10,13 +10,17 @@ export type SocialAuthLabels = {
   emailSeparator: string;
 };
 
-/** Provider placeholders deliberately do not invoke an auth procedure or network request. */
+/** Real sign-in handlers are supplied by the authenticated host. Unconfigured providers inform users without redirecting. */
 export function SocialAuthButtons({
   labels,
   disabled = false,
+  providers = { google: false, github: false },
+  onProvider,
 }: {
   labels: SocialAuthLabels;
   disabled?: boolean;
+  providers?: { google: boolean; github: boolean };
+  onProvider?: (provider: "google" | "github") => void | Promise<void>;
 }) {
   const toast = ToastPrimitive.useToastManager();
   return (
@@ -33,7 +37,9 @@ export function SocialAuthButtons({
           variant="outline"
           disabled={disabled}
           onClick={() =>
-            toast.add({ type: "info", title: labels.googleUnavailable, timeout: 5000 })
+            providers.google && onProvider
+              ? void onProvider("google")
+              : toast.add({ type: "info", title: labels.googleUnavailable, timeout: 5000 })
           }
         >
           <img
@@ -52,7 +58,9 @@ export function SocialAuthButtons({
           variant="outline"
           disabled={disabled}
           onClick={() =>
-            toast.add({ type: "info", title: labels.githubUnavailable, timeout: 5000 })
+            providers.github && onProvider
+              ? void onProvider("github")
+              : toast.add({ type: "info", title: labels.githubUnavailable, timeout: 5000 })
           }
         >
           <img

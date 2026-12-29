@@ -3,7 +3,7 @@ import type { CreateTimestateAuthOptions } from "../types/auth.types.js";
 import { mcp } from "@better-auth/mcp";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { admin, jwt } from "better-auth/plugins";
+import { admin, jwt, magicLink } from "better-auth/plugins";
 
 import {
   authAccount,
@@ -31,15 +31,53 @@ export type CreateTimestateAuthParams = CreateTimestateAuthOptions & {
 export function createTimestateAuth(params: CreateTimestateAuthParams) {
   const { db, secret, baseURL, trustedOrigins } = params;
 
+  const passwordEnabled = params.passwordTestMode === true && process.env["NODE_ENV"] === "test";
   return betterAuth({
     secret,
     baseURL,
     trustedOrigins: trustedOrigins ? [...trustedOrigins] : undefined,
-    emailAndPassword: {
-      enabled: true,
+    emailAndPassword: { enabled: passwordEnabled },
+    socialProviders: {
+      ...(params.google ? { google: { ...params.google, prompt: "select_account" as const } } : {}),
+      ...(params.github ? { github: params.github } : {}),
     },
-    disabledPaths: ["/token"],
+    account: {
+      encryptOAuthTokens: true,
+      accountLinking: {
+        enabled: true,
+        allowDifferentEmails: false,
+        requireLocalEmailVerified: true,
+      },
+    },
+    logger: {
+      level: "error",
+      log: (level) => {
+        if (level === "error") process.stderr.write("[auth] Authentication request failed\n");
+      },
+    },
+    disabledPaths: [
+      "/token",
+      ...(!passwordEnabled
+        ? [
+            "/sign-in/email",
+            "/sign-up/email",
+            "/change-password",
+            "/set-password",
+            "/request-password-reset",
+            "/reset-password",
+          ]
+        : []),
+    ],
     plugins: [
+      magicLink({
+        expiresIn: 600,
+        storeToken: "hashed",
+        rateLimit: { window: 60, max: 3 },
+        sendMagicLink: async ({ email, url }) => {
+          if (!params.sendMagicLink) throw new Error("EMAIL_DELIVERY_UNAVAILABLE");
+          await params.sendMagicLink({ email, url });
+        },
+      }),
       jwt({ disableSettingJwtHeader: true }),
       mcp({
         resource: new URL("/api/mcp", baseURL).href,

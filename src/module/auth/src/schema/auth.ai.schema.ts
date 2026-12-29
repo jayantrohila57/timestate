@@ -55,6 +55,7 @@ export const aiPreferenceRecord = z.object({
         provider: z.enum(["google", "gateway"]),
         configured: z.boolean(),
         developmentFallback: z.boolean(),
+        sharedCredential: z.boolean().optional(),
         updatedAt: z.string().nullable(),
       }),
     )

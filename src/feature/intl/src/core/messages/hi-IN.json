@@ -33,7 +33,7 @@
   "Errors": {
     "unauthorized": "जारी रखने के लिए कृपया साइन इन करें।",
     "forbidden": "आपके पास यह करने की अनुमति नहीं है।",
-    "authRejected": "साइन-इन असफल। ईमेल और पासवर्ड जाँचें।",
+    "authRejected": "साइन-इन पूरा नहीं हुआ। फिर प्रयास करें।",
     "rateLimited": "बहुत अधिक प्रयास। थोड़ी देर बाद फिर कोशिश करें।",
     "validationFailed": "फ़ॉर्म जाँचें और फिर कोशिश करें।",
     "authUnavailable": "साइन-इन अस्थायी रूप से उपलब्ध नहीं है।",
@@ -49,8 +49,8 @@
     "signUpRejected": "खाता नहीं बन सका। विवरण जाँचें या साइन इन करें।",
     "showPassword": "पासवर्ड दिखाएँ",
     "hidePassword": "पासवर्ड छिपाएँ",
-    "signInDescription": "अपने कार्यक्षेत्र तक पहुँचने के लिए ईमेल और पासवर्ड दर्ज करें।",
-    "signUpDescription": "अपने वित्तीय रिकॉर्ड व्यवस्थित करने के लिए खाता बनाएँ।",
+    "signInDescription": "सुरक्षित साइन-इन लिंक के लिए ईमेल दर्ज करें, या Google या GitHub से जारी रखें।",
+    "signUpDescription": "ईमेल लिंक, Google या GitHub से अपना खाता बनाएँ।",
     "credentialsSection": "खाते का विवरण",
     "googleSignIn": "Google के साथ जारी रखें",
     "githubSignIn": "GitHub के साथ जारी रखें",
@@ -74,7 +74,13 @@
     "signedInAs": "इस रूप में साइन इन: {userId}",
     "submitSignIn": "साइन इन",
     "submitSignUp": "खाता बनाएँ",
-    "protectedRedirect": "यह पेज देखने के लिए साइन इन करें।"
+    "protectedRedirect": "यह पेज देखने के लिए साइन इन करें।",
+    "sendMagicLink": "साइन-इन लिंक भेजें",
+    "magicLinkPending": "लिंक भेजा जा रहा है…",
+    "magicLinkSent": "एक बार उपयोग होने वाले साइन-इन लिंक के लिए अपना इनबॉक्स देखें।",
+    "magicLinkUnavailable": "इस परिवेश में ईमेल लिंक उपलब्ध नहीं है।",
+    "passwordlessError": "साइन-इन पूरा नहीं हुआ। फिर प्रयास करें या सत्यापित ईमेल का उपयोग करें।",
+    "accountLinkVerificationNeeded": "इस साइन-इन प्रदाता को लिंक करने से पहले ईमेल लिंक से अपना ईमेल सत्यापित करें।"
   },
   "Shell": {
     "loadingNavigation": "लोड हो रहा है…",
@@ -766,8 +772,8 @@
     "securityDescription": "डिवाइस और सक्रिय सत्र देखें।",
     "sessions": "सक्रिय सत्र",
     "sessionsDescription": "अपने खाते में साइन इन किए गए डिवाइस देखें।",
-    "password": "Password",
-    "passwordDescription": "Manage your account password.",
+    "password": "साइन-इन के तरीके",
+    "passwordDescription": "पासवर्ड रहित साइन-इन के तरीके।",
     "connectedAccounts": "Connected accounts",
     "connectedAccountsDescription": "Manage linked sign-in providers when integrations are configured.",
     "deviceAuthorization": "Device authorization",
@@ -894,7 +900,9 @@
     "aiChat": "AI चैट",
     "aiUsageGroup": "AI और उपयोग",
     "aiSettingsTitle": "AI सेटिंग्स",
-    "aiSettingsDescription": "Time State में AI की उपलब्धता और प्रदाता प्रबंधित करें।"
+    "aiSettingsDescription": "Time State में AI की उपलब्धता और प्रदाता प्रबंधित करें।",
+    "passwordlessDescription": "Timestate पासवर्ड रहित साइन-इन का उपयोग करता है।",
+    "passwordlessEmail": "ईमेल साइन-इन लिंक"
   },
   "LegalSupport": {
     "legal": "कानूनी",

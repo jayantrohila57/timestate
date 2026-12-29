@@ -1,6 +1,7 @@
 import type { TimestateRpcContext } from "@timestate/packages-rpc";
 
 import {
+  defaultAiProvider,
   deleteAiCredential,
   getAiSettings,
   modelOptions,
@@ -95,7 +96,12 @@ export function aiProcedures() {
                   !modelOptions[selection.provider][selection.purpose].includes(selection.modelId))
               )
                 return failed("Unsupported model for this purpose", { code: "VALIDATION_FAILED" });
-              await setUserAiPreference(context.database.db, context.user.id, request.body);
+              await setUserAiPreference(
+                context.database.db,
+                context.user.id,
+                request.body,
+                defaultAiProvider(context.env),
+              );
               return success(
                 await getAiSettings(context.database.db, context.user.id, context.env),
                 "AI preference saved",

@@ -14,6 +14,7 @@ import { MCP_PREFIX, registerMcpOnFastify } from "@timestate/packages/mcp";
 import { registerRestOnFastify, registerRpcOnFastify } from "@timestate/packages/rpc";
 
 import { appActionRegistry } from "@/actions/actions.catalog.js";
+import { registerAuthCallbackRoutes } from "@/auth/auth.callback-routes.js";
 import { registerMcpOAuthRoutes } from "@/mcp/mcp.oauth-routes.js";
 import {
   createTimestateRpcContext,
@@ -67,6 +68,7 @@ export function createServer(runtime: TimestateApiRuntime): FastifyInstance {
 
   registerNotificationsStream(server, (request) => createTimestateRpcContext(runtime, request));
 
+  registerAuthCallbackRoutes(server, runtime);
   registerMcpOAuthRoutes(server, runtime);
   const resource = mcpResource(runtime.env.BETTER_AUTH_URL);
   registerMcpOnFastify(server, {

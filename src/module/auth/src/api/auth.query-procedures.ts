@@ -1,10 +1,36 @@
 import { success } from "@timestate/packages-errors";
 import { publicProcedure, restRoute, runEnvelope } from "@timestate/packages-rpc";
 
-import { emptyInput, sessionOutput } from "../schema/auth.schema.js";
+import { authProvidersOutput, emptyInput, sessionOutput } from "../schema/auth.schema.js";
 
-export function authQueryProcedures() {
+export function authQueryProcedures(
+  providers = { google: false, github: false, magicLink: false },
+) {
   return {
+    providers: publicProcedure
+      .meta(
+        restRoute("GET", "/auth/providers", "Auth", {
+          summary: "Read enabled sign-in providers",
+          description: "Returns only the availability of configured sign-in methods.",
+          responseExamples: {
+            success: {
+              summary: "Provider availability",
+              value: success({ google: true, github: true, magicLink: true }),
+            },
+          },
+        }),
+      )
+      .input(emptyInput.clientSchema)
+      .output(authProvidersOutput)
+      .handler(({ context, input }) =>
+        runEnvelope(
+          context,
+          { procedure: "auth.providers" },
+          emptyInput,
+          input,
+          async () => providers,
+        ),
+      ),
     session: publicProcedure
       .meta(
         restRoute("GET", "/auth/session", "Auth", {

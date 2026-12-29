@@ -9,7 +9,11 @@ import { resolveUserEntitlements } from "./db.entitlements.js";
 
 const aiOwnerLock = (ownerId: string) =>
   sql`select pg_advisory_xact_lock(hashtext(${"ai:" + ownerId}))`;
-export async function getUserAiPreference(db: Pick<Db, "select">, ownerId: string) {
+export async function getUserAiPreference(
+  db: Pick<Db, "select">,
+  ownerId: string,
+  defaultProvider: AiProviderKey = "ollama",
+) {
   const [row] = await db
     .select({
       enabled: userAiPreference.enabled,
@@ -20,7 +24,7 @@ export async function getUserAiPreference(db: Pick<Db, "select">, ownerId: strin
     .where(eq(userAiPreference.ownerId, ownerId))
     .limit(1);
   return (
-    row ?? { enabled: true, provider: "ollama" as const, modelSelections: {} as AiModelSelections }
+    row ?? { enabled: true, provider: defaultProvider, modelSelections: {} as AiModelSelections }
   );
 }
 export async function isUserAiEnabled(db: Pick<Db, "select">, ownerId: string) {
@@ -36,10 +40,11 @@ export async function setUserAiPreference(
       | { provider: AiProviderKey; purpose: AiModelPurpose; modelId: string }
       | undefined;
   },
+  defaultProvider: AiProviderKey = "ollama",
 ) {
   return db.transaction(async (tx) => {
     await tx.execute(aiOwnerLock(ownerId));
-    const current = await getUserAiPreference(tx, ownerId);
+    const current = await getUserAiPreference(tx, ownerId, defaultProvider);
     const modelSelections = { ...current.modelSelections };
     if (patch.modelSelection) {
       const { provider, purpose, modelId } = patch.modelSelection;
@@ -79,6 +84,7 @@ export type AiUsageStart = Pick<
 export async function reserveUserAiCall(
   db: Db,
   event: AiUsageStart,
+  defaultProvider: AiProviderKey = "ollama",
 ): Promise<"reserved" | "AI_DISABLED" | "AI_QUOTA_EXCEEDED" | "AI_PROVIDER_CHANGED"> {
   if (
     !Number.isSafeInteger(event.reservedTokens) ||
@@ -88,7 +94,7 @@ export async function reserveUserAiCall(
     return "AI_QUOTA_EXCEEDED";
   return db.transaction(async (tx) => {
     await tx.execute(aiOwnerLock(event.ownerId));
-    const preference = await getUserAiPreference(tx, event.ownerId);
+    const preference = await getUserAiPreference(tx, event.ownerId, defaultProvider);
     if (!preference.enabled) return "AI_DISABLED";
     if (
       ["ollama", "google", "gateway"].includes(event.provider) &&

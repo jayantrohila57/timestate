@@ -229,6 +229,9 @@ function CredentialField({
           </Button>
         )}
       </div>
+      {credential.sharedCredential && (
+        <p className="text-xs text-muted-foreground">Server-configured cloud credential</p>
+      )}
       {credential.developmentFallback && (
         <p className="text-xs text-muted-foreground">Development credential configured</p>
       )}

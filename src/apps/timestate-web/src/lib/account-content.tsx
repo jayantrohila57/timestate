@@ -17,11 +17,9 @@ import {
   useActivityList,
 } from "@timestate/module-activity/client";
 import {
-  PersonalPassword,
   PersonalPrivacyData,
   PersonalProfile,
   PersonalSessions,
-  useChangePersonalPassword,
   usePersonalProfile,
   usePersonalSessions,
   useRevokeOtherPersonalSessions,
@@ -202,30 +200,17 @@ export function AccountSessionsContent({ locale, session }: AccountContentProps)
   );
 }
 
-export function AccountPasswordContent({ locale, session }: AccountContentProps) {
+export function AccountPasswordContent({ locale }: AccountContentProps) {
   const labels = getMessages(locale).AuthSections;
-  const mutation = useChangePersonalPassword({
-    ...authScope(locale as SupportedLocale, session.id),
-    mutationFeedback: {
-      pending: labels.changePassword,
-      success: labels.passwordChanged,
-      failure: (reason) =>
-        reason instanceof Error ? reason.message : "Unable to change password.",
-    },
-  });
-
   return (
-    <PersonalPassword
-      locale={locale}
-      pending={mutation.isPending}
-      onSave={async (body) => {
-        try {
-          await mutation.mutateAsync({ query: {}, params: {}, body });
-        } finally {
-          mutation.reset();
-        }
-      }}
-    />
+    <div className="grid gap-3">
+      <p className="text-sm text-muted-foreground">{labels.passwordlessDescription}</p>
+      <ul className="grid gap-2 text-sm">
+        <li>{labels.passwordlessEmail}</li>
+        <li>Google</li>
+        <li>GitHub</li>
+      </ul>
+    </div>
   );
 }
 

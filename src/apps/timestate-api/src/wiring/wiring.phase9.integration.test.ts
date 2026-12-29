@@ -81,6 +81,7 @@ describe("phase 9 — core app integration (Postgres)", () => {
     const webOrigin = "http://localhost:4000";
     const runtime = createIntegrationRuntime(database);
     const auth = createTimestateAuth({
+      passwordTestMode: true,
       db: database.db,
       secret: runtime.env.BETTER_AUTH_SECRET,
       baseURL: origin,
@@ -220,6 +221,7 @@ describe("phase 9 — core app integration (Postgres)", () => {
 
     const runtime = createIntegrationRuntime(database);
     const auth = createTimestateAuth({
+      passwordTestMode: true,
       db: database.db,
       secret: runtime.env.BETTER_AUTH_SECRET,
       baseURL: "http://localhost:4001",

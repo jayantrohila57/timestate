@@ -35,7 +35,8 @@
     "@timestate/feature-field-kit": "workspace:*",
     "@timestate/feature-action-kit": "workspace:*",
     "@timestate/feature-intl": "workspace:*",
-    "@timestate/packages-ai-provider": "workspace:*"
+    "@timestate/packages-ai-provider": "workspace:*",
+    "@timestate/packages-config": "workspace:*"
   },
   "devDependencies": {
     "@timestate/packages-typescript-config": "workspace:*",

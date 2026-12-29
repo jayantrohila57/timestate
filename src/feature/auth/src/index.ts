@@ -1,5 +1,6 @@
 export type { CreateTimestateAuthOptions } from "./types/auth.types.js";
 
+export { createLocalMagicLinkSender, createResendMagicLinkSender } from "./core/auth.mail.js";
 export {
   mcpAuthChallenge,
   mcpResource,

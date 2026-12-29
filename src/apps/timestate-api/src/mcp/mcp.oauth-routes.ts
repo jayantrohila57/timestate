@@ -159,7 +159,9 @@ export function registerMcpOAuthRoutes(server: FastifyInstance, runtime: Timesta
           return page(
             reply,
             "Sign in to Timestate",
-            `<p>Continue to the requested local MCP client.</p><form method="post" action="${path}">${hidden}<p><label>Email <input name="email" type="email" autocomplete="email" required></label></p><p><label>Password <input name="password" type="password" autocomplete="current-password" required></label></p><button type="submit">Sign in</button></form>`,
+            runtime.env.NODE_ENV === "test"
+              ? `<p>Continue to the requested local MCP client.</p><form method="post" action="${path}">${hidden}<p><label>Email <input name="email" type="email" autocomplete="email" required></label></p><p><label>Password <input name="password" type="password" autocomplete="current-password" required></label></p><button type="submit">Sign in</button></form>`
+              : `<p>Continue to the requested local MCP client with your configured provider.</p><form method="post" action="${path}">${hidden}${runtime.env.GOOGLE_CLIENT_ID && runtime.env.GOOGLE_CLIENT_SECRET ? '<button name="provider" value="google" type="submit">Continue with Google</button>' : ""} ${runtime.env.GITHUB_CLIENT_ID && runtime.env.GITHUB_CLIENT_SECRET ? '<button name="provider" value="github" type="submit">Continue with GitHub</button>' : ""}</form><p>If no provider is available, sign in to the local Timestate web application and restart authorization.</p>`,
           );
         const explanations: Record<string, string> = {
           "mcp:read": "Read records allowed by your account role.",
@@ -183,11 +185,35 @@ export function registerMcpOAuthRoutes(server: FastifyInstance, runtime: Timesta
             "<p>Restart authorization in your MCP client.</p>",
             400,
           );
+        const provider = form.get("provider");
+        if (
+          screen === "login" &&
+          runtime.env.NODE_ENV !== "test" &&
+          provider !== "google" &&
+          provider !== "github"
+        )
+          return page(
+            reply,
+            "Sign-in unavailable",
+            "<p>Select a configured provider and try again.</p>",
+            400,
+          );
+        const passwordTest = runtime.env.NODE_ENV === "test" && screen === "login" && !provider;
         const endpoint =
-          screen === "login" ? "/api/auth/sign-in/email" : "/api/auth/oauth2/consent";
+          screen === "login"
+            ? passwordTest
+              ? "/api/auth/sign-in/email"
+              : "/api/auth/sign-in/social"
+            : "/api/auth/oauth2/consent";
         const body =
           screen === "login"
-            ? { email: form.get("email"), password: form.get("password"), oauth_query: signed }
+            ? passwordTest
+              ? { email: form.get("email"), password: form.get("password"), oauth_query: signed }
+              : {
+                  provider,
+                  oauth_query: signed,
+                  callbackURL: new URL("/en-IN/overview", runtime.env.TIMESTATE_WEB_ORIGIN).href,
+                }
             : { accept: form.get("accept") === "true", oauth_query: signed };
         const headers = fastifyRequestToWebRequest(req).headers;
         headers.set("content-type", "application/json");

@@ -23,7 +23,9 @@ Identity for humans and authorized local MCP clients lives in **`@timestate/feat
 | `BETTER_AUTH_SECRET` | Encryption secret (32+ characters)                        |
 | `BETTER_AUTH_URL`    | Public base URL of the app (e.g. `http://localhost:4001`) |
 
-See [Environment](environment.md). The host app’s `.env.example` should document `BETTER_AUTH_*` when you add an app.
+Store `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`, `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET`, `RESEND_API_KEY`, and `AUTH_EMAIL_FROM` as server-only environment variables. Use separate OAuth clients for development (`http://localhost:4001/api/auth/callback/{provider}`) and production (`https://timestate.in/api/auth/callback/{provider}`). Development and production credential files are ignored by Git and owner-only; do not commit secrets. Google production consent remains in testing until the public privacy policy, homepage and authorized domain verification are complete.
+
+See [Environment](environment.md) and the checked-in `.env.example`.
 
 ## Create the auth instance (app bootstrap)
 
@@ -39,18 +41,21 @@ const auth = createTimestateAuth({
 });
 ```
 
-## Email and password through oRPC
+## Passwordless authentication through oRPC
 
-The Fastify API exposes `auth.signUp`, `auth.signIn`, `auth.session`, and `auth.signOut` under `/api/rpc`. Send POST requests using the existing oRPC input envelope. The `body` fields are:
+| Procedure                | Body                                                            | Result                                                              |
+| ------------------------ | --------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `auth.providers`         | Empty                                                           | Availability of Google, GitHub and magic-link delivery (no secrets) |
+| `auth.requestMagicLink`  | `email`, optional `name`, `locale`, optional `returnTo`         | Request accepted; no session before link verification               |
+| `auth.startSocialSignIn` | `provider` (`google` / `github`), `locale`, optional `returnTo` | Provider authorization URL and HTTP-only OAuth state cookie         |
+| `auth.session`           | Empty                                                           | Current user ID and roles, or null                                  |
+| `auth.signOut`           | Empty                                                           | Session revoked and cookies cleared                                 |
 
-| Procedure      | Body                        | Result                                    |
-| -------------- | --------------------------- | ----------------------------------------- |
-| `auth.signUp`  | `name`, `email`, `password` | Account created and session cookie issued |
-| `auth.signIn`  | `email`, `password`         | Session cookie issued                     |
-| `auth.session` | Empty                       | Current user ID and roles, or null        |
-| `auth.signOut` | Empty                       | Session revoked and cookies cleared       |
+The legacy password sign-in, sign-up and password-change handlers are disabled in development and production. Explicit synthetic test fixtures still exercise legacy transport compatibility; no runtime deployment enables them. The public Web account form only offers Google, GitHub and a magic link. Passwordless account creation and sign-in share the same verified-email workflow.
 
-The auth feature delegates credential operations to Better Auth's HTTP handler so its validation, origin checks and cookie handling run. oRPC forwards each `Set-Cookie` header separately. Session tokens stay in HTTP cookies. Clients must send the cookies on subsequent RPC calls. Postgres must have the existing auth migrations applied, and there is no seeded application user.
+Only the necessary native callbacks are mounted: `GET /api/auth/callback/google`, `GET /api/auth/callback/github` and `GET /api/auth/magic-link/verify`. Better Auth checks state and OAuth identity, hashes and consumes magic tokens once, sets HTTP-only cookies, and links only to an email-verified existing account. Redirects are constrained to the configured Web origin and protected routes. OAuth access tokens are encrypted; no repository/Drive/Gmail scopes are requested.
+
+Production uses the dedicated Resend sending-only key and verified `signin@auth.timestate.in` sender. Local development does not send real email. A separately enabled local-only test mailbox accepts exactly one configured test recipient and stores the generated single-use link in an owner-only, gitignored file. It is forbidden in production and disabled after tests. Existing password-only accounts with unverified email must verify email before a provider is linked; Better Auth securely retires the old unproven password and sessions on verification while keeping the account ID and application records.
 
 ### Browser SPA (cross-origin)
 

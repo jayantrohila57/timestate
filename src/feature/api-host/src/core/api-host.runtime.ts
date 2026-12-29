@@ -1,6 +1,10 @@
 import type { ApiHostRuntime } from "../types/api-host.types.js";
 
-import { createTimestateAuth } from "@timestate/feature-auth";
+import {
+  createLocalMagicLinkSender,
+  createResendMagicLinkSender,
+  createTimestateAuth,
+} from "@timestate/feature-auth";
 import { createObjectStorageService } from "@timestate/feature-object-storage";
 import { timestateApiBrowserOrigins, timestateApiEnv } from "@timestate/packages-config";
 import { closeDb, createDb } from "@timestate/packages-db";
@@ -71,9 +75,34 @@ export function createApiHostRuntime(options: CreateApiHostRuntimeOptions): ApiH
 
   const auth = createTimestateAuth({
     db: database.db,
+    passwordTestMode: env.NODE_ENV === "test",
     secret: env.BETTER_AUTH_SECRET,
     baseURL: env.BETTER_AUTH_URL,
     trustedOrigins: [env.BETTER_AUTH_URL, ...timestateApiBrowserOrigins(env)],
+    ...(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET
+      ? { google: { clientId: env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET } }
+      : {}),
+    ...(env.GITHUB_CLIENT_ID && env.GITHUB_CLIENT_SECRET
+      ? { github: { clientId: env.GITHUB_CLIENT_ID, clientSecret: env.GITHUB_CLIENT_SECRET } }
+      : {}),
+    ...(env.NODE_ENV === "development" && env.AUTH_DEV_MAGIC_LINK_EMAIL
+      ? {
+          sendMagicLink: createLocalMagicLinkSender({
+            recipient: env.AUTH_DEV_MAGIC_LINK_EMAIL,
+            directory: `${options.rootDir}/.auth-dev-mailbox`,
+            authOrigin: env.BETTER_AUTH_URL,
+          }),
+        }
+      : {}),
+    ...(env.NODE_ENV === "production" && env.RESEND_API_KEY && env.AUTH_EMAIL_FROM
+      ? {
+          sendMagicLink: createResendMagicLinkSender({
+            apiKey: env.RESEND_API_KEY,
+            from: env.AUTH_EMAIL_FROM,
+            authOrigin: env.BETTER_AUTH_URL,
+          }),
+        }
+      : {}),
   });
 
   const shutdownHooks: Array<() => void | Promise<void>> = [];

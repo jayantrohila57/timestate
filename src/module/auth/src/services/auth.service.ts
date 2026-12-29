@@ -1,4 +1,6 @@
 import { BETTER_AUTH_ROUTE_PREFIX, type TimestateAuth } from "@timestate/feature-auth";
+import { absoluteAppHref, safeAppReturnTo } from "@timestate/packages-config/auth-redirect";
+import { routeHref, urlRegistry } from "@timestate/packages-config/url-registry";
 import { error, failed, success, type TimestateResponse } from "@timestate/packages-errors";
 
 const forwardedHeaders = [
@@ -35,6 +37,7 @@ function finishAuthResponse(response: Response, responseHeaders: Headers): Times
 export type CreateAuthRpcRouterOptions = {
   /** SPA origins allowed on auth mutations (must match Better Auth `trustedOrigins`). */
   readonly clientOrigins?: readonly string[];
+  readonly providers?: { google: boolean; github: boolean; magicLink: boolean };
 };
 
 export function createAuthService(
@@ -48,10 +51,12 @@ export function createAuthService(
     ...(options.clientOrigins ?? []).map((origin) => new URL(origin).origin),
   ]);
 
-  async function mutate(
+  async function perform(
     path:
       | "sign-up/email"
       | "sign-in/email"
+      | "sign-in/magic-link"
+      | "sign-in/social"
       | "sign-out"
       | "update-user"
       | "revoke-session"
@@ -61,7 +66,7 @@ export function createAuthService(
     responseHeaders: Headers | undefined,
     body: object,
     clientIp: string | undefined,
-  ): Promise<TimestateResponse<null>> {
+  ): Promise<Response | TimestateResponse<null>> {
     if (responseHeaders === undefined) {
       return error("Authentication requires an HTTP response", { code: "AUTH_TRANSPORT_REQUIRED" });
     }
@@ -91,8 +96,82 @@ export function createAuthService(
       }),
     );
 
-    return finishAuthResponse(response, responseHeaders);
+    return response;
+  }
+  async function mutate(...args: Parameters<typeof perform>): Promise<TimestateResponse<null>> {
+    const response = await perform(...args);
+    if (!(response instanceof Response)) return response;
+    if (!args[2])
+      return error("Authentication requires an HTTP response", { code: "AUTH_TRANSPORT_REQUIRED" });
+    return finishAuthResponse(response, args[2]);
+  }
+  function destinations(input: { locale: string; returnTo?: string | undefined }) {
+    const webOrigin = options.clientOrigins?.[0] ?? authOrigin;
+    const fallback = absoluteAppHref(
+      "web",
+      routeHref(urlRegistry.web.overview, { locale: input.locale }),
+      webOrigin,
+    );
+    const errorCallbackURL = new URL(
+      routeHref(urlRegistry.web.signIn, { locale: input.locale }),
+      webOrigin,
+    );
+    errorCallbackURL.searchParams.set("authError", "1");
+    return {
+      callbackURL: safeAppReturnTo(input.returnTo, { webOrigin }, fallback),
+      errorCallbackURL: errorCallbackURL.href,
+    };
+  }
+  async function magic(
+    input: {
+      locale: string;
+      email: string;
+      name?: string | undefined;
+      returnTo?: string | undefined;
+    },
+    headers: Readonly<Record<string, string>>,
+    res: Headers | undefined,
+    clientIp: string | undefined,
+  ) {
+    const { email, name } = input;
+    return mutate(
+      "sign-in/magic-link",
+      headers,
+      res,
+      { email, ...(name ? { name } : {}), ...destinations(input) },
+      clientIp,
+    );
+  }
+  async function social(
+    input: { locale: string; provider: "google" | "github"; returnTo?: string | undefined },
+    headers: Readonly<Record<string, string>>,
+    res: Headers | undefined,
+    clientIp: string | undefined,
+  ): Promise<TimestateResponse<{ url: string }>> {
+    const response = await perform(
+      "sign-in/social",
+      headers,
+      res,
+      { provider: input.provider, ...destinations(input), disableRedirect: true },
+      clientIp,
+    );
+    if (!(response instanceof Response)) return response as TimestateResponse<never>;
+    if (!res)
+      return error("Authentication requires an HTTP response", { code: "AUTH_TRANSPORT_REQUIRED" });
+    const mapped = finishAuthResponse(response, res);
+    if (mapped.status !== "success") return mapped as TimestateResponse<never>;
+    try {
+      const data = (await response.json()) as { url?: unknown };
+      if (typeof data.url !== "string") throw new Error("INVALID_AUTH_URL");
+      const url = new URL(data.url);
+      const host = input.provider === "google" ? "accounts.google.com" : "github.com";
+      if (url.protocol !== "https:" || url.hostname !== host || url.username || url.password)
+        throw new Error("INVALID_AUTH_URL");
+      return success({ url: url.href });
+    } catch {
+      return error("Authentication service unavailable", { code: "AUTH_UNAVAILABLE" });
+    }
   }
 
-  return { mutate };
+  return { mutate, magic, social };
 }

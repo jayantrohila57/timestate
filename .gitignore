@@ -28,3 +28,6 @@ Thumbs.db
 
 # Local mock-data corpus (small synthetic regression fixtures are tracked in source)
 /mock-data/
+
+# Local passwordless test mailbox; contains one-use verification links
+/src/apps/timestate-api/.auth-dev-mailbox/

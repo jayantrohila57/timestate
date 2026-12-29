@@ -6,7 +6,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { finishUserAiCall, getUserAiPreference, reserveUserAiCall } from "@timestate/packages-db";
 import { classifyLocalOllama, embedLocalOllama } from "@timestate/packages-ollama";
 
-import { aiProviderAvailability, resolveAiProvider } from "./provider.service.js";
+import {
+  aiProviderAvailability,
+  defaultAiProvider,
+  resolveAiProvider,
+} from "./provider.service.js";
 
 vi.mock("ai", async (original) => ({
   ...(await original<typeof import("ai")>()),
@@ -57,6 +61,28 @@ describe("shared AI provider dispatch", () => {
       google: true,
       gateway: true,
     });
+  });
+  it("defaults production to Gateway and blocks unpaid Google/private inference", async () => {
+    const env = {
+      ...context.env,
+      NODE_ENV: "production",
+      AI_SHARED_CLOUD_ENABLED: "true",
+      AI_PROVIDER_DEFAULT: "gateway",
+      AI_GOOGLE_PRIVATE_DATA_ALLOWED: "false",
+    };
+    expect(defaultAiProvider(env)).toBe("gateway");
+    expect(defaultAiProvider({ NODE_ENV: "development" })).toBe("ollama");
+    expect(aiProviderAvailability(env)).toEqual({ ollama: false, gateway: true, google: false });
+    vi.mocked(getUserAiPreference).mockResolvedValue({
+      enabled: true,
+      provider: "google",
+      modelSelections: {},
+    });
+    await expect(resolveAiProvider({ ...context, env }, "owner")).rejects.toMatchObject({
+      code: "AI_PROVIDER_UNAVAILABLE",
+    });
+    expect(generateText).not.toHaveBeenCalled();
+    expect(embedMany).not.toHaveBeenCalled();
   });
   it("uses Ollama by preference, with no cloud calls", async () => {
     vi.mocked(getUserAiPreference).mockResolvedValue({
