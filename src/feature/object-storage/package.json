@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@aws-sdk/client-s3": "catalog:",
+    "@vercel/blob": "3.0.1",
     "@timestate/packages-crypto": "workspace:*",
     "@timestate/packages-errors": "workspace:*",
     "@timestate/packages-files": "workspace:*",

@@ -45,6 +45,20 @@ describe("createServer", () => {
     await server.close();
   });
 
+  it("requires authentication before streaming a private file", async () => {
+    const server = createServer(testRuntime());
+    try {
+      const response = await server.inject({
+        method: "GET",
+        url: "/api/files/550e8400-e29b-41d4-a716-446655440000/content",
+      });
+      expect(response.statusCode).toBe(401);
+      expect(response.headers["cache-control"]).toContain("no-store");
+      expect(response.json()).toMatchObject({ status: "failed", data: null });
+    } finally {
+      await server.close();
+    }
+  });
   it("serves Scalar and a spec matching the mounted REST routes", async () => {
     const server = createServer(testRuntime());
 

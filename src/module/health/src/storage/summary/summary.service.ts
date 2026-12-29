@@ -12,7 +12,7 @@ export const summaryService = {
     ctx: TimestateRpcContext,
     _input: SummaryInput,
   ): Promise<TimestateResponse<SummaryOutput>> {
-    const ping = await storageRepository.ping(ctx.s3);
+    const ping = await storageRepository.ping(ctx.objectStorage);
     return success(healthSummaryData(isOk(ping), HEALTH_COMPONENTS.storage));
   },
 };

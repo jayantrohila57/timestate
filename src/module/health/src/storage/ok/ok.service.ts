@@ -7,7 +7,7 @@ import { storageRepository } from "../storage.repository.js";
 
 export const okService = {
   async check(ctx: TimestateRpcContext, _input: OkInput): Promise<TimestateResponse<OkData>> {
-    const ping = await storageRepository.ping(ctx.s3);
+    const ping = await storageRepository.ping(ctx.objectStorage);
     if (!isOk(ping)) {
       return failed(ping.problem.message, { code: ping.problem.code });
     }

@@ -18,6 +18,7 @@
   "dependencies": {
     "@timestate/packages-errors": "workspace:*",
     "@timestate/packages-db": "workspace:*",
+    "@vercel/queue": "0.12.1",
     "pg-boss": "catalog:",
     "zod": "catalog:"
   },

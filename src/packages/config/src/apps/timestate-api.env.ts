@@ -29,6 +29,11 @@ export const timestateApiEnvSchema = z
       "postgresql://timestate:localdev@localhost:4003/timestate",
     ),
     DIRECT_DATABASE_URL: databaseUrlSchema.optional(),
+    VERCEL: z.enum(["1"]).optional(),
+    OBJECT_STORAGE_PROVIDER: z.enum(["s3", "blob"]).default("s3"),
+    QUEUE_PROVIDER: z.enum(["pgboss", "vercel"]).default("pgboss"),
+    BLOB_STORE_ID: z.string().trim().min(1).optional(),
+    BLOB_READ_WRITE_TOKEN: z.string().trim().min(1).optional(),
     AI_PROVIDER_DEFAULT: z.enum(["ollama", "gateway", "google"]).optional(),
     AI_SHARED_CLOUD_ENABLED: z.enum(["true", "false"]).optional(),
     AI_GOOGLE_PRIVATE_DATA_ALLOWED: z.enum(["true", "false"]).optional(),
@@ -57,6 +62,33 @@ export const timestateApiEnvSchema = z
     /** Browser SPA origin (`@timestate/timestate-web`) — CORS and Better Auth trustedOrigins. */
     TIMESTATE_WEB_ORIGIN: browserOriginSchema.default("http://localhost:4000"),
   })
+  .refine(
+    (env) =>
+      env.OBJECT_STORAGE_PROVIDER !== "blob" ||
+      Boolean(env.BLOB_STORE_ID || env.BLOB_READ_WRITE_TOKEN),
+    {
+      path: ["BLOB_STORE_ID"],
+      message: "Private Blob storage requires a store ID or explicit read-write token",
+    },
+  )
+  .refine(
+    (env) =>
+      env.VERCEL !== "1" ||
+      (env.OBJECT_STORAGE_PROVIDER === "blob" && env.QUEUE_PROVIDER === "vercel"),
+    {
+      path: ["OBJECT_STORAGE_PROVIDER"],
+      message: "Vercel deployment requires Blob storage and Vercel Queues",
+    },
+  )
+  .refine(
+    (env) =>
+      env.VERCEL !== "1" ||
+      !["localhost", "127.0.0.1", "[::1]"].includes(new URL(env.DATABASE_URL).hostname),
+    {
+      path: ["DATABASE_URL"],
+      message: "Vercel deployment requires a cloud database",
+    },
+  )
   .refine((env) => env.NODE_ENV !== "production" || env.AI_PROVIDER_DEFAULT !== "ollama", {
     path: ["AI_PROVIDER_DEFAULT"],
     message: "Ollama is development only",

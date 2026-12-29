@@ -1,4 +1,6 @@
-# Object storage (S3 / MinIO)
+# Object storage (MinIO / private Vercel Blob)
+
+The application uses an injected object-storage service with an explicit provider. Local development keeps S3-compatible MinIO; a cloud runtime may select a separately provisioned private Vercel Blob store. Existing object keys are read exactly as persisted; a change of provider is not an automatic data migration. No public Blob URLs or implicit provider fallback are allowed.
 
 Low-level S3 client setup lives in [`@timestate/packages/storage`](../src/packages/storage). App-facing helpers (put/get, bucket ensure) live in [`@timestate/feature/object-storage`](../src/feature/object-storage).
 
@@ -31,28 +33,35 @@ Typical app variables (Zod in the app, schemas re-exported from the storage pack
 
 ## Feature library (`feature/object-storage`)
 
-| Path                           | Role                         |
-| ------------------------------ | ---------------------------- |
-| `src/object-storage.client.ts` | `createObjectStorageService` |
-| `src/object-storage.types.ts`  | Options + service types      |
+| Path                                | Role                                                                             |
+| ----------------------------------- | -------------------------------------------------------------------------------- |
+| `src/core/object-storage.client.ts` | Local MinIO/S3 adapter: `createObjectStorageService({ client, bucket })`         |
+| `src/core/object-storage.blob.ts`   | Private Vercel Blob adapter: `createVercelBlobObjectStorageService({ storeId })` |
+| `src/core/object-storage.body.ts`   | Bounded streaming reads, size/time limits and safe storage errors                |
+| `src/types/object-storage.types.ts` | Provider-neutral service and constructor options                                 |
 
-`createObjectStorageService({ client, bucket })` returns:
+Both implementations expose `ensureBucket`, read-only `ping`, `putObject`, `getObjectBody`, `deleteObject`, `objectExists` and paginated `listObjectKeys`. They accept the same new opaque pathnames; the local adapter still reads older name-bearing keys exactly as stored. A future legacy-data migration must validate and translate keys that are not safe Blob pathnames rather than silently changing existing records. Modules receive this service from the authenticated host context; they do not construct provider clients, resolve secrets, or expose storage URLs.
 
-- `ensureBucket()` — create bucket if missing
-- `putObject`, `getObjectBody`, `deleteObject`, `objectExists`, `listObjectKeys`
+### Managed private Vercel Blob
 
-A **host app** loads `S3_*` from its env schema, may call `ensureBucket` on startup, and can include `pingS3` on a health route — see [Apps](apps.md).
+The pinned official SDK is `@vercel/blob@3.0.1`, requiring Node 22 or newer; the repository uses Node 26. Connect a **private** store to the API deployment environment. Use its `BLOB_STORE_ID` with the SDK's refreshing Vercel OIDC credentials; do not provision a public store or select local fallback. An explicitly supplied, store-matched read/write token is supported by the adapter for an intentional alternate runtime, never implicitly selected from ambient credentials in OIDC-only mode.
+
+`ensureBucket()` for Blob verifies access to the existing store through a one-item list; it never provisions or changes storage. A successful empty listing establishes access but the private-store configuration must also be verified at provision time. Writes and reads always specify `access: "private"`; returned metadata must match the configured private endpoint and exact requested pathname before it is trusted. Writes use `allowOverwrite: false`, `addRandomSuffix: false` and a stable key. Reads stream through the server only and use origin reads (`useCache: false`); they do not generate signed or public URLs. Existence uses exact metadata lookup; only a genuine not-found response is absent. Deletion checks the exact private object and its ETag before conditional deletion, and is idempotent only for genuinely missing objects. Listing follows cursors and validates returned pathnames and prefixes; a repeated cursor or excess pages fails explicitly instead of returning a misleading partial list. No public fallback or URL-shaped object key is permitted.
+
+The product's staged upload maximum remains 10 MiB; the cloud inline JSON upload/download ceiling is 3 MiB to stay below Vercel's request/response limits, with larger transfers using the chunked upload and authenticated binary download endpoints. The adapter independently caps in-memory bodies at 32 MiB and can take a smaller known-size limit for reads. Oversized or incomplete streams are canceled and rejected. Local MinIO writes are also conditional (`If-None-Match: *`), and its reads/listing respect the same bound/pagination contract. Neither adapter allows overwriting immutable originals.
+
+Official references: [Private Storage](https://vercel.com/docs/vercel-blob/private-storage), [JavaScript SDK Reference](https://vercel.com/docs/vercel-blob/using-blob-sdk).
 
 ## Private owned files (product flow)
 
-Timestate stores user files in a **private** bucket. Objects are not public; retrieval goes through authenticated app logic (not anonymous bucket URLs).
+Timestate stores user files in private object storage. Objects are not public; retrieval goes through authenticated owner-scoped app logic (not anonymous URLs or direct Blob URLs). The provider is selected by the host runtime before request handling.
 
-| Step       | Behavior                                                                                                                                                                                                                                                  |
-| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Upload     | Validate bytes with [`@timestate/packages/files`](files.md) (size, allowlist, magic-byte MIME check). Sanitize the filename, compute SHA-256, write to MinIO, persist ownership metadata (domain DB in phase 9+; in-memory store in the phase-6 harness). |
-| Object key | `users/{ownerId}/files/{fileId}/{sanitizedFileName}` — `fileId` is a server-generated UUID; keys are owner-scoped.                                                                                                                                        |
-| Read       | Load ownership for `fileId`. If the requester is not the owner, reject with **access denied**. Otherwise `getObjectBody` for the stored key and return bytes + metadata.                                                                                  |
-| Delete     | (Phase 9+) Remove object and ownership after authorization; not required for phase-6 wiring.                                                                                                                                                              |
+| Step       | Behavior                                                                                                                                                                                                                                                             |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Upload     | Validate bytes with [`@timestate/packages/files`](files.md) (size, allowlist, magic-byte MIME check). Sanitize the filename, compute SHA-256, write to the configured private store, persist ownership metadata in the DB (in-memory store in the isolated harness). |
+| Object key | `users/{ownerId}/files/{fileId}/object` — `fileId` is a server-generated UUID; no original document name appears in new storage keys. Legacy MinIO objects keep their exact stored pathname.                                                                         |
+| Read       | Load ownership for `fileId`. If the requester is not the owner, reject with **access denied**. Otherwise `getObjectBody` for the stored key, with bounded size and checksum validation, returns bytes + metadata.                                                    |
+| Delete     | File deletion is soft-delete; staging cleanup removes only exact owner-authorized temporary keys after database transitions.                                                                                                                                         |
 
 Helpers live in [`@timestate/feature/object-storage`](../src/feature/object-storage):
 
@@ -80,3 +89,7 @@ Use a dedicated integration bucket (default `timestate-private-files-test`) so t
 `pnpm --filter @timestate/module-private-files test` runs `private-files.integration.test.ts` when MinIO is reachable (default `http://localhost:4004`, or `S3_INTEGRATION_ENDPOINT` / `S3_ENDPOINT`). Override bucket with `S3_INTEGRATION_PRIVATE_FILES_BUCKET`. The suite skips automatically when storage is down (CI without MinIO).
 
 Feature agents guide: [src/feature/object-storage/AGENTS.md](../src/feature/object-storage/AGENTS.md). Run [verification](verification.md) after client or feature changes.
+
+### Verification and deployment boundary
+
+Unit tests use the real SDK types but mock all Blob API calls. They verify immutable private writes, metadata/path safety, bounded and canceled streams, absent versus failed lookup, ETag deletion and paginated listings. The private-file service tests owner authorization before storage I/O, old MinIO path compatibility and checksum verification. A separate local MinIO smoke test used a disposable synthetic-only bucket, verified conditional writes/read bounds/existence/list/delete and removed that bucket. No production Blob objects or existing user data were created, migrated or modified by these tests. Perform synthetic production-credential checks only after explicit deployment/provisioning authorization.

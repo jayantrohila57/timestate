@@ -36,7 +36,16 @@ function createIntegrationRuntime(): TimestateApiRuntime {
     logger,
     database,
     s3: { destroy: () => undefined } as TimestateApiRuntime["s3"],
-    objectStorage: { bucket: "wiring-test", ensureBucket: async () => undefined },
+    objectStorage: {
+      bucket: "wiring-test",
+      ensureBucket: async () => undefined,
+      ping: async () => undefined,
+      putObject: async () => undefined,
+      getObjectBody: async () => new Uint8Array(),
+      deleteObject: async () => undefined,
+      objectExists: async () => false,
+      listObjectKeys: async () => [],
+    },
     ollama: {} as TimestateApiRuntime["ollama"],
     auth: {
       api: { getSession: vi.fn().mockResolvedValue(null) },

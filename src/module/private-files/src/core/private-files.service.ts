@@ -6,11 +6,12 @@ import type {
 import { randomUUID } from "node:crypto";
 
 import { sha256Hex } from "@timestate/packages-crypto";
-import { fail, ok, type Result, toProblem } from "@timestate/packages-errors";
+import { fail, ok, type Result } from "@timestate/packages-errors";
 import { sanitizeFileName, validateUploadedFile } from "@timestate/packages-files";
 
-export function buildPrivateObjectKey(ownerId: string, fileId: string, fileName: string): string {
-  return `users/${ownerId}/files/${fileId}/${fileName}`;
+/** New stored keys identify the owner's immutable file, never its document name. */
+export function buildPrivateObjectKey(ownerId: string, fileId: string, _fileName?: string): string {
+  return `users/${ownerId}/files/${fileId}/object`;
 }
 
 export function createPrivateFileService(options: CreatePrivateFileServiceOptions) {
@@ -41,7 +42,7 @@ export function createPrivateFileService(options: CreatePrivateFileServiceOption
 
       const fileId = randomUUID();
       const safeName = sanitizeFileName(input.fileName);
-      const objectKey = buildPrivateObjectKey(input.ownerId, fileId, safeName);
+      const objectKey = buildPrivateObjectKey(input.ownerId, fileId);
 
       try {
         await objectStorage.putObject({
@@ -49,8 +50,9 @@ export function createPrivateFileService(options: CreatePrivateFileServiceOption
           body: input.body,
           contentType: input.declaredMimeType,
         });
-      } catch (err: unknown) {
-        return fail(toProblem("FILE_STORAGE_FAILED", "Failed to store file", err));
+      } catch {
+        // Provider exceptions may include private object names, URLs and credential detail.
+        return fail({ code: "FILE_STORAGE_FAILED", message: "Failed to store file" });
       }
 
       const record: PrivateFileRecord = {
@@ -83,10 +85,16 @@ export function createPrivateFileService(options: CreatePrivateFileServiceOption
       }
 
       try {
-        const body = await objectStorage.getObjectBody(record.objectKey);
+        const body = await objectStorage.getObjectBody(record.objectKey, record.sizeBytes);
+        if (body.byteLength !== record.sizeBytes || sha256Hex(body) !== record.sha256Hex) {
+          return fail({
+            code: "FILE_STORAGE_FAILED",
+            message: "Stored file could not be verified",
+          });
+        }
         return ok({ record, body });
-      } catch (err: unknown) {
-        return fail(toProblem("FILE_STORAGE_FAILED", "Failed to read file", err));
+      } catch {
+        return fail({ code: "FILE_STORAGE_FAILED", message: "Failed to read file" });
       }
     },
   };

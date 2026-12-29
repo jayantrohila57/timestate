@@ -1,0 +1,13 @@
+{
+  "extends": "@timestate/packages-typescript-config/app.json",
+  "compilerOptions": {
+    "composite": true,
+    "declaration": true,
+    "declarationMap": true,
+    "rootDir": "api",
+    "outDir": "dist",
+    "noEmit": false
+  },
+  "include": ["api/**/*.ts"],
+  "exclude": ["api/**/*.test.ts"]
+}

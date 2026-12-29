@@ -1,10 +1,18 @@
 import type { Result } from "@timestate/packages-errors";
-import type { S3Client } from "@timestate/packages-storage";
+import type { RpcObjectStorage } from "@timestate/packages-rpc";
 
-import { pingS3 } from "@timestate/packages-storage";
+import { ERROR_CODES, fail, ok } from "@timestate/packages-errors";
 
 export const storageRepository = {
-  ping(s3: S3Client): Promise<Result<void>> {
-    return pingS3(s3);
+  async ping(storage: RpcObjectStorage): Promise<Result<void>> {
+    try {
+      await storage.ping();
+      return ok(undefined);
+    } catch {
+      return fail({
+        code: ERROR_CODES.STORAGE_PING_FAILED,
+        message: "Object storage is unavailable",
+      });
+    }
   },
 };

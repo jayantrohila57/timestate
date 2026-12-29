@@ -4,6 +4,7 @@ import {
   type CreateApiHostRuntimeOptions,
   createApiHostRuntime,
 } from "@timestate/feature/api-host";
+import { createVercelImportWorkflowDispatcher } from "@timestate/module/upload";
 
 import { attachAppEventsServices } from "./runtime.events.js";
 import { attachAppPolicyServices } from "./runtime.policy.js";
@@ -18,5 +19,8 @@ export function getTimestateApiRuntime(options: CreateApiHostRuntimeOptions): Ti
   g.__timestateApiRuntime ??= attachAppEventsServices(
     attachAppPolicyServices(createApiHostRuntime(options)),
   );
+  if (g.__timestateApiRuntime.env.QUEUE_PROVIDER === "vercel") {
+    g.__timestateApiRuntime.importWorkflowDispatcher ??= createVercelImportWorkflowDispatcher();
+  }
   return g.__timestateApiRuntime;
 }

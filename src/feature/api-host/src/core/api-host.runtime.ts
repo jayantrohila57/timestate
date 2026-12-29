@@ -5,7 +5,10 @@ import {
   createResendMagicLinkSender,
   createTimestateAuth,
 } from "@timestate/feature-auth";
-import { createObjectStorageService } from "@timestate/feature-object-storage";
+import {
+  createObjectStorageService,
+  createVercelBlobObjectStorageService,
+} from "@timestate/feature-object-storage";
 import { timestateApiBrowserOrigins, timestateApiEnv } from "@timestate/packages-config";
 import { closeDb, createDb } from "@timestate/packages-db";
 import { createLogger } from "@timestate/packages-logger";
@@ -54,9 +57,17 @@ function registerShutdown(
 }
 
 export function createApiHostRuntime(options: CreateApiHostRuntimeOptions): ApiHostRuntime {
-  const env = timestateApiEnv.load({ rootDir: options.rootDir });
+  const env =
+    process.env["VERCEL"] === "1"
+      ? timestateApiEnv.schema.parse(process.env)
+      : timestateApiEnv.load({ rootDir: options.rootDir });
   const logger = createLogger({ name: "timestate-api", level: env.LOG_LEVEL });
-  const database = createDb({ connectionString: env.DATABASE_URL });
+  const database = createDb({
+    connectionString: env.DATABASE_URL,
+    ...(env.VERCEL === "1"
+      ? { pool: { max: 3, idleTimeoutMillis: 10_000, connectionTimeoutMillis: 10_000 } }
+      : {}),
+  });
   const s3 = createS3Client({
     endpoint: env.S3_ENDPOINT,
     region: env.S3_REGION,
@@ -64,14 +75,21 @@ export function createApiHostRuntime(options: CreateApiHostRuntimeOptions): ApiH
     secretAccessKey: env.S3_SECRET_ACCESS_KEY,
     forcePathStyle: true,
   });
-  const objectStorage = createObjectStorageService({ client: s3, bucket: env.S3_BUCKET });
+  const objectStorage =
+    env.OBJECT_STORAGE_PROVIDER === "blob"
+      ? createVercelBlobObjectStorageService({
+          storeId: env.BLOB_STORE_ID,
+          token: env.BLOB_READ_WRITE_TOKEN,
+        })
+      : createObjectStorageService({ client: s3, bucket: env.S3_BUCKET });
   const ollama = createOllamaClient({ baseUrl: env.OLLAMA_BASE_URL });
 
-  void objectStorage.ensureBucket().then(
-    () => logger.info({ bucket: env.S3_BUCKET }, "object storage bucket ready"),
-    (err: unknown) =>
-      logger.warn({ err, bucket: env.S3_BUCKET }, "object storage bucket ensure failed"),
-  );
+  if (env.OBJECT_STORAGE_PROVIDER === "s3")
+    void objectStorage.ensureBucket().then(
+      () => logger.info({ bucket: env.S3_BUCKET }, "object storage bucket ready"),
+      (err: unknown) =>
+        logger.warn({ err, bucket: env.S3_BUCKET }, "object storage bucket ensure failed"),
+    );
 
   const auth = createTimestateAuth({
     db: database.db,

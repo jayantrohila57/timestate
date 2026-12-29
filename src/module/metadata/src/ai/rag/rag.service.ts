@@ -4,7 +4,6 @@ import type { RagExtractionResult, RagSearchInput } from "./rag.contracts.js";
 import { createHash } from "node:crypto";
 import { Worker } from "node:worker_threads";
 
-import { createObjectStorageService } from "@timestate/feature-object-storage";
 import { fileKind, privateFilesRepository } from "@timestate/module-private-files";
 import {
   AiPolicyError,
@@ -112,10 +111,7 @@ export async function processDocumentRag(options: ProcessOptions): Promise<Proce
     const kind = fileKind(row.fileName);
     if (!kind) return blocked("UNSUPPORTED_PARSER");
     await options.onStage?.("extracting");
-    const storage = createObjectStorageService({
-      client: ctx.s3,
-      bucket: ctx.objectStorage.bucket,
-    });
+    const storage = ctx.objectStorage;
     const bytes = await storage.getObjectBody(row.objectKey);
     if (
       bytes.length !== row.sizeBytes ||

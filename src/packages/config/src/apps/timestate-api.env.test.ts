@@ -13,6 +13,8 @@ const expectedDefaults = {
   PORT: 4001,
   HOSTNAME: "0.0.0.0",
   DATABASE_URL: "postgresql://timestate:localdev@localhost:4003/timestate",
+  OBJECT_STORAGE_PROVIDER: "s3",
+  QUEUE_PROVIDER: "pgboss",
   S3_ENDPOINT: "http://localhost:4004",
   S3_ACCESS_KEY_ID: "timestate",
   S3_SECRET_ACCESS_KEY: "localdev",
@@ -33,6 +35,27 @@ describe("timestateApiEnvSchema", () => {
         BETTER_AUTH_SECRET: "a".repeat(32),
       }).success,
     ).toBe(true);
+  });
+
+  it("requires real cloud services on Vercel", () => {
+    const cloud = {
+      NODE_ENV: "production",
+      VERCEL: "1",
+      BETTER_AUTH_SECRET: "a".repeat(32),
+      DATABASE_URL: "postgresql://user:example@database.example.invalid/db",
+      OBJECT_STORAGE_PROVIDER: "blob",
+      QUEUE_PROVIDER: "vercel",
+      BLOB_STORE_ID: "store_example",
+    };
+    expect(timestateApiEnvSchema.safeParse(cloud).success).toBe(true);
+    for (const patch of [
+      { BLOB_STORE_ID: undefined },
+      { OBJECT_STORAGE_PROVIDER: "s3" },
+      { QUEUE_PROVIDER: "pgboss" },
+      { DATABASE_URL: "postgresql://user:example@localhost/db" },
+    ]) {
+      expect(timestateApiEnvSchema.safeParse({ ...cloud, ...patch }).success).toBe(false);
+    }
   });
 
   it("supplies defaults", () => {

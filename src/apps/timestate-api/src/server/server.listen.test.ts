@@ -23,10 +23,15 @@ beforeEach(() => {
   mocks.createServer.mockReturnValue({ close: mocks.close });
   mocks.listen.mockResolvedValue(undefined);
 });
-function runtime() {
+function runtime(queueProvider: "pgboss" | "vercel" = "pgboss") {
   const hooks: Array<() => void | Promise<void>> = [];
   const host = {
-    env: { DATABASE_URL: "postgresql://localhost/test", PORT: 4001, HOSTNAME: "127.0.0.1" },
+    env: {
+      DATABASE_URL: "postgresql://localhost/test",
+      PORT: 4001,
+      HOSTNAME: "127.0.0.1",
+      QUEUE_PROVIDER: queueProvider,
+    },
     database: { db: {} },
     logger: { info: vi.fn(), error: vi.fn() },
     addShutdownHook: (hook: () => void | Promise<void>) => hooks.push(hook),
@@ -48,6 +53,15 @@ describe("API-owned queue startup and shutdown", () => {
     expect(mocks.close.mock.invocationCallOrder[0]).toBeLessThan(
       mocks.stop.mock.invocationCallOrder[0] ?? 0,
     );
+  });
+  it("does not start or stop pg-boss when the managed queue is selected", async () => {
+    const { host, hooks } = runtime("vercel");
+    await startServer(host);
+    expect(mocks.start).not.toHaveBeenCalled();
+    expect(mocks.listen).toHaveBeenCalledOnce();
+    await hooks[0]?.();
+    expect(mocks.close).toHaveBeenCalledOnce();
+    expect(mocks.stop).not.toHaveBeenCalled();
   });
   it("never listens when the queue cannot start", async () => {
     mocks.start.mockRejectedValueOnce(new Error("queue failed"));

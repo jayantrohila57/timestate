@@ -1,0 +1,21 @@
+{
+  "name": "@timestate/timestate-jobs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "check-types": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@timestate/feature-api-host": "workspace:*",
+    "@timestate/module-upload": "workspace:*"
+  },
+  "devDependencies": {
+    "@timestate/packages-typescript-config": "workspace:*",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

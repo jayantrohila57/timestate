@@ -18,6 +18,9 @@ function attachAppRpcServices(
     permissionPolicy: runtime.permissionPolicy,
     auditRecorder: runtime.auditRecorder,
     eventBus: runtime.events.eventBus,
+    ...(runtime.importWorkflowDispatcher
+      ? { importWorkflowDispatcher: runtime.importWorkflowDispatcher }
+      : {}),
   };
 }
 

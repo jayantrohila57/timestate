@@ -1,0 +1,41 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["sin1"],
+  "fluid": true,
+  "services": {
+    "web": {
+      "root": "src/apps/timestate-web",
+      "framework": "vite",
+      "buildCommand": "cd ../../.. && pnpm turbo run build --filter=@timestate/timestate-web...",
+      "outputDirectory": "dist",
+      "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+    },
+    "api": {
+      "root": "src/apps/timestate-api",
+      "framework": "fastify",
+      "entrypoint": "src/vercel.ts",
+      "buildCommand": "cd ../../.. && pnpm turbo run build --filter=@timestate/timestate-api..."
+    },
+    "jobs": {
+      "root": "src/apps/timestate-jobs",
+      "buildCommand": "cd ../../.. && pnpm turbo run build --filter=@timestate/timestate-jobs...",
+      "functions": {
+        "api/import-workflow.ts": {
+          "maxDuration": 300,
+          "experimentalTriggers": [
+            {
+              "type": "queue/v2beta",
+              "topic": "timestate-import-workflow-v1",
+              "retryAfterSeconds": 60
+            }
+          ]
+        }
+      }
+    }
+  },
+  "rewrites": [
+    { "source": "/api", "destination": { "service": "api" } },
+    { "source": "/api/(.*)", "destination": { "service": "api" } },
+    { "source": "/(.*)", "destination": { "service": "web" } }
+  ]
+}

@@ -2,7 +2,6 @@ import type { TimestateRpcContext } from "@timestate/packages-rpc";
 
 import { randomUUID } from "node:crypto";
 
-import { createObjectStorageService } from "@timestate/feature-object-storage";
 import { recordNotification } from "@timestate/module-notifications";
 import {
   checkStorageQuota,
@@ -32,8 +31,7 @@ const owner = (ctx: TimestateRpcContext) => {
 const missing = () => failed("Upload not found", { code: "NOT_FOUND" });
 const invalid = (message: string) => failed(message, { code: "VALIDATION_FAILED" });
 const active = (status: string) => status === "initiated" || status === "uploading";
-const storage = (ctx: TimestateRpcContext) =>
-  createObjectStorageService({ client: ctx.s3, bucket: ctx.objectStorage.bucket });
+const storage = (ctx: TimestateRpcContext) => ctx.objectStorage;
 async function notice(
   db: PrivateFilesExecutor,
   ownerId: string,

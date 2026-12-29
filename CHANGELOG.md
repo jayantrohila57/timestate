@@ -4,6 +4,15 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.41.0-alpha.12 - 2026-12-29
+
+### Added
+
+- Provision dedicated private Vercel Blob production storage with project-scoped OIDC; integrate an immutable, bounded, owner-authorized storage adapter while preserving local MinIO.
+- Integrate Vercel Queues and a private queue-triggered Function for import processing; preserve database state, retries, leases, idempotence and the local pg-boss worker.
+- Prepare three Vercel Services with same-origin Web/API ingress, private jobs, Singapore region and explicit cloud-provider validation. Add authenticated binary streaming for large file downloads and preserve chunked upload compatibility.
+- Add focused Blob, queue, private downloads and cloud configuration regressions. No deployment, private-data migration, or billing change.
+
 ## 0.41.0-alpha.11 - 2026-12-29
 
 ### Added

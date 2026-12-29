@@ -13,6 +13,7 @@ export type {
   QueueConnection,
 } from "./queue.types.js";
 
+export { QueueClient } from "@vercel/queue";
 export { policies, states } from "pg-boss";
 
 export { createPgBoss, startPgBoss, stopPgBoss } from "./queue.client.js";

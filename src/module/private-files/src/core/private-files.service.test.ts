@@ -29,8 +29,15 @@ describe("createPrivateFileService", () => {
         throw { $metadata: { httpStatusCode: 404 } };
       }
       return {
+        ContentLength: stored.byteLength,
         Body: {
-          transformToByteArray: async () => stored,
+          transformToWebStream: () =>
+            new ReadableStream<Uint8Array>({
+              start(controller) {
+                controller.enqueue(stored);
+                controller.close();
+              },
+            }),
         },
       };
     });
@@ -45,7 +52,7 @@ describe("createPrivateFileService", () => {
       store,
       policy: defaultPrivateFileUploadPolicy,
     });
-    return { service, bodies };
+    return { service, bodies, send, store };
   }
 
   it("stores a valid file for the owner and reads it back", async () => {
@@ -87,8 +94,8 @@ describe("createPrivateFileService", () => {
     expect(result.problem.code).toBe("FILE_VALIDATION_FAILED");
   });
 
-  it("denies reads by a different user", async () => {
-    const { service } = createFixtureService();
+  it("denies reads by a different user before touching storage", async () => {
+    const { service, send } = createFixtureService();
 
     const uploaded = await service.upload({
       ownerId: "user-a",
@@ -106,5 +113,31 @@ describe("createPrivateFileService", () => {
       return;
     }
     expect(read.problem.code).toBe("FILE_ACCESS_DENIED");
+    expect(send).toHaveBeenCalledTimes(1);
+  });
+
+  it("reads the existing legacy stored pathname and detects changed bytes", async () => {
+    const { service, store, bodies } = createFixtureService();
+    const uploaded = await service.upload({
+      ownerId: "user-a",
+      fileName: "dot.png",
+      declaredMimeType: "image/png",
+      body: TEST_PNG_BYTES,
+    });
+    if (!uploaded.ok) throw new Error("expected upload to succeed");
+    const legacyKey = "users/user-a/files/legacy/dot.png";
+    await store.save({ ...uploaded.value, objectKey: legacyKey });
+    bodies.set(legacyKey, TEST_PNG_BYTES);
+    expect(await service.read({ requesterId: "user-a", fileId: uploaded.value.id })).toMatchObject({
+      ok: true,
+    });
+
+    const tampered = Uint8Array.from(TEST_PNG_BYTES);
+    tampered[0] = 0;
+    bodies.set(legacyKey, tampered);
+    expect(await service.read({ requesterId: "user-a", fileId: uploaded.value.id })).toMatchObject({
+      ok: false,
+      problem: { code: "FILE_STORAGE_FAILED" },
+    });
   });
 });

@@ -9,9 +9,20 @@ export type RpcUser = {
   roles: readonly string[];
 };
 
+/** Provider-independent object service; clients never receive storage credentials or URLs. */
 export type RpcObjectStorage = {
   bucket: string;
   ensureBucket(): Promise<void>;
+  ping(): Promise<void>;
+  putObject(params: {
+    key: string;
+    body: Uint8Array | Buffer | string;
+    contentType?: string;
+  }): Promise<void>;
+  getObjectBody(key: string, maxBytes?: number): Promise<Uint8Array>;
+  deleteObject(key: string): Promise<void>;
+  objectExists(key: string): Promise<boolean>;
+  listObjectKeys(prefix?: string): Promise<string[]>;
 };
 
 /** Resolved display preferences on the HTTP request (see docs/i18n.md). */
@@ -60,6 +71,9 @@ export type TimestateRpcContext = {
   database: Database;
   s3: S3Client;
   objectStorage: RpcObjectStorage;
+  importWorkflowDispatcher?: (
+    items: readonly { itemId: string; generation: number }[],
+  ) => Promise<void>;
   ollama: OllamaClient;
   user: RpcUser | null;
   /** OAuth scopes apply only to bearer-authenticated MCP requests. */

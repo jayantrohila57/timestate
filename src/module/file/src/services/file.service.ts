@@ -3,7 +3,6 @@ import type { TimestateResponse } from "@timestate/packages-errors";
 import type { TimestateRpcContext } from "@timestate/packages-rpc";
 import type { StorageQuota } from "../schema/file.schema.js";
 
-import { createObjectStorageService } from "@timestate/feature-object-storage";
 import {
   checkStorageQuota,
   createPrivateFileService,
@@ -32,8 +31,14 @@ const owner = (ctx: TimestateRpcContext) => {
   if (!ctx.user) throw new Error("Authenticated user required");
   return ctx.user.id;
 };
-const objectService = (ctx: TimestateRpcContext) =>
-  createObjectStorageService({ client: ctx.s3, bucket: ctx.objectStorage.bucket });
+const objectService = (ctx: TimestateRpcContext) => ctx.objectStorage;
+const cloudInlineLimit = 3 * 1024 * 1024;
+function isCloudStorage(ctx: TimestateRpcContext) {
+  return (
+    (ctx.env as { OBJECT_STORAGE_PROVIDER?: string } | undefined)?.OBJECT_STORAGE_PROVIDER ===
+    "blob"
+  );
+}
 
 async function folderValid(db: PrivateFilesExecutor, ownerId: string, folderId?: string | null) {
   return folderId == null || (await repo.findFolder(db, ownerId, folderId)) !== undefined;
@@ -65,6 +70,8 @@ export const privateFilesService = {
   async uploadFile(ctx: TimestateRpcContext, body: UploadBody) {
     const ownerId = owner(ctx);
     const bytes = Buffer.from(body.contentBase64, "base64");
+    if (isCloudStorage(ctx) && bytes.length > cloudInlineLimit)
+      return invalid("Use the chunked upload workflow for files larger than 3 MiB");
     if (
       bytes.length === 0 ||
       bytes.length > maxInlineBytes ||
@@ -132,7 +139,7 @@ export const privateFilesService = {
     );
     return row ? success({ id, deleted: true as const }) : notFound();
   },
-  async downloadFile(ctx: TimestateRpcContext, id: string) {
+  async readFileBytes(ctx: TimestateRpcContext, id: string) {
     const ownerId = owner(ctx);
     const row = await repo.findFile(ctx.database.db, ownerId, id);
     if (!row) return notFound();
@@ -146,7 +153,18 @@ export const privateFilesService = {
       });
     return success({
       file: toFileRecord(row),
-      contentBase64: Buffer.from(result.value.body).toString("base64"),
+      bytes: result.value.body,
+    });
+  },
+  async downloadFile(ctx: TimestateRpcContext, id: string) {
+    const result = await this.readFileBytes(ctx, id);
+    if (result.status !== "success" || !result.data)
+      return failed(result.message, { code: result.error?.code ?? "FILE_STORAGE_FAILED" });
+    if (isCloudStorage(ctx) && result.data.bytes.length > cloudInlineLimit)
+      return invalid("Use the authenticated binary download endpoint for files larger than 3 MiB");
+    return success({
+      file: result.data.file,
+      contentBase64: Buffer.from(result.data.bytes).toString("base64"),
     });
   },
 };

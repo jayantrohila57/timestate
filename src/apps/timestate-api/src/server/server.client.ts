@@ -22,6 +22,7 @@ import {
 } from "@/rpc/rpc.context";
 import { rewriteLibraryUrl } from "@/rpc/rpc.library-compat.js";
 import { createAppRouter, createMcpCompatibilityRouter } from "@/rpc/rpc.router";
+import { registerFileContentRoute } from "./server.file-content.js";
 
 function headersFromMcpRequest(
   request: Request | undefined,
@@ -66,6 +67,7 @@ export function createServer(runtime: TimestateApiRuntime): FastifyInstance {
     },
   });
 
+  registerFileContentRoute(server, runtime);
   registerNotificationsStream(server, (request) => createTimestateRpcContext(runtime, request));
 
   registerAuthCallbackRoutes(server, runtime);

@@ -4,9 +4,8 @@ import type { CreateWorkflowBody, WorkflowFilter } from "./import-workflow.schem
 
 import { randomUUID } from "node:crypto";
 
-import { and, eq, inArray } from "drizzle-orm";
+import { and, eq, inArray, lt } from "drizzle-orm";
 
-import { createObjectStorageService } from "@timestate/feature-object-storage";
 import { recordNotification } from "@timestate/module-notifications";
 import {
   checkStorageQuota,
@@ -22,6 +21,7 @@ import {
   reserveUploadInTransaction,
   validateUploadIntent,
 } from "../services/upload.service.js";
+import { importQueueMessage } from "./import-workflow.dispatcher.js";
 import { type BatchRow, type WorkflowItemRow, workflowRepo } from "./import-workflow.repository.js";
 
 const missing = () => failed("Import workflow not found", { code: "NOT_FOUND" });
@@ -58,6 +58,69 @@ function mayCancel(s: string) {
     "needs_password",
   ].includes(s);
 }
+/** Serverless hosts have no local sweep. Reconcile upload and lost password state for this owner only. */
+async function reconcileCloudUploadStates(ctx: TimestateRpcContext, ownerId: string) {
+  await files.transaction(ctx.database, ownerId, async (tx) => {
+    const waiting = await tx
+      .select({ item: importWorkflowItem, upload: fileUpload })
+      .from(importWorkflowItem)
+      .innerJoin(
+        fileUpload,
+        and(eq(fileUpload.id, importWorkflowItem.uploadId), eq(fileUpload.ownerId, ownerId)),
+      )
+      .where(
+        and(
+          eq(importWorkflowItem.ownerId, ownerId),
+          eq(importWorkflowItem.status, "waiting_upload"),
+          inArray(fileUpload.status, ["completed", "canceled", "failed"]),
+        ),
+      )
+      .limit(100);
+    for (const { item, upload } of waiting) {
+      const terminalStatus = upload.status === "canceled" ? "canceled" : "failed";
+      const status =
+        upload.status === "completed" && upload.fileId ? "waiting_processing" : terminalStatus;
+      const [changed] = await tx
+        .update(importWorkflowItem)
+        .set({
+          status,
+          stage: status === "waiting_processing" ? "verifying" : "upload",
+          fileId: upload.fileId,
+          reasonCode: upload.errorCode,
+          updatedAt: new Date(),
+        })
+        .where(
+          and(
+            eq(importWorkflowItem.ownerId, ownerId),
+            eq(importWorkflowItem.id, item.id),
+            eq(importWorkflowItem.status, "waiting_upload"),
+          ),
+        )
+        .returning();
+      if (changed) await workflowNotice(tx, changed);
+    }
+    const stalePasswords = await tx
+      .update(importWorkflowItem)
+      .set({
+        status: "needs_password",
+        reasonCode: "PASSWORD_REQUIRED",
+        runToken: null,
+        leaseUntil: null,
+        updatedAt: new Date(),
+      })
+      .where(
+        and(
+          eq(importWorkflowItem.ownerId, ownerId),
+          eq(importWorkflowItem.status, "running"),
+          eq(importWorkflowItem.reasonCode, "PASSWORD_RESUME"),
+          lt(importWorkflowItem.leaseUntil, new Date()),
+        ),
+      )
+      .returning();
+    for (const item of stalePasswords) await workflowNotice(tx, item);
+  });
+}
+
 export const workflowService = {
   async create(ctx: TimestateRpcContext, body: CreateWorkflowBody) {
     const ownerId = owner(ctx);
@@ -126,7 +189,7 @@ export const workflowService = {
         const quota = await checkStorageQuota(
           tx,
           ownerId,
-          createObjectStorageService({ client: ctx.s3, bucket: ctx.objectStorage.bucket }),
+          ctx.objectStorage,
           body.files.reduce((sum, intent) => sum + intent.totalBytes, 0),
         );
         if (quota) return quota;
@@ -190,8 +253,19 @@ export const workflowService = {
               item.attempts > 0 ||
               ["queued", "running", "completed", "needs_password"].includes(item.status),
           )
-        )
+        ) {
+          // An explicit repeat also recovers queued work from an expired delivery/deployment.
+          await ctx.importWorkflowDispatcher?.(
+            items
+              .filter(
+                (item) =>
+                  item.status === "queued" ||
+                  (item.status === "running" && item.reasonCode !== "PASSWORD_RESUME"),
+              )
+              .map(importQueueMessage),
+          );
           return view(tx, ownerId, batch);
+        }
         const [started] = await tx
           .update(importWorkflowBatch)
           .set({ processingStartedAt: new Date() })
@@ -221,6 +295,7 @@ export const workflowService = {
             .set({ processingStartedAt: new Date() })
             .where(and(eq(importWorkflowBatch.ownerId, ownerId), eq(importWorkflowBatch.id, id)))
             .returning();
+      const dispatch: WorkflowItemRow[] = [];
       // Completed uploads may be observed before the periodic worker's status reconciliation.
       for (const item of pending) {
         const upload = uploads.find((row) => row.id === item.uploadId);
@@ -244,17 +319,23 @@ export const workflowService = {
             ),
           )
           .returning();
-        if (changed) await workflowNotice(tx, changed);
+        if (changed) {
+          await workflowNotice(tx, changed);
+          if (changed.status === "queued") dispatch.push(changed);
+        }
       }
+      await ctx.importWorkflowDispatcher?.(dispatch.map(importQueueMessage));
       return view(tx, ownerId, started ?? batch);
     });
   },
   async get(ctx: TimestateRpcContext, id: string) {
     const ownerId = owner(ctx);
+    if (ctx.importWorkflowDispatcher) await reconcileCloudUploadStates(ctx, ownerId);
     const batch = await workflowRepo.batch(ctx.database.db, ownerId, id);
     return batch ? view(ctx.database.db, ownerId, batch) : missing();
   },
   async list(ctx: TimestateRpcContext, filter: WorkflowFilter) {
+    if (ctx.importWorkflowDispatcher) await reconcileCloudUploadStates(ctx, owner(ctx));
     return success(
       await workflowRepo.list(ctx.database.db, owner(ctx), filter),
       "Import workflows retrieved",
@@ -294,6 +375,7 @@ export const workflowService = {
         .returning();
       if (!changed) return invalid("Import state changed; refresh and retry");
       await workflowNotice(tx, changed);
+      await ctx.importWorkflowDispatcher?.([importQueueMessage(changed)]);
       return view(tx, ownerId, batch);
     });
   },

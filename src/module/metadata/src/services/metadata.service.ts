@@ -3,7 +3,6 @@ import type { TimestateRpcContext } from "@timestate/packages-rpc";
 import { randomUUID } from "node:crypto";
 import { Worker } from "node:worker_threads";
 
-import { createObjectStorageService } from "@timestate/feature-object-storage";
 import {
   type FileRow,
   fileKind,
@@ -58,10 +57,7 @@ async function run(job: Job) {
   const { ctx, row, kind, attemptId } = job;
   let result: MetadataResult;
   try {
-    const storage = createObjectStorageService({
-      client: ctx.s3,
-      bucket: ctx.objectStorage.bucket,
-    });
+    const storage = ctx.objectStorage;
     const bytes = await storage.getObjectBody(row.objectKey);
     result = await inspectBytes(kind, bytes);
   } catch {
