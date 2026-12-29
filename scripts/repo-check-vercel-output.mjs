@@ -17,4 +17,4 @@ if (
 if (root.routes.some((route) => route.destination?.service === "jobs")) {
   throw new Error("Queue function must remain private");
 }
-console.log("Vercel output: Web, API, private queue trigger verified");
+console.log("Vercel backend output: API and private queue trigger verified");

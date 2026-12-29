@@ -4,6 +4,12 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.41.0-alpha.23 - 2026-12-29
+
+### Changed
+
+- Deploy the Vite frontend and Fastify backend to separate Vercel projects. Proxy same-origin API requests to `api.timestate.in`; retain the private Queue consumer and backend-only credentials.
+
 ## 0.41.0-alpha.22 - 2026-12-29
 
 ### Fixed

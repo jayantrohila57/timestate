@@ -2,8 +2,8 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 
 const html = readFileSync("src/apps/timestate-web/dist/index.html", "utf8");
-const config = JSON.parse(readFileSync("vercel.json", "utf8"));
-const policy = config.services.web.headers
+const config = JSON.parse(readFileSync("vercel.web.json", "utf8"));
+const policy = config.headers
   .flatMap(({ headers }) => headers)
   .find(({ key }) => key === "Content-Security-Policy")?.value;
 if (!policy) throw new Error("Missing Web Content Security Policy");
