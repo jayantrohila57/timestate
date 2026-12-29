@@ -38,3 +38,12 @@ export const useChangePersonalPassword = (scope: QueryScope) =>
   useKitMutation(scope, changePersonalPassword, ["auth", "activity"]);
 export const useRevokeOtherPersonalSessions = (scope: QueryScope) =>
   useKitMutation(scope, revokeOtherPersonalSessions, ["auth", "activity"]);
+
+export * from "./ai.contracts.js";
+
+import { updateAiPreference } from "./ai.contracts.js";
+
+export const useUpdateAiPreference = (scope: QueryScope) =>
+  useKitMutation(scope, updateAiPreference, ["auth"]);
+
+export { updateAiCredential } from "./ai.contracts.js";

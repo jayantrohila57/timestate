@@ -9,7 +9,7 @@ The local API exposes registered oRPC procedures at **`http://localhost:4001/api
 - The complete tool list is not public. Cookie-authenticated users discover up to 33 (`viewer`), 49 (`user`) or 62 (`admin`) tools. The same role and ownership restrictions apply to calls.
 - Bearer access additionally requires OAuth scopes. `mcp:read` permits read operations authorized by the user's role; `mcp:write` adds authorized mutations; `mcp:admin` adds administrative tools only for an actual administrator. Consent never elevates roles.
 - Anonymous clients receive an RFC 9728 `401` challenge with protected-resource metadata instead of tool discovery. Invalid or expired tokens are rejected. Neither credential exchange nor raw tokens are exposed as tools.
-- MCP and its authorization routes are loopback-only. The host checks peer, Host and Origin. Do not publish them through a proxy or forward them externally. The optional local browser gateway at `http://timestate.localhost` rejects MCP transport, OAuth and discovery paths rather than registering an alternate issuer or changing existing token audiences. Direct canonical localhost API access is unchanged.
+- MCP and its authorization routes are loopback-only. The host checks peer, Host and Origin. Do not publish them through a proxy or forward them externally. The native Web development proxy forwards only browser auth/JSON/SSE routes; MCP transport and discovery are available only at the canonical direct API origin.
 
 ## OAuth setup (Better Auth 1.7.29)
 

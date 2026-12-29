@@ -1,0 +1,2 @@
+ALTER TABLE "user_ai_preference" ADD COLUMN "provider" text DEFAULT 'ollama' NOT NULL;--> statement-breakpoint
+ALTER TABLE "user_ai_preference" ADD CONSTRAINT "user_ai_preference_provider_check" CHECK ("user_ai_preference"."provider" in ('ollama','google','gateway'));

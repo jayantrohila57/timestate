@@ -1,7 +1,10 @@
 services:
   timestate-postgres:
     container_name: timestate-postgres
-    image: postgres:19-alpine@sha256:cac45fb483caee3668946088a1c0532db89d5285c28dbfeac889b4068296e06f
+    image: timestate-postgres:19-pgvector-1.0.0
+    build:
+      context: .
+      dockerfile: Dockerfile
     ports:
       - "${POSTGRES_PORT:-4003}:5432"
     environment:

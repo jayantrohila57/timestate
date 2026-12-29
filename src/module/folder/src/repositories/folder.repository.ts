@@ -7,6 +7,7 @@ import { and, count, desc, eq, ilike, inArray, isNull } from "drizzle-orm";
 import {
   type FolderRow,
   type PrivateFilesExecutor,
+  privateFilesRepository,
   toFolderRecord,
 } from "@timestate/module-private-files";
 import { privateFile, privateFolder } from "@timestate/packages-db";
@@ -66,6 +67,7 @@ export const folderRepository = {
           .onConflictDoNothing({ target: [privateFolder.ownerId, privateFolder.systemKey] });
       }
     }
+    await privateFilesRepository.ensureUncategorizedFolder(db, ownerId);
     return conflicts;
   },
   async listFolders(db: PrivateFilesExecutor, ownerId: string, filter: ListFilter) {

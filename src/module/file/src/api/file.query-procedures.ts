@@ -9,12 +9,48 @@ import {
   fileRecordSchema,
   inputs,
   params,
+  storageQuotaSchema,
 } from "../schema/file.schema.js";
 import { privateFilesService } from "../services/file.service.js";
 import { examples } from "./file.route-support.js";
 
 export function fileQueryProcedures() {
   return {
+    fileStorageQuota: authenticatedProcedure
+      .meta(
+        restRoute(
+          "GET",
+          "/library/storage-quota",
+          "Library · Files",
+          routeDocs(
+            "Get owner storage quota",
+            {
+              limitBytes: 2000000000,
+              usedBytes: 0,
+              reservedBytes: 0,
+              remainingBytes: 2000000000,
+              segments: [],
+              typeSegments: [],
+            },
+            false,
+          ),
+        ),
+      )
+      .input(inputs.fileStorageQuota.clientSchema)
+      .output(timestateResponseSchema(storageQuotaSchema))
+      .handler(({ context, input }) =>
+        runEnvelope(
+          context,
+          { procedure: "library.fileStorageQuota" },
+          inputs.fileStorageQuota,
+          input,
+          () =>
+            privateFilesAction(context, "quota.file", undefined, () =>
+              privateFilesService.storageQuota(context),
+            ),
+        ),
+      ),
+
     fileList: authenticatedProcedure
       .meta(
         restRoute(

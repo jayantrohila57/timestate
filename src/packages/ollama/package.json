@@ -17,7 +17,8 @@
   },
   "dependencies": {
     "@timestate/packages-errors": "workspace:*",
-    "zod": "catalog:"
+    "zod": "catalog:",
+    "@timestate/packages-db": "workspace:*"
   },
   "devDependencies": {
     "@timestate/packages-typescript-config": "workspace:*",

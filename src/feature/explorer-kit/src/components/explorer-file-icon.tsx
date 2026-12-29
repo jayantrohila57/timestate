@@ -1,4 +1,8 @@
-import { FileType, type FileTypeProps, getFileType } from "./file-type.js";
+import {
+  FileType,
+  type FileTypeProps,
+  getFileType,
+} from "@timestate/packages-ui/components/file-type";
 
 export type ExplorerFileIconProps = Omit<FileTypeProps, "type"> & {
   name?: string | null | undefined;

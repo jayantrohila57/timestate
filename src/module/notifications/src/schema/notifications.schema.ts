@@ -8,6 +8,7 @@ export const notificationKinds = [
   "upload.completed",
   "upload.canceled",
   "upload.failed",
+  "import.workflow",
 ] as const;
 export const notificationKindSchema = z.enum(notificationKinds);
 export const notificationRecord = z.object({

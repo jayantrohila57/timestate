@@ -63,9 +63,9 @@ The [Web app](web-app.md) on port **4000** owns browser sign-in, sign-up and per
 
 The Web browser origin are explicitly validated and passed to CORS and Better Auth. RPC auth mutations reject untrusted origins; the browser uses credentialed fetch. Use a consistent `localhost` hostname so the existing HTTP-only API session is shared. Auth return targets are validated absolute URLs for configured app origins and protected paths, not arbitrary redirects. Sign-out revokes the central session; Web revalidates its guard and cached identity. MCP OAuth uses its existing separate protected API consent flow.
 
-### Optional loopback Nginx gateway
+### Direct loopback development
 
-Set `TIMESTATE_GATEWAY_ORIGIN=http://timestate.localhost` (or `https://timestate.localhost` for the trusted local TLS listener) on the API only when using the dedicated local Nginx gateway. Only one exact gateway origin is selected at a time. This exact origin joins the configured direct Web browser origin for credentialed CORS, oRPC origin checks and Better Auth trusted origins. Do not use wildcard hosts or trust arbitrary forwarded headers. Keep `BETTER_AUTH_URL=http://localhost:4001` and the API loopback listener unchanged: browser cookies are host-only and sessions on the two hostnames must authenticate separately. The TLS gateway applies the Secure cookie flag without changing the native HTTP API cookie or direct OAuth issuer. The gateway does not expose MCP, MCP OAuth or discovery routes; existing local MCP clients continue using their original issuer/resource unchanged. See [MCP](mcp.md).
+The native Web application uses `http://localhost:4000`; Vite forwards browser auth/JSON/SSE requests to the existing local API. Keep `BETTER_AUTH_URL=http://localhost:4001` and `TIMESTATE_WEB_ORIGIN=http://localhost:4000` in development. Browser requests use the Web origin and host-only cookie; direct MCP issuer and authorization checks remain separate on API port 4001. Production requires its explicitly configured HTTPS origins and secret. Do not trust wildcard hosts or arbitrary forwarded headers.
 
 Supply an explicit `BETTER_AUTH_SECRET` in production, including when starting the Compose API profile. The built-in secret is for local development and tests.
 

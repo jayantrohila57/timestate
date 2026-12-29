@@ -1,5 +1,7 @@
 import type { FileRecord, FolderRecord } from "../schema/private-files.schema.js";
 
+import { randomUUID } from "node:crypto";
+
 import { and, eq, isNull, sql } from "drizzle-orm";
 
 import { type Database, type Db, privateFile, privateFolder } from "@timestate/packages-db";
@@ -45,6 +47,27 @@ export const privateFilesRepository = {
       await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${ownerId}))`);
       return run(tx);
     });
+  },
+  async ensureUncategorizedFolder(db: PrivateFilesExecutor, ownerId: string) {
+    const where = and(activeFolder(ownerId), eq(privateFolder.systemKey, "uncategorized"));
+    const existing = (
+      await db.select({ id: privateFolder.id }).from(privateFolder).where(where)
+    )[0];
+    if (existing) return existing.id;
+    // The system identity is separate from a user-created folder with a matching name.
+    await db
+      .insert(privateFolder)
+      .values({
+        id: randomUUID(),
+        ownerId,
+        name: "Uncategorized",
+        parentId: null,
+        systemKey: "uncategorized",
+      })
+      .onConflictDoNothing({ target: [privateFolder.ownerId, privateFolder.systemKey] });
+    const created = (await db.select({ id: privateFolder.id }).from(privateFolder).where(where))[0];
+    if (!created) throw new Error("Uncategorized system folder not provisioned");
+    return created.id;
   },
   async findFile(db: PrivateFilesExecutor, ownerId: string, id: string) {
     return (

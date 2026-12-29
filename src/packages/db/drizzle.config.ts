@@ -8,6 +8,8 @@ if (!connectionString) {
 export default defineConfig({
   dialect: "postgresql",
   schema: [
+    "./src/db.ai-credentials.schema.ts",
+    "./src/db.ai.schema.ts",
     "./src/db.app-meta.schema.ts",
     "./src/db.audit.schema.ts",
     "./src/db.auth.schema.ts",
@@ -17,6 +19,8 @@ export default defineConfig({
     "./src/db.private-files.schema.ts",
     "./src/db.file-taxonomy.schema.ts",
     "./src/db.upload.schema.ts",
+    "./src/db.import-workflow.schema.ts",
+    "./src/db.rag.schema.ts",
   ],
   out: "./drizzle",
   dbCredentials: {

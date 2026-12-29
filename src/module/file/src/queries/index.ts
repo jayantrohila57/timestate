@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { fileDownload, fileGet, fileList } from "./contracts.js";
+import { fileDownload, fileGet, fileList, fileStorageQuota } from "./contracts.js";
 
 export const fileListQueryOptions = fileList.query;
 
@@ -24,3 +24,8 @@ export const useFileDownload = (...args: Parameters<typeof fileDownloadQueryOpti
   useQuery(fileDownloadQueryOptions(...args));
 
 export * from "./file.stats.query.js";
+
+export const fileStorageQuotaQueryOptions = fileStorageQuota.query;
+export const callFileStorageQuota = fileStorageQuota.callEnvelope;
+export const useFileStorageQuota = (...args: Parameters<typeof fileStorageQuota.query>) =>
+  useQuery(fileStorageQuota.query(...args));

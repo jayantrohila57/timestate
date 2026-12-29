@@ -1,12 +1,16 @@
 import type { PrivateFileStore } from "@timestate/module-private-files";
+import type { TimestateResponse } from "@timestate/packages-errors";
 import type { TimestateRpcContext } from "@timestate/packages-rpc";
+import type { StorageQuota } from "../schema/file.schema.js";
 
 import { createObjectStorageService } from "@timestate/feature-object-storage";
 import {
+  checkStorageQuota,
   createPrivateFileService,
   defaultPrivateFileUploadPolicy,
   fileKind,
   type PrivateFilesExecutor,
+  readStorageQuota,
   privateFilesRepository as repo,
   toFileRecord,
   validateStatementFormat,
@@ -69,7 +73,13 @@ export const privateFilesService = {
       return invalid("Invalid or oversized file data");
     return repo.transaction(ctx.database, ownerId, async (tx) => {
       if (!(await folderValid(tx, ownerId, body.folderId))) return notFound();
-      const result = await fileService(ctx, tx, body.folderId ?? null).upload({
+      const quota = await checkStorageQuota(tx, ownerId, objectService(ctx), bytes.length);
+      if (quota) return quota;
+      const result = await fileService(
+        ctx,
+        tx,
+        body.folderId ?? (await repo.ensureUncategorizedFolder(tx, ownerId)),
+      ).upload({
         ownerId,
         fileName: body.fileName,
         declaredMimeType: body.mimeType,
@@ -80,6 +90,17 @@ export const privateFilesService = {
       if (!row) throw new Error("Uploaded file record missing");
       return success(toFileRecord(row));
     });
+  },
+  async storageQuota(ctx: TimestateRpcContext): Promise<TimestateResponse<StorageQuota>> {
+    try {
+      return success(
+        await repo.transaction(ctx.database, owner(ctx), (tx) =>
+          readStorageQuota(tx, owner(ctx), objectService(ctx)),
+        ),
+      );
+    } catch {
+      return failed("Storage quota is unavailable; retry later", { code: "STORAGE_PING_FAILED" });
+    }
   },
   async listFiles(ctx: TimestateRpcContext, filter: FileListFilter) {
     if (!(await folderValid(ctx.database.db, owner(ctx), filter.folderId))) return notFound();

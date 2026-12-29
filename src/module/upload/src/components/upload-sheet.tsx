@@ -1,22 +1,29 @@
 import type { UploadSheetLabels } from "./upload-sheet-labels.js";
 
-import { UploaderLayout } from "@timestate/feature-uploader-kit/layout";
+import { UploaderQueueLayout } from "@timestate/feature-uploader-kit/queue";
+import { FileType, getFileType } from "@timestate/packages-ui/components/file-type";
 
 export type { UploadSheetLabels } from "./upload-sheet-labels.js";
 
-/** No transfer exists until the real uploader is connected; never fabricate progress or jobs. */
+/** Real transfer/workflow presentation, preserving the host’s approved COSS sheet geometry. */
 export function UploadSheetController({
   labels,
   direction,
+  onViewFiles,
+  onViewImportHistory,
 }: {
   labels: UploadSheetLabels;
   direction: "ltr" | "rtl";
+  onViewFiles: (batchId: string) => void;
+  onViewImportHistory: (batchId: string) => void;
 }) {
   return (
-    <UploaderLayout
+    <UploaderQueueLayout
+      onViewFiles={onViewFiles}
+      onViewImportHistory={onViewImportHistory}
       title={labels.title}
       description={labels.description}
-      status={{ phase: "idle", label: labels.idle }}
+      labels={labels.queue}
       idleLabel={labels.idle}
       sheetProps={{
         variant: "inset",
@@ -24,8 +31,17 @@ export function UploadSheetController({
         dir: direction,
         portalProps: { dir: "ltr", keepMounted: true },
       }}
-      sheetClassName="max-w-lg"
-      headerClassName="[&>div:first-child]:flex [&>div:first-child]:flex-col [&>div:first-child]:gap-2"
+      sheetClassName="max-w-xl"
+      renderFileIcon={({ name, mimeType }) => {
+        const type = getFileType(name);
+        return (
+          <FileType
+            type={type === "empty" && mimeType ? getFileType(mimeType) : type}
+            size="sm"
+            className="[--file-type-size:2.25rem]"
+          />
+        );
+      }}
       closeLabel={labels.close}
       minimizeLabel={labels.minimize}
       restoreLabel={labels.restore}

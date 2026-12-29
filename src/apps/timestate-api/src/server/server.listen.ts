@@ -1,6 +1,7 @@
 import type { TimestateApiRuntime } from "@/runtime/runtime.types";
 
 import { startQueueJobConsumer } from "@timestate/feature/queue-jobs";
+import { registerImportWorkflowWorker } from "@timestate/module/upload";
 import { listenFastify } from "@timestate/packages/fastify";
 
 import { createServer } from "@/server/server.client";
@@ -10,9 +11,10 @@ export async function startServer(runtime: TimestateApiRuntime): Promise<void> {
   const consumer = await startQueueJobConsumer({
     connectionString: runtime.env.DATABASE_URL,
     db: runtime.database.db,
+    registerDomainWorkers: (boss) => registerImportWorkflowWorker(boss, runtime),
     onError: (error) => runtime.logger.error({ err: error }, "queue consumer error"),
   });
-  runtime.logger.info("pg-boss probe consumer ready");
+  runtime.logger.info("pg-boss probe and import consumers ready");
   runtime.addShutdownHook(async () => {
     try {
       await server.close();

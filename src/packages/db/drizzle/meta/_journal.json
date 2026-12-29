@@ -71,6 +71,76 @@
       "when": 1798462259768,
       "tag": "0009_empty_lord_tyger",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798487578343,
+      "tag": "0010_great_spencer_smythe",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1798489665069,
+      "tag": "0011_bored_mac_gargan",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1798515342130,
+      "tag": "0012_reflective_carmella_unuscione",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1798516954226,
+      "tag": "0013_big_calypso",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1798517126295,
+      "tag": "0014_workflow_journal_order",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1798520084962,
+      "tag": "0015_harsh_shinko_yamashiro",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1798525098468,
+      "tag": "0016_needy_radioactive_man",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1798525153335,
+      "tag": "0017_glamorous_korath",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1798530193022,
+      "tag": "0018_freezing_norrin_radd",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1798531103003,
+      "tag": "0019_wakeful_the_renegades",
+      "breakpoints": true
     }
   ]
 }

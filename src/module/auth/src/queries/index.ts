@@ -58,3 +58,12 @@ export function useAccountMenuIdentity(scope: QueryScope, enabled = true) {
 
 export const usePersonalSessions = (...args: Parameters<typeof personalSessionList.query>) =>
   useQuery(personalSessionList.query(...args));
+
+export * from "./ai.contracts.js";
+
+import { aiPreference, aiUsage } from "./ai.contracts.js";
+
+export const useAiPreference = (...args: Parameters<typeof aiPreference.query>) =>
+  useQuery(aiPreference.query(...args));
+export const useAiUsage = (...args: Parameters<typeof aiUsage.query>) =>
+  useQuery(aiUsage.query(...args));

@@ -13,20 +13,15 @@ import {
   urlRegistry,
 } from "./url-registry.js";
 
-const origin = "https://timestate.localhost";
-const origins = { webOrigin: origin, gatewayOrigin: origin };
+const origin = "http://localhost:4000";
+const origins = { webOrigin: origin };
 const fallback = `${origin}/en-IN/overview`;
-describe("browser gateway navigation", () => {
+describe("direct Web navigation", () => {
   it.each(urlLocales)(
     "allows protected Web paths in %s and rejects retired Auth and Console",
     (locale) => {
       const auth = `${origin}/auth/${locale}/account/security/sessions`;
-      const web = absoluteAppHref(
-        "web",
-        routeHref(urlRegistry.web.overview, { locale }),
-        origin,
-        origin,
-      );
+      const web = absoluteAppHref("web", routeHref(urlRegistry.web.overview, { locale }), origin);
       const navigation = createAppBackNavigation("web", origins, fallback);
       expect(navigation.trustedHref(auth)).toBeUndefined();
       expect(navigation.trustedHref(web)).toBe(web);
@@ -72,17 +67,15 @@ function assertCanonicalRoute(app: UrlApp, route: RouteDefinition, id: string, l
   const bare = path.split(/[?#]/, 1)[0] ?? "";
   const allowed = route.access === "session";
   expect(isProtectedReturnPath(app, bare), id).toBe(allowed);
-  const gatewayHref = absoluteAppHref(app, path, origin, origin);
-  expect(safeAppReturnTo(gatewayHref, origins, fallback), id).toBe(
-    allowed ? gatewayHref : fallback,
-  );
+  const webHref = absoluteAppHref(app, path, origin);
+  expect(safeAppReturnTo(webHref, origins, fallback), id).toBe(allowed ? webHref : fallback);
   const directHref = absoluteAppHref(app, path, directOrigins.webOrigin);
   expect(safeAppReturnTo(directHref, directOrigins, directFallback), id).toBe(
     allowed ? directHref : directFallback,
   );
   const back = createAppBackNavigation(app, origins, fallback);
-  expect(back.trustedHref(gatewayHref), id).toBe(allowed ? gatewayHref : undefined);
-  expect(back.isSameAppHref(gatewayHref), id).toBe(allowed);
+  expect(back.trustedHref(webHref), id).toBe(allowed ? webHref : undefined);
+  expect(back.isSameAppHref(webHref), id).toBe(allowed);
 }
 
 describe("registry-driven protected return paths", () => {
@@ -111,8 +104,8 @@ describe("registry-driven protected return paths", () => {
           },
           { search: "folderId=existing", hash: "details" },
         );
-        const gatewayHref = absoluteAppHref(app, path, origin, origin);
-        expect(safeAppReturnTo(gatewayHref, origins, fallback), alias.path).toBe(gatewayHref);
+        const webHref = absoluteAppHref(app, path, origin);
+        expect(safeAppReturnTo(webHref, origins, fallback), alias.path).toBe(webHref);
       }
     }
   });
@@ -181,10 +174,10 @@ describe("registry-driven protected return paths", () => {
     expect(navigation.isSameAppHref(authHref)).toBe(false);
     for (const value of [
       "https://evil.test/auth/en-IN/account/profile",
-      "https://user:pass@timestate.localhost/auth/en-IN/account/profile",
-      "ftp://timestate.localhost/en-IN/overview",
-      "//timestate.localhost/en-IN/overview",
-      "https://timestate.localhost/auth/en-IN/account/%2Fprofile",
+      "http://user:pass@localhost:4000/auth/en-IN/account/profile",
+      "ftp://localhost:4000/en-IN/overview",
+      "//localhost:4000/en-IN/overview",
+      "http://localhost:4000/auth/en-IN/account/%2Fprofile",
     ])
       expect(safeAppReturnTo(value, origins, fallback)).toBe(fallback);
   });

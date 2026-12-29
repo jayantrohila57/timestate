@@ -21,7 +21,7 @@ const maxWorkers = 2;
 const maxPending = 64;
 const timeoutMs = 15_000;
 
-async function inspectBytes(kind: string, body: Uint8Array): Promise<MetadataResult> {
+export async function inspectBytes(kind: string, body: Uint8Array): Promise<MetadataResult> {
   return new Promise((resolve) => {
     let settled = false;
     const worker = new Worker(

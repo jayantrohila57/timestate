@@ -72,8 +72,8 @@ export function SettingsDialogHost({ locale, session }: { locale: string; sessio
       <div key={child.id} data-settings-card={child.id} className="min-w-0 w-full">
         <WorkspaceDialogPage title={t(child.titleKey)} description={t(child.descriptionKey)}>
           {(group.id === "preferences" && child.id !== settingsDialogItems.notifications.id) ||
-          group.id === "storageUsage" ? (
-            <SettingsContent page={child.id} locale={locale} />
+          group.id === "aiUsage" ? (
+            <SettingsContent page={child.id} locale={locale} session={session} />
           ) : (
             <AccountDialogContent
               page={child.id}

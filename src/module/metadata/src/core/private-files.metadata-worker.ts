@@ -56,7 +56,7 @@ async function inspect(): Promise<MetadataResult> {
         details: {
           formatConfirmed: true,
           pageCount: doc.numPages,
-          encrypted: (await doc.getPermissions()) !== null ? true : null,
+          encrypted: (await doc.getPermissions()) !== null,
           inspectedPages: count,
           textLayer,
           note: "Text-layer heuristic only; absent text may indicate scanned or blank pages.",

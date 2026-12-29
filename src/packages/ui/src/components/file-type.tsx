@@ -6,7 +6,7 @@ import type { ComponentProps, CSSProperties, ReactNode } from "react";
 
 import { cva, type VariantProps } from "class-variance-authority";
 
-import { cn } from "@timestate/packages-ui/lib/utils";
+import { cn } from "../lib/utils.js";
 
 /* -------------------------------------------------------------------------- */
 /*                                    Types                                   */

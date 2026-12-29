@@ -32,7 +32,8 @@
   },
   "scripts": {
     "build": "tsc",
-    "check-types": "tsc --noEmit"
+    "check-types": "tsc --noEmit",
+    "test": "vitest run src"
   },
   "dependencies": {
     "@timestate/feature-actions": "workspace:*",
@@ -47,18 +48,22 @@
     "@timestate/feature-object-storage": "workspace:*",
     "@timestate/packages-crypto": "workspace:*",
     "@timestate/module-notifications": "workspace:*",
+    "@timestate/module-metadata": "workspace:*",
+    "@timestate/packages-queue": "workspace:*",
     "@timestate/feature-query-kit": "workspace:*",
     "react": "catalog:",
     "@tanstack/react-query": "catalog:",
     "@timestate/feature-metrics": "workspace:*",
     "@timestate/packages-ui": "workspace:*",
     "lucide-react": "1.96.0",
-    "@timestate/feature-uploader-kit": "workspace:*"
+    "@timestate/feature-uploader-kit": "workspace:*",
+    "pdfjs-dist": "5.4.149"
   },
   "devDependencies": {
     "@timestate/packages-typescript-config": "workspace:*",
     "@types/node": "catalog:",
     "typescript": "catalog:",
-    "@types/react": "catalog:"
+    "@types/react": "catalog:",
+    "vitest": "catalog:"
   }
 }

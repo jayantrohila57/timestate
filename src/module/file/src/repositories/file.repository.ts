@@ -1,6 +1,6 @@
 import type { FileListFilter } from "@timestate/module-private-files/schemas";
 
-import { and, count, desc, eq, gte, ilike, inArray, isNull, lte, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, gte, ilike, inArray, isNull, lte, sql } from "drizzle-orm";
 
 import {
   type FileRow,
@@ -22,6 +22,9 @@ const literalLike = (name: string) => `%${name.replace(/[\\%_]/gu, (match) => `\
 export const fileRepository = {
   async listFiles(db: PrivateFilesExecutor, ownerId: string, filter: FileListFilter) {
     const kind = sql<string>`case lower(split_part(${privateFile.fileName}, '.', -1)) when 'jpg' then 'jpeg' when 'tif' then 'tiff' else lower(split_part(${privateFile.fileName}, '.', -1)) end`;
+    const sort = [];
+    if (filter.sortBy === "type") sort.push(asc(kind));
+    if (filter.sortBy === "size") sort.push(desc(privateFile.sizeBytes));
     const status = sql<string>`coalesce(${privateFileMetadata.status}, 'not_inspected')`;
     const tagIds = filter.tagIds ?? [];
     const tagWhere = tagIds.length
@@ -63,7 +66,7 @@ export const fileRepository = {
         .leftJoin(fileCategory, categoryJoin)
         .leftJoin(privateFileMetadata, metadataJoin)
         .where(where)
-        .orderBy(desc(privateFile.createdAt), privateFile.id)
+        .orderBy(...sort, desc(privateFile.createdAt), privateFile.id)
         .limit(filter.limit)
         .offset(filter.offset),
       db

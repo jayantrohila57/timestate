@@ -1,0 +1,2 @@
+ALTER TABLE "import_workflow_item" ADD COLUMN "client_file_id" text;--> statement-breakpoint
+CREATE UNIQUE INDEX "import_workflow_batch_client_file_unique" ON "import_workflow_item" USING btree ("batch_id","client_file_id");

@@ -25,3 +25,6 @@ src/infra/data/logs/
 # OS / editor
 .DS_Store
 Thumbs.db
+
+# Local mock-data corpus (small synthetic regression fixtures are tracked in source)
+/mock-data/

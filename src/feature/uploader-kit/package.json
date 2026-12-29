@@ -16,7 +16,19 @@
       "types": "./dist/uploader-layout.d.ts",
       "default": "./dist/uploader-layout.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./queue": {
+      "types": "./dist/uploader-queue.d.ts",
+      "default": "./dist/uploader-queue.js"
+    },
+    "./queue-provider": {
+      "types": "./dist/uploader-queue.provider.d.ts",
+      "default": "./dist/uploader-queue.provider.js"
+    },
+    "./types": {
+      "types": "./dist/uploader-queue.types.d.ts",
+      "default": "./dist/uploader-queue.types.js"
+    }
   },
   "scripts": {
     "build": "tsc",

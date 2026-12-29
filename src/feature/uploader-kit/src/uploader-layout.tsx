@@ -2,13 +2,12 @@
 
 import type { UploaderVisibility, UploaderWorkStatus } from "./uploader.store.js";
 
-import { Check, CircleAlert, Minus, Upload, X } from "lucide-react";
+import { Check, CircleAlert, Maximize2, Minus, Upload, X } from "lucide-react";
 import {
   type ComponentProps,
   type CSSProperties,
   type ReactNode,
   useEffect,
-  useId,
   useLayoutEffect,
   useRef,
   useState,
@@ -16,6 +15,7 @@ import {
 import { createPortal } from "react-dom";
 
 import { Button } from "@timestate/packages-ui/components/button";
+import { ButtonGroup } from "@timestate/packages-ui/components/button-group";
 import {
   Sheet,
   SheetContent,
@@ -23,6 +23,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@timestate/packages-ui/components/sheet";
+import { Tooltip, TooltipPopup, TooltipTrigger } from "@timestate/packages-ui/components/tooltip";
 
 import { useUploaderKit } from "./uploader.provider.js";
 
@@ -31,7 +32,14 @@ const morphDuration = 420;
 type Morph = "minimize" | "restore";
 
 function StatusIcon({ phase }: { phase: UploaderWorkStatus["phase"] }) {
-  const Icon = phase === "failed" ? CircleAlert : phase === "completed" ? Check : Upload;
+  const Icon =
+    phase === "canceled"
+      ? X
+      : phase === "failed" || phase === "attention"
+        ? CircleAlert
+        : phase === "completed"
+          ? Check
+          : Upload;
   return <Icon aria-hidden="true" className="size-5 shrink-0" />;
 }
 
@@ -51,6 +59,7 @@ export type UploaderLayoutProps = {
   status: UploaderWorkStatus;
   children?: ReactNode;
   footer?: ReactNode;
+  headerAction?: ReactNode;
   sheetProps?: Omit<
     ComponentProps<typeof SheetContent>,
     | "children"
@@ -117,6 +126,10 @@ function snapshot(element: HTMLElement, bounds: ReturnType<typeof measure>) {
   const copy = element.cloneNode(true) as HTMLElement;
   copy.removeAttribute("id");
   copy.removeAttribute("data-uploader-card");
+  for (const input of copy.querySelectorAll<HTMLInputElement>('input[type="password"]')) {
+    input.value = "";
+    input.removeAttribute("value");
+  }
   for (const node of copy.querySelectorAll("[id]")) node.removeAttribute("id");
   Object.assign(copy.style, {
     position: "absolute",
@@ -150,6 +163,7 @@ export function UploaderLayout({
   status,
   children,
   footer,
+  headerAction,
   sheetProps,
   sheetClassName,
   sheetStyle,
@@ -173,8 +187,6 @@ export function UploaderLayout({
   const card = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
-  const minimizeTip = useId();
-  const closeTip = useId();
   const [mounted, setMounted] = useState(false);
   const [nativeReady, setNativeReady] = useState(() => visibility !== "open");
   const [morph, setMorph] = useState<Morph | null>(null);
@@ -183,6 +195,14 @@ export function UploaderLayout({
   const visualHandoff = useRef<(() => void) | null>(null);
   const progress = status.phase === "idle" ? undefined : formatProgress(status.progress);
   const active = status.phase === "active";
+  const cardAppearance =
+    status.phase === "completed"
+      ? "border-emerald-600/45 bg-emerald-50 text-emerald-950 dark:bg-emerald-950 dark:text-emerald-100"
+      : status.phase === "attention"
+        ? "border-amber-600/45 bg-amber-50 text-amber-950 dark:bg-amber-950 dark:text-amber-100"
+        : status.phase === "failed" || status.phase === "canceled"
+          ? "border-destructive/45 bg-red-50 text-red-950 dark:bg-red-950 dark:text-red-100"
+          : "border-border bg-popover text-popover-foreground";
   const draft =
     status.phase === "idle" &&
     Number.isSafeInteger(status.draftCount) &&
@@ -198,6 +218,10 @@ export function UploaderLayout({
     (status.currentStep ?? 0) <= (status.totalSteps ?? 0)
       ? stepLabel(status.currentStep ?? 0, status.totalSteps ?? 0)
       : undefined;
+  // The bar represents acknowledged bytes, or the actual completed-unit count.
+  // A draft or a host that hasn't supplied a measurable total has no progress bar.
+  const measuredProgress =
+    progress ?? (steps ? ((status.currentStep ?? 0) / (status.totalSteps ?? 1)) * 100 : undefined);
 
   useEffect(() => {
     setMounted(true);
@@ -424,63 +448,73 @@ export function UploaderLayout({
               minimize();
             }
           }}
-          className={sheetClassName}
+          className={`bg-background! shadow-[0_12px_42px_rgb(0_0_0/0.18)]! dark:bg-sidebar! dark:shadow-[0_12px_42px_rgb(0_0_0/0.45)]! ${sheetClassName ?? ""}`}
           style={{
             ...sheetStyle,
             visibility: morph || visibility === "minimized" ? "hidden" : undefined,
           }}
         >
-          <SheetHeader className={`relative ${headerClassName ?? ""}`}>
-            <div className="min-w-0 pe-16">
-              <SheetTitle ref={heading} tabIndex={-1} className={titleClassName}>
+          <SheetHeader
+            className={`relative shrink-0 gap-1 border-b p-3 sm:px-4 ${headerClassName ?? ""}`}
+          >
+            <div className={`grid min-w-0 gap-1 ${headerAction ? "" : "pe-14"}`}>
+              <SheetTitle
+                ref={heading}
+                tabIndex={-1}
+                className={`text-[16px] font-semibold leading-tight ${headerAction ? "pe-20" : ""} ${titleClassName ?? ""}`}
+              >
                 {title}
               </SheetTitle>
-              <SheetDescription className={descriptionClassName}>{description}</SheetDescription>
+              <SheetDescription className={`text-xs leading-snug ${descriptionClassName ?? ""}`}>
+                {description}
+              </SheetDescription>
             </div>
-            <div
-              className={`absolute end-4 top-4 flex items-center gap-1 ${controlsClassName ?? ""}`}
+            <ButtonGroup
+              aria-label={title}
+              className={`absolute end-3 top-3 sm:end-4 ${controlsClassName ?? ""}`}
             >
-              <span className="group/uploader-control relative inline-flex">
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon-sm"
-                  aria-label={minimizeLabel}
-                  aria-describedby={minimizeTip}
-                  title={minimizeLabel}
-                  onClick={minimize}
-                >
-                  <Minus aria-hidden="true" />
-                </Button>
-                <span
-                  id={minimizeTip}
-                  role="tooltip"
-                  className="pointer-events-none invisible absolute end-0 top-full z-10 mt-1 whitespace-nowrap rounded-md bg-foreground px-2 py-1 text-xs text-background group-hover/uploader-control:visible group-focus-within/uploader-control:visible"
-                >
-                  {minimizeLabel}
-                </span>
-              </span>
-              <span className="group/uploader-control relative inline-flex">
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon-sm"
-                  aria-label={closeLabel}
-                  aria-describedby={closeTip}
-                  title={closeLabel}
-                  onClick={() => dismiss(active)}
-                >
-                  <X aria-hidden="true" />
-                </Button>
-                <span
-                  id={closeTip}
-                  role="tooltip"
-                  className="pointer-events-none invisible absolute end-0 top-full z-10 mt-1 whitespace-nowrap rounded-md bg-foreground px-2 py-1 text-xs text-background group-hover/uploader-control:visible group-focus-within/uploader-control:visible"
-                >
+              {headerAction}
+              <Tooltip>
+                <TooltipTrigger
+                  delay={200}
+                  closeOnClick
+                  render={
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="icon-sm"
+                      className="size-6 p-0 shadow-none [&_svg]:size-3.5"
+                      aria-label={minimizeLabel}
+                      onClick={minimize}
+                    >
+                      <Minus aria-hidden="true" className="size-3.5" />
+                    </Button>
+                  }
+                />
+                <TooltipPopup side="bottom">{minimizeLabel}</TooltipPopup>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger
+                  delay={200}
+                  closeOnClick
+                  render={
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="icon-sm"
+                      className="size-6 p-0 shadow-none [&_svg]:size-3.5"
+                      aria-label={closeLabel}
+                      onClick={() => dismiss(active)}
+                    >
+                      <X aria-hidden="true" className="size-3.5" />
+                    </Button>
+                  }
+                />
+                <TooltipPopup side="bottom" align="end">
                   {closeLabel}
-                </span>
-              </span>
-            </div>
+                </TooltipPopup>
+              </Tooltip>
+            </ButtonGroup>
           </SheetHeader>
           <div className={`min-h-0 flex-1 overflow-y-auto ${bodyClassName ?? ""}`}>{children}</div>
           {footer}
@@ -495,7 +529,9 @@ export function UploaderLayout({
             aria-label={[
               `${restoreLabel}: ${cardTitle}`,
               status.phase === "idle" ? (draft ?? idleLabel) : status.label,
-              status.phase !== "idle" ? status.stepLabel : undefined,
+              status.phase !== "idle" ? status.stepLabel : status.draftStatus,
+              status.summaryLabel,
+              status.cardStepLabel,
               steps,
               progress !== undefined ? `${progressLabel}: ${Math.round(progress)}%` : undefined,
             ]
@@ -503,7 +539,8 @@ export function UploaderLayout({
               .join(", ")}
             title={restoreLabel}
             data-uploader-card
-            className={`fixed z-40 flex size-28 shrink-0 flex-col items-start justify-center gap-1 whitespace-normal rounded-md border border-border bg-popover p-3 text-start text-popover-foreground shadow-lg outline-none focus-visible:ring-2 focus-visible:ring-ring ${cardClassName ?? ""}`}
+            data-work-phase={status.phase}
+            className={`fixed z-40 flex size-28 shrink-0 flex-col items-start justify-start gap-1 whitespace-normal rounded-md border p-2.5 text-start shadow-none! outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${cardAppearance} ${cardClassName ?? ""}`}
             style={{
               width: 112,
               height: 112,
@@ -514,19 +551,46 @@ export function UploaderLayout({
             }}
             onClick={open}
           >
-            <StatusIcon phase={status.phase} />
-            <span className="w-full truncate text-xs font-medium leading-tight">{cardTitle}</span>
-            <span className="w-full line-clamp-2 text-[0.625rem] leading-tight text-muted-foreground">
-              {status.phase === "idle" ? (draft ?? idleLabel) : (status.stepLabel ?? status.label)}
+            <span className="flex w-full items-center justify-between gap-1 [&_svg]:size-4">
+              <StatusIcon phase={status.phase} />
+              <Maximize2 aria-hidden="true" className="size-4 shrink-0 opacity-70" />
             </span>
+            <span className="w-full truncate text-[11px] font-medium leading-tight">
+              {cardTitle}
+            </span>
+            <span className="w-full line-clamp-2 text-[10px] leading-tight opacity-80">
+              {status.cardStepLabel && (
+                <span className="font-medium">{status.cardStepLabel} · </span>
+              )}
+              {status.phase === "idle"
+                ? (status.draftStatus ?? draft ?? idleLabel)
+                : (status.stepLabel ?? status.label)}
+            </span>
+            {status.summaryLabel && (
+              <span className="w-full truncate text-[10px] leading-tight opacity-80">
+                {status.summaryLabel}
+              </span>
+            )}
             {(progress !== undefined || steps) && (
-              <span className="flex w-full justify-between gap-1 text-[0.625rem] leading-tight tabular-nums">
+              <span className="mt-auto flex w-full justify-between gap-1 text-[10px] leading-tight tabular-nums">
                 {progress !== undefined && <span>{Math.round(progress)}%</span>}
                 {steps && (
                   <span>
                     {status.currentStep}/{status.totalSteps}
                   </span>
                 )}
+              </span>
+            )}
+            {measuredProgress !== undefined && (
+              <span
+                aria-hidden="true"
+                data-uploader-card-progress
+                className="block h-1 w-full shrink-0 overflow-hidden rounded-full bg-muted"
+              >
+                <span
+                  className={`block h-full rounded-full ${status.phase === "completed" ? "bg-emerald-600" : status.phase === "attention" ? "bg-amber-600" : status.phase === "failed" || status.phase === "canceled" ? "bg-destructive" : "bg-primary"}`}
+                  style={{ width: `${measuredProgress}%` }}
+                />
               </span>
             )}
           </button>,

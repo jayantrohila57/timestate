@@ -20,6 +20,12 @@ export {
 } from "./core/private-files.formats.js";
 export { createMemoryPrivateFileStore } from "./core/private-files.memory.js";
 export { defaultPrivateFileUploadPolicy } from "./core/private-files.policy.js";
+export {
+  calculateStorageQuota,
+  checkStorageQuota,
+  readStorageQuota,
+  storageEntitlementPolicy,
+} from "./core/private-files.quota.js";
 export { buildPrivateObjectKey, createPrivateFileService } from "./core/private-files.service.js";
 export {
   type FileRow,

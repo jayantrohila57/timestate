@@ -4,6 +4,19 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.41.0-alpha.10 - 2026-12-29
+
+### Added
+
+- Complete the resumable uploader, persistent Done dismissal, upload summary, document workflow journal, storage and AI usage settings.
+- Introduce the shared provider module with scoped encrypted credentials, per-purpose model selection, AI SDK integration and real provider/model/module token reporting in usage and activity views.
+- Add bounded XLSX extraction, selected-provider OCR for scanned and mixed PDFs and supported images, embeddings, evidence-gated categorization and protected category folder assignment.
+- Add synthetic regression fixtures and end-to-end verification of digital PDFs, Excel, scans and images. Keep the larger local mock-data corpus outside Git.
+
+### Migration
+
+- Apply additive Drizzle migrations through 0019. Set a protected `AI_CREDENTIAL_ENCRYPTION_KEY` for account key storage; no existing data is dropped.
+
 ## 0.41.0-alpha.9 - 2026-12-29
 
 ### Changed

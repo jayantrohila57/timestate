@@ -16,6 +16,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { getMessages } from "@timestate/feature-intl";
 import { MutationFeedbackProvider } from "@timestate/feature-query-kit";
 import { createSettingsDialogStore, useNavAccordion } from "@timestate/feature-shell-kit";
+import { aiPreference, aiUsage } from "@timestate/module-auth/client";
+import { fileStorageQuota } from "@timestate/module-file/client";
 import {
   isProtectedReturnPath,
   legalSupportGroups,
@@ -28,6 +30,7 @@ import {
   urlRegistry,
 } from "@timestate/packages-config/url-registry";
 
+import { authScope } from "@/lib/auth-scope";
 import { resolveLegacyWebHref } from "@/lib/section-routing";
 import { createAppRouter } from "@/router";
 
@@ -166,8 +169,8 @@ describe("modal-only account and settings", () => {
     expect(routeEntries("web")).toHaveLength(40);
     expect(routeEntries("web").filter(({ route }) => route.access === "session")).toHaveLength(36);
     const leaves = settingsDialogGroups.flatMap((group) => [...group.children]);
-    expect(leaves).toHaveLength(14);
-    expect(new Set(leaves.map((leaf) => leaf.id)).size).toBe(14);
+    expect(leaves).toHaveLength(15);
+    expect(new Set(leaves.map((leaf) => leaf.id)).size).toBe(15);
   });
 });
 
@@ -401,7 +404,60 @@ describe("single Web SPA route migration", () => {
       toJSON: () => ({}),
     });
     try {
-      const { view, router } = renderAt("/en-IN/overview");
+      const { view, router, queryClient } = renderAt("/en-IN/overview");
+      const scope = authScope("en-IN", "user-1");
+      const input = { query: {}, params: {}, body: {} };
+      const preferenceKey = aiPreference.key(scope, input),
+        usageKey = aiUsage.key(scope, input),
+        storageKey = fileStorageQuota.key(scope, input);
+      for (const key of [preferenceKey, usageKey, storageKey])
+        queryClient.setQueryDefaults(key, { staleTime: Infinity });
+      queryClient.setQueryData(preferenceKey, {
+        enabled: true,
+        provider: "ollama",
+        development: true,
+        credentials: [],
+        availability: { ollama: true, google: true, gateway: true },
+      });
+      queryClient.setQueryData(usageKey, {
+        period: "all_time",
+        calls: 1,
+        successful: 1,
+        failed: 0,
+        pending: 0,
+        inputTokens: null,
+        outputTokens: null,
+        embeddingTokens: 5,
+        knownTokenCalls: 1,
+        unknownTokenCalls: 0,
+        elapsedMs: 10,
+        allowanceTokens: 2000000,
+        chargedTokens: 5,
+        reservedTokens: 0,
+        remainingTokens: 1999995,
+        byModule: [],
+        byModelPurpose: [],
+        byModel: [],
+        byOperation: [
+          {
+            operation: "embedding",
+            calls: 1,
+            inputTokens: null,
+            outputTokens: null,
+            embeddingTokens: 5,
+            chargedTokens: 5,
+            reservedTokens: 0,
+          },
+        ],
+      });
+      queryClient.setQueryData(storageKey, {
+        limitBytes: 2000000000,
+        usedBytes: 1000,
+        reservedBytes: 0,
+        remainingBytes: 1999999000,
+        segments: [{ id: "uncategorized", bytes: 1000, count: 1 }],
+        typeSegments: [{ id: "pdf", bytes: 1000, count: 1 }],
+      });
       const trigger = await view.findByRole("button", { name: "Settings" });
       fireEvent.click(trigger);
       const dialog = await screen.findByRole("dialog", { name: "Settings" });
@@ -417,10 +473,10 @@ describe("single Web SPA route migration", () => {
           dialog.querySelectorAll('[data-slot="workspace-dialog-nav-group"] h3'),
           (heading) => heading.textContent,
         ),
-      ).toEqual(["Account", "Security", "Preferences", "Storage & Usage"]);
+      ).toEqual(["Account", "Security", "Preferences", "AI & Usage"]);
       expect(
         dialog.querySelectorAll('[data-slot="workspace-dialog-nav-group"] button'),
-      ).toHaveLength(14);
+      ).toHaveLength(15);
       expect(within(dialog).getByRole("button", { name: "Activity" })).toBeTruthy();
       expect(within(dialog).getByRole("button", { name: "Notifications" })).toBeTruthy();
       expect(within(dialog).getByRole("button", { name: "Profile" })).toBeTruthy();
@@ -440,8 +496,27 @@ describe("single Web SPA route migration", () => {
       expect(
         dialog.querySelectorAll('[data-settings-card] [data-slot="form-section"]'),
       ).toHaveLength(4);
+      expect(within(dialog).queryByRole("switch", { name: "Enable AI" })).toBeNull();
       expect(dialog.querySelectorAll('[data-settings-card] [data-slot="card"]')).toHaveLength(0);
       expect(within(dialog).getAllByText("Coming soon")).toHaveLength(3);
+      const aiGroup = dialog.querySelector<HTMLElement>(
+        '[data-slot="workspace-dialog-nav-group"][aria-label="AI & Usage"]',
+      );
+      expect(aiGroup).toBeTruthy();
+      expect(Array.from(aiGroup?.querySelectorAll("button") ?? [], (b) => b.textContent)).toEqual([
+        "AI Settings",
+        "Usage",
+        "Storage",
+      ]);
+      fireEvent.click(within(dialog).getByRole("button", { name: "AI Settings" }));
+      expect(dialog.querySelector("[data-settings-card]")?.getAttribute("data-settings-card")).toBe(
+        "aiSettings",
+      );
+      expect(
+        within(dialog).getByRole("switch", { name: "Enable AI" }).getAttribute("aria-checked"),
+      ).toBe("true");
+      expect(within(dialog).getByRole("option", { name: "Google Gemini" })).toBeTruthy();
+      expect(within(dialog).getByRole("option", { name: "Vercel AI Gateway" })).toBeTruthy();
       fireEvent.click(within(dialog).getByRole("button", { name: "Language & Region" }));
       expect(
         dialog.querySelectorAll('[data-settings-card] [data-slot="form-section"]'),
@@ -469,13 +544,12 @@ describe("single Web SPA route migration", () => {
       expect(within(dialog).getByText("Coming soon")).toBeTruthy();
       expect(dialog.querySelectorAll("[data-settings-card] button")).toHaveLength(0);
       fireEvent.click(within(dialog).getByRole("button", { name: "Usage" }));
-      expect(within(dialog).getByText("Coming soon")).toBeTruthy();
+      expect(within(dialog).getByRole("meter", { name: "Token allowance" })).toBeTruthy();
       expect(dialog.querySelector("[data-settings-card]")?.getAttribute("data-settings-card")).toBe(
         "usage",
       );
       fireEvent.click(within(dialog).getByRole("button", { name: "Storage" }));
-      expect(within(dialog).getByText("Coming soon")).toBeTruthy();
-      expect(dialog.querySelector('[data-slot="route-state-illustration"]')).toBeTruthy();
+      expect(within(dialog).getByRole("meter", { name: "Storage allowance" })).toBeTruthy();
       fireEvent.click(within(dialog).getByRole("button", { name: "Password" }));
       expect(dialog.querySelector("[data-settings-card]")?.getAttribute("data-settings-card")).toBe(
         settingsDialogItems.password.id,

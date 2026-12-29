@@ -1,4 +1,6 @@
-/** Presentation copy for the route scaffold; actual upload controls are deferred. */
+import type { UploaderQueueLabelOverrides } from "@timestate/feature-uploader-kit";
+
+/** Localized host presentation copy for the actual upload workflow. */
 export type UploadSheetLabels = {
   title: string;
   description: string;
@@ -9,4 +11,5 @@ export type UploadSheetLabels = {
   progress: string;
   step: (current: number, total: number) => string;
   draft: (count: number) => string;
+  queue: UploaderQueueLabelOverrides;
 };

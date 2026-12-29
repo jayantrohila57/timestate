@@ -883,7 +883,7 @@ function OwnerLibraryExplorer() {
             loading: t("loading"),
             error: t("error"),
             size: t("size"),
-            bytes: t("bytes"),
+            bytes: (count) => t("bytes", { count }),
             mimeType: t("mimeType"),
             updated: t("updated"),
             close: t("close"),

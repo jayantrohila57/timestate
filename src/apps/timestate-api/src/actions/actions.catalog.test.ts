@@ -19,6 +19,9 @@ describe("app action catalog", () => {
         "signin.auth",
         "session.auth",
         "get.profile",
+        "get.aipreference",
+        "update.aipreference",
+        "get.aiusage",
         "update.profile",
         "list.ownsessions",
         "revoke.ownsession",
@@ -53,6 +56,15 @@ describe("app action catalog", () => {
         "cancel.upload",
         "get.upload",
         "list.upload",
+        "create.import",
+        "get.import",
+        "list.import",
+        "start.import",
+        "retry.importitem",
+        "cancel.importitem",
+        "cancel.import",
+        "unlock.importitem",
+        "search.metadata",
         "list.notification",
         "count.notification",
         "read.notification",
@@ -80,6 +92,7 @@ describe("app action catalog", () => {
         "delete.folder",
         "upload.file",
         "list.file",
+        "quota.file",
         "get.file",
         "update.file",
         "delete.file",
@@ -97,6 +110,11 @@ describe("app action catalog", () => {
     expect(appPermissionPolicy.can(viewer, "list.folder")).toBe(true);
     expect(appPermissionPolicy.can(viewer, "upload.file")).toBe(false);
     expect(appPermissionPolicy.can(viewer, "download.file")).toBe(true);
+    expect(appPermissionPolicy.can(viewer, "get.import")).toBe(true);
+    expect(appPermissionPolicy.can(viewer, "search.metadata")).toBe(true);
+    expect(appPermissionPolicy.can(viewer, "create.import")).toBe(false);
+    expect(appPermissionPolicy.can(viewer, "start.import")).toBe(false);
+    expect(appPermissionPolicy.can(viewer, "unlock.importitem")).toBe(false);
     expect(appPermissionPolicy.can({ id: "user-1", roles: ["user"] }, "upload.file")).toBe(true);
   });
 

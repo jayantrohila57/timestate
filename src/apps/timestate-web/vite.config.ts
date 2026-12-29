@@ -10,17 +10,8 @@ import { startupShellPlugin } from "../../feature/shell-kit/src/startup-html.ts"
 
 const appRoot = path.dirname(fileURLToPath(import.meta.url));
 
-const { VITE_GATEWAY_ORIGIN: gateway } = process.env;
-if (
-  gateway &&
-  gateway !== "http://timestate.localhost" &&
-  gateway !== "https://timestate.localhost"
-)
-  throw new Error("Invalid Timestate gateway origin");
-const gatewayHost = gateway ? new URL(gateway).hostname : undefined;
-
 export default defineConfig({
-  base: gateway ? "/" : "/",
+  base: "/",
   plugins: [
     startupShellPlugin("web"),
     tanstackRouter({
@@ -44,6 +35,11 @@ export default defineConfig({
   server: {
     port: 4000,
     strictPort: true,
-    ...(gatewayHost ? { host: "127.0.0.1", allowedHosts: [gatewayHost] } : {}),
+    host: "127.0.0.1",
+    proxy: {
+      "/api/rpc": { target: "http://127.0.0.1:4001", changeOrigin: false },
+      "/api/rest": { target: "http://127.0.0.1:4001", changeOrigin: false },
+      "/api/auth": { target: "http://127.0.0.1:4001", changeOrigin: false },
+    },
   },
 });

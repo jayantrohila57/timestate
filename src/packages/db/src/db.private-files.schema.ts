@@ -22,7 +22,15 @@ export const privateFolder = pgTable(
     parentId: text("parent_id"),
     name: text("name").notNull(),
     systemKey: text("system_key", {
-      enum: ["banking", "credit_borrowing", "retirement", "investments", "insurance", "payments"],
+      enum: [
+        "banking",
+        "credit_borrowing",
+        "retirement",
+        "investments",
+        "insurance",
+        "payments",
+        "uncategorized",
+      ],
     }),
     createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
@@ -33,7 +41,7 @@ export const privateFolder = pgTable(
     uniqueIndex("private_folder_owner_system_key_uidx").on(table.ownerId, table.systemKey),
     check(
       "private_folder_system_root_check",
-      sql`${table.systemKey} is null or (${table.parentId} is null and ${table.deletedAt} is null and ${table.systemKey} in ('banking','credit_borrowing','retirement','investments','insurance','payments'))`,
+      sql`${table.systemKey} is null or (${table.parentId} is null and ${table.deletedAt} is null and ${table.systemKey} in ('banking','credit_borrowing','retirement','investments','insurance','payments','uncategorized'))`,
     ),
   ],
 );

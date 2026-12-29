@@ -16,7 +16,7 @@ const name = z
       !/[\\/]/u.test(v) && [...v].every((c) => c.charCodeAt(0) >= 32) && v !== "." && v !== "..",
     "Invalid file name",
   );
-const initiateBody = z.strictObject({
+export const initiateBody = z.strictObject({
   idempotencyKey: z.string().trim().min(1).max(100),
   fileName: name,
   mimeType: z.string().min(1).max(200),

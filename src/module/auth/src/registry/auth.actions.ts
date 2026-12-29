@@ -2,6 +2,30 @@ import { defineModuleActions } from "@timestate/feature-actions";
 
 export const authActions = defineModuleActions("auth", [
   {
+    id: "get.aipreference",
+    name: "Read AI preference",
+    description: "Read own AI preference",
+    resource: "aipreference",
+    operation: "get",
+    audit: false,
+  },
+  {
+    id: "update.aipreference",
+    name: "Update AI preference",
+    description: "Change own AI preference",
+    resource: "aipreference",
+    operation: "update",
+    audit: true,
+  },
+  {
+    id: "get.aiusage",
+    name: "Read AI usage",
+    description: "Read own AI usage and limits",
+    resource: "aiusage",
+    operation: "get",
+    audit: false,
+  },
+  {
     id: "get.profile",
     name: "Read profile",
     description: "Read own personal profile",

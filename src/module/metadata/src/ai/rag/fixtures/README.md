@@ -1,0 +1,1 @@
+All files here are synthetic examples created for Timestate's mock-data catalog. They contain no actual financial or customer information. They are fixed fixtures for workbook and OCR preparation regressions.

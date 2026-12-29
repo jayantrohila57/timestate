@@ -17,57 +17,20 @@ export const browserOriginSchema = z
   }, "An HTTP(S) origin without credentials, path, query or fragment is required")
   .transform((value) => new URL(value).origin);
 
-export const gatewayOriginSchema = z.enum([
-  "http://timestate.localhost",
-  "https://timestate.localhost",
-]);
-
 export const authAppOriginsSchema = z.object({
-  VITE_GATEWAY_ORIGIN: gatewayOriginSchema.optional(),
-  VITE_API_ORIGIN: browserOriginSchema.default("http://localhost:4001"),
+  VITE_API_ORIGIN: browserOriginSchema.default("http://localhost:4000"),
   VITE_WEB_ORIGIN: browserOriginSchema.default("http://localhost:4000"),
 });
-export type AuthAppOrigins = {
-  webOrigin: string;
-  gatewayOrigin?: string | undefined;
-};
-
-/** The gateway is opt-in; independent developer ports retain their original defaults. */
-export function withGatewayOrigins<T extends z.infer<typeof authAppOriginsSchema>>(env: T): T {
-  const gateway = env.VITE_GATEWAY_ORIGIN;
-  if (!gateway) return env;
-  return {
-    ...env,
-    VITE_API_ORIGIN: gateway,
-    VITE_WEB_ORIGIN: gateway,
-  };
-}
-
-export function appBasepath(_app: UrlApp, _gatewayOrigin?: string): string {
+export type AuthAppOrigins = { webOrigin: string };
+export function appBasepath(_app: UrlApp): string {
   return "/";
 }
-
-/** Registry paths stay app-relative; only browser-facing links gain the gateway mount. */
-export function publicAppPath(app: UrlApp, path: string, gatewayOrigin?: string): string {
+export function publicAppPath(_app: UrlApp, path: string): string {
   if (!path.startsWith("/") || path.startsWith("//")) throw new Error("Invalid app path");
-  const basepath = appBasepath(app, gatewayOrigin);
-  return basepath === "/" ? path : `${basepath}${path}`;
+  return path;
 }
-
-export function absoluteAppHref(
-  app: UrlApp,
-  path: string,
-  origin: string,
-  gatewayOrigin?: string,
-): string {
-  return new URL(publicAppPath(app, path, gatewayOrigin), browserOriginSchema.parse(origin)).href;
-}
-
-function internalReturnPath(app: UrlApp, pathname: string, gatewayOrigin?: string) {
-  const basepath = appBasepath(app, gatewayOrigin);
-  if (basepath === "/") return pathname;
-  if (!pathname.startsWith(`${basepath}/`)) return undefined;
-  return pathname.slice(basepath.length);
+export function absoluteAppHref(app: UrlApp, path: string, origin: string): string {
+  return new URL(publicAppPath(app, path), browserOriginSchema.parse(origin)).href;
 }
 
 function trustedReturnTo(value: string, origins: AuthAppOrigins): string | undefined {
@@ -92,7 +55,7 @@ function trustedReturnTo(value: string, origins: AuthAppOrigins): string | undef
     const rules = [{ origin: browserOriginSchema.parse(origins.webOrigin), app: "web" }] as const;
     if (
       !rules.some((rule) => {
-        const pathname = internalReturnPath(rule.app, url.pathname, origins.gatewayOrigin);
+        const pathname = url.pathname;
         return (
           rule.origin === url.origin &&
           pathname !== undefined &&
@@ -136,7 +99,7 @@ export function createAppBackNavigation(
       const trusted = trustedReturnTo(href, origins);
       if (!trusted) return false;
       const url = new URL(trusted);
-      const pathname = internalReturnPath(app, url.pathname, origins.gatewayOrigin);
+      const pathname = url.pathname;
       return (
         url.origin === browserOriginSchema.parse(appOrigin) &&
         pathname !== undefined &&
@@ -151,15 +114,12 @@ export function buildAuthUrl(
   locale: string,
   mode: "sign-in" | "sign-up",
   returnTo?: string,
-  gatewayOrigin?: string,
 ): string {
   const target = {
     "sign-in": urlRegistry.web.signIn,
     "sign-up": urlRegistry.web.signUp,
   }[mode];
-  const url = new URL(
-    absoluteAppHref("web", routeHref(target, { locale }), webOrigin, gatewayOrigin),
-  );
+  const url = new URL(absoluteAppHref("web", routeHref(target, { locale }), webOrigin));
   if (returnTo) url.searchParams.set("returnTo", returnTo);
   return url.href;
 }

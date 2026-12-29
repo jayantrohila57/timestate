@@ -1,6 +1,12 @@
 import { defineQueryProcedure } from "@timestate/feature-query-kit";
 
-import { downloadSchema, fileListSchema, fileRecordSchema, inputs } from "../schema/file.schema.js";
+import {
+  downloadSchema,
+  fileListSchema,
+  fileRecordSchema,
+  inputs,
+  storageQuotaSchema,
+} from "../schema/file.schema.js";
 
 export const fileList = defineQueryProcedure(
   "file",
@@ -21,4 +27,12 @@ export const fileDownload = defineQueryProcedure(
   "library/fileDownload",
   inputs.fileDownload,
   downloadSchema,
+);
+
+export type { StorageQuota } from "../schema/file.schema.js";
+export const fileStorageQuota = defineQueryProcedure(
+  "file",
+  "library/fileStorageQuota",
+  inputs.fileStorageQuota,
+  storageQuotaSchema,
 );

@@ -86,6 +86,14 @@ export const fileActions = defineModuleActions("file", [
     },
   },
   {
+    id: "quota.file",
+    name: "Storage quota",
+    description: "Owner storage entitlement, retained usage, and outstanding reservations",
+    resource: "file",
+    operation: "quota",
+    audit: false,
+  },
+  {
     id: "stats.files",
     name: "Files stats",
     description: "Authenticated files statistics",
@@ -95,4 +103,10 @@ export const fileActions = defineModuleActions("file", [
     mcp: { enabled: true, name: "stats_files", readOnly: true, rpcPath: ["stats", "files"] },
   },
 ]);
-export const fileReadActions = ["list.file", "get.file", "download.file", "stats.files"] as const;
+export const fileReadActions = [
+  "list.file",
+  "get.file",
+  "download.file",
+  "stats.files",
+  "quota.file",
+] as const;

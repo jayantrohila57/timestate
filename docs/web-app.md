@@ -142,8 +142,10 @@ The Web Masters navigation group has one Institutions page (`/$locale/masters/in
 
 Import History is the existing `/$locale/library/history` navigation page; it remains an illustrated setup scaffold, not a live history table. The authenticated Web shell now owns one actor-scoped Uploader Kit provider. Its reusable layout is lazily mounted on first upload intent, using the same Zustand visibility state (closed/open/minimized). The actual local host supplies honest idle status only; no picker, transfer, progress, jobs or processing are activated. Minimize/outside/Escape transitions to the bottom-right card and restoring reopens the same layout. Idle X closes; future active X minimizes. Shared COSS Button/Sheet stay unchanged.
 
+Uploader summary acknowledgement is scoped to the authenticated account in the current browser: Done resets the local conversation and suppresses automatic reopening of a password-deferred summary after reload. Pending transfer and processing work still recovers, and Import History remains the authoritative place to reopen acknowledged imports. Only opaque batch identifiers are persisted locally; files, passwords and document content are not persisted by this preference.
+
 The locale root renders a minimal public Get Started landing for anonymous visitors and redirects signed-in users to Overview.
 
 ### Account, Settings and Legal & Privacy
 
-Settings is a single authenticated shell modal, not a URL family. Account, Security (including Privacy & Data), Preferences and Storage & Usage use typed modal destinations. Legal & Support is a separate authenticated shell modal, with no standalone route. No old Auth or retired Settings URLs redirect.
+Settings is a single authenticated shell modal, not a URL family. Account, Security (including Privacy & Data), Preferences and AI & Usage use typed modal destinations. AI & Usage contains AI Settings, Usage and Storage; AI enablement and provider selection are not part of appearance preferences. Legal & Support is a separate authenticated shell modal, with no standalone route. No old Auth or retired Settings URLs redirect.

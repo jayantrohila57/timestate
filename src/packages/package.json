@@ -18,7 +18,8 @@
     "@timestate/packages-utils": "workspace:*",
     "@timestate/packages-mcp": "workspace:*",
     "@timestate/packages-fastify": "workspace:*",
-    "@timestate/packages-ui": "workspace:*"
+    "@timestate/packages-ui": "workspace:*",
+    "@timestate/packages-ai-provider": "workspace:*"
   },
   "exports": {
     "./errors": {
@@ -89,6 +90,10 @@
     "./typescript-config/library.json": "./typescript-config/library.json",
     "./typescript-config/strict.json": "./typescript-config/strict.json",
     "./typescript-config/package.json": "./typescript-config/package.json",
-    "./ui/globals.css": "./ui/src/styles/globals.css"
+    "./ui/globals.css": "./ui/src/styles/globals.css",
+    "./ai-provider": {
+      "types": "./ai-provider/dist/index.d.ts",
+      "default": "./ai-provider/dist/index.js"
+    }
   }
 }

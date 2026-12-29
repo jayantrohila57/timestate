@@ -47,7 +47,7 @@ export type RouteIcon =
   | "clipboard-list";
 export type RouteCountSource =
   | "library.files.total"
-  | "library.uploads.total"
+  | "library.imports.total"
   | "auth.notifications.unread"
   | "auth.activity.total";
 export type RouteCountPlacement = "sidebar" | "tab" | "breadcrumb" | "search";
@@ -541,7 +541,7 @@ export const urlRegistry = {
     history: {
       path: "/$locale/library/history",
       count: {
-        source: "library.uploads.total",
+        source: "library.imports.total",
         placements: ["sidebar", "tab", "breadcrumb", "search"],
         labelKey: "Shell.itemCount",
       },
@@ -810,6 +810,13 @@ export const settingsDialogItems = {
     descriptionKey: "AuthSections.privacyDataDescription",
     icon: "shield",
   },
+  aiSettings: {
+    id: "aiSettings",
+    labelKey: "AuthSections.aiSettingsTitle",
+    titleKey: "AuthSections.aiSettingsTitle",
+    descriptionKey: "AuthSections.aiSettingsDescription",
+    icon: "settings",
+  },
   usage: {
     id: "usage",
     labelKey: "AuthSections.usage",
@@ -1018,9 +1025,13 @@ export const settingsDialogGroups = [
     ],
   },
   {
-    id: "storageUsage",
-    labelKey: "AuthSections.storageUsage",
-    children: [settingsDialogItems.storage, settingsDialogItems.usage],
+    id: "aiUsage",
+    labelKey: "AuthSections.aiUsageGroup",
+    children: [
+      settingsDialogItems.aiSettings,
+      settingsDialogItems.usage,
+      settingsDialogItems.storage,
+    ],
   },
 ] as const;
 freezeRouteMetadata(settingsDialogGroups);

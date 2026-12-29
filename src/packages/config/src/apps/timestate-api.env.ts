@@ -34,14 +34,17 @@ export const timestateApiEnvSchema = z
     S3_REGION: s3ClientConfigSchema.shape.region.default("us-east-1"),
     S3_BUCKET: s3BucketSchema.default("timestate"),
     OLLAMA_BASE_URL: ollamaBaseUrlSchema.default("http://localhost:4006"),
+    AI_CREDENTIAL_ENCRYPTION_KEY: z
+      .string()
+      .regex(/^[A-Za-z0-9+/]{43}=$/u)
+      .optional(),
+    AI_GATEWAY_API_KEY: z.string().trim().min(1).optional(),
+    GOOGLE_GENERATIVE_AI_API_KEY: z.string().trim().min(1).optional(),
+    GEMINI_API_KEY: z.string().trim().min(1).optional(),
     BETTER_AUTH_SECRET: betterAuthSecretSchema.default(developmentAuthSecret),
     BETTER_AUTH_URL: betterAuthUrlSchema.default("http://localhost:4001"),
     /** Browser SPA origin (`@timestate/timestate-web`) — CORS and Better Auth trustedOrigins. */
     TIMESTATE_WEB_ORIGIN: browserOriginSchema.default("http://localhost:4000"),
-    /** Optional exact local browser gateway; never an alternate MCP issuer. */
-    TIMESTATE_GATEWAY_ORIGIN: z
-      .enum(["http://timestate.localhost", "https://timestate.localhost"])
-      .optional(),
   })
   .refine(
     (env) => env.NODE_ENV !== "production" || env.BETTER_AUTH_SECRET !== developmentAuthSecret,
@@ -59,12 +62,9 @@ export function timestateApiDirectBrowserOrigins(
   return [env.TIMESTATE_WEB_ORIGIN];
 }
 
-/** Browser-only gateway adds one exact origin without changing direct MCP authorization. */
+/** One configured Web origin; direct MCP issuer remains the API origin. */
 export function timestateApiBrowserOrigins(
-  env: Pick<TimestateApiEnv, "TIMESTATE_WEB_ORIGIN" | "TIMESTATE_GATEWAY_ORIGIN">,
+  env: Pick<TimestateApiEnv, "TIMESTATE_WEB_ORIGIN">,
 ): readonly string[] {
-  const direct = timestateApiDirectBrowserOrigins(env);
-  return env.TIMESTATE_GATEWAY_ORIGIN
-    ? [...new Set([...direct, env.TIMESTATE_GATEWAY_ORIGIN])]
-    : direct;
+  return timestateApiDirectBrowserOrigins(env);
 }

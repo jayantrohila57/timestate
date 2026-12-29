@@ -14,3 +14,5 @@ export {
   type LibraryNewFolderDialogProps,
   type LibraryNewFolderLabels,
 } from "./library-new-folder-dialog.js";
+export { PersonalStorageFiles, type StorageFileSort } from "./storage-files.js";
+export { PersonalStorageCategoryBreakdown, PersonalStorageQuota } from "./storage-quota.js";

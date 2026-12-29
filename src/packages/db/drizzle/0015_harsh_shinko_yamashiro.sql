@@ -1,0 +1,1 @@
+ALTER TABLE "import_workflow_batch" ADD COLUMN "processing_started_at" timestamp with time zone;

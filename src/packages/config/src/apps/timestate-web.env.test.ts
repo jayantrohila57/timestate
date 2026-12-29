@@ -3,10 +3,10 @@ import { describe, expect, it } from "vitest";
 import { parseWebClientEnv } from "./timestate-web.env.js";
 
 describe("parseWebClientEnv", () => {
-  it("defaults API origin for local dev", () => {
+  it("defaults to same-origin API proxy for local dev", () => {
     expect(parseWebClientEnv({ MODE: "development" })).toEqual({
       MODE: "development",
-      VITE_API_ORIGIN: "http://localhost:4001",
+      VITE_API_ORIGIN: "http://localhost:4000",
       VITE_WEB_ORIGIN: "http://localhost:4000",
     });
   });

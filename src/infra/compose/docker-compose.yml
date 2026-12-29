@@ -13,4 +13,3 @@ include:
   - path: services/backup/compose.yml
   - path: services/timestate-api/compose.yml
   - path: services/timestate-web/compose.yml
-  - path: services/gateway/compose.yml

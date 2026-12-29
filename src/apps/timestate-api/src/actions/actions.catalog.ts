@@ -18,6 +18,9 @@ import { userActions } from "@timestate/module/user";
 const authenticatedPlatformActions = [
   "session.auth",
   "get.profile",
+  "get.aipreference",
+  "update.aipreference",
+  "get.aiusage",
   "update.profile",
   "list.ownsessions",
   "revoke.ownsession",

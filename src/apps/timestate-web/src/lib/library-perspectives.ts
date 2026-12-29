@@ -38,7 +38,9 @@ export function useLibraryCategoryListing({
   onRetryRoot,
 }: Common & { rootBranch?: FolderBranch | undefined; onRetryRoot: () => void }) {
   // Virtual views use real owner-scoped records without modifying the physical tree.
-  const domainRoots = (rootBranch?.items ?? []).filter((node) => node.systemKey);
+  const domainRoots = (rootBranch?.items ?? []).filter(
+    (node) => node.systemKey && node.systemKey !== "uncategorized",
+  );
   const categoryKey = (parentId: string) => JSON.stringify(["categories", parentId, q]);
   const categoryPages = enabled
     ? domainRoots.flatMap((root) =>

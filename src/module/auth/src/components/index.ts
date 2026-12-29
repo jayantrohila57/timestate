@@ -7,6 +7,7 @@ export {
   PersonalProfile,
   PersonalSessions,
 } from "./personal-account.js";
+export { PersonalAiPreference, PersonalAiUsage } from "./personal-ai-settings.js";
 export {
   PersonalAppearance,
   PersonalCurrencyFormats,

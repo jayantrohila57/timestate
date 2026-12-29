@@ -34,6 +34,7 @@ const systemRootOrder = [
   "investments",
   "insurance",
   "payments",
+  "uncategorized",
 ];
 
 function rootOrder(node: FolderNode) {

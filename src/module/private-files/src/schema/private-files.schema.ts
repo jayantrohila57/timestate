@@ -34,6 +34,9 @@ export const knownCategories = [
   "fixed_deposit",
   "savings",
   "investment",
+  "retirement",
+  "insurance",
+  "payment",
   "tax",
   "receipt",
   "other",
@@ -51,6 +54,41 @@ export const knownKinds = [
   "bmp",
   "gif",
 ] as const;
+export const storageQuotaSegmentId = z.enum([
+  ...knownCategories,
+  "uncategorized",
+  "trash",
+  "staging",
+  "reserved",
+]);
+export const storageQuotaSegmentSchema = z.object({
+  id: storageQuotaSegmentId,
+  bytes: z.number().int().nonnegative(),
+  count: z.number().int().nonnegative(),
+});
+export const storageQuotaTypeSegmentId = z.enum([
+  ...knownKinds,
+  "unknown",
+  "trash",
+  "staging",
+  "reserved",
+]);
+export const storageQuotaTypeSegmentSchema = storageQuotaSegmentSchema.extend({
+  id: storageQuotaTypeSegmentId,
+});
+export type StorageQuotaTypeSegment = z.infer<typeof storageQuotaTypeSegmentSchema>;
+export const storageQuotaSchema = z.object({
+  limitBytes: z.number().int().nonnegative(),
+  usedBytes: z.number().int().nonnegative(),
+  reservedBytes: z.number().int().nonnegative(),
+  remainingBytes: z.number().int().nonnegative(),
+  segments: z.array(storageQuotaSegmentSchema).max(storageQuotaSegmentId.options.length),
+  typeSegments: z
+    .array(storageQuotaTypeSegmentSchema)
+    .max(storageQuotaTypeSegmentId.options.length),
+});
+export type StorageQuota = z.infer<typeof storageQuotaSchema>;
+export type StorageQuotaSegment = z.infer<typeof storageQuotaSegmentSchema>;
 export const knownInspectionStatuses = [
   "not_inspected",
   "inspecting",
@@ -69,6 +107,7 @@ export const fileFilter = filter
       .optional(),
     tagMode: z.enum(["all", "any"]).default("all"),
     kind: z.enum(knownKinds).optional(),
+    sortBy: z.enum(["type", "size", "uploaded"]).optional(),
     inspectionStatus: z.enum(knownInspectionStatuses).optional(),
     createdFrom: z.iso.datetime().optional(),
     createdTo: z.iso.datetime().optional(),
@@ -119,6 +158,7 @@ export const systemFolderKeys = [
   "investments",
   "insurance",
   "payments",
+  "uncategorized",
 ] as const;
 export const folderRecordSchema = z.object({
   id,

@@ -25,7 +25,7 @@ export type LibraryFileDetailsLabels = {
   loading: string;
   error: string;
   size: string;
-  bytes: string;
+  bytes: (count: number) => string;
   mimeType: string;
   updated: string;
   close: string;
@@ -86,9 +86,7 @@ export function LibraryFileDetailsDialog({
               <dt className="text-muted-foreground">{labels.mimeType}</dt>
               <dd className="break-all">{visibleFile.mimeType || "—"}</dd>
               <dt className="text-muted-foreground">{labels.size}</dt>
-              <dd>
-                {new Intl.NumberFormat(locale).format(visibleFile.sizeBytes)} {labels.bytes}
-              </dd>
+              <dd>{labels.bytes(visibleFile.sizeBytes)}</dd>
               <dt className="text-muted-foreground">{labels.updated}</dt>
               <dd>{updated ?? "—"}</dd>
             </dl>

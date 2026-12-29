@@ -1,11 +1,11 @@
 import type { TimestateResponse } from "@timestate/packages-errors";
 import type { TimestateRpcContext } from "@timestate/packages-rpc";
 
-export async function trackAuth(
+export async function trackAuth<T>(
   ctx: TimestateRpcContext,
   actionId: string,
-  mutate: () => Promise<TimestateResponse<null>>,
-): Promise<TimestateResponse<null>> {
+  mutate: () => Promise<TimestateResponse<T>>,
+): Promise<TimestateResponse<T>> {
   const response = await mutate();
   try {
     if (ctx.actionRegistry.has(actionId))

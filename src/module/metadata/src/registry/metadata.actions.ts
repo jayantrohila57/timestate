@@ -38,5 +38,13 @@ export const metadataActions = defineModuleActions("metadata", [
     audit: false,
     mcp: { enabled: true, name: "stats_metadata", readOnly: true, rpcPath: ["stats", "metadata"] },
   },
+  {
+    id: "search.metadata",
+    name: "Search indexed documents",
+    description: "Search private owner-scoped document text index",
+    resource: "metadata",
+    operation: "search",
+    audit: false,
+  },
 ]);
-export const metadataReadActions = ["get.metadata", "stats.metadata"] as const;
+export const metadataReadActions = ["get.metadata", "stats.metadata", "search.metadata"] as const;

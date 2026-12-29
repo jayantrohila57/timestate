@@ -26,10 +26,12 @@ export type SettingsFamilyPath =
   | "theme"
   | "density"
   | "sidebar"
-  | "zoom";
+  | "zoom"
+  | "storageUsage";
 export type SettingsDestination = SettingsLeafPath | SettingsFamilyPath;
 function resolveSettingsLeaf(path: SettingsDestination): SettingsLeafPath {
   if (path === "overview" || path === "account") return settingsDialogItems.profile.id;
+  if (path === "storageUsage") return settingsDialogItems.storage.id;
   if (["appearance", "theme", "density", "sidebar", "zoom"].includes(path))
     return settingsDialogItems.preferences.id;
   if (path === "language" || path === "region") return settingsDialogItems.languageRegion.id;

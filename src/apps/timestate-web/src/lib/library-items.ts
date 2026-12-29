@@ -14,6 +14,7 @@ const systemFolderTones: Record<NonNullable<ListedFolder["systemKey"]>, Explorer
   investments: "emerald",
   insurance: "sky",
   payments: "teal",
+  uncategorized: "neutral",
 };
 
 type ListedFolder = Awaited<ReturnType<typeof folderList.call>>["items"][number];
