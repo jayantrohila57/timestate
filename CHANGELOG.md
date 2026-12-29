@@ -4,6 +4,12 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.41.0-alpha.22 - 2026-12-29
+
+### Fixed
+
+- Export a native Node request handler for the Vercel Fastify service instead of opening an application listener inside the hosted function; preserve local listener startup.
+
 ## 0.41.0-alpha.21 - 2026-12-29
 
 ### Fixed
