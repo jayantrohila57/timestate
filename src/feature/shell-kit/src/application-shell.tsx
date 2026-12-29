@@ -54,6 +54,7 @@ export type ApplicationShellProps = {
   breadcrumbs?: ReactNode;
   navigation: ReactNode;
   navigationAction?: ReactNode;
+  headerActions?: ReactNode;
   backNavigation: ShellBackNavigation;
   navigationFooter?: ReactNode;
   account?: {
@@ -142,6 +143,7 @@ export function ApplicationShell({
   breadcrumbs,
   navigation,
   navigationAction,
+  headerActions,
   backNavigation,
   navigationFooter,
   account,
@@ -225,6 +227,7 @@ export function ApplicationShell({
           }
           actions={
             <ActionKit.Group label={labels.actions}>
+              {headerActions}
               <ActionKit.ThemeButton
                 value={theme}
                 onChange={setTheme}

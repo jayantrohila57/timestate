@@ -5,7 +5,7 @@ import type { WorkflowItemStatus, WorkflowStage } from "./import-workflow.schema
 
 import { randomUUID } from "node:crypto";
 
-import { and, asc, eq, inArray, lt, sql } from "drizzle-orm";
+import { and, asc, eq, inArray, isNull, lt, lte, or, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import {
@@ -27,9 +27,11 @@ import {
 import { failed, success } from "@timestate/packages-errors";
 import { QueueClient } from "@timestate/packages-queue";
 
+import { resolveDuplicateWorkflowClaim } from "./import-workflow.dedup.js";
 import {
   type ImportQueueMessage,
   importGeneration,
+  importQueueMessage,
   importQueuePayload,
   VERCEL_IMPORT_TOPIC,
 } from "./import-workflow.dispatcher.js";
@@ -44,6 +46,26 @@ const QUEUE = "timestate.import.workflow";
 const payloadSchema = z.object({ itemId: z.uuid() });
 const leaseMs = 90_000;
 const maxAttempts = 3;
+const maxRateAttempts = 12;
+class ImportQueueDelay extends Error {
+  constructor(readonly afterSeconds: number) {
+    super("Import is awaiting a retry");
+  }
+}
+function leaseDelay(row: { leaseUntil: Date | null }) {
+  return Math.min(
+    3600,
+    Math.max(1, Math.ceil(((row.leaseUntil?.getTime() ?? Date.now()) - Date.now()) / 1000)),
+  );
+}
+export function rateRetrySeconds(attempt: number, requested: number, random = Math.random()) {
+  const backoff = Math.min(300, 10 * 2 ** Math.max(0, attempt - 1));
+  return Math.min(
+    3600,
+    Math.max(Math.ceil(requested), Math.ceil(backoff + random * Math.min(30, backoff / 2))),
+  );
+}
+
 const renewAt = () => new Date(Date.now() + leaseMs);
 const itemIdWhere = (item: WorkflowItemRow) =>
   and(
@@ -70,6 +92,7 @@ async function claim(
     : and(
         eq(importWorkflowItem.id, itemId),
         eq(importWorkflowItem.status, "queued"),
+        or(isNull(importWorkflowItem.leaseUntil), lte(importWorkflowItem.leaseUntil, new Date())),
         expected
           ? and(
               eq(importWorkflowItem.ownerId, expected.ownerId),
@@ -140,7 +163,7 @@ async function finish(
     if (classification && item.fileId) {
       const startedAt = new Date();
       const [upload] = await tx
-        .select({ folderId: fileUpload.folderId })
+        .select({ folderId: fileUpload.folderId, deduplicated: fileUpload.deduplicated })
         .from(fileUpload)
         .where(and(eq(fileUpload.id, item.uploadId), eq(fileUpload.ownerId, item.ownerId)))
         .limit(1);
@@ -150,7 +173,7 @@ async function finish(
               tx,
               item.ownerId,
               item.fileId,
-              upload.folderId,
+              upload.deduplicated ? null : upload.folderId,
               classification,
             )
           : "FOLDER_REVIEW";
@@ -222,6 +245,50 @@ async function substep(
   });
 }
 
+async function deferRateLimited(
+  ctx: WorkflowWorkerContext,
+  item: WorkflowItemRow,
+  reasonCode: "AI_RATE_LIMITED" | "AI_RATE_LIMITED_CLASSIFICATION",
+  requested: number,
+  chunkCount: number | null = null,
+) {
+  const exhausted = item.consecutiveAttempts >= maxRateAttempts;
+  const finalReason = exhausted
+    ? chunkCount
+      ? "AI_CLASSIFICATION_RETRIES_EXHAUSTED"
+      : "AI_RATE_RETRIES_EXHAUSTED"
+    : reasonCode;
+  await files.transaction(ctx.database, item.ownerId, async (tx) => {
+    const now = new Date();
+    const [changed] = await tx
+      .update(importWorkflowItem)
+      .set({
+        status: exhausted ? "failed" : "queued",
+        reasonCode: finalReason,
+        chunkCount,
+        runToken: null,
+        leaseUntil: exhausted
+          ? null
+          : new Date(now.getTime() + rateRetrySeconds(item.consecutiveAttempts, requested) * 1000),
+        updatedAt: now,
+      })
+      .where(itemIdWhere(item))
+      .returning();
+    if (!changed) return;
+    await tx
+      .update(importWorkflowJournal)
+      .set({ status: "skipped", reasonCode: finalReason, endedAt: now })
+      .where(
+        and(
+          eq(importWorkflowJournal.ownerId, item.ownerId),
+          eq(importWorkflowJournal.itemId, item.id),
+          eq(importWorkflowJournal.attemptId, item.runToken ?? ""),
+          eq(importWorkflowJournal.status, "running"),
+        ),
+      );
+    await workflowNotice(tx, changed);
+  });
+}
 async function verifyMetadata(ctx: WorkflowWorkerContext, item: WorkflowItemRow) {
   if (!item.fileId) return { status: "failed" as const, reason: "FILE_NOT_FOUND" };
   const [upload] = await ctx.database.db
@@ -239,6 +306,9 @@ async function verifyMetadata(ctx: WorkflowWorkerContext, item: WorkflowItemRow)
   if (bytes.byteLength !== file.sizeBytes || sha256Hex(bytes) !== file.sha256Hex)
     return { status: "failed" as const, reason: "CHECKSUM_MISMATCH" };
   await substep(ctx, item, "verifying", "object_read_checksum", "completed");
+  // A completed index is subsequently checked against source hash and current model.
+  // Do not require an encrypted file password just to retry classification of indexed text.
+  if (item.chunkCount && item.chunkCount > 0) return { status: "ready" as const };
   const kind = fileKind(file.fileName);
   if (!kind) return { status: "blocked" as const, reason: "UNSUPPORTED_FORMAT" };
   await setStage(ctx, item, "metadata");
@@ -298,6 +368,11 @@ async function runClaimed(ctx: WorkflowWorkerContext, item: WorkflowItemRow, pas
       onStage: (stage) => setStage(ctx, item, stage),
       onSubstep: (stage, name, status) => substep(ctx, item, stage, name, status),
     });
+    if (outcome.state === "deferred") {
+      if (password !== undefined) await finish(ctx, item, "needs_password", "PASSWORD_REQUIRED");
+      else await deferRateLimited(ctx, item, outcome.reasonCode, outcome.retryAfterSeconds);
+      return;
+    }
     const status =
       outcome.state === "blocked" &&
       ["PASSWORD_REQUIRED", "PASSWORD_INVALID"].includes(outcome.reasonCode ?? "")
@@ -324,6 +399,20 @@ async function runClaimed(ctx: WorkflowWorkerContext, item: WorkflowItemRow, pas
         classification.route ? "completed" : "skipped",
         classification.reasonCode,
       );
+      if (classification.reasonCode === "AI_RATE_LIMITED") {
+        await deferRateLimited(
+          ctx,
+          item,
+          "AI_RATE_LIMITED_CLASSIFICATION",
+          classification.retryAfterSeconds ?? 8,
+          outcome.counts.chunks,
+        );
+        return;
+      }
+      if (!classification.route && classification.reasonCode !== "CLASSIFICATION_REVIEW") {
+        await finish(ctx, item, "blocked", classification.reasonCode, outcome.counts.chunks);
+        return;
+      }
     }
     await finish(
       ctx,
@@ -352,9 +441,30 @@ export async function resumeWorkflowPassword(
   if (!ctx.user) return failed("Unauthorized", { code: "UNAUTHORIZED" });
   const batch = await workflowRepo.batch(ctx.database.db, ctx.user.id, batchId);
   if (!batch) return failed("Import workflow not found", { code: "NOT_FOUND" });
-  const row = await claim(ctx, itemId, { ownerId: ctx.user.id, batchId });
-  if (!row) return failed("This import is not awaiting a password", { code: "VALIDATION_FAILED" });
-  await runClaimed(ctx, row, password);
+  const ownerId = ctx.user.id;
+  const result = await files.transaction(ctx.database, ownerId, async (tx) => {
+    const candidate = await workflowRepo.getItem(tx, ownerId, batchId, itemId);
+    if (candidate?.status !== "needs_password") return { kind: "missing" as const };
+    const dedup = await resolveDuplicateWorkflowClaim(tx, candidate, ctx.env);
+    if (dedup.kind === "reuse") {
+      await workflowNotice(tx, dedup.row);
+      return dedup;
+    }
+    if (dedup.kind === "defer") return dedup;
+    const row = await claim(ctx, itemId, { ownerId, batchId }, tx);
+    return row ? { kind: "claimed" as const, row } : { kind: "missing" as const };
+  });
+  if (result.kind === "missing")
+    return failed("This import is not awaiting a password", { code: "VALIDATION_FAILED" });
+  if (result.kind === "defer")
+    return failed("Matching file processing is underway; retry after it completes", {
+      code: "VALIDATION_FAILED",
+    });
+  const row = result.row;
+  if (result.kind === "claimed") await runClaimed(ctx, row, password);
+  const latest = await workflowRepo.getItem(ctx.database.db, row.ownerId, batchId, itemId);
+  if (latest?.status === "queued")
+    await ctx.importWorkflowDispatcher?.([importQueueMessage(latest)]);
   const [record] = await workflowRepo.viewBatches(ctx.database.db, ctx.user.id, [batch]);
   if (!record) return failed("Import workflow not found", { code: "NOT_FOUND" });
   return success(record, "Password attempt processed; review workflow status");
@@ -370,7 +480,7 @@ export function importDeliveryDecision(
   now = new Date(),
 ): "ack" | "defer" | "claim" | "recover" {
   if (importGeneration(row) !== generation) return "ack";
-  if (row.status === "queued") return "claim";
+  if (row.status === "queued") return row.leaseUntil && row.leaseUntil > now ? "defer" : "claim";
   if (row.status !== "running" || row.reasonCode === "PASSWORD_RESUME") return "ack";
   return row.leaseUntil && row.leaseUntil >= now ? "defer" : "recover";
 }
@@ -428,15 +538,22 @@ export async function consumeImportWorkflowMessage(
       )
       .limit(1);
     if (!record || (!record.batch.processingStartedAt && record.item.attempts === 0)) return;
-    const row = record.item;
+    let row = record.item;
     const decision = importDeliveryDecision(row, payload.generation);
     if (decision === "ack") return;
-    if (decision === "defer") throw new Error("Import lease active; retry delivery");
+    if (decision === "defer") throw new ImportQueueDelay(leaseDelay(row));
     if (decision === "recover") {
       const recovered = await recoverExpiredLease(tx, row);
       if (!recovered) throw new Error("Import lease changed; retry delivery");
       if (recovered.status !== "queued") return;
+      row = recovered;
     }
+    const dedup = await resolveDuplicateWorkflowClaim(tx, row, ctx.env);
+    if (dedup.kind === "reuse") {
+      await workflowNotice(tx, dedup.row);
+      return;
+    }
+    if (dedup.kind === "defer") throw new ImportQueueDelay(20);
     const claimed = await claim(ctx, payload.itemId, undefined, tx, {
       ownerId: row.ownerId,
       batchId: row.batchId,
@@ -450,7 +567,7 @@ export async function consumeImportWorkflowMessage(
   // Do not acknowledge an interrupted run unless the durable state is terminal or superseded.
   const latest = await workflowRepo.getItem(db, item.ownerId, item.batchId, item.id);
   if (latest && importDeliveryDecision(latest, payload.generation) !== "ack")
-    throw new Error("Import state unresolved; retry delivery");
+    throw new ImportQueueDelay(leaseDelay(latest));
 }
 
 /** SDK callback is mounted only as a Vercel private queue/v2beta function, never as an HTTP API route. */
@@ -467,8 +584,11 @@ export function createVercelImportWorkflowHandler(
     },
     {
       visibilityTimeoutSeconds: 300,
-      retry: (_error, metadata) => ({
-        afterSeconds: Math.min(300, 60 * Math.max(1, metadata.deliveryCount)),
+      retry: (error, metadata) => ({
+        afterSeconds:
+          error instanceof ImportQueueDelay
+            ? error.afterSeconds
+            : Math.min(300, 60 * Math.max(1, metadata.deliveryCount)),
       }),
     },
   );
@@ -528,7 +648,12 @@ async function sweep(ctx: WorkflowWorkerContext, boss: PgBoss) {
   const ready = await db
     .select({ id: importWorkflowItem.id })
     .from(importWorkflowItem)
-    .where(eq(importWorkflowItem.status, "queued"))
+    .where(
+      and(
+        eq(importWorkflowItem.status, "queued"),
+        or(isNull(importWorkflowItem.leaseUntil), lte(importWorkflowItem.leaseUntil, new Date())),
+      ),
+    )
     .orderBy(asc(importWorkflowItem.createdAt))
     .limit(100);
   for (const item of ready) await boss.send(QUEUE, { itemId: item.id }, { singletonKey: item.id });
@@ -547,8 +672,16 @@ export async function registerImportWorkflowWorker(
     for (const job of jobs) {
       const parsed = payloadSchema.safeParse(job.data);
       if (!parsed.success) continue;
-      const item = await claim(ctx, parsed.data.itemId);
-      if (item) await runClaimed(ctx, item);
+      const [candidate] = await ctx.database.db
+        .select()
+        .from(importWorkflowItem)
+        .where(eq(importWorkflowItem.id, parsed.data.itemId))
+        .limit(1);
+      if (!candidate) continue;
+      await consumeImportWorkflowMessage(ctx, importQueueMessage(candidate)).catch((error) => {
+        // The durable local sweep finds due queued records again; no password or payload is retained.
+        if (!(error instanceof ImportQueueDelay)) throw error;
+      });
     }
   });
   let busy: Promise<void> | undefined;

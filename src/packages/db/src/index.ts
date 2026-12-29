@@ -70,4 +70,5 @@ export {
   ragDocument,
   userAiPreference,
   userNotification,
+  userNotificationPreference,
 } from "./db.schema.js";

@@ -156,7 +156,6 @@ describe("modal-only account and settings", () => {
       "storage",
       "activity",
       "activity/sample",
-      "notifications",
       "file-management/activity",
       "file-management/storage",
       "help-support",
@@ -179,8 +178,16 @@ describe("modal-only account and settings", () => {
         ).toBeUndefined();
         expect(router.matchRoutes(href).at(-1)?.routeId, href).toMatch(/\/\$$/);
       }
-    expect(routeEntries("web")).toHaveLength(40);
-    expect(routeEntries("web").filter(({ route }) => route.access === "session")).toHaveLength(36);
+    expect(routeEntries("web")).toHaveLength(41);
+    expect(routeEntries("web").filter(({ route }) => route.access === "session")).toHaveLength(37);
+    for (const locale of urlLocales) {
+      const href = `/${locale}/notifications`;
+      expect(matchUrlRoute("web", href)?.id).toBe("web.notifications");
+      expect(isProtectedReturnPath("web", href)).toBe(true);
+      expect(router.matchRoutes(href).at(-1)?.routeId).toBe(
+        "/$locale/_authenticated/notifications",
+      );
+    }
     const leaves = settingsDialogGroups.flatMap((group) => [...group.children]);
     expect(leaves).toHaveLength(17);
     expect(new Set(leaves.map((leaf) => leaf.id)).size).toBe(17);

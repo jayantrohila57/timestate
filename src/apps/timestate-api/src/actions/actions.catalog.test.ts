@@ -77,6 +77,8 @@ describe("app action catalog", () => {
         "unlock.importitem",
         "search.metadata",
         "list.notification",
+        "get.notificationpreference",
+        "update.notificationpreference",
         "count.notification",
         "read.notification",
         "unread.notification",

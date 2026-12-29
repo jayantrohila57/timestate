@@ -2,11 +2,13 @@ import { randomUUID } from "node:crypto";
 
 import { and, asc, count, desc, eq, gt, isNotNull, isNull, or, sql } from "drizzle-orm";
 
-import { type Db, userNotification } from "@timestate/packages-db";
+import { type Db, userNotification, userNotificationPreference } from "@timestate/packages-db";
 
 import {
+  defaultNotificationPreferences,
   type NotificationFilter,
   type NotificationKind,
+  type NotificationPreferences,
   notificationRecord,
 } from "../schema/notifications.schema.js";
 
@@ -30,11 +32,17 @@ export async function recordNotification(
     kind: NotificationKind;
     message: string;
     targetId?: string;
+    inboxVisible?: boolean;
+    preference?: keyof NotificationPreferences;
   },
 ) {
+  const { preference, inboxVisible = true, ...event } = input;
+  const visible =
+    inboxVisible &&
+    (!preference || (await notificationsRepository.preferences(db, input.ownerId))[preference]);
   await db
     .insert(userNotification)
-    .values({ id: randomUUID(), ...input })
+    .values({ id: randomUUID(), ...event, inboxVisible: visible })
     .onConflictDoNothing({ target: [userNotification.ownerId, userNotification.eventKey] });
 }
 export function notificationWhere(ownerId: string, filter: NotificationFilter) {
@@ -42,11 +50,34 @@ export function notificationWhere(ownerId: string, filter: NotificationFilter) {
   const readWhere = status === "read" ? isNotNull(userNotification.readAt) : undefined;
   return and(
     eq(userNotification.ownerId, ownerId),
+    eq(userNotification.inboxVisible, true),
     status === "unread" ? isNull(userNotification.readAt) : readWhere,
     filter.kind ? eq(userNotification.kind, filter.kind) : undefined,
   );
 }
 export const notificationsRepository = {
+  async preferences(db: Executor, ownerId: string): Promise<NotificationPreferences> {
+    const [row] = await db
+      .select({
+        uploadResults: userNotificationPreference.uploadResults,
+        importResults: userNotificationPreference.importResults,
+        actionRequired: userNotificationPreference.actionRequired,
+      })
+      .from(userNotificationPreference)
+      .where(eq(userNotificationPreference.ownerId, ownerId))
+      .limit(1);
+    return row ?? defaultNotificationPreferences;
+  },
+  async updatePreferences(db: Executor, ownerId: string, preferences: NotificationPreferences) {
+    await db
+      .insert(userNotificationPreference)
+      .values({ ownerId, ...preferences })
+      .onConflictDoUpdate({
+        target: userNotificationPreference.ownerId,
+        set: { ...preferences, updatedAt: new Date() },
+      });
+    return preferences;
+  },
   async list(db: Executor, ownerId: string, filter: NotificationFilter) {
     const where = notificationWhere(ownerId, filter);
     const [rows, total] = await Promise.all([
@@ -71,12 +102,22 @@ export const notificationsRepository = {
       await db
         .select({ count: count() })
         .from(userNotification)
-        .where(and(eq(userNotification.ownerId, ownerId), isNull(userNotification.readAt)))
+        .where(
+          and(
+            eq(userNotification.ownerId, ownerId),
+            eq(userNotification.inboxVisible, true),
+            isNull(userNotification.readAt),
+          ),
+        )
     )[0];
     return row?.count ?? 0;
   },
   async markRead(db: Executor, ownerId: string, id: string) {
-    const where = and(eq(userNotification.ownerId, ownerId), eq(userNotification.id, id));
+    const where = and(
+      eq(userNotification.ownerId, ownerId),
+      eq(userNotification.inboxVisible, true),
+      eq(userNotification.id, id),
+    );
     const current = (await db.select().from(userNotification).where(where).limit(1))[0];
     if (!current) return undefined;
     if (current.readAt) return output(current);
@@ -92,7 +133,11 @@ export const notificationsRepository = {
     );
   },
   async markUnread(db: Executor, ownerId: string, id: string) {
-    const where = and(eq(userNotification.ownerId, ownerId), eq(userNotification.id, id));
+    const where = and(
+      eq(userNotification.ownerId, ownerId),
+      eq(userNotification.inboxVisible, true),
+      eq(userNotification.id, id),
+    );
     const current = (await db.select().from(userNotification).where(where).limit(1))[0];
     if (!current) return undefined;
     if (!current.readAt) return output(current);
@@ -112,7 +157,13 @@ export const notificationsRepository = {
       await db
         .update(userNotification)
         .set({ readAt: new Date() })
-        .where(and(eq(userNotification.ownerId, ownerId), isNull(userNotification.readAt)))
+        .where(
+          and(
+            eq(userNotification.ownerId, ownerId),
+            eq(userNotification.inboxVisible, true),
+            isNull(userNotification.readAt),
+          ),
+        )
         .returning({ id: userNotification.id })
     ).length;
   },

@@ -4,6 +4,16 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.41.0-alpha.28 - 2026-12-29
+
+### Changed
+
+- Owner-scoped verified SHA-256 and byte-size deduplication; reuse completed document classification and indexes without duplicating storage.
+- Distributed provider/model pacing, durable rate-limit retries and explicit rejected-request accounting; optional Upstash rate-limiter adapter with Neon-backed admission and usage ledger.
+- Safely extract legacy XLS and convert bounded TIFF, BMP and GIF variants to images for OCR, preserving explicit review for unsupported variants.
+- Separate terminal-result notification inbox and header bell from persisted notification preferences; preserve hidden internal workflow events and historic read state.
+- Increase shared UI readability and improve AI settings, usage dashboards and compact expandable uploader activity. Collapse successful items and retain unresolved details.
+
 ## 0.41.0-alpha.27 - 2026-12-29
 
 ### Changed

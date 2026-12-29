@@ -1,6 +1,11 @@
 import { defineQueryProcedure } from "@timestate/feature-query-kit";
 
-import { countData, notificationInputs, notificationList } from "../schema/notifications.schema.js";
+import {
+  countData,
+  notificationInputs,
+  notificationList,
+  notificationPreferences,
+} from "../schema/notifications.schema.js";
 
 export const list = defineQueryProcedure(
   "notifications",
@@ -14,4 +19,11 @@ export const unreadCount = defineQueryProcedure(
   "notifications/unreadCount",
   notificationInputs.unreadCount,
   countData,
+);
+
+export const preferences = defineQueryProcedure(
+  "notifications",
+  "notifications/preferences",
+  notificationInputs.preferences,
+  notificationPreferences,
 );

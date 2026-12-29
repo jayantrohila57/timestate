@@ -1,5 +1,8 @@
 import type { TimestateRpcContext } from "@timestate/packages-rpc";
-import type { NotificationFilter } from "../schema/notifications.schema.js";
+import type {
+  NotificationFilter,
+  NotificationPreferences,
+} from "../schema/notifications.schema.js";
 
 import { forbiddenResponse } from "@timestate/feature-permissions";
 import { failed, success } from "@timestate/packages-errors";
@@ -27,6 +30,21 @@ async function audit(
   }
 }
 export const notificationsService = {
+  async preferences(ctx: TimestateRpcContext) {
+    if (!(ctx.user && ctx.permissionPolicy.can(ctx.user, "get.notificationpreference")))
+      return forbiddenResponse(ctx);
+    return success(
+      await repo.preferences(ctx.database.db, ctx.user.id),
+      "Notification preferences retrieved",
+    );
+  },
+  async updatePreferences(ctx: TimestateRpcContext, preferences: NotificationPreferences) {
+    if (!(ctx.user && ctx.permissionPolicy.can(ctx.user, "update.notificationpreference")))
+      return forbiddenResponse(ctx);
+    const data = await repo.updatePreferences(ctx.database.db, ctx.user.id, preferences);
+    await audit(ctx, undefined, "update.notificationpreference", { outcome: "success", ...data });
+    return success(data, "Notification preferences updated");
+  },
   async list(ctx: TimestateRpcContext, filter: NotificationFilter) {
     if (!(ctx.user && ctx.permissionPolicy.can(ctx.user, "list.notification")))
       return forbiddenResponse(ctx);

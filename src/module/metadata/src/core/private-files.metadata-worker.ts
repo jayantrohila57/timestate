@@ -112,7 +112,7 @@ async function inspect(): Promise<MetadataResult> {
       details: {
         formatConfirmed: false,
         encrypted: null,
-        note: "OLE signature confirmed; workbook-specific parsing is pending.",
+        note: "OLE signature confirmed; bounded legacy workbook extraction follows.",
       },
     };
   if (work.kind === "xlsx")

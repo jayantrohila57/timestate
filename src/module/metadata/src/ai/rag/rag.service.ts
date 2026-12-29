@@ -2,6 +2,7 @@ import type { TimestateRpcContext } from "@timestate/packages-rpc";
 import type { RagExtractionResult, RagSearchInput } from "./rag.contracts.js";
 
 import { createHash } from "node:crypto";
+import { setTimeout as pause } from "node:timers/promises";
 import { Worker } from "node:worker_threads";
 
 import { fileKind, privateFilesRepository } from "@timestate/module-private-files";
@@ -40,6 +41,7 @@ type ProcessOptions = {
 };
 type ProcessResult =
   | { state: "completed"; counts: { chunks: number }; provider: AiProvider }
+  | { state: "deferred"; reasonCode: "AI_RATE_LIMITED"; retryAfterSeconds: number }
   | { state: "blocked" | "failed"; reasonCode: string };
 const maxBytes = 32 * 1024 * 1024;
 const blocked = (reasonCode: string): ProcessResult => ({ state: "blocked", reasonCode });
@@ -147,8 +149,13 @@ export async function processDocumentRag(options: ProcessOptions): Promise<Proce
     const extractedChunks = [...extracted.chunks];
     if (extracted.state === "ocr_required") {
       if (!provider.visionAvailable) return blocked("OCR_REQUIRED");
+      let nextOcrStart = 0;
       for (const image of extracted.images) {
         if (!(await current())) return failed("ATTEMPT_CANCELLED");
+        if (provider.id !== "ollama" && nextOcrStart > Date.now())
+          await pause(nextOcrStart - Date.now(), undefined, { signal });
+        // Local same-attempt pacing avoids restarting multi-page extraction on its own sequential calls.
+        nextOcrStart = Date.now() + 6250;
         const text = await provider.ocr({
           ...image,
           module: "upload",
@@ -168,9 +175,13 @@ export async function processDocumentRag(options: ProcessOptions): Promise<Proce
     await options.onStage?.("indexing");
     await options.onSubstep?.("indexing", "embed_chunks", "running");
     const chunks = [];
+    let nextEmbedStart = 0;
     for (let offset = 0; offset < extractedChunks.length; offset += 8) {
       if (!(await current())) return failed("ATTEMPT_CANCELLED");
       const batch = extractedChunks.slice(offset, offset + 8);
+      if (provider.id !== "ollama" && nextEmbedStart > Date.now())
+        await pause(nextEmbedStart - Date.now(), undefined, { signal });
+      nextEmbedStart = Date.now() + 6250;
       const vectors = await provider.embed({
         texts: batch.map((chunk) => chunk.content),
         operation: "embedding.index",
@@ -193,7 +204,15 @@ export async function processDocumentRag(options: ProcessOptions): Promise<Proce
       ? { state: "completed", counts: { chunks: chunks.length }, provider }
       : failed("ATTEMPT_OR_SOURCE_CHANGED");
   } catch (err) {
-    if (err instanceof AiPolicyError) return blocked(err.code);
+    if (err instanceof AiPolicyError) {
+      if (err.code === "AI_RATE_LIMITED")
+        return {
+          state: "deferred",
+          reasonCode: err.code,
+          retryAfterSeconds: err.retryAfterSeconds ?? 8,
+        };
+      return blocked(err.code);
+    }
     return failed(signal?.aborted ? "ATTEMPT_CANCELLED" : "RAG_PROCESSING_FAILED");
   }
 }

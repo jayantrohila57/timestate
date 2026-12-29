@@ -25,6 +25,7 @@ import {
   UploadCloud,
 } from "lucide-react";
 import {
+  type ComponentProps,
   type FormEvent,
   type ReactNode,
   useEffect,
@@ -472,7 +473,9 @@ function FileActions({
     (transfer?.status === "failed" &&
       item.status === "waiting_upload" &&
       ["initiated", "uploading"].includes(item.uploadStatus)) ||
-    (item.uploadStatus === "completed" && ["failed", "blocked"].includes(item.status));
+    (item.uploadStatus === "completed" &&
+      (["failed", "blocked"].includes(item.status) ||
+        (item.status === "completed" && retryClassification(item))));
   const resume =
     item.status === "waiting_upload" &&
     !transfer &&
@@ -481,7 +484,11 @@ function FileActions({
   return (
     <Card className="flex min-w-0 flex-row flex-wrap items-center justify-between gap-2 rounded-md border p-2 ring-0 shadow-none!">
       <span className="min-w-[5rem] flex-1 text-xs font-medium text-muted-foreground">
-        {transfer?.status === "failed" ? labels.itemStatus.failed : labels.itemStatus[item.status]}
+        {transfer?.status === "failed"
+          ? labels.itemStatus.failed
+          : queuedRetry(item)
+            ? labels.queuedForRetry
+            : labels.itemStatus[item.status]}
       </span>
       <div className="ms-auto flex min-w-0 flex-wrap items-center justify-end gap-1.5">
         {retry && (
@@ -492,7 +499,7 @@ function FileActions({
             disabled={busy}
             onClick={() => void retryItem(batchId, item.id)}
           >
-            {labels.retry}
+            {retryClassification(item) ? labels.retryClassification : labels.retry}
           </Button>
         )}
         {resume && (
@@ -660,6 +667,37 @@ function FileAiActivity({
     />
   );
 }
+function AutoTraceCollapsible({
+  autoOpen,
+  ...props
+}: Omit<ComponentProps<typeof TraceCollapsible>, "open" | "onOpenChange" | "defaultOpen"> & {
+  autoOpen: boolean;
+}) {
+  const [open, setOpen] = useState(autoOpen);
+  useLayoutEffect(() => setOpen(autoOpen), [autoOpen]);
+  return <TraceCollapsible {...props} open={open} onOpenChange={setOpen} />;
+}
+function classificationAttention(item: UploaderItem) {
+  return (
+    Boolean(
+      item.classificationReason &&
+        item.classificationReason !== "CLASSIFIED" &&
+        item.classificationReason !== "DUPLICATE_REUSED",
+    ) || item.organizationReason === "FOLDER_REVIEW"
+  );
+}
+function queuedRetry(item: UploaderItem) {
+  return (
+    item.status === "queued" &&
+    ["AI_RATE_LIMITED", "AI_RATE_LIMITED_CLASSIFICATION"].includes(item.reasonCode ?? "")
+  );
+}
+function retryClassification(item: UploaderItem) {
+  return (
+    item.classificationReason === "CLASSIFICATION_UNAVAILABLE" ||
+    item.reasonCode === "AI_CLASSIFICATION_RETRIES_EXHAUSTED"
+  );
+}
 function ItemTrace({
   batchId,
   item,
@@ -689,7 +727,14 @@ function ItemTrace({
       data-uploader-motion-key={`${phase}:${item.id}`}
       className="min-w-0 gap-0 rounded-md border p-0 ring-0 shadow-xs"
     >
-      <TraceCollapsible defaultOpen={item.status !== "completed" && item.status !== "canceled"}>
+      <AutoTraceCollapsible
+        autoOpen={
+          item.status !== "canceled" &&
+          (phase === "upload"
+            ? item.uploadStatus !== "completed"
+            : item.status !== "completed" || classificationAttention(item))
+        }
+      >
         <TraceCollapsibleTrigger className="w-full! min-w-0 rounded-md p-2 hover:bg-muted/40">
           <TraceLine
             {...(state ? { status: state } : {})}
@@ -720,18 +765,28 @@ function ItemTrace({
                       ? "running"
                       : transfer?.status === "failed"
                         ? "failed"
-                        : item.status
+                        : item.status === "completed" &&
+                            phase === "processing" &&
+                            classificationAttention(item)
+                          ? "blocked"
+                          : item.status
                 }
               >
                 {phase === "upload" && item.uploadStatus === "completed"
-                  ? labels.uploaded
+                  ? item.deduplicated
+                    ? labels.duplicateReused
+                    : labels.uploaded
                   : transfer?.status === "failed"
                     ? labels.itemStatus.failed
                     : item.status === "needs_password"
                       ? labels.pendingProcessing
                       : transfer?.status === "sending"
                         ? labels.uploading
-                        : labels.itemStatus[item.status]}
+                        : queuedRetry(item)
+                          ? labels.queuedForRetry
+                          : item.status === "completed" && classificationAttention(item)
+                            ? labels.classificationReview
+                            : labels.itemStatus[item.status]}
               </TraceStatusBadge>
               {item.stage === "upload" && item.totalBytes > 0 && transfer?.status === "sending" && (
                 <span className="block tabular-nums">
@@ -788,41 +843,43 @@ function ItemTrace({
                             labels.formatBytes(bytes),
                             labels.formatBytes(item.totalBytes),
                           )
-                        : stage === "indexing" && item.chunkCount !== null
-                          ? labels.indexedChunks(item.chunkCount)
-                          : isCurrent && item.status === "needs_password"
-                            ? labels.passwordRequired
-                            : past && latest
-                              ? latest.status === "skipped"
-                                ? labels.skipped
-                                : labels.journalStatus.completed
-                              : latest
-                                ? labels.journalStatus[latest.status]
-                                : step === "running"
-                                  ? labels.journalStatus.running
-                                  : step === "error"
-                                    ? labels.journalStatus.failed
-                                    : step === "pending"
-                                      ? labels.itemStatus[item.status]
-                                      : labels.journalStatus.completed;
+                        : stage === "indexing" && item.reasonCode === "DUPLICATE_REUSED"
+                          ? labels.duplicateIndexReused
+                          : stage === "indexing" && item.chunkCount !== null
+                            ? labels.indexedChunks(item.chunkCount)
+                            : isCurrent && item.status === "needs_password"
+                              ? labels.passwordRequired
+                              : past && latest
+                                ? latest.status === "skipped"
+                                  ? labels.skipped
+                                  : labels.journalStatus.completed
+                                : latest
+                                  ? labels.journalStatus[latest.status]
+                                  : step === "running"
+                                    ? labels.journalStatus.running
+                                    : step === "error"
+                                      ? labels.journalStatus.failed
+                                      : step === "pending"
+                                        ? labels.itemStatus[item.status]
+                                        : labels.journalStatus.completed;
                   const stageLabel = labels.stage[stage];
-                  const stageStatus =
-                    verifiedUpload || (stage === "upload" && item.uploadStatus === "completed")
-                      ? "completed"
-                      : isCurrent && item.status === "needs_password"
-                        ? "needs_password"
-                        : (latest?.status ??
-                          (step === "running"
-                            ? "running"
-                            : step === "error"
-                              ? item.status
-                              : step === "pending"
-                                ? "pending"
-                                : "completed"));
+                  let stageStatus: string;
+                  if (verifiedUpload || (stage === "upload" && item.uploadStatus === "completed"))
+                    stageStatus = "completed";
+                  else if (isCurrent && item.status !== "completed")
+                    stageStatus = transfer?.status === "failed" ? "failed" : item.status;
+                  else if (past || item.status === "completed")
+                    stageStatus = latest?.status === "skipped" ? "skipped" : "completed";
+                  else stageStatus = latest?.status ?? "pending";
                   return (
-                    <TraceCollapsible
+                    <AutoTraceCollapsible
                       key={stage}
-                      defaultOpen={isCurrent}
+                      autoOpen={
+                        !["completed", "skipped", "canceled"].includes(stageStatus) ||
+                        (isCurrent &&
+                          (queuedRetry(item) ||
+                            (phase === "processing" && classificationAttention(item))))
+                      }
                       data-uploader-stage-segment
                       className="relative w-full! min-w-0 px-1 py-0.5 before:pointer-events-none before:absolute before:top-0 before:start-[14px] before:h-1 before:w-px before:bg-border first:before:hidden after:pointer-events-none after:absolute after:top-[24px] after:bottom-0 after:start-[14px] after:w-px after:bg-border last:after:hidden"
                     >
@@ -859,7 +916,9 @@ function ItemTrace({
                           <TraceDescription
                             className={`min-w-0 whitespace-normal break-words text-end tabular-nums ${step === "error" ? "text-destructive!" : "text-muted-foreground!"}`}
                           >
-                            <TraceStatusBadge status={stageStatus}>{detail}</TraceStatusBadge>
+                            <TraceStatusBadge status={stageStatus}>
+                              {isCurrent && queuedRetry(item) ? labels.queuedForRetry : detail}
+                            </TraceStatusBadge>
                           </TraceDescription>
                         </TraceLine>
                       </TraceCollapsibleTrigger>
@@ -940,7 +999,7 @@ function ItemTrace({
                             </div>
                           )}
                           {stage === "indexing" &&
-                            item.status === "completed" &&
+                            (item.status === "completed" || item.status === "blocked") &&
                             item.classificationReason && (
                               <p className="ms-5 text-xs text-muted-foreground wrap-break-word">
                                 {[
@@ -1032,7 +1091,7 @@ function ItemTrace({
                           )}
                         </div>
                       </TraceCollapsibleContent>
-                    </TraceCollapsible>
+                    </AutoTraceCollapsible>
                   );
                 })}
               {phase === "processing" && item.status === "completed" && (
@@ -1046,9 +1105,9 @@ function ItemTrace({
             </Trace>
           </div>
         </TraceCollapsibleContent>
-      </TraceCollapsible>
+      </AutoTraceCollapsible>
       {phase === "processing" && (
-        <FileAiActivity item={item} labels={labels} className="mx-2 border-t py-2" />
+        <FileAiActivity item={item} labels={labels} className="mx-2 border-t py-1" />
       )}
     </Card>
   );
@@ -1084,21 +1143,19 @@ function BatchSummary({
   const { dismiss } = useUploaderKit();
   const count = (predicate: (i: UploaderItem) => boolean) => batch.items.filter(predicate).length;
   const values = [
-    [labels.uploaded, count((i) => i.uploadStatus === "completed")],
-    [labels.processed, count((i) => i.status === "completed")],
+    [labels.uploaded, count((i) => i.uploadStatus === "completed" && !i.deduplicated)],
+    ...(batch.items.some((i) => i.deduplicated)
+      ? [[labels.duplicates, count((i) => Boolean(i.deduplicated))] as const]
+      : []),
+    [
+      labels.processed,
+      count((i) => i.status === "completed" && i.reasonCode !== "DUPLICATE_REUSED"),
+    ],
     ...(batch.items.some((i) => i.classificationReason)
       ? ([
           [labels.classified, count((i) => i.classificationReason === "CLASSIFIED")],
           [labels.organized, count((i) => i.organizationReason === "FOLDER_ASSIGNED")],
-          [
-            labels.classificationReview,
-            count(
-              (i) =>
-                Boolean(i.classificationReason) &&
-                (i.classificationReason !== "CLASSIFIED" ||
-                  i.organizationReason === "FOLDER_REVIEW"),
-            ),
-          ],
+          [labels.classificationReview, count(classificationAttention)],
         ] as const)
       : []),
     [labels.pendingPassword, count((i) => i.status === "needs_password")],
@@ -1134,7 +1191,7 @@ function BatchSummary({
         ))}
       </dl>
       <p className="text-xs text-muted-foreground">
-        {batch.items.every((i) => i.status === "completed")
+        {batch.items.every((i) => i.status === "completed" && !classificationAttention(i))
           ? labels.summaryComplete
           : batch.items.some(
                 (i) =>
@@ -1145,15 +1202,27 @@ function BatchSummary({
             ? labels.summaryPending
             : labels.summaryIssues}
       </p>
-      {batch.items.some((item) => item.classificationReason || item.aiUsage?.length) && (
+      {batch.items.some(
+        (item) => item.deduplicated || item.classificationReason || item.aiUsage?.length,
+      ) && (
         <ul className="divide-y border-t">
           {batch.items
-            .filter((item) => item.classificationReason || item.aiUsage?.length)
+            .filter(
+              (item) => item.deduplicated || item.classificationReason || item.aiUsage?.length,
+            )
             .map((item) => (
               <li key={item.id} className="min-w-0 py-2 text-xs">
                 <p className="truncate font-medium" title={item.fileName}>
                   {item.fileName}
                 </p>
+                {item.deduplicated && (
+                  <p className="text-muted-foreground">
+                    {labels.duplicateReused}
+                    {item.reasonCode === "DUPLICATE_REUSED"
+                      ? ` · ${labels.duplicateIndexReused}`
+                      : ""}
+                  </p>
+                )}
                 {item.classificationReason && (
                   <p className="wrap-break-word text-muted-foreground">
                     {[
@@ -1371,7 +1440,9 @@ function ConversationBatch({
               const items = batch.items.filter(
                 (item) =>
                   item.uploadStatus === "completed" &&
-                  (group.statuses as readonly string[]).includes(item.status),
+                  (item.status === "completed" && classificationAttention(item)
+                    ? group.key === "attention"
+                    : (group.statuses as readonly string[]).includes(item.status)),
               );
               return items.length
                 ? [

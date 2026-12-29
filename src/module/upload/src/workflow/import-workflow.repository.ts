@@ -239,6 +239,7 @@ export const workflowRepo = {
             ...item,
             aiUsage: usage.filter((row) => row.itemId === item.id),
             fileName: upload.fileName,
+            deduplicated: upload.deduplicated,
             mimeType: upload.mimeType,
             folderId,
             folderName,

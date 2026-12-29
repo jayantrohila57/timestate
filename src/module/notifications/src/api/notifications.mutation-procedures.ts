@@ -3,8 +3,10 @@ import { authenticatedProcedure, restRoute, runEnvelope } from "@timestate/packa
 
 import {
   countData,
+  defaultNotificationPreferences,
   notificationInputs,
   notificationParams,
+  notificationPreferences,
   notificationRecord,
 } from "../schema/notifications.schema.js";
 import { notificationsService } from "../services/notifications.service.js";
@@ -12,6 +14,32 @@ import { docs, sample } from "./notifications.route-support.js";
 
 export function notificationsMutationProcedures() {
   return {
+    updatePreferences: authenticatedProcedure
+      .meta(
+        restRoute(
+          "POST",
+          "/notifications/preferences",
+          "Notifications",
+          docs("updatePreferences", defaultNotificationPreferences),
+        ),
+      )
+      .input(notificationInputs.updatePreferences.clientSchema)
+      .output(timestateResponseSchema(notificationPreferences))
+      .handler(({ context, input }) =>
+        runEnvelope(
+          context,
+          { procedure: "notifications.updatePreferences" },
+          notificationInputs.updatePreferences,
+          input,
+          (req) => {
+            context.resHeaders?.set("cache-control", "no-store");
+            return notificationsService.updatePreferences(
+              context,
+              notificationPreferences.parse(req.body),
+            );
+          },
+        ),
+      ),
     markRead: authenticatedProcedure
       .meta(
         restRoute("POST", "/notifications/{id}/read", "Notifications", docs("markRead", sample)),

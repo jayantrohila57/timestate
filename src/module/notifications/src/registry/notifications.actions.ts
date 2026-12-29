@@ -2,6 +2,22 @@ import { defineModuleActions } from "@timestate/feature-actions";
 
 export const notificationActions = defineModuleActions("notifications", [
   {
+    id: "get.notificationpreference",
+    name: "Get notification preferences",
+    description: "Read own notification preferences",
+    resource: "notificationpreference",
+    operation: "get",
+    audit: false,
+  },
+  {
+    id: "update.notificationpreference",
+    name: "Update notification preferences",
+    description: "Update own notification preferences",
+    resource: "notificationpreference",
+    operation: "update",
+    audit: true,
+  },
+  {
     id: "list.notification",
     name: "List notifications",
     description: "List own inbox",

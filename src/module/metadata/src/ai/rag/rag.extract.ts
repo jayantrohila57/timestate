@@ -2,7 +2,9 @@ import type { RagChunk, RagExtractionResult } from "./rag.contracts.js";
 
 import { isOle, validText } from "@timestate/module-private-files";
 
+import { parseLegacyWorkbook } from "../../core/legacy-workbook.js";
 import { loadPdfRuntime } from "../../core/pdf-runtime.js";
+import { prepareRasterOcr } from "../../core/raster-ocr.js";
 
 const maxRows = 100_000;
 const maxChunks = 2000;
@@ -191,6 +193,27 @@ async function extractWorkbook(bytes: Uint8Array): Promise<RagExtractionResult> 
     return { state: "failed", reasonCode: "WORKBOOK_PARSE_FAILED" };
   }
 }
+async function extractLegacyWorkbook(bytes: Uint8Array): Promise<RagExtractionResult> {
+  const parsed = await parseLegacyWorkbook(bytes);
+  if (parsed.state !== "completed") return parsed;
+  const chunks: RagChunk[] = [];
+  for (const sheet of parsed.sheets) {
+    const result = chunkRows(
+      sheet.rows.map(({ row, values }) => ({
+        row,
+        page: null,
+        text: `Sheet ${JSON.stringify(sheet.name)}; row ${row}: ${JSON.stringify(values)}`,
+      })),
+    );
+    if (result.state === "completed") chunks.push(...result.chunks);
+    else if (result.state === "blocked" && result.reasonCode !== "NO_USABLE_TEXT") return result;
+    if (chunks.length > maxChunks) return { state: "blocked", reasonCode: "DOCUMENT_LIMIT" };
+  }
+  return chunks.length
+    ? { state: "completed", chunks }
+    : { state: "blocked", reasonCode: "NO_USABLE_TEXT" };
+}
+
 export function chunksFromOcr(text: string, page: number | null) {
   return chunkRows(
     text.split(/\r\n|\n|\r/u).map((line, index) => ({ text: line, row: index + 1, page })),
@@ -205,6 +228,7 @@ export async function extractDocument(
   if (kind === "xlsx" && isOle(bytes))
     return { state: "blocked", reasonCode: "POSSIBLY_ENCRYPTED_WORKBOOK" };
   if (kind === "xlsx") return extractWorkbook(bytes);
+  if (kind === "xls") return extractLegacyWorkbook(bytes);
   if (kind === "jpeg" || kind === "png" || kind === "webp") {
     if (bytes.byteLength > 4 * 1024 * 1024)
       return { state: "blocked", reasonCode: "DOCUMENT_LIMIT" };
@@ -214,8 +238,7 @@ export async function extractDocument(
       images: [{ page: null, mimeType: `image/${kind}`, bytes: new Uint8Array(bytes) }],
     };
   }
-  if (["tiff", "bmp", "gif"].includes(kind))
-    return { state: "blocked", reasonCode: "OCR_REQUIRED" };
+  if (kind === "tiff" || kind === "bmp" || kind === "gif") return prepareRasterOcr(kind, bytes);
   if (kind !== "txt" && kind !== "csv")
     return { state: "blocked", reasonCode: "UNSUPPORTED_PARSER" };
   const text = validText(bytes);

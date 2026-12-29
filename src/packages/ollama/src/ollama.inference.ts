@@ -11,9 +11,13 @@ export type AiPolicyCode =
   | "AI_DISABLED"
   | "AI_QUOTA_EXCEEDED"
   | "AI_PROVIDER_CHANGED"
-  | "AI_PROVIDER_UNAVAILABLE";
+  | "AI_PROVIDER_UNAVAILABLE"
+  | "AI_RATE_LIMITED";
 export class AiPolicyError extends Error {
-  constructor(readonly code: AiPolicyCode) {
+  constructor(
+    readonly code: AiPolicyCode,
+    readonly retryAfterSeconds?: number,
+  ) {
     super(code);
   }
 }
@@ -60,6 +64,8 @@ export async function embedLocalOllama(options: {
     itemId: options.itemId ?? null,
   };
   const reservation = await reserveUserAiCall(database, call);
+  if (typeof reservation !== "string")
+    throw new AiPolicyError(reservation.code, reservation.retryAfterSeconds);
   if (reservation !== "reserved") throw new AiPolicyError(reservation);
   const started = performance.now();
   let inputTokens: number | null = null,
@@ -150,6 +156,8 @@ export async function classifyLocalOllama(options: {
     itemId: options.itemId,
   };
   const reservation = await reserveUserAiCall(database, call);
+  if (typeof reservation !== "string")
+    throw new AiPolicyError(reservation.code, reservation.retryAfterSeconds);
   if (reservation !== "reserved") throw new AiPolicyError(reservation);
   const started = performance.now();
   let inputTokens: number | null = null;

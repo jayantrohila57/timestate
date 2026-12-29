@@ -23,11 +23,28 @@ for (const required of [
   "/ai/rag/rag.worker.js",
   "/legacy/build/pdf.worker.mjs",
   "/core/pdf-runtime.js",
+  "/core/legacy-workbook.js",
+  "/core/raster-ocr.js",
+  "/xlsx/xlsx.mjs",
+  "/sharp/dist/index.mjs",
   "/@napi-rs/canvas/js-binding.js",
 ]) {
   if (!workerFiles.some((file) => file.endsWith(required))) {
     throw new Error(`Missing isolated parser runtime asset: ${required}`);
   }
+}
+// Local builds trace the host platform; hosted Vercel builds trace Linux.
+const sharpPlatform = `${process.platform}-${jobs.architecture ?? process.arch}`;
+const nativeSharp = workerFiles.some(
+  (file) => file.includes(`/@img/sharp-${sharpPlatform}/lib/`) && file.endsWith(".node"),
+);
+const nativeVips = workerFiles.some(
+  (file) =>
+    file.includes(`/@img/sharp-libvips-${sharpPlatform}/lib/libvips-cpp`) &&
+    (file.endsWith(".dylib") || /\.so(?:\.|$)/u.test(file)),
+);
+if (!(nativeSharp && nativeVips)) {
+  throw new Error(`Missing isolated raster native runtime assets for ${sharpPlatform}`);
 }
 console.log(
   "Vercel backend output: API, private queue trigger and isolated parser workers verified",

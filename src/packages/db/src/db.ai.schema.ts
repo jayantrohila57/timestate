@@ -64,10 +64,12 @@ export const aiUsageEvent = pgTable(
     elapsedMs: integer("elapsed_ms"),
     reservedTokens: integer("reserved_tokens"),
     chargedTokens: integer("charged_tokens"),
+    retryNotBefore: timestamp("retry_not_before", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
     primaryKey({ columns: [t.callId, t.event] }),
     index("ai_usage_owner_created_idx").on(t.ownerId, t.createdAt),
+    index("ai_usage_model_created_idx").on(t.provider, t.model, t.createdAt),
   ],
 );

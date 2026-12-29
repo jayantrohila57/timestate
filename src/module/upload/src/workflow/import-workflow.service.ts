@@ -1,17 +1,23 @@
-import type { PrivateFilesExecutor } from "@timestate/module-private-files";
+import type { FileRow, PrivateFilesExecutor } from "@timestate/module-private-files";
 import type { TimestateRpcContext } from "@timestate/packages-rpc";
 import type { CreateWorkflowBody, WorkflowFilter } from "./import-workflow.schema.js";
 
 import { randomUUID } from "node:crypto";
 
-import { and, eq, inArray, isNotNull, lt } from "drizzle-orm";
+import { and, desc, eq, inArray, isNotNull, isNull, lt, lte, or } from "drizzle-orm";
 
 import { recordNotification } from "@timestate/module-notifications";
 import {
   checkStorageQuota,
   privateFilesRepository as files,
+  findVerifiedContentMatch,
 } from "@timestate/module-private-files";
-import { fileUpload, importWorkflowBatch, importWorkflowItem } from "@timestate/packages-db";
+import {
+  fileUpload,
+  importWorkflowBatch,
+  importWorkflowItem,
+  importWorkflowJournal,
+} from "@timestate/packages-db";
 import { failed, success } from "@timestate/packages-errors";
 
 import {
@@ -22,6 +28,10 @@ import {
   validateUploadIntent,
 } from "../services/upload.service.js";
 import { importQueueMessage } from "./import-workflow.dispatcher.js";
+import {
+  isSettledImportStatus,
+  summarizeImportNotification,
+} from "./import-workflow.notifications.js";
 import { type BatchRow, type WorkflowItemRow, workflowRepo } from "./import-workflow.repository.js";
 
 const missing = () => failed("Import workflow not found", { code: "NOT_FOUND" });
@@ -32,7 +42,10 @@ function owner(ctx: TimestateRpcContext) {
 }
 export async function workflowNotice(
   db: PrivateFilesExecutor,
-  row: Pick<WorkflowItemRow, "id" | "ownerId" | "attempts" | "status" | "stage" | "updatedAt">,
+  row: Pick<
+    WorkflowItemRow,
+    "id" | "ownerId" | "batchId" | "attempts" | "status" | "stage" | "updatedAt"
+  >,
 ) {
   await recordNotification(db, {
     ownerId: row.ownerId,
@@ -40,7 +53,45 @@ export async function workflowNotice(
     kind: "import.workflow",
     message: `Import ${row.status}: ${row.stage}`,
     targetId: row.id,
+    inboxVisible: false,
   });
+  if (!isSettledImportStatus(row.status)) return;
+  const items = await workflowRepo.items(db, row.ownerId, row.batchId);
+  if (items.length && items.every((item) => isSettledImportStatus(item.status))) {
+    const reviews = await db
+      .select({
+        itemId: importWorkflowJournal.itemId,
+        attempt: importWorkflowJournal.attempt,
+      })
+      .from(importWorkflowJournal)
+      .where(
+        and(
+          eq(importWorkflowJournal.ownerId, row.ownerId),
+          eq(importWorkflowJournal.batchId, row.batchId),
+          eq(importWorkflowJournal.substep, "organize_file"),
+          eq(importWorkflowJournal.reasonCode, "FOLDER_REVIEW"),
+        ),
+      );
+    const result = summarizeImportNotification(items, reviews);
+    if (!result) return;
+    await recordNotification(db, {
+      ownerId: row.ownerId,
+      eventKey: `import:batch:${row.batchId}:${result.fingerprint}`,
+      kind: "import.workflow",
+      message: result.message,
+      targetId: row.batchId,
+      preference: result.actionRequired ? "actionRequired" : "importResults",
+    });
+  } else if (row.status === "needs_password") {
+    await recordNotification(db, {
+      ownerId: row.ownerId,
+      eventKey: `import:password:${row.id}:${row.attempts}`,
+      kind: "import.workflow",
+      message: "A document needs a password to continue processing",
+      targetId: row.batchId,
+      preference: "actionRequired",
+    });
+  }
 }
 async function view(db: PrivateFilesExecutor, ownerId: string, batch: BatchRow) {
   const [record] = await workflowRepo.viewBatches(db, ownerId, [batch]);
@@ -131,6 +182,7 @@ async function reconcileCloudUploadStates(ctx: TimestateRpcContext, ownerId: str
           eq(importWorkflowItem.status, "queued"),
           isNotNull(importWorkflowItem.fileId),
           lt(importWorkflowItem.updatedAt, cutoff),
+          or(isNull(importWorkflowItem.leaseUntil), lte(importWorkflowItem.leaseUntil, new Date())),
         ),
       )
       .limit(20);
@@ -143,6 +195,10 @@ async function reconcileCloudUploadStates(ctx: TimestateRpcContext, ownerId: str
             eq(importWorkflowItem.ownerId, ownerId),
             eq(importWorkflowItem.status, "queued"),
             lt(importWorkflowItem.updatedAt, cutoff),
+            or(
+              isNull(importWorkflowItem.leaseUntil),
+              lte(importWorkflowItem.leaseUntil, new Date()),
+            ),
             inArray(
               importWorkflowItem.id,
               stuck.map((row) => row.id),
@@ -225,13 +281,19 @@ export const workflowService = {
           if (problem) return problem;
         }
       }
+      const duplicates = new Map<string, FileRow>();
       if ("files" in body) {
-        const quota = await checkStorageQuota(
-          tx,
-          ownerId,
-          ctx.objectStorage,
-          body.files.reduce((sum, intent) => sum + intent.totalBytes, 0),
+        for (const intent of body.files) {
+          const duplicate = await findVerifiedContentMatch(tx, ctx.objectStorage, ownerId, intent);
+          if (duplicate) duplicates.set(intent.clientFileId, duplicate);
+        }
+        const reservationBytes = body.files.reduce(
+          (sum, intent) => sum + (duplicates.has(intent.clientFileId) ? 0 : intent.totalBytes),
+          0,
         );
+        const quota = reservationBytes
+          ? await checkStorageQuota(tx, ownerId, ctx.objectStorage, reservationBytes)
+          : null;
         if (quota) return quota;
       }
       const [batch] = await tx
@@ -241,10 +303,15 @@ export const workflowService = {
       if (!batch) throw new Error("Batch insert failed");
       if ("files" in body) {
         for (const intent of body.files) {
-          const row = await reserveUploadInTransaction(tx, ownerId, {
-            ...intent,
-            idempotencyKey: `import:${batch.id}:${intent.clientFileId}`,
-          });
+          const row = await reserveUploadInTransaction(
+            tx,
+            ownerId,
+            {
+              ...intent,
+              idempotencyKey: `import:${batch.id}:${intent.clientFileId}`,
+            },
+            duplicates.get(intent.clientFileId),
+          );
           uploads.push({ ...row, clientFileId: intent.clientFileId });
         }
       }
@@ -389,8 +456,31 @@ export const workflowService = {
       if (!(batch && item)) return missing();
       if (!batch.processingStartedAt && item.attempts === 0)
         return invalid("Start processing before retrying an import");
-      if (!["failed", "blocked"].includes(item.status))
-        return invalid("Only failed or blocked imports can be retried");
+      const [priorClassification] =
+        item.status === "completed"
+          ? await tx
+              .select({ reasonCode: importWorkflowJournal.reasonCode })
+              .from(importWorkflowJournal)
+              .where(
+                and(
+                  eq(importWorkflowJournal.ownerId, ownerId),
+                  eq(importWorkflowJournal.itemId, item.id),
+                  eq(importWorkflowJournal.substep, "classify_document"),
+                ),
+              )
+              .orderBy(desc(importWorkflowJournal.attempt), desc(importWorkflowJournal.timestamp))
+              .limit(1)
+          : [];
+      if (
+        !(
+          ["failed", "blocked"].includes(item.status) ||
+          (item.status === "completed" &&
+            priorClassification?.reasonCode === "CLASSIFICATION_UNAVAILABLE")
+        )
+      )
+        return invalid(
+          "Only failed or blocked imports, or unavailable classification, can be retried",
+        );
       const [upload] = await tx
         .select()
         .from(fileUpload)
@@ -408,7 +498,7 @@ export const workflowService = {
           runToken: null,
           leaseUntil: null,
           reasonCode: null,
-          chunkCount: null,
+          chunkCount: item.chunkCount,
           updatedAt: new Date(),
         })
         .where(and(eq(importWorkflowItem.id, itemId), eq(importWorkflowItem.status, item.status)))

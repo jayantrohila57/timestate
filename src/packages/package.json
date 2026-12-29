@@ -19,7 +19,8 @@
     "@timestate/packages-mcp": "workspace:*",
     "@timestate/packages-fastify": "workspace:*",
     "@timestate/packages-ui": "workspace:*",
-    "@timestate/packages-ai-provider": "workspace:*"
+    "@timestate/packages-ai-provider": "workspace:*",
+    "@timestate/packages-rate-limit": "workspace:*"
   },
   "exports": {
     "./errors": {
@@ -94,6 +95,10 @@
     "./ai-provider": {
       "types": "./ai-provider/dist/index.d.ts",
       "default": "./ai-provider/dist/index.js"
+    },
+    "./rate-limit": {
+      "types": "./rate-limit/dist/index.d.ts",
+      "default": "./rate-limit/dist/index.js"
     }
   }
 }

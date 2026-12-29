@@ -3,11 +3,14 @@ import type { TimestateResponse } from "@timestate/packages-errors";
 import type { TimestateRpcContext } from "@timestate/packages-rpc";
 import type { StorageQuota } from "../schema/file.schema.js";
 
+import { createHash } from "node:crypto";
+
 import {
   checkStorageQuota,
   createPrivateFileService,
   defaultPrivateFileUploadPolicy,
   fileKind,
+  findVerifiedContentMatch,
   type PrivateFilesExecutor,
   readStorageQuota,
   privateFilesRepository as repo,
@@ -80,6 +83,13 @@ export const privateFilesService = {
       return invalid("Invalid or oversized file data");
     return repo.transaction(ctx.database, ownerId, async (tx) => {
       if (!(await folderValid(tx, ownerId, body.folderId))) return notFound();
+      const duplicate = await findVerifiedContentMatch(tx, objectService(ctx), ownerId, {
+        fileName: body.fileName,
+        mimeType: body.mimeType,
+        totalBytes: bytes.length,
+        sha256Hex: createHash("sha256").update(bytes).digest("hex"),
+      });
+      if (duplicate) return success(toFileRecord(duplicate), "Identical existing file reused");
       const quota = await checkStorageQuota(tx, ownerId, objectService(ctx), bytes.length);
       if (quota) return quota;
       const result = await fileService(

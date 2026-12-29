@@ -9,9 +9,9 @@ import { cn } from "../lib/utils.js";
 export type SegmentedControlSize = "default" | "lg" | "sm";
 
 export const segmentedControlItemSizeClassNames: Record<SegmentedControlSize, string> = {
-  default: "h-8 px-2.5 sm:h-7",
-  lg: "h-9 px-3 sm:h-8",
-  sm: "h-7 px-2 sm:h-6",
+  default: "h-9 px-2.5 sm:h-8",
+  lg: "h-10 px-3 sm:h-9",
+  sm: "h-8 px-2 sm:h-7",
 };
 
 export const segmentedControlItemLayoutClassName =
@@ -40,7 +40,7 @@ export function SegmentedControl({
       </>
     ),
     className: cn(
-      "relative z-0 flex w-fit items-center justify-center gap-0.5 rounded-lg bg-muted p-0.5",
+      "relative z-0 flex w-fit items-center justify-center gap-1 rounded-lg bg-muted p-1",
       className,
     ),
     "data-size": size,

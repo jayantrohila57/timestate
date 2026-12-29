@@ -57,10 +57,13 @@ import {
   useNotificationMarkAllRead,
   useNotificationMarkRead,
   useNotificationMarkUnread,
+  useNotificationPreferences,
   useNotificationUnreadCount,
+  useUpdateNotificationPreferences,
 } from "@timestate/module-notifications/client";
 import { settingsDialogItems } from "@timestate/packages-config/url-registry";
 import { Button } from "@timestate/packages-ui/components/button";
+import { Switch } from "@timestate/packages-ui/components/switch";
 
 import { authScope } from "@/lib/auth-scope";
 
@@ -211,7 +214,7 @@ export function AccountActivityDetailContent({
   );
 }
 
-export function AccountNotificationsContent({ locale, session }: AccountContentProps) {
+export function AccountNotificationsInboxContent({ locale, session }: AccountContentProps) {
   const t = useTranslations("AuthSections");
   const [offset, setOffset] = useState(0);
   const [status, setStatus] = useState<NotificationStatus>("all");
@@ -261,6 +264,69 @@ export function AccountNotificationsContent({ locale, session }: AccountContentP
           refreshing={query.isFetching || count.isFetching}
           onRefresh={() => Promise.all([query.refetch(), count.refetch()])}
         />
+      )}
+    </ShellSectionState>
+  );
+}
+
+export function AccountNotificationsContent({ locale, session }: AccountContentProps) {
+  const t = useTranslations("AuthNotifications");
+  const scope = authScope(locale as SupportedLocale, session.id);
+  const query = useNotificationPreferences(scope, { query: {}, params: {}, body: {} });
+  const update = useUpdateNotificationPreferences(scope);
+  const [failed, setFailed] = useState(false);
+  const options = [
+    ["importResults", t("importResults"), t("importResultsDescription")],
+    ["uploadResults", t("uploadResults"), t("uploadResultsDescription")],
+    ["actionRequired", t("actionRequired"), t("actionRequiredDescription")],
+  ] as const;
+  let state: "loading" | "error" | "empty" | "data" = "empty";
+  if (query.isPending) state = "loading";
+  else if (query.isError) state = "error";
+  else if (query.data) state = "data";
+  return (
+    <ShellSectionState state={state}>
+      {query.data && (
+        <div className="space-y-3">
+          <div>
+            <h3 className="font-medium text-sm">{t("preferencesTitle")}</h3>
+            <p className="text-xs text-muted-foreground">{t("preferencesDescription")}</p>
+          </div>
+          <div className="divide-y rounded-lg border bg-background">
+            {options.map(([key, title, description]) => (
+              <div key={key} className="flex items-center gap-3 p-3">
+                <div className="min-w-0 flex-1">
+                  <p id={`notification-pref-${key}`} className="text-sm font-medium">
+                    {title}
+                  </p>
+                  <p className="text-xs text-muted-foreground">{description}</p>
+                </div>
+                <Switch
+                  aria-labelledby={`notification-pref-${key}`}
+                  checked={query.data?.[key] ?? true}
+                  disabled={update.isPending || query.isFetching}
+                  onCheckedChange={(checked) => {
+                    if (!query.data) return;
+                    setFailed(false);
+                    void update
+                      .mutateAsync({
+                        query: {},
+                        params: {},
+                        body: { ...query.data, [key]: checked },
+                      })
+                      .catch(() => setFailed(true));
+                  }}
+                />
+              </div>
+            ))}
+          </div>
+          <p className="text-xs text-muted-foreground">{t("inAppOnly")}</p>
+          {failed && (
+            <p role="alert" className="text-xs text-destructive">
+              {t("actionFailed")}
+            </p>
+          )}
+        </div>
       )}
     </ShellSectionState>
   );

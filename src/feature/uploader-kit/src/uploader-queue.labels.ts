@@ -28,6 +28,11 @@ export type UploaderQueueLabels = {
   cancel: string;
   cancelBatch: string;
   retry: string;
+  retryClassification: string;
+  queuedForRetry: string;
+  duplicateReused: string;
+  duplicateIndexReused: string;
+  duplicates: string;
   resume: string;
   password: string;
   optionalPassword: (name: string) => string;
@@ -160,6 +165,11 @@ export const defaultUploaderQueueLabels: UploaderQueueLabels = {
   cancel: "Cancel",
   cancelBatch: "Cancel batch",
   retry: "Retry",
+  retryClassification: "Retry classification",
+  queuedForRetry: "Waiting to retry",
+  duplicateReused: "Existing file reused",
+  duplicateIndexReused: "Existing index reused",
+  duplicates: "Reused files",
   resume: "Choose original file",
   password: "PDF password",
   optionalPassword: (name) => `Optional password for ${name}`,
@@ -312,6 +322,12 @@ export const defaultUploaderQueueLabels: UploaderQueueLabels = {
         CHECKSUM_MISMATCH: "File checksum did not match",
         FILE_NOT_FOUND: "File not found",
         AI_DISABLED: "AI is disabled in Settings. Enable AI to retry indexing.",
+        AI_RATE_LIMITED: "AI temporarily rate limited. Queued for retry.",
+        AI_RATE_LIMITED_CLASSIFICATION:
+          "Classification temporarily rate limited. Queued for retry.",
+        AI_RATE_RETRIES_EXHAUSTED: "AI retry attempts exhausted.",
+        AI_CLASSIFICATION_RETRIES_EXHAUSTED: "Classification retry attempts exhausted.",
+        DUPLICATE_REUSED: "Existing file and index reused.",
         AI_QUOTA_EXCEEDED: "AI token allowance exhausted. Review usage in Settings.",
         AI_PROVIDER_CHANGED: "AI provider changed. Retry with the selected provider.",
         AI_PROVIDER_UNAVAILABLE: "AI provider unavailable. Check AI Settings.",

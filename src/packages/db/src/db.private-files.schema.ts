@@ -63,7 +63,13 @@ export const privateFile = pgTable(
     updatedAt: timestamp("updated_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
     deletedAt: timestamp("deleted_at", { withTimezone: true, mode: "date" }),
   },
-  (table) => [index("private_file_owner_folder_idx").on(table.ownerId, table.folderId)],
+  (table) => [
+    index("private_file_owner_folder_idx").on(table.ownerId, table.folderId),
+    // Advisory owner transactions enforce future reuse; keep historical duplicates intact.
+    index("private_file_owner_content_idx")
+      .on(table.ownerId, table.sha256Hex, table.sizeBytes)
+      .where(sql`${table.deletedAt} is null`),
+  ],
 );
 
 export const privateFileMetadata = pgTable("private_file_metadata", {

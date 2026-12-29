@@ -11,6 +11,7 @@ import {
 } from "@timestate/packages/config";
 import { createFastifyServer, registerTimestateBrowserCors } from "@timestate/packages/fastify";
 import { MCP_PREFIX, registerMcpOnFastify } from "@timestate/packages/mcp";
+import { configuredRedisRateLimiter } from "@timestate/packages/rate-limit";
 import { registerRestOnFastify, registerRpcOnFastify } from "@timestate/packages/rpc";
 
 import { appActionRegistry } from "@/actions/actions.catalog.js";
@@ -23,6 +24,7 @@ import {
 import { rewriteLibraryUrl } from "@/rpc/rpc.library-compat.js";
 import { createAppRouter, createMcpCompatibilityRouter } from "@/rpc/rpc.router";
 import { registerFileContentRoute } from "./server.file-content.js";
+import { registerApplicationRateLimit } from "./server.rate-limit.js";
 
 function headersFromMcpRequest(
   request: Request | undefined,
@@ -48,6 +50,12 @@ export function createServer(runtime: TimestateApiRuntime): FastifyInstance {
       new URL(runtime.env.BETTER_AUTH_URL).origin,
     ],
   });
+
+  registerApplicationRateLimit(
+    server,
+    configuredRedisRateLimiter(runtime.env),
+    runtime.env.VERCEL === "1",
+  );
 
   const router = createAppRouter(runtime);
   const mcpAllowedProcedurePaths = collectMcpAllowedProcedurePaths(appActionRegistry);

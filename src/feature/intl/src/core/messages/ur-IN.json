@@ -380,7 +380,7 @@
       },
       "notifications": {
         "title": "اطلاعات",
-        "description": "اطلاعات کا ان باکس یہاں منسلک کیا جائے گا۔"
+        "description": "منتخب کریں کہ ان باکس میں کون سے دستاویز اور اپ لوڈ کے نتائج دکھائی دیں۔"
       },
       "activity": {
         "title": "سرگرمی",
@@ -539,6 +539,11 @@
         "WORKFLOW_PROCESSING_FAILED": "پروسیسنگ ناکام؛ دوبارہ کوشش کریں",
         "WORKER_RETRIES_EXHAUSTED": "خودکار بحالی کی حد پوری",
         "AI_DISABLED": "ترتیبات میں AI بند ہے۔ انڈیکسنگ کے لیے AI فعال کریں۔",
+        "AI_RATE_LIMITED": "عارضی AI شرح حد۔ دوبارہ کوشش قطار میں ہے۔",
+        "AI_RATE_LIMITED_CLASSIFICATION": "درجہ بندی کی شرح حد۔ دوبارہ کوشش قطار میں ہے۔",
+        "AI_RATE_RETRIES_EXHAUSTED": "AI کی دوبارہ کوششیں ختم ہو گئیں۔",
+        "AI_CLASSIFICATION_RETRIES_EXHAUSTED": "درجہ بندی کی دوبارہ کوششیں ختم ہو گئیں۔",
+        "DUPLICATE_REUSED": "موجودہ فائل اور اشاریہ دوبارہ استعمال ہوئے۔",
         "AI_QUOTA_EXCEEDED": "AI ٹوکن کی حد ختم ہو گئی ہے۔ ترتیبات میں استعمال دیکھیں۔",
         "METADATA_FAILED": "میٹا ڈیٹا کا معائنہ ناکام",
         "unknown": "پروسیسنگ پر توجہ درکار ہے۔",
@@ -553,6 +558,11 @@
       }
     },
     "uploadQueue": {
+      "retryClassification": "درجہ بندی دوبارہ کریں",
+      "queuedForRetry": "دوبارہ کوشش کا انتظار",
+      "duplicateReused": "موجودہ فائل دوبارہ استعمال ہوئی",
+      "duplicateIndexReused": "موجودہ اشاریہ دوبارہ استعمال ہوا",
+      "duplicates": "دوبارہ استعمال شدہ فائلیں",
       "addFiles": "فائلیں شامل کریں",
       "chooseFiles": "فائلیں منتخب کریں",
       "dropFiles": "فائلیں یہاں کھینچیں یا منتخب کریں",
@@ -1010,8 +1020,18 @@
     "connectionManagementNote": "Connecting requires provider verification. Keep another verified, configured provider connected; a recent sign-in may be required to disconnect. No accounts are merged."
   },
   "AuthNotifications": {
+    "preferencesTitle": "اطلاعات کی ترجیحات",
+    "preferencesDescription": "منتخب کریں کہ ان باکس میں کون سے حتمی نتائج دکھائی دیں۔ اندرونی پروسیسنگ کے مراحل سرگرمی اور لاگز میں دستیاب رہیں گے۔",
+    "importResults": "دستاویز کی پروسیسنگ کے نتائج",
+    "importResultsDescription": "بیچ مکمل ہونے پر ایک خلاصہ حاصل کریں۔",
+    "uploadResults": "اپ لوڈ کے نتائج",
+    "uploadResultsDescription": "بیچ سے باہر انفرادی اپ لوڈ کے نتائج حاصل کریں۔",
+    "actionRequired": "کارروائی درکار",
+    "actionRequiredDescription": "ناکام، مسدود یا پاس ورڈ سے محفوظ دستاویزات کی اطلاعات حاصل کریں۔",
+    "viewAll": "تمام اطلاعات دیکھیں",
+    "loadingRecent": "اطلاعات لوڈ ہو رہی ہیں…",
     "inboxTitle": "In-app inbox",
-    "inboxDescription": "Upload and document processing updates appear here.",
+    "inboxDescription": "اپ لوڈ اور دستاویز کی پروسیسنگ کے حتمی نتائج یہاں دکھائی دیتے ہیں۔",
     "all": "All",
     "read": "Read",
     "unread": "Unread",

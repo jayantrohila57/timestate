@@ -43,6 +43,7 @@ export const workflowItemRecord = z.object({
   uploadId: z.uuid(),
   clientFileId: z.uuid().nullable().optional(),
   fileId: z.uuid().nullable(),
+  deduplicated: z.boolean().optional(),
   folderId: z.uuid().nullable().optional(),
   folderName: z.string().nullable().optional(),
   category: z.enum(knownCategories).nullable().optional(),

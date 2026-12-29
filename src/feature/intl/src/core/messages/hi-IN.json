@@ -380,7 +380,7 @@
       },
       "notifications": {
         "title": "सूचनाएँ",
-        "description": "सूचना इनबॉक्स यहाँ जोड़ा जाएगा।"
+        "description": "चुनें कि इनबॉक्स में कौन से दस्तावेज़ और अपलोड परिणाम दिखें।"
       },
       "activity": {
         "title": "गतिविधि",
@@ -539,6 +539,11 @@
         "WORKFLOW_PROCESSING_FAILED": "प्रसंस्करण विफल; पुनः प्रयास करें",
         "WORKER_RETRIES_EXHAUSTED": "स्वचालित पुनर्प्राप्ति सीमा पूरी",
         "AI_DISABLED": "सेटिंग्स में AI बंद है। इंडेक्सिंग के लिए AI चालू करें।",
+        "AI_RATE_LIMITED": "AI की अस्थायी दर सीमा। पुनः प्रयास कतार में है।",
+        "AI_RATE_LIMITED_CLASSIFICATION": "वर्गीकरण दर सीमा। पुनः प्रयास कतार में है।",
+        "AI_RATE_RETRIES_EXHAUSTED": "AI पुनः प्रयास समाप्त।",
+        "AI_CLASSIFICATION_RETRIES_EXHAUSTED": "वर्गीकरण पुनः प्रयास समाप्त।",
+        "DUPLICATE_REUSED": "मौजूदा फ़ाइल और इंडेक्स का उपयोग।",
         "AI_QUOTA_EXCEEDED": "AI टोकन सीमा समाप्त हो गई है। सेटिंग्स में उपयोग देखें।",
         "METADATA_FAILED": "मेटाडेटा निरीक्षण विफल",
         "unknown": "प्रसंस्करण पर ध्यान दें।",
@@ -553,6 +558,11 @@
       }
     },
     "uploadQueue": {
+      "retryClassification": "वर्गीकरण फिर करें",
+      "queuedForRetry": "पुनः प्रयास की प्रतीक्षा",
+      "duplicateReused": "मौजूदा फ़ाइल का उपयोग",
+      "duplicateIndexReused": "मौजूदा इंडेक्स का उपयोग",
+      "duplicates": "पुनः उपयोग की गई फ़ाइलें",
       "addFiles": "फ़ाइलें जोड़ें",
       "chooseFiles": "फ़ाइलें चुनें",
       "dropFiles": "फ़ाइलें यहाँ खींचें या चुनें",
@@ -1010,8 +1020,18 @@
     "connectionManagementNote": "Connecting requires provider verification. Keep another verified, configured provider connected; a recent sign-in may be required to disconnect. No accounts are merged."
   },
   "AuthNotifications": {
+    "preferencesTitle": "सूचना प्राथमिकताएँ",
+    "preferencesDescription": "चुनें कि इनबॉक्स में कौन से अंतिम परिणाम दिखें। आंतरिक प्रोसेसिंग चरण गतिविधि और लॉग में उपलब्ध रहेंगे।",
+    "importResults": "दस्तावेज़ प्रोसेसिंग परिणाम",
+    "importResultsDescription": "बैच समाप्त होने पर एक सारांश प्राप्त करें।",
+    "uploadResults": "अपलोड परिणाम",
+    "uploadResultsDescription": "बैच प्रोसेसिंग के बाहर अलग-अलग अपलोड के परिणाम प्राप्त करें।",
+    "actionRequired": "कार्रवाई आवश्यक",
+    "actionRequiredDescription": "विफल, अवरुद्ध या पासवर्ड-सुरक्षित दस्तावेज़ों की सूचनाएँ प्राप्त करें।",
+    "viewAll": "सभी सूचनाएँ देखें",
+    "loadingRecent": "सूचनाएँ लोड हो रही हैं…",
     "inboxTitle": "In-app inbox",
-    "inboxDescription": "Upload and document processing updates appear here.",
+    "inboxDescription": "अपलोड और दस्तावेज़ प्रोसेसिंग के अंतिम परिणाम यहाँ दिखते हैं।",
     "all": "All",
     "read": "Read",
     "unread": "Unread",

@@ -44,10 +44,10 @@ export function QuotaAllowance({
     { name: labels.remaining, value: remaining, color: "var(--border)" },
   ];
   return (
-    <Card className="grid min-w-0 gap-2 rounded-md p-3 shadow-none! before:hidden">
+    <Card className="grid min-w-0 gap-3 rounded-md p-4 shadow-none! before:hidden">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="flex min-w-0 items-center gap-1.5 text-sm font-medium">
-          <TitleIcon aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+          <TitleIcon aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />
           {labels.title}
         </h3>
         <Badge variant="secondary" size="sm" className="tabular-nums">
@@ -56,8 +56,8 @@ export function QuotaAllowance({
       </div>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div className="flex flex-wrap items-baseline gap-1.5">
-          <strong className="text-sm font-semibold tabular-nums">{format(used)}</strong>
-          <span className="text-xs text-muted-foreground tabular-nums">/ {format(limit)}</span>
+          <strong className="text-xl font-semibold tabular-nums">{format(used)}</strong>
+          <span className="text-sm text-muted-foreground tabular-nums">/ {format(limit)}</span>
         </div>
         <span className="text-xs text-muted-foreground">{labels.used}</span>
       </div>
@@ -65,7 +65,7 @@ export function QuotaAllowance({
         segments={chart}
         showLegend={false}
         aria-hidden="true"
-        className="[&_[role=img]]:h-2"
+        className="[&_[role=img]]:h-3"
       />
       <meter
         className="sr-only"
@@ -75,20 +75,24 @@ export function QuotaAllowance({
         aria-label={labels.title}
         aria-valuetext={`${labels.used}: ${format(used)}; ${labels.reserved}: ${format(reserved)}; ${labels.remaining}: ${format(remaining)}`}
       />
-      <dl className="flex flex-wrap justify-between gap-x-3 gap-y-1">
-        <div className="flex items-baseline gap-1.5">
+      <dl className="grid grid-cols-2 gap-3 border-t pt-3">
+        <div className="grid min-w-0 gap-1">
           <dt className="flex items-center gap-1 text-xs text-muted-foreground">
-            <Gauge aria-hidden="true" className="size-3 shrink-0" />
+            <Gauge aria-hidden="true" className="size-4 shrink-0" />
             {labels.remaining}
           </dt>
-          <dd className="text-xs font-medium tabular-nums">{format(remaining)}</dd>
+          <dd className="text-base font-semibold tabular-nums wrap-break-word">
+            {format(remaining)}
+          </dd>
         </div>
-        <div className="flex items-baseline gap-1.5">
+        <div className="grid min-w-0 gap-1">
           <dt className="flex items-center gap-1 text-xs text-muted-foreground">
-            <LockKeyhole aria-hidden="true" className="size-3 shrink-0" />
+            <LockKeyhole aria-hidden="true" className="size-4 shrink-0" />
             {labels.reserved}
           </dt>
-          <dd className="text-xs font-medium tabular-nums">{format(reserved)}</dd>
+          <dd className="text-base font-semibold tabular-nums wrap-break-word">
+            {format(reserved)}
+          </dd>
         </div>
       </dl>
     </Card>

@@ -28,8 +28,16 @@ const row = {
 };
 function runtime(signedIn: boolean) {
   const predicates: SQL[] = [];
-  const select = vi.fn((fields?: { total?: unknown }) => {
-    const rows = fields?.total ? [{ total: 1 }] : [row];
+  const preferenceState = new Map<
+    string,
+    { uploadResults: boolean; importResults: boolean; actionRequired: boolean }
+  >();
+  const select = vi.fn((fields?: { total?: unknown; uploadResults?: unknown }) => {
+    const rows = fields?.total
+      ? [{ total: 1 }]
+      : fields?.uploadResults
+        ? [...preferenceState.values()]
+        : [row];
     const chain = Object.assign(Promise.resolve(rows), {
       from: vi.fn(),
       where: vi.fn(),
@@ -53,12 +61,26 @@ function runtime(signedIn: boolean) {
       }),
     }),
   });
+  const values = vi.fn(
+    (value: {
+      ownerId: string;
+      uploadResults: boolean;
+      importResults: boolean;
+      actionRequired: boolean;
+    }) => ({
+      onConflictDoUpdate: vi.fn().mockImplementation(async () => {
+        const { ownerId, ...prefs } = value;
+        preferenceState.set(ownerId, prefs);
+      }),
+    }),
+  );
+  const insert = vi.fn().mockReturnValue({ values });
   const appRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
   const env = timestateApiEnv.load({ rootDir: appRoot }, { NODE_ENV: "test", LOG_LEVEL: "warn" });
   const base: ApiHostRuntime = {
     env,
     logger: createLogger({ name: "notifications-test", level: "warn" }),
-    database: { db: { select, update } } as never,
+    database: { db: { select, update, insert } } as never,
     s3: { destroy: vi.fn() } as never,
     objectStorage: { bucket: "test", ensureBucket: vi.fn() } as never,
     ollama: {} as never,
@@ -78,6 +100,8 @@ function runtime(signedIn: boolean) {
     },
     predicates,
     update,
+    values,
+    insert,
   };
 }
 
@@ -96,6 +120,18 @@ describe("notification REST settings management", () => {
       });
       expect(list.statusCode).toBe(401);
       expect(mark.statusCode).toBe(401);
+      const prefs = await server.inject({
+        method: "GET",
+        url: "/api/rest/notifications/preferences",
+      });
+      const save = await server.inject({
+        method: "POST",
+        url: "/api/rest/notifications/preferences",
+        payload: { uploadResults: false, importResults: true, actionRequired: true },
+      });
+      expect(prefs.statusCode).toBe(401);
+      expect(save.statusCode).toBe(401);
+      expect(fake.insert).not.toHaveBeenCalled();
       expect(fake.update).not.toHaveBeenCalled();
     } finally {
       await server.close();
@@ -130,6 +166,37 @@ describe("notification REST settings management", () => {
       expect(queries.at(-1)?.params).toContain(id);
       const spec = await server.inject({ method: "GET", url: "/api/rest/openapi.json" });
       expect(spec.json().paths["/notifications/{id}/unread"].post).toBeDefined();
+      expect(spec.json().paths["/notifications/preferences"].get).toBeDefined();
+      expect(spec.json().paths["/notifications/preferences"].post).toBeDefined();
+    } finally {
+      await server.close();
+    }
+  });
+  it("persists owner-scoped preferences and rejects injected owner identity", async () => {
+    const fake = runtime(true);
+    const server = createServer(fake.runtime);
+    try {
+      const endpoint = "/api/rest/notifications/preferences";
+      const get = await server.inject({ method: "GET", url: endpoint });
+      expect(get.statusCode).toBe(200);
+      expect(get.json().data).toEqual({
+        uploadResults: true,
+        importResults: true,
+        actionRequired: true,
+      });
+      const preferences = { uploadResults: false, importResults: false, actionRequired: true };
+      const save = await server.inject({ method: "POST", url: endpoint, payload: preferences });
+      expect(save.statusCode).toBe(200);
+      expect(fake.values).toHaveBeenCalledWith({ ownerId: owner, ...preferences });
+      const again = await server.inject({ method: "GET", url: endpoint });
+      expect(again.json().data).toEqual(preferences);
+      const invalid = await server.inject({
+        method: "POST",
+        url: endpoint,
+        payload: { ...preferences, ownerId: "other" },
+      });
+      expect(invalid.statusCode).toBe(400);
+      expect(fake.values).toHaveBeenCalledTimes(1);
     } finally {
       await server.close();
     }

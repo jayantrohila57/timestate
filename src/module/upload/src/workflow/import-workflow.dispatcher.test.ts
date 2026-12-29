@@ -7,7 +7,7 @@ import {
   importQueuePayload,
   VERCEL_IMPORT_TOPIC,
 } from "./import-workflow.dispatcher.js";
-import { importDeliveryDecision } from "./import-workflow.worker.js";
+import { importDeliveryDecision, rateRetrySeconds } from "./import-workflow.worker.js";
 
 const id = "00000000-0000-4000-8000-000000000001";
 const message = { itemId: id, generation: 0 };
@@ -53,6 +53,20 @@ describe("Vercel import dispatch", () => {
     await dispatch([message]);
     expect(sendBatch.mock.calls[1]?.[1][0].idempotencyKey).not.toBe(first);
   });
+  it("staggers initial requests and honours bounded Retry-After cooldowns", async () => {
+    const sendBatch = vi
+      .fn()
+      .mockResolvedValue(
+        Array.from({ length: 3 }, () => ({ status: "sent", messageId: "message" })),
+      );
+    await createVercelImportWorkflowDispatcher({ sendBatch })([message, message, message]);
+    expect(
+      sendBatch.mock.calls[0]?.[1].map((item: { delaySeconds: number }) => item.delaySeconds),
+    ).toEqual([5, 10, 15]);
+    expect(rateRetrySeconds(1, 120, 0)).toBe(120);
+    expect(rateRetrySeconds(2, 8, 0)).toBe(20);
+    expect(rateRetrySeconds(12, 5000, 0)).toBe(3600);
+  });
   it("rejects partial batch and request failures so the owner transaction rolls back", async () => {
     const sendBatch = vi
       .fn()
@@ -78,7 +92,13 @@ describe("Vercel import dispatch", () => {
     expect(
       importDeliveryDecision({ ...row, leaseUntil: new Date(now.getTime() - 1) }, 0, now),
     ).toBe("recover");
-    expect(importDeliveryDecision({ ...row, status: "queued" }, 0, now)).toBe("claim");
+    expect(importDeliveryDecision({ ...row, status: "queued" }, 0, now)).toBe("defer");
+    expect(importDeliveryDecision({ ...row, status: "queued", leaseUntil: now }, 0, now)).toBe(
+      "claim",
+    );
+    expect(importDeliveryDecision({ ...row, status: "queued", leaseUntil: null }, 0, now)).toBe(
+      "claim",
+    );
     expect(
       importDeliveryDecision({ ...row, status: "queued", consecutiveAttempts: 0 }, 0, now),
     ).toBe("ack");

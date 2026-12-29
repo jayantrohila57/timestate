@@ -14,6 +14,7 @@ export function toUpload(row: UploadRow) {
     mimeType: row.mimeType,
     folderId: row.folderId,
     fileId: row.fileId,
+    deduplicated: row.deduplicated,
     totalBytes: row.totalBytes,
     receivedBytes: row.receivedBytes,
     percentage: Math.min(100, Math.floor((row.receivedBytes / row.totalBytes) * 100)),
@@ -52,7 +53,9 @@ export const uploadRepository = {
     db: PrivateFilesExecutor,
     ownerId: string,
     id: string,
-    fields: Partial<Pick<UploadRow, "status" | "receivedBytes" | "fileId" | "errorCode">>,
+    fields: Partial<
+      Pick<UploadRow, "status" | "receivedBytes" | "fileId" | "errorCode" | "deduplicated">
+    >,
   ) {
     const row = (
       await db

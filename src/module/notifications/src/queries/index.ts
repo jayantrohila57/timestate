@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { list, unreadCount } from "./contracts.js";
+import { list, preferences, unreadCount } from "./contracts.js";
 
 export const listQueryOptions = list.query;
 
@@ -18,3 +18,6 @@ export const useNotificationUnreadCount = (...args: Parameters<typeof unreadCoun
   useQuery(unreadCount.query(...args));
 
 export * from "./notifications.stats.query.js";
+
+export const useNotificationPreferences = (...args: Parameters<typeof preferences.query>) =>
+  useQuery(preferences.query(...args));

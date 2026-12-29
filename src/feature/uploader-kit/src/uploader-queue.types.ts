@@ -45,6 +45,7 @@ export type UploaderItem = {
   aiUsage?: readonly AiActivityMetaRow[] | undefined;
   id: string;
   uploadId: string;
+  deduplicated?: boolean | undefined;
   fileId: string | null;
   fileName: string;
   mimeType?: string | undefined;

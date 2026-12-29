@@ -26,7 +26,9 @@ export type ClassificationDecision =
         | "AI_DISABLED"
         | "AI_QUOTA_EXCEEDED"
         | "AI_PROVIDER_CHANGED"
-        | "AI_PROVIDER_UNAVAILABLE";
+        | "AI_PROVIDER_UNAVAILABLE"
+        | "AI_RATE_LIMITED";
+      retryAfterSeconds?: number;
     };
 type Context = Pick<TimestateRpcContext, "database" | "ollama">;
 
@@ -81,6 +83,12 @@ export async function classifyIndexedDocument(options: {
       : { route: null, reasonCode: "CLASSIFICATION_REVIEW" };
   } catch (error) {
     if (signal.aborted) throw error;
+    if (error instanceof AiPolicyError && error.code === "AI_RATE_LIMITED")
+      return {
+        route: null,
+        reasonCode: error.code,
+        retryAfterSeconds: error.retryAfterSeconds ?? 8,
+      };
     return {
       route: null,
       reasonCode: error instanceof AiPolicyError ? error.code : "CLASSIFICATION_UNAVAILABLE",

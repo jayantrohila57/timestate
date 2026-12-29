@@ -51,6 +51,7 @@ import {
   LibraryNavigation,
   useLibraryRouteTitle,
 } from "@/lib/library-navigation";
+import { NotificationBell } from "@/lib/notification-bell";
 import { SettingsDialogHost } from "@/lib/settings-dialog-host";
 import { useUploadQueueLabels } from "@/lib/upload-queue-labels";
 
@@ -264,6 +265,7 @@ function AuthenticatedShell() {
         onSidebarOpenChange={(sidebarOpen) => updateAppearance({ sidebarOpen })}
         brand={common("appName")}
         title={title}
+        headerActions={<NotificationBell locale={supportedLocale} actorId={session.id} />}
         backNavigation={{
           ...createAppBackNavigation(
             "web",

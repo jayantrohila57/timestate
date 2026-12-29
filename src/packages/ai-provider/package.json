@@ -20,6 +20,7 @@
     "@ai-sdk/google": "^4.0.149",
     "@timestate/packages-db": "workspace:*",
     "@timestate/packages-ollama": "workspace:*",
+    "@timestate/packages-rate-limit": "workspace:*",
     "ai": "^7.1.21",
     "zod": "catalog:"
   },

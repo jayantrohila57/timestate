@@ -380,7 +380,7 @@
       },
       "notifications": {
         "title": "Notifications",
-        "description": "The notification inbox will be connected here."
+        "description": "Choose which document and upload results appear in your inbox."
       },
       "activity": {
         "title": "Activity",
@@ -539,6 +539,11 @@
         "WORKFLOW_PROCESSING_FAILED": "Processing failed; retry",
         "WORKER_RETRIES_EXHAUSTED": "Automatic recovery limit reached; retry",
         "AI_DISABLED": "AI is disabled in Settings. Enable AI to retry indexing.",
+        "AI_RATE_LIMITED": "AI temporarily rate limited. Queued for retry.",
+        "AI_RATE_LIMITED_CLASSIFICATION": "Classification temporarily rate limited. Queued for retry.",
+        "AI_RATE_RETRIES_EXHAUSTED": "AI retry attempts exhausted.",
+        "AI_CLASSIFICATION_RETRIES_EXHAUSTED": "Classification retry attempts exhausted.",
+        "DUPLICATE_REUSED": "Existing file and index reused.",
         "AI_QUOTA_EXCEEDED": "AI token allowance exhausted. Review usage in Settings.",
         "METADATA_FAILED": "Metadata inspection failed",
         "unknown": "Processing needs attention.",
@@ -553,6 +558,11 @@
       }
     },
     "uploadQueue": {
+      "retryClassification": "Retry classification",
+      "queuedForRetry": "Waiting to retry",
+      "duplicateReused": "Existing file reused",
+      "duplicateIndexReused": "Existing index reused",
+      "duplicates": "Reused files",
       "addFiles": "Add files",
       "chooseFiles": "Choose files",
       "dropFiles": "Drag files here or choose files",
@@ -1010,8 +1020,18 @@
     "connectionManagementNote": "Connecting requires provider verification. Keep another verified, configured provider connected; a recent sign-in may be required to disconnect. No accounts are merged."
   },
   "AuthNotifications": {
+    "preferencesTitle": "Notification preferences",
+    "preferencesDescription": "Choose which end results appear in your inbox. Internal processing stages remain available in activity and logs.",
+    "importResults": "Document processing results",
+    "importResultsDescription": "Receive one summary when a batch finishes.",
+    "uploadResults": "Upload results",
+    "uploadResultsDescription": "Receive a result for individual uploads outside batch processing.",
+    "actionRequired": "Action required",
+    "actionRequiredDescription": "Receive notices for failed, blocked or password-protected documents.",
+    "viewAll": "View all notifications",
+    "loadingRecent": "Loading notifications…",
     "inboxTitle": "In-app inbox",
-    "inboxDescription": "Upload and document processing updates appear here.",
+    "inboxDescription": "End results for uploads and document processing appear here.",
     "all": "All",
     "read": "Read",
     "unread": "Unread",

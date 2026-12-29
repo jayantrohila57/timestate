@@ -36,7 +36,20 @@ export const notificationFilter = z.strictObject({
 });
 export const notificationParams = z.strictObject({ id: z.uuid() });
 const empty = z.strictObject({});
+export const notificationPreferences = z.strictObject({
+  uploadResults: z.boolean(),
+  importResults: z.boolean(),
+  actionRequired: z.boolean(),
+});
+export type NotificationPreferences = z.infer<typeof notificationPreferences>;
+export const defaultNotificationPreferences: NotificationPreferences = {
+  uploadResults: true,
+  importResults: true,
+  actionRequired: true,
+};
 export const notificationInputs = {
+  preferences: rpcProcedureInput({ body: empty }),
+  updatePreferences: rpcProcedureInput({ body: notificationPreferences }),
   list: rpcProcedureInput({ body: empty, query: notificationFilter }),
   unreadCount: rpcProcedureInput({ body: empty }),
   markRead: rpcProcedureInput({ body: empty, params: notificationParams }),

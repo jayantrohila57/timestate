@@ -1,5 +1,6 @@
 import {
   bigint,
+  boolean,
   index,
   integer,
   pgTable,
@@ -28,6 +29,7 @@ export const fileUpload = pgTable(
     sha256Hex: text("sha256_hex"),
     status: text("status").notNull(),
     fileId: text("file_id").references(() => privateFile.id),
+    deduplicated: boolean("deduplicated").notNull().default(false),
     errorCode: text("error_code"),
     createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
@@ -65,10 +67,22 @@ export const userNotification = pgTable(
     message: text("message").notNull(),
     targetId: text("target_id"),
     createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+    inboxVisible: boolean("inbox_visible").notNull().default(true),
     readAt: timestamp("read_at", { withTimezone: true, mode: "date" }),
   },
   (t) => [
     uniqueIndex("user_notification_owner_event_unique").on(t.ownerId, t.eventKey),
     index("user_notification_owner_read_idx").on(t.ownerId, t.readAt),
+    index("user_notification_owner_inbox_idx").on(t.ownerId, t.inboxVisible, t.readAt),
   ],
 );
+
+export const userNotificationPreference = pgTable("user_notification_preference", {
+  ownerId: text("owner_id")
+    .primaryKey()
+    .references(() => authUser.id, { onDelete: "cascade" }),
+  uploadResults: boolean("upload_results").notNull().default(true),
+  importResults: boolean("import_results").notNull().default(true),
+  actionRequired: boolean("action_required").notNull().default(true),
+  updatedAt: timestamp("updated_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+});

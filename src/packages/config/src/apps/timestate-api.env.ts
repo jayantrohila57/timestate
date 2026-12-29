@@ -34,6 +34,24 @@ export const timestateApiEnvSchema = z
     QUEUE_PROVIDER: z.enum(["pgboss", "vercel"]).default("pgboss"),
     BLOB_STORE_ID: z.string().trim().min(1).optional(),
     BLOB_READ_WRITE_TOKEN: z.string().trim().min(1).optional(),
+    // Optional reusable Redis rate-limit backend; use Neon-backed coordination until configured.
+    UPSTASH_REDIS_REST_URL: z
+      .url()
+      .refine((value) => {
+        const url = new URL(value);
+        return (
+          url.protocol === "https:" &&
+          url.hostname.endsWith(".upstash.io") &&
+          !url.username &&
+          !url.password &&
+          !url.port &&
+          (url.pathname === "/" || url.pathname === "") &&
+          !url.search &&
+          !url.hash
+        );
+      }, "Use the designated HTTPS Upstash REST endpoint")
+      .optional(),
+    UPSTASH_REDIS_REST_TOKEN: z.string().trim().min(1).optional(),
     AI_PROVIDER_DEFAULT: z.enum(["ollama", "gateway", "google"]).optional(),
     AI_SHARED_CLOUD_ENABLED: z.enum(["true", "false"]).optional(),
     AI_GATEWAY_SYNTHETIC_FIXTURES_ENABLED: z.enum(["true", "false"]).optional(),
@@ -125,6 +143,10 @@ export const timestateApiEnvSchema = z
       message: "Hosted database connections require explicit encrypted pooled and direct URLs",
     },
   )
+  .refine((env) => Boolean(env.UPSTASH_REDIS_REST_URL) === Boolean(env.UPSTASH_REDIS_REST_TOKEN), {
+    path: ["UPSTASH_REDIS_REST_URL"],
+    message: "Configure both Upstash REST credentials",
+  })
   .refine((env) => env.NODE_ENV !== "production" || env.AI_PROVIDER_DEFAULT !== "ollama", {
     path: ["AI_PROVIDER_DEFAULT"],
     message: "Ollama is development only",

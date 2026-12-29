@@ -3,13 +3,17 @@ import type { OllamaClient } from "@timestate/packages-ollama";
 
 import { randomUUID } from "node:crypto";
 
-import { createGateway } from "@ai-sdk/gateway";
+import { createGateway, GatewayError } from "@ai-sdk/gateway";
 import { createGoogleGenerativeAI } from "@ai-sdk/google";
-import { embedMany, generateText, jsonSchema, Output } from "ai";
+import { APICallError, embedMany, generateText, jsonSchema, Output } from "ai";
 import { z } from "zod";
 
 import { finishUserAiCall, getUserAiPreference, reserveUserAiCall } from "@timestate/packages-db";
 import { AiPolicyError, classifyLocalOllama, embedLocalOllama } from "@timestate/packages-ollama";
+import {
+  configuredRedisRateLimiter,
+  type RateLimitAdmission,
+} from "@timestate/packages-rate-limit";
 
 import { modelOptions, resolveAiModels } from "./provider.constants.js";
 import { getAiCredentialStatus, readAiCredential } from "./provider.credentials.js";
@@ -168,6 +172,31 @@ async function post(
   if (!res.ok) throw new Error("AI_PROVIDER_REQUEST_FAILED");
   return (await res.json()) as unknown;
 }
+/** A bounded provider Retry-After parser; do not expose upstream headers or response bodies. */
+export function providerRateLimitSeconds(error: unknown, now = Date.now()): number | undefined {
+  let cursor = error;
+  for (let depth = 0; depth < 4; depth++) {
+    if (APICallError.isInstance(cursor) && cursor.statusCode === 429) {
+      const header = cursor.responseHeaders?.["retry-after"];
+      if (!header) return 60;
+      const numeric = Number(header);
+      const seconds = Number.isFinite(numeric) ? numeric : (Date.parse(header) - now) / 1000;
+      return Number.isFinite(seconds) ? Math.max(1, Math.min(3600, Math.ceil(seconds))) : 60;
+    }
+    if (GatewayError.isInstance(cursor) && cursor.statusCode === 429) {
+      // Gateway wrappers retain the underlying SDK error as their cause.
+      const cause = cursor.cause;
+      if (APICallError.isInstance(cause) && cause.statusCode === 429) {
+        cursor = cause;
+        continue;
+      }
+      return 60;
+    }
+    if (!(cursor instanceof Error && cursor.cause) || cursor.cause === cursor) break;
+    cursor = cursor.cause;
+  }
+  return undefined;
+}
 async function metered<T>(
   ctx: AiProviderContext,
   ownerId: string,
@@ -190,28 +219,68 @@ async function metered<T>(
     workflowId: correlation.workflowId ?? null,
     itemId: correlation.itemId ?? null,
   };
-  const result = await reserveUserAiCall(ctx.database, call, defaultAiProvider(ctx.env));
-  if (result !== "reserved") throw new AiPolicyError(result);
+  let lease: Extract<RateLimitAdmission, { admitted: true }> | undefined;
+  if (provider !== "ollama") {
+    try {
+      const limiter = configuredRedisRateLimiter(ctx.env);
+      const admission = await limiter?.acquire(
+        "ai:" + provider + ":" + model,
+        { intervalMs: 6000, maxConcurrent: 2, leaseMs: 135000 },
+        correlation.signal,
+      );
+      if (admission && !admission.admitted)
+        throw new AiPolicyError("AI_RATE_LIMITED", admission.retryAfterSeconds);
+      lease = admission;
+    } catch (error) {
+      // Configured Redis failing closed: no unmetered provider request, retry through the queue.
+      if (error instanceof AiPolicyError) throw error;
+      throw new AiPolicyError("AI_RATE_LIMITED", 60);
+    }
+  }
+  try {
+    const result = await reserveUserAiCall(ctx.database, call, defaultAiProvider(ctx.env));
+    if (typeof result !== "string") throw new AiPolicyError(result.code, result.retryAfterSeconds);
+    if (result !== "reserved") throw new AiPolicyError(result);
+  } catch (error) {
+    await lease?.release().catch(() => undefined);
+    throw error;
+  }
   const timeout = AbortSignal.timeout(120_000);
   const signal = correlation.signal ? AbortSignal.any([correlation.signal, timeout]) : timeout;
   const usage: Usage = { input: null, output: null };
-  let outcome: "success" | "error" | "canceled" | "timeout" = "error";
+  let outcome: "success" | "error" | "canceled" | "timeout" | "rate_limited" = "error";
+  let retryNotBefore: Date | undefined;
+  let providerCooldown: number | undefined;
   const started = performance.now();
   try {
     const value = await run(signal, usage);
     outcome = "success";
     return value;
   } catch (err) {
+    // Keep all actually attempted requests in the usage ledger, but don't charge
+    // the entire reserved token ceiling for an explicit HTTP 429 rejection.
+    const retryAfter = providerRateLimitSeconds(err);
+    if (retryAfter !== undefined) {
+      outcome = "rate_limited";
+      providerCooldown = retryAfter;
+      retryNotBefore = new Date(Date.now() + retryAfter * 1000);
+      throw new AiPolicyError("AI_RATE_LIMITED", retryAfter);
+    }
     if (correlation.signal?.aborted) outcome = "canceled";
     else if (timeout.aborted) outcome = "timeout";
     throw err;
   } finally {
-    await finishUserAiCall(ctx.database, call, {
-      outcome,
-      inputTokens: usage.input,
-      outputTokens: usage.output,
-      elapsedMs: Math.round(performance.now() - started),
-    });
+    try {
+      await finishUserAiCall(ctx.database, call, {
+        outcome,
+        inputTokens: usage.input,
+        outputTokens: usage.output,
+        elapsedMs: Math.round(performance.now() - started),
+        ...(retryNotBefore ? { retryNotBefore } : {}),
+      });
+    } finally {
+      await lease?.release(providerCooldown).catch(() => undefined);
+    }
   }
 }
 const ollamaResult = z.object({

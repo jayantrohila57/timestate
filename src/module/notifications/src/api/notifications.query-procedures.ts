@@ -3,15 +3,40 @@ import { authenticatedProcedure, restRoute, runEnvelope } from "@timestate/packa
 
 import {
   countData,
+  defaultNotificationPreferences,
   notificationFilter,
   notificationInputs,
   notificationList,
+  notificationPreferences,
 } from "../schema/notifications.schema.js";
 import { notificationsService } from "../services/notifications.service.js";
 import { docs, sample } from "./notifications.route-support.js";
 
 export function notificationsQueryProcedures() {
   return {
+    preferences: authenticatedProcedure
+      .meta(
+        restRoute(
+          "GET",
+          "/notifications/preferences",
+          "Notifications",
+          docs("preferences", defaultNotificationPreferences),
+        ),
+      )
+      .input(notificationInputs.preferences.clientSchema)
+      .output(timestateResponseSchema(notificationPreferences))
+      .handler(({ context, input }) =>
+        runEnvelope(
+          context,
+          { procedure: "notifications.preferences" },
+          notificationInputs.preferences,
+          input,
+          () => {
+            context.resHeaders?.set("cache-control", "no-store");
+            return notificationsService.preferences(context);
+          },
+        ),
+      ),
     list: authenticatedProcedure
       .meta(
         restRoute(

@@ -7,7 +7,9 @@ import {
   checkStorageQuota,
   createPrivateFileService,
   defaultPrivateFileUploadPolicy,
+  type FileRow,
   privateFilesRepository as files,
+  findVerifiedContentMatch,
   type PrivateFilesExecutor,
   supportedDeclaredFile,
   validateStatementFormat,
@@ -39,7 +41,11 @@ async function notice(
   kind: "initiated" | "staged" | "completed" | "canceled" | "failed",
   suffix: string = "",
 ) {
+  const terminal = kind !== "initiated" && kind !== "staged";
+  const upload = terminal ? await repo.find(db, ownerId, id) : undefined;
   await recordNotification(db, {
+    inboxVisible: terminal && !upload?.idempotencyKey.startsWith("import:"),
+    preference: kind === "failed" ? "actionRequired" : "uploadResults",
     ownerId,
     eventKey: `upload.${kind}:${id}:${suffix}`,
     kind: `upload.${kind}`,
@@ -110,6 +116,7 @@ export async function reserveUploadInTransaction(
   tx: PrivateFilesExecutor,
   ownerId: string,
   body: InitiateBody,
+  duplicate?: FileRow,
 ) {
   const row = await repo.insert(tx, {
     id: randomUUID(),
@@ -120,9 +127,12 @@ export async function reserveUploadInTransaction(
     mimeType: body.mimeType,
     totalBytes: body.totalBytes,
     sha256Hex: body.sha256Hex ?? null,
-    status: "initiated",
+    status: duplicate ? "completed" : "initiated",
+    deduplicated: Boolean(duplicate),
+    fileId: duplicate?.id,
+    receivedBytes: duplicate ? body.totalBytes : 0,
   });
-  await notice(tx, ownerId, row.id, "initiated");
+  await notice(tx, ownerId, row.id, duplicate ? "completed" : "initiated");
   return row;
 }
 export const uploadService = {
@@ -136,9 +146,12 @@ export const uploadService = {
           : invalid("Idempotency key is already used for another upload");
       const problem = await validateUploadIntent(tx, ownerId, body);
       if (problem) return problem;
-      const quota = await checkStorageQuota(tx, ownerId, storage(ctx), body.totalBytes);
-      if (quota) return quota;
-      return success(toUpload(await reserveUploadInTransaction(tx, ownerId, body)));
+      const duplicate = await findVerifiedContentMatch(tx, storage(ctx), ownerId, body);
+      if (!duplicate) {
+        const quota = await checkStorageQuota(tx, ownerId, storage(ctx), body.totalBytes);
+        if (quota) return quota;
+      }
+      return success(toUpload(await reserveUploadInTransaction(tx, ownerId, body, duplicate)));
     });
   },
   async stage(ctx: TimestateRpcContext, id: string, body: ChunkBody) {
@@ -271,6 +284,32 @@ export const uploadService = {
       if (latest?.status === "completed") return success(toUpload(latest));
       return invalid("Final file checksum mismatch");
     }
+    const contentIntent = { ...row, sha256Hex: sha256Hex(data) };
+    const finishDuplicate = async (tx: PrivateFilesExecutor, candidate: FileRow) => {
+      const completed = await repo.update(tx, ownerId, id, {
+        status: "completed",
+        fileId: candidate.id,
+        deduplicated: true,
+        errorCode: null,
+      });
+      await notice(tx, ownerId, id, "completed");
+      return success(toUpload(completed));
+    };
+    const reused = await files.transaction(ctx.database, ownerId, async (tx) => {
+      const latest = await repo.find(tx, ownerId, id);
+      if (!latest) return missing();
+      if (latest.status === "completed") return success(toUpload(latest));
+      if (!active(latest.status) || latest.receivedBytes !== latest.totalBytes)
+        return invalid("Upload is no longer active");
+      if (latest.folderId && !(await files.findFolder(tx, ownerId, latest.folderId)))
+        return missing();
+      const duplicate = await findVerifiedContentMatch(tx, storage(ctx), ownerId, contentIntent);
+      return duplicate ? finishDuplicate(tx, duplicate) : undefined;
+    });
+    if (reused) {
+      await discardTerminalUploadChunks(ctx, ownerId, id);
+      return reused;
+    }
     // Reuse exact validation and final-object creation policy; collect the record only. DB insert and upload state are atomic below.
     const service = createPrivateFileService({
       objectStorage: storage(ctx),
@@ -302,6 +341,8 @@ export const uploadService = {
           return { response: invalid("Upload is no longer active"), retained: false };
         if (latest.folderId && !(await files.findFolder(tx, ownerId, latest.folderId)))
           return { response: missing(), retained: false };
+        const duplicate = await findVerifiedContentMatch(tx, storage(ctx), ownerId, contentIntent);
+        if (duplicate) return { response: await finishDuplicate(tx, duplicate), retained: false };
         await files.insertFile(tx, {
           ...result.value,
           folderId: latest.folderId ?? (await files.ensureUncategorizedFolder(tx, ownerId)),

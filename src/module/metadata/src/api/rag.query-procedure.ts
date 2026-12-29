@@ -55,7 +55,9 @@ export function ragSearchProcedure() {
                   ? "AI is disabled in Settings. Enable AI to search the document index."
                   : err.code === "AI_QUOTA_EXCEEDED"
                     ? "AI token allowance exhausted. Review usage in Settings."
-                    : "AI provider changed or is unavailable. Review AI Settings.",
+                    : err.code === "AI_RATE_LIMITED"
+                      ? "AI is temporarily busy. Retry your search after the cooldown."
+                      : "AI provider changed or is unavailable. Review AI Settings.",
                 { code: err.code },
               );
             return failed("Document search is unavailable; retry later", {

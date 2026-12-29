@@ -1,10 +1,11 @@
 import type { AiModelPurpose, AiModelSelections, AiProviderKey } from "./db.ai.schema.js";
 import type { Db } from "./db.types.js";
 
-import { and, eq, inArray, sql } from "drizzle-orm";
+import { and, eq, gte, inArray, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 
 import { aiUsageEvent, userAiPreference } from "./db.ai.schema.js";
+import { defaultCloudRateLimit, rateLimitWaitMs } from "./db.ai-rate-limit.js";
 import { resolveUserEntitlements } from "./db.entitlements.js";
 
 const aiOwnerLock = (ownerId: string) =>
@@ -85,7 +86,13 @@ export async function reserveUserAiCall(
   db: Db,
   event: AiUsageStart,
   defaultProvider: AiProviderKey = "ollama",
-): Promise<"reserved" | "AI_DISABLED" | "AI_QUOTA_EXCEEDED" | "AI_PROVIDER_CHANGED"> {
+): Promise<
+  | "reserved"
+  | "AI_DISABLED"
+  | "AI_QUOTA_EXCEEDED"
+  | "AI_PROVIDER_CHANGED"
+  | { code: "AI_RATE_LIMITED"; retryAfterSeconds: number }
+> {
   if (
     !Number.isSafeInteger(event.reservedTokens) ||
     event.reservedTokens <= 0 ||
@@ -111,7 +118,57 @@ export async function reserveUserAiCall(
       resolveUserEntitlements(event.ownerId).aiTokens
     )
       return "AI_QUOTA_EXCEEDED";
-    await tx.insert(aiUsageEvent).values({ ...event, event: "started" });
+    // Cloud model admission is shared across owners and serverless workers.
+    // Lock and reserve atomically, never hold a transaction during network IO.
+    if (event.provider === "gateway" || event.provider === "google") {
+      await tx.execute(
+        sql`select pg_advisory_xact_lock(hashtext(${"ai-rate:" + event.provider + ":" + event.model}))`,
+      );
+      const [capacity] = await tx
+        .select({
+          lastStartAgeMs: sql<
+            number | null
+          >`extract(epoch from (clock_timestamp() - max(${started.createdAt}))) * 1000`.mapWith(
+            (v) => (v == null ? null : Number(v)),
+          ),
+          active:
+            sql<number>`count(*) filter (where ${finished.event} is null and ${started.createdAt} >= clock_timestamp() - ${defaultCloudRateLimit.staleCallMs} * interval '1 millisecond')`.mapWith(
+              Number,
+            ),
+          lastRejectionAgeMs: sql<
+            number | null
+          >`extract(epoch from (clock_timestamp() - max(${finished.createdAt}) filter (where ${finished.outcome} = 'rate_limited'))) * 1000`.mapWith(
+            (v) => (v == null ? null : Number(v)),
+          ),
+          retryNotBeforeDelayMs: sql<
+            number | null
+          >`extract(epoch from (max(${finished.retryNotBefore}) - clock_timestamp())) * 1000`.mapWith(
+            (v) => (v == null ? null : Number(v)),
+          ),
+        })
+        .from(started)
+        .leftJoin(finished, joinFinished)
+        .where(
+          and(
+            eq(started.provider, event.provider),
+            eq(started.model, event.model),
+            eq(started.event, "started"),
+            gte(
+              started.createdAt,
+              new Date(Date.now() - defaultCloudRateLimit.staleCallMs - 3_600_000),
+            ),
+          ),
+        );
+      const waitMs = capacity ? rateLimitWaitMs(capacity) : 0;
+      if (waitMs > 0)
+        return {
+          code: "AI_RATE_LIMITED" as const,
+          retryAfterSeconds: Math.min(3600, Math.max(1, Math.ceil(waitMs / 1000))),
+        };
+    }
+    await tx
+      .insert(aiUsageEvent)
+      .values({ ...event, event: "started", createdAt: sql`clock_timestamp()` });
     return "reserved";
   });
 }
@@ -119,10 +176,11 @@ export async function finishUserAiCall(
   db: Db,
   event: AiUsageStart,
   result: {
-    outcome: "success" | "error" | "canceled" | "timeout";
+    outcome: "success" | "error" | "canceled" | "timeout" | "rate_limited";
     inputTokens: number | null;
     outputTokens: number | null;
     elapsedMs: number;
+    retryNotBefore?: Date;
   },
 ) {
   // Unknown token counts conservatively keep the reserved ceiling charged, never invent actual tokens.
@@ -137,7 +195,8 @@ export async function finishUserAiCall(
       ...event,
       event: "finished",
       ...result,
-      chargedTokens: measured ?? event.reservedTokens,
+      // An explicit provider HTTP 429 incurred no inference charge; token counts stay unknown.
+      chargedTokens: result.outcome === "rate_limited" ? 0 : (measured ?? event.reservedTokens),
     })
     .onConflictDoNothing({ target: [aiUsageEvent.callId, aiUsageEvent.event] });
 }

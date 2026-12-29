@@ -5,7 +5,11 @@ import { PgDialect } from "drizzle-orm/pg-core";
 import { describe, expect, it, vi } from "vitest";
 
 import { notificationFilter } from "../schema/notifications.schema.js";
-import { notificationsRepository, notificationWhere } from "./notifications.repository.js";
+import {
+  notificationsRepository,
+  notificationWhere,
+  recordNotification,
+} from "./notifications.repository.js";
 
 const owner = "synthetic-owner";
 const id = "00000000-0000-4000-8000-000000000001";
@@ -46,12 +50,13 @@ describe("owner-scoped notification management", () => {
     expect(read.sql).toContain('"user_notification"."owner_id" =');
     expect(read.sql).toContain('"user_notification"."read_at" is not null');
     expect(read.sql).toContain('"user_notification"."kind" =');
-    expect(read.params).toEqual([owner, "upload.completed"]);
+    expect(read.sql).toContain('"user_notification"."inbox_visible" =');
+    expect(read.params).toEqual([owner, true, "upload.completed"]);
     const unread = compiled(
       notificationWhere(owner, notificationFilter.parse({ status: "unread" })),
     );
     expect(unread.sql).toContain('"user_notification"."read_at" is null');
-    expect(unread.params).toEqual([owner]);
+    expect(unread.params).toEqual([owner, true]);
     const legacy = compiled(notificationWhere(owner, notificationFilter.parse({ unread: "true" })));
     expect(legacy).toEqual(unread);
     const all = compiled(
@@ -74,17 +79,51 @@ describe("owner-scoped notification management", () => {
     });
     expect(fake.set).toHaveBeenCalledWith({ readAt: null });
     const query = compiled(fake.updateWhere.mock.calls[0]?.[0]);
-    expect(query.params).toEqual([owner, id]);
+    expect(query.params).toEqual([owner, true, id]);
     expect(query.sql).toContain('"read_at" is not null');
     expect(result).not.toHaveProperty("ownerId");
   });
   it("returns not found for missing or foreign IDs and leaves already-unread records untouched", async () => {
     const missing = mockDb([], []);
     expect(await notificationsRepository.markUnread(missing.db, owner, id)).toBeUndefined();
-    expect(compiled(missing.selectWhere.mock.calls[0]?.[0]).params).toEqual([owner, id]);
+    expect(compiled(missing.selectWhere.mock.calls[0]?.[0]).params).toEqual([owner, true, id]);
     expect(missing.update).not.toHaveBeenCalled();
     const unread = mockDb([{ ...notification, readAt: null }], []);
     expect((await notificationsRepository.markUnread(unread.db, owner, id))?.readAt).toBeNull();
     expect(unread.update).not.toHaveBeenCalled();
+  });
+  it("stores internal events for replay even when hidden or a preference is disabled", async () => {
+    const fake = mockDb([{ uploadResults: true, importResults: false, actionRequired: true }], []);
+    const conflict = vi.fn().mockResolvedValue(undefined);
+    const values = vi.fn().mockReturnValue({ onConflictDoNothing: conflict });
+    Object.assign(fake.db, { insert: vi.fn().mockReturnValue({ values }) });
+    const event = {
+      ownerId: owner,
+      eventKey: "import:test:running",
+      kind: "import.workflow" as const,
+      message: "Internal stage",
+    };
+    await recordNotification(fake.db, { ...event, inboxVisible: false });
+    expect(fake.db.select).not.toHaveBeenCalled();
+    expect(values).toHaveBeenLastCalledWith(
+      expect.objectContaining({ ...event, inboxVisible: false }),
+    );
+    await recordNotification(fake.db, {
+      ...event,
+      eventKey: "batch:end",
+      preference: "importResults",
+    });
+    expect(values).toHaveBeenLastCalledWith(
+      expect.objectContaining({ eventKey: "batch:end", inboxVisible: false }),
+    );
+    await recordNotification(fake.db, {
+      ...event,
+      eventKey: "batch:attention",
+      preference: "actionRequired",
+    });
+    expect(values).toHaveBeenLastCalledWith(
+      expect.objectContaining({ eventKey: "batch:attention", inboxVisible: true }),
+    );
+    expect(conflict).toHaveBeenCalledTimes(3);
   });
 });

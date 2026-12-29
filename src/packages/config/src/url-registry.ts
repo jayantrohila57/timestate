@@ -120,6 +120,15 @@ export const urlRegistry = {
       searchAliases: ["home", "dashboard"],
       searchable: true,
     },
+    notifications: {
+      path: "/$locale/notifications",
+      labelKey: "Web.nav.notifications",
+      titleKey: "Web.nav.notifications",
+      descriptionKey: "AuthNotifications.inboxDescription",
+      access: "session",
+      icon: "bell",
+      searchable: true,
+    },
     banking: {
       path: "/$locale/banking",
       labelKey: "Web.finance.banking.title",

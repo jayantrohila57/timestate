@@ -75,6 +75,30 @@ describe("timestateApiEnvSchema", () => {
     }
   });
 
+  it("requires an HTTPS Upstash endpoint paired with its server-only token", () => {
+    const pair = {
+      UPSTASH_REDIS_REST_URL: "https://example.upstash.io",
+      UPSTASH_REDIS_REST_TOKEN: "synthetic",
+    };
+    expect(timestateApiEnvSchema.safeParse(pair).success).toBe(true);
+    expect(
+      timestateApiEnvSchema.safeParse({ UPSTASH_REDIS_REST_URL: pair.UPSTASH_REDIS_REST_URL })
+        .success,
+    ).toBe(false);
+    expect(
+      timestateApiEnvSchema.safeParse({
+        ...pair,
+        UPSTASH_REDIS_REST_URL: "https://upstash.io.example.invalid",
+      }).success,
+    ).toBe(false);
+    expect(
+      timestateApiEnvSchema.safeParse({
+        ...pair,
+        UPSTASH_REDIS_REST_URL: "http://example.upstash.io",
+      }).success,
+    ).toBe(false);
+  });
+
   it("supplies defaults", () => {
     expect(timestateApiEnvSchema.parse({})).toEqual(expectedDefaults);
   });

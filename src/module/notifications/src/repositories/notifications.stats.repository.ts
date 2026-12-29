@@ -12,6 +12,6 @@ export function readNotificationStats(
   to: Date,
   bucket: Grain,
 ) {
-  const source = sql`select created_at as occurred_at,0::bigint as bytes,case when read_at is null then 'unread' else 'read' end as dimension from user_notification where owner_id=${ownerId}`;
+  const source = sql`select created_at as occurred_at,0::bigint as bytes,case when read_at is null then 'unread' else 'read' end as dimension from user_notification where owner_id=${ownerId} and inbox_visible=true`;
   return readMetricAggregate(db, source, from, to, bucket);
 }

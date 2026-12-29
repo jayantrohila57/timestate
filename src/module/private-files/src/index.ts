@@ -11,6 +11,7 @@ export {
   registerPrivateFilesWiringHarness,
 } from "./api/private-files.harness.js";
 export { privateFilesAction } from "./controllers/private-files.controller.js";
+export { findVerifiedContentMatch } from "./core/private-files.dedup.js";
 export {
   fileKind,
   isOle,

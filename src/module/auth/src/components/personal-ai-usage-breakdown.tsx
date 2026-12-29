@@ -1,3 +1,4 @@
+import { ChevronDown } from "lucide-react";
 import { useId } from "react";
 
 import { deviceNumberFormatter } from "@timestate/feature-intl";
@@ -38,7 +39,7 @@ export type AiUsageBreakdownLabels = {
   notReported: string;
 };
 
-function providerName(provider: string) {
+export function providerName(provider: string) {
   if (provider === "ollama") return "Ollama";
   if (provider === "google") return "Google Gemini";
   if (provider === "gateway") return "Vercel AI Gateway";
@@ -160,32 +161,46 @@ export function AiUsageBreakdown({
       ) : (
         <ul className="min-w-0 divide-y">
           {groups.map((group) => (
-            <li
-              key={JSON.stringify([group.provider, group.model])}
-              className="grid min-w-0 gap-1 py-2 first:pt-0 last:pb-0"
-            >
-              <h4 className="grid min-w-0 gap-0.5 text-xs">
-                <span className="text-muted-foreground wrap-break-word">
-                  <span className="sr-only">{labels.provider}: </span>
-                  {providerName(group.provider)}
-                </span>
-                <span className="font-medium wrap-break-word">
-                  <span className="sr-only">{labels.model}: </span>
-                  {group.model}
-                </span>
-              </h4>
-              <ul className="min-w-0 divide-y divide-border/60">
-                {group.rows.map((row) => (
-                  <UsagePurpose
-                    key={JSON.stringify([row.module, row.operation])}
-                    row={row}
-                    labels={labels}
-                    purposeLabel={purposeLabel}
-                    moduleLabel={moduleLabel}
-                    format={format}
+            <li key={JSON.stringify([group.provider, group.model])} className="min-w-0">
+              <details className="group min-w-0">
+                <summary className="flex min-w-0 cursor-pointer list-none items-center gap-3 py-3 [&::-webkit-details-marker]:hidden">
+                  <div className="grid min-w-0 flex-1 gap-1 text-xs">
+                    <span className="text-muted-foreground wrap-break-word">
+                      <span className="sr-only">{labels.provider}: </span>
+                      {providerName(group.provider)}
+                    </span>
+                    <span className="font-medium wrap-break-word">
+                      <span className="sr-only">{labels.model}: </span>
+                      {group.model}
+                    </span>
+                  </div>
+                  <div className="grid shrink-0 gap-1 text-end text-xs tabular-nums">
+                    <span className="font-semibold">
+                      {format(group.rows.reduce((sum, row) => sum + row.chargedTokens, 0))}
+                    </span>
+                    <span className="text-muted-foreground">
+                      {labels.requests}:{" "}
+                      {format(group.rows.reduce((sum, row) => sum + row.calls, 0))}
+                    </span>
+                  </div>
+                  <ChevronDown
+                    aria-hidden="true"
+                    className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
                   />
-                ))}
-              </ul>
+                </summary>
+                <ul className="min-w-0 divide-y divide-border/60 border-t bg-muted/20 px-3">
+                  {group.rows.map((row) => (
+                    <UsagePurpose
+                      key={JSON.stringify([row.module, row.operation])}
+                      row={row}
+                      labels={labels}
+                      purposeLabel={purposeLabel}
+                      moduleLabel={moduleLabel}
+                      format={format}
+                    />
+                  ))}
+                </ul>
+              </details>
             </li>
           ))}
         </ul>

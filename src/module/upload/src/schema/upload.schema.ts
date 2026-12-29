@@ -38,6 +38,7 @@ export const uploadRecord = z.object({
   mimeType: z.string(),
   folderId: z.uuid().nullable(),
   fileId: z.uuid().nullable(),
+  deduplicated: z.boolean().default(false),
   totalBytes: z.number().int(),
   receivedBytes: z.number().int(),
   percentage: z.number().int().min(0).max(100),

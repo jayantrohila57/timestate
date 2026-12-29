@@ -562,7 +562,14 @@ export function createUploaderQueue(
       await transfer(batchId, item, file);
       return true;
     }
-    if (item.uploadStatus !== "completed" || !["failed", "blocked"].includes(item.status))
+    if (
+      item.uploadStatus !== "completed" ||
+      !(
+        "failed" === item.status ||
+        "blocked" === item.status ||
+        (item.status === "completed" && item.classificationReason === "CLASSIFICATION_UNAVAILABLE")
+      )
+    )
       return false;
     return action(id, (signal) => adapter.retryItem(batchId, id, signal));
   }

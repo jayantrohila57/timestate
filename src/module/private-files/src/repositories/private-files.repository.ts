@@ -2,9 +2,16 @@ import type { FileRecord, FolderRecord } from "../schema/private-files.schema.js
 
 import { randomUUID } from "node:crypto";
 
-import { and, eq, isNull, sql } from "drizzle-orm";
+import { and, asc, eq, isNull, sql } from "drizzle-orm";
 
-import { type Database, type Db, privateFile, privateFolder } from "@timestate/packages-db";
+import {
+  type Database,
+  type Db,
+  fileCategory,
+  privateFile,
+  privateFolder,
+  ragDocument,
+} from "@timestate/packages-db";
 
 type Tx = Parameters<Parameters<Db["transaction"]>[0]>[0];
 export type PrivateFilesExecutor = Db | Tx;
@@ -77,6 +84,44 @@ export const privateFilesRepository = {
         .where(and(activeFile(ownerId), eq(privateFile.id, id)))
         .limit(1)
     )[0];
+  },
+  /** Return only active records owned by this account with the exact content digest and size.
+   * Prefer an already organized/indexed copy when historical duplicates exist. */
+  async findContentMatches(
+    db: PrivateFilesExecutor,
+    ownerId: string,
+    hash: string,
+    sizeBytes: number,
+  ): Promise<FileRow[]> {
+    const rows = await db
+      .select({ file: privateFile })
+      .from(privateFile)
+      .leftJoin(
+        ragDocument,
+        and(
+          eq(ragDocument.fileId, privateFile.id),
+          eq(ragDocument.ownerId, ownerId),
+          eq(ragDocument.sourceHash, privateFile.sha256Hex),
+        ),
+      )
+      .leftJoin(
+        fileCategory,
+        and(eq(fileCategory.fileId, privateFile.id), eq(fileCategory.ownerId, ownerId)),
+      )
+      .where(
+        and(
+          activeFile(ownerId),
+          eq(privateFile.sha256Hex, hash),
+          eq(privateFile.sizeBytes, sizeBytes),
+        ),
+      )
+      .orderBy(
+        sql`case when ${ragDocument.fileId} is not null and ${fileCategory.fileId} is not null then 0 when ${ragDocument.fileId} is not null then 1 else 2 end`,
+        asc(privateFile.createdAt),
+        asc(privateFile.id),
+      )
+      .limit(5);
+    return rows.map(({ file }) => file);
   },
   async findFolder(db: PrivateFilesExecutor, ownerId: string, id: string) {
     return (

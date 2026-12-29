@@ -31,11 +31,11 @@ export function createVercelImportWorkflowDispatcher(
     // One key per publish transaction; a rolled-back transaction must not suppress the next user retry.
     const dispatch = randomUUID();
     for (let offset = 0; offset < items.length; offset += 100) {
-      const batch = items.slice(offset, offset + 100).map((item) => ({
+      const batch = items.slice(offset, offset + 100).map((item, index) => ({
         payload: importQueuePayload.parse(item),
         idempotencyKey: `${dispatch}:${item.itemId}:${item.generation}`,
         retentionSeconds: 86400,
-        delaySeconds: 5,
+        delaySeconds: Math.min(100, 5 + (offset + index) * 5),
       }));
       const result = await client.sendBatch(VERCEL_IMPORT_TOPIC, batch).catch(() => {
         throw new Error("Import queue publish failed");

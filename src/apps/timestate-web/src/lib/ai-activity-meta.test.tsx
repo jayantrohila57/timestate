@@ -39,6 +39,12 @@ describe("recorded AI activity metadata", () => {
       />,
     );
     const meta = screen.getByRole("region", { name: "Recorded AI" });
+    const disclosure = within(meta).getByRole("button");
+    expect(disclosure.getAttribute("aria-expanded")).toBe("false");
+    expect(disclosure.textContent).toContain("1,00,004 recorded tokens");
+    expect(within(meta).queryAllByRole("listitem")).toHaveLength(0);
+    fireEvent.click(disclosure);
+    expect(disclosure.getAttribute("aria-expanded")).toBe("true");
     const rows = within(meta).getAllByRole("listitem");
     expect(rows).toHaveLength(2);
     const [first, second] = rows;
@@ -63,6 +69,9 @@ function Probe() {
     <>
       <button type="button" onClick={() => void queue.showBatch("ai-import")}>
         Recover import
+      </button>
+      <button type="button" onClick={() => void queue.refreshNow()}>
+        Refresh import
       </button>
       <output data-testid="history">{queue.batches.length}</output>
       <UploaderQueueBody />
@@ -175,5 +184,150 @@ describe("uploader activity context", () => {
     expect(within(summary).getByText("statement.pdf")).toBeTruthy();
     expect(within(summary).queryByText("receipt.pdf")).toBeNull();
     expect(mutation).not.toHaveBeenCalled();
+  });
+});
+
+describe("uploader automatic disclosure", () => {
+  it("collapses successful transfers and stages, but leaves password and retry cases open", async () => {
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      },
+    );
+    vi.stubGlobal("matchMedia", () => ({
+      matches: true,
+      addEventListener() {},
+      removeEventListener() {},
+    }));
+    const timestamp = "2026-12-29T06:00:00Z";
+    const initial = {
+      id: "one",
+      uploadId: "upload-one",
+      fileId: null,
+      fileName: "sample.pdf",
+      status: "waiting_upload",
+      stage: "upload",
+      attempts: 0,
+      reasonCode: null,
+      chunkCount: null,
+      uploadStatus: "uploading",
+      totalBytes: 10,
+      receivedBytes: 2,
+      createdAt: timestamp,
+      updatedAt: timestamp,
+    } as const;
+    let batch: UploaderBatch = {
+      id: "ai-import",
+      status: "pending",
+      total: 1,
+      finished: 0,
+      createdAt: timestamp,
+      items: [initial],
+    };
+    const invalid = vi.fn(async () => {
+      throw new Error("Unexpected mutation");
+    });
+    const adapter: UploaderAdapter = {
+      listBatches: async () => [batch],
+      getBatch: async () => batch,
+      createBatch: invalid,
+      transfer: invalid,
+      retryItem: invalid,
+      cancelItem: invalid,
+      cancelBatch: invalid,
+      submitPassword: invalid,
+      startProcessing: invalid,
+    };
+    render(
+      <UploaderProvider>
+        <UploaderQueueProvider adapter={adapter}>
+          <Probe />
+        </UploaderQueueProvider>
+      </UploaderProvider>,
+    );
+    await waitFor(() => expect(screen.getByTestId("history").textContent).toBe("1"));
+    fireEvent.click(screen.getByRole("button", { name: "Recover import" }));
+    const trigger = (phase: string, id: string) => {
+      const button = document.querySelector<HTMLElement>(
+        `[data-uploader-motion-key="${phase}:${id}"] [data-slot="trace-collapsible-trigger"]`,
+      );
+      if (!button) throw new Error("Missing file disclosure");
+      return button;
+    };
+    await waitFor(() =>
+      expect(trigger("upload", "one").getAttribute("aria-expanded")).toBe("true"),
+    );
+    const stored = {
+      ...initial,
+      uploadStatus: "completed",
+      fileId: "file-one",
+      receivedBytes: 10,
+      status: "waiting_processing",
+      stage: "verifying",
+      updatedAt: "2026-12-29T06:01:00Z",
+    } as const;
+    batch = { ...batch, items: [stored], status: "waiting_processing" };
+    fireEvent.click(screen.getByRole("button", { name: "Refresh import" }));
+    await waitFor(() =>
+      expect(trigger("upload", "one").getAttribute("aria-expanded")).toBe("false"),
+    );
+    fireEvent.click(trigger("upload", "one"));
+    expect(trigger("upload", "one").getAttribute("aria-expanded")).toBe("true");
+    fireEvent.click(screen.getByRole("button", { name: "Refresh import" }));
+    await waitFor(() =>
+      expect(trigger("upload", "one").getAttribute("aria-expanded")).toBe("true"),
+    );
+    const stageTriggers = document.querySelectorAll(
+      '[data-uploader-motion-key="upload:one"] [data-uploader-stage-segment] [data-slot="trace-collapsible-trigger"]',
+    );
+    expect(stageTriggers).toHaveLength(2);
+    expect(
+      [...stageTriggers].every((button) => button.getAttribute("aria-expanded") === "false"),
+    ).toBe(true);
+    batch = {
+      ...batch,
+      processingStarted: true,
+      status: "running",
+      total: 3,
+      items: [
+        {
+          ...stored,
+          status: "completed",
+          stage: "indexing",
+          chunkCount: 1,
+          classificationReason: "CLASSIFIED",
+          updatedAt: "2026-12-29T06:02:00Z",
+        },
+        {
+          ...stored,
+          id: "two",
+          uploadId: "upload-two",
+          status: "queued",
+          stage: "indexing",
+          reasonCode: "AI_RATE_LIMITED_CLASSIFICATION",
+          updatedAt: "2026-12-29T06:02:00Z",
+        },
+        {
+          ...stored,
+          id: "three",
+          uploadId: "upload-three",
+          status: "needs_password",
+          stage: "extracting",
+          reasonCode: "PASSWORD_REQUIRED",
+          updatedAt: "2026-12-29T06:02:00Z",
+        },
+      ],
+    };
+    fireEvent.click(screen.getByRole("button", { name: "Refresh import" }));
+    await waitFor(() =>
+      expect(trigger("processing", "one").getAttribute("aria-expanded")).toBe("false"),
+    );
+    expect(trigger("processing", "two").getAttribute("aria-expanded")).toBe("true");
+    expect(trigger("processing", "two").textContent).toContain("Waiting to retry");
+    expect(trigger("processing", "three").getAttribute("aria-expanded")).toBe("true");
+    expect(invalid).not.toHaveBeenCalled();
   });
 });

@@ -2,7 +2,8 @@ import type { Db } from "@timestate/packages-db";
 
 import { readFile } from "node:fs/promises";
 
-import { embedMany, generateText } from "ai";
+import { GatewayRateLimitError } from "@ai-sdk/gateway";
+import { APICallError, embedMany, generateText } from "ai";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { finishUserAiCall, getUserAiPreference, reserveUserAiCall } from "@timestate/packages-db";
@@ -11,6 +12,7 @@ import { classifyLocalOllama, embedLocalOllama } from "@timestate/packages-ollam
 import {
   aiProviderAvailability,
   defaultAiProvider,
+  providerRateLimitSeconds,
   resolveAiProvider,
 } from "./provider.service.js";
 
@@ -296,6 +298,66 @@ describe("shared AI provider dispatch", () => {
       expect.objectContaining({ provider: "google", operation: "document.summary" }),
       expect.objectContaining({ inputTokens: 48, outputTokens: 8 }),
     );
+  });
+  it("defers a shared admission rejection without calling or metering the provider", async () => {
+    vi.mocked(getUserAiPreference).mockResolvedValue({
+      enabled: true,
+      provider: "gateway",
+      modelSelections: {},
+    });
+    vi.mocked(reserveUserAiCall).mockResolvedValue({
+      code: "AI_RATE_LIMITED",
+      retryAfterSeconds: 120,
+    });
+    const provider = await resolveAiProvider(context, "owner");
+    await expect(
+      provider.embed({ texts: ["synthetic"], operation: "embedding.index" }),
+    ).rejects.toMatchObject({ code: "AI_RATE_LIMITED", retryAfterSeconds: 120 });
+    expect(embedMany).not.toHaveBeenCalled();
+    expect(finishUserAiCall).not.toHaveBeenCalled();
+  });
+  it("records a real 429 and its Retry-After without inventing usage", async () => {
+    vi.mocked(getUserAiPreference).mockResolvedValue({
+      enabled: true,
+      provider: "gateway",
+      modelSelections: {},
+    });
+    const error = new APICallError({
+      message: "rate limited",
+      url: "https://example.test",
+      requestBodyValues: {},
+      statusCode: 429,
+      responseHeaders: { "retry-after": "120" },
+    });
+    vi.mocked(embedMany).mockRejectedValueOnce(error);
+    const provider = await resolveAiProvider(context, "owner");
+    await expect(
+      provider.embed({ texts: ["synthetic"], operation: "embedding.index" }),
+    ).rejects.toMatchObject({ code: "AI_RATE_LIMITED", retryAfterSeconds: 120 });
+    expect(finishUserAiCall).toHaveBeenCalledWith(
+      context.database,
+      expect.objectContaining({ provider: "gateway" }),
+      expect.objectContaining({
+        outcome: "rate_limited",
+        inputTokens: null,
+        outputTokens: null,
+        retryNotBefore: expect.any(Date),
+      }),
+    );
+    expect(providerRateLimitSeconds(error)).toBe(120);
+    expect(
+      providerRateLimitSeconds(new GatewayRateLimitError({ statusCode: 429, cause: error })),
+    ).toBe(120);
+    expect(
+      providerRateLimitSeconds(
+        new APICallError({
+          message: "unavailable",
+          url: "https://example.test",
+          requestBodyValues: {},
+          statusCode: 503,
+        }),
+      ),
+    ).toBeUndefined();
   });
   it("never dispatches after the account disables AI or changes provider", async () => {
     vi.mocked(getUserAiPreference).mockResolvedValue({
