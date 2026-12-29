@@ -1,5 +1,6 @@
 import type { personalProfile, personalSessions } from "../schema/auth.personal.schema.js";
 
+import { Monitor, ShieldCheck, Smartphone } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { z } from "zod";
 
@@ -189,6 +190,17 @@ export function PersonalProfile({
   );
 }
 
+/** Derive a readable browser hint only from the supplied session user agent. */
+function sessionBrowser(userAgent: string | null): string | undefined {
+  if (!userAgent) return undefined;
+  if (/Edg(?:A|iOS)?\//i.test(userAgent)) return "Microsoft Edge";
+  if (/OPR\/|Opera/i.test(userAgent)) return "Opera";
+  if (/Firefox\/|FxiOS\//i.test(userAgent)) return "Firefox";
+  if (/Chrome\/|CriOS\//i.test(userAgent)) return "Chrome";
+  if (/Safari\//i.test(userAgent)) return "Safari";
+  return undefined;
+}
+
 export function PersonalSessions({
   sessions,
   pending,
@@ -204,74 +216,137 @@ export function PersonalSessions({
 }) {
   const labels = getMessages(locale).AuthPersonal;
   const securityLabels = getMessages(locale).AuthSections;
+  const ordered = [...sessions].sort((a, b) => Number(b.current) - Number(a.current));
+  const others = sessions.some((session) => !session.current);
   return (
     <FormShell className="w-full min-w-0 gap-3">
-      <div className="min-w-0">
+      <FormSection
+        title={labels.sessions}
+        description={labels.sessionsDescription}
+        actions={
+          <Badge variant="outline" className="tabular-nums">
+            {new Intl.NumberFormat(locale).format(sessions.length)}
+          </Badge>
+        }
+        className="gap-2 rounded-md border bg-muted/15 p-3"
+      >
         {sessions.length === 0 ? (
-          <p className="text-sm text-muted-foreground">{labels.noSessions}</p>
+          <p className="flex items-center gap-2 rounded-md border bg-background p-3 text-xs text-muted-foreground">
+            <Monitor aria-hidden className="size-4 shrink-0" />
+            {labels.noSessions}
+          </p>
         ) : (
-          <ul className="divide-y">
-            {sessions.map((item) => (
-              <li className="flex flex-wrap items-center justify-between gap-3 py-3" key={item.id}>
-                <div className="min-w-0 max-w-full flex-1 basis-36 space-y-1">
-                  <p className="flex flex-wrap items-center gap-2 text-xs font-medium">
-                    <span
-                      className="min-w-0 max-w-full break-all"
-                      title={item.userAgent ?? labels.unknownDevice}
-                    >
-                      {item.userAgent ?? labels.unknownDevice}
-                    </span>
-                    {item.current && <Badge variant="success">{labels.currentSession}</Badge>}
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    {item.ipAddress ?? labels.unknownIp} · {labels.lastActive}{" "}
-                    {new Date(item.updatedAt).toLocaleString(locale)}
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    {labels.expires} {new Date(item.expiresAt).toLocaleString(locale)}
-                  </p>
-                </div>
-                {!item.current && (
-                  <ActionKit.SignOutButton
-                    action={{
-                      label: labels.signOutDevice,
-                      disabled: pending,
-                      destructive: true,
-                      confirmation: {
-                        title: labels.signOutTitle,
-                        description: labels.signOutDescription,
-                        confirmLabel: labels.signOut,
-                      },
-                      onAction: async () => {
-                        await onRevoke(item.id);
-                      },
-                    }}
-                  />
-                )}
-              </li>
-            ))}
+          <ul
+            aria-label={labels.sessions}
+            className="divide-y overflow-hidden rounded-md border bg-background"
+          >
+            {ordered.map((item) => {
+              const browser = sessionBrowser(item.userAgent);
+              return (
+                <li
+                  className={`flex min-w-0 flex-wrap items-start gap-2 p-2.5 ${item.current ? "bg-success/5" : ""}`}
+                  key={item.id}
+                >
+                  <span
+                    className={`flex size-8 shrink-0 items-center justify-center rounded-md border ${item.current ? "border-success/25 bg-success/8 text-success-foreground" : "bg-muted/50 text-muted-foreground"}`}
+                  >
+                    {item.current ? (
+                      <ShieldCheck aria-hidden className="size-4" />
+                    ) : (
+                      <Monitor aria-hidden className="size-4" />
+                    )}
+                  </span>
+                  <div className="min-w-0 flex-1 basis-36 space-y-1">
+                    <div className="flex flex-wrap items-center gap-1.5 text-xs font-medium">
+                      <span className="min-w-0 break-all" title={item.userAgent ?? undefined}>
+                        {browser ?? labels.unknownDevice}
+                      </span>
+                      {item.current && <Badge variant="success">{labels.currentSession}</Badge>}
+                    </div>
+                    {item.userAgent && (
+                      <p
+                        className="truncate text-[10px] text-muted-foreground"
+                        title={item.userAgent}
+                      >
+                        <bdi>{item.userAgent}</bdi>
+                      </p>
+                    )}
+                    <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                      <bdi>{item.ipAddress ?? labels.unknownIp}</bdi>
+                      <span>
+                        {labels.lastActive}{" "}
+                        <time dateTime={item.updatedAt}>
+                          {new Date(item.updatedAt).toLocaleString(locale)}
+                        </time>
+                      </span>
+                      <span>
+                        {labels.expires}{" "}
+                        <time dateTime={item.expiresAt}>
+                          {new Date(item.expiresAt).toLocaleString(locale)}
+                        </time>
+                      </span>
+                    </div>
+                  </div>
+                  {!item.current && (
+                    <div className="ms-auto shrink-0">
+                      <ActionKit.SignOutButton
+                        action={{
+                          label: labels.signOutDevice,
+                          disabled: pending,
+                          destructive: true,
+                          confirmation: {
+                            title: labels.signOutTitle,
+                            description: labels.signOutDescription,
+                            confirmLabel: labels.signOut,
+                          },
+                          onAction: async () => {
+                            await onRevoke(item.id);
+                          },
+                        }}
+                      />
+                    </div>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         )}
-      </div>
-      {sessions.some((session) => !session.current) && (
-        <div className="flex flex-wrap justify-end border-t pt-3">
-          <ActionKit.SignOutButton
-            action={{
-              label: securityLabels.revokeOthers,
-              disabled: pending,
-              destructive: true,
-              confirmation: {
-                title: securityLabels.revokeOthers,
-                description: securityLabels.revokeOthersDescription,
-                confirmLabel: labels.signOut,
-              },
-              onAction: async () => {
-                await onRevokeOthers();
-              },
-            }}
-          />
-        </div>
-      )}
+        {others && (
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-2">
+            <p className="min-w-0 flex-1 basis-36 text-xs text-muted-foreground">
+              {securityLabels.revokeOthersDescription}
+            </p>
+            <ActionKit.SignOutButton
+              action={{
+                label: securityLabels.revokeOthers,
+                disabled: pending,
+                destructive: true,
+                confirmation: {
+                  title: securityLabels.revokeOthers,
+                  description: securityLabels.revokeOthersDescription,
+                  confirmLabel: labels.signOut,
+                },
+                onAction: async () => {
+                  await onRevokeOthers();
+                },
+              }}
+            />
+          </div>
+        )}
+      </FormSection>
+      <FormSection
+        title={
+          <span className="flex items-center gap-2">
+            <Smartphone aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+            {securityLabels.deviceAuthorization}
+          </span>
+        }
+        description={securityLabels.deviceAuthorizationDescription}
+        actions={<Badge variant="secondary">{securityLabels.comingSoon}</Badge>}
+        className="gap-1 rounded-md border bg-muted/15 p-3"
+      >
+        <p className="text-xs text-muted-foreground">{securityLabels.deferredDescription}</p>
+      </FormSection>
     </FormShell>
   );
 }

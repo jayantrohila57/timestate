@@ -3,6 +3,7 @@ import type { RouteBadge, RouteIcon, UrlApp } from "@timestate/packages-config/u
 
 import {
   ActivityIcon,
+  AppWindowIcon,
   ArrowLeftRightIcon,
   BanknoteIcon,
   BellIcon,
@@ -28,6 +29,7 @@ import {
   LogInIcon,
   LuggageIcon,
   PiggyBankIcon,
+  PlugIcon,
   Settings2Icon,
   ShieldCheckIcon,
   ShieldIcon,
@@ -66,6 +68,8 @@ export type RegistryBreadcrumbsProps = {
 
 const icons = {
   activity: ActivityIcon,
+  "app-window": AppWindowIcon,
+  plug: PlugIcon,
   "arrow-left-right": ArrowLeftRightIcon,
   banknote: BanknoteIcon,
   "building-2": Building2Icon,

@@ -1,5 +1,5 @@
 import { relations } from "drizzle-orm";
-import { boolean, index, pgTable, text, timestamp } from "drizzle-orm/pg-core";
+import { boolean, index, pgTable, text, timestamp, uniqueIndex } from "drizzle-orm/pg-core";
 
 /** Better Auth `user` table — regenerate via `@better-auth/cli` (Admin plugin), then restore `auth*` export names. */
 export const authUser = pgTable("user", {
@@ -62,7 +62,10 @@ export const authAccount = pgTable(
       .$onUpdate(() => new Date())
       .notNull(),
   },
-  (table) => [index("account_userId_idx").on(table.userId)],
+  (table) => [
+    index("account_userId_idx").on(table.userId),
+    uniqueIndex("account_provider_identity_unique").on(table.providerId, table.accountId),
+  ],
 );
 
 export const authVerification = pgTable(

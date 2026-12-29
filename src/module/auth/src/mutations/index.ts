@@ -52,3 +52,6 @@ export const useRequestMagicLink = (scope: QueryScope) =>
   useKitMutation(scope, requestMagicLink, ["auth"]);
 export const useStartSocialSignIn = (scope: QueryScope) =>
   useKitMutation(scope, startSocialSignIn, ["auth"]);
+
+export * from "./connection.contracts.js";
+export * from "./mcp.contracts.js";

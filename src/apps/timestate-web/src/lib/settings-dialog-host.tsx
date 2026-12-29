@@ -1,5 +1,6 @@
 import type { SessionUser } from "@timestate/module-auth/client";
 
+import { useEffect } from "react";
 import { useTranslations } from "use-intl";
 
 import {
@@ -11,7 +12,7 @@ import {
 } from "@timestate/feature-shell-kit";
 import { settingsDialogGroups, settingsDialogItems } from "@timestate/packages-config/url-registry";
 
-import { AccountDialogContent } from "@/lib/account-content";
+import { AccountDialogContent, accountLinkReturnKey } from "@/lib/account-content";
 import { accountRouteIcons } from "@/lib/account-section";
 import { LegalSupportDialog } from "@/lib/legal-support-dialog";
 import { SettingsContent } from "@/lib/settings-content";
@@ -29,6 +30,22 @@ export function SettingsDialogHost({ locale, session }: { locale: string; sessio
     activityId = useSettingsDialog((state) => state.activityId),
     selectActivity = useSettingsDialog((state) => state.selectActivity),
     clearActivity = useSettingsDialog((state) => state.clearActivity);
+  useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem(accountLinkReturnKey);
+      if (!raw) return;
+      sessionStorage.removeItem(accountLinkReturnKey);
+      const stored: { actor?: string; expires?: number } = JSON.parse(raw);
+      if (
+        stored.actor === session.id &&
+        typeof stored.expires === "number" &&
+        stored.expires > Date.now()
+      )
+        openSettings("connectedAccounts");
+    } catch {
+      /* No storage access, no special return navigation. */
+    }
+  }, [openSettings, session.id]);
   if (dialog === "help")
     return (
       <LegalSupportDialog
@@ -49,6 +66,7 @@ export function SettingsDialogHost({ locale, session }: { locale: string; sessio
     <WorkspaceDialog
       open={dialog === "settings"}
       onOpenChange={(next) => (next ? openSettings() : closeSettings())}
+      width="wide"
       title={t("Web.sections.appSettingsTitle")}
       description={t("Web.sections.appSettingsDescription")}
       closeLabel={t("Web.actions.closeSettings")}

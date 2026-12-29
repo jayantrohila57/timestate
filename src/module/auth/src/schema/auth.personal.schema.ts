@@ -20,6 +20,12 @@ export const personalSession = z.object({
   expiresAt: z.iso.datetime(),
 });
 export const personalSessions = z.array(personalSession);
+/** Browser access derives from actual sessions; no inferred or trusted hardware identities. */
+export const personalBrowserAccess = z.strictObject({
+  sessionCount: z.number().int().nonnegative(),
+  otherSessionCount: z.number().int().nonnegative(),
+  physicalDeviceRegistrationAvailable: z.literal(false),
+});
 export const personalInputs = {
   read: rpcProcedureInput({ body: empty }),
   update: rpcProcedureInput({ body: z.strictObject({ name: z.string().trim().min(1).max(100) }) }),

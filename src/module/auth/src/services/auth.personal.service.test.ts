@@ -1,7 +1,8 @@
 import type { TimestateAuth } from "@timestate/feature-auth";
 
 import assert from "node:assert/strict";
-import { test } from "node:test";
+
+import { test } from "vitest";
 
 import { success } from "@timestate/packages-errors";
 
@@ -79,6 +80,19 @@ test("anonymous callers cannot read or revoke", async () => {
         throw new Error("Unexpected revoke");
       })
     ).error?.code,
+    "UNAUTHORIZED",
+  );
+});
+
+test("browser access counts only authenticated browser sessions and does not claim physical devices", async () => {
+  const response = await createPersonalService(mock(true)).browserAccess({});
+  assert.deepEqual(response.data, {
+    sessionCount: 2,
+    otherSessionCount: 1,
+    physicalDeviceRegistrationAvailable: false,
+  });
+  assert.equal(
+    (await createPersonalService(mock(false)).browserAccess({})).error?.code,
     "UNAUTHORIZED",
   );
 });

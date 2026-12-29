@@ -44,7 +44,9 @@ export type RouteIcon =
   | "users"
   | "user"
   | "shield"
-  | "clipboard-list";
+  | "clipboard-list"
+  | "plug"
+  | "app-window";
 export type RouteCountSource =
   | "library.files.total"
   | "library.imports.total"
@@ -992,6 +994,20 @@ export const settingsDialogItems = {
     descriptionKey: "AuthSections.deviceAuthorizationDescription",
     icon: "smartphone",
   },
+  mcpOverview: {
+    id: "mcpOverview",
+    labelKey: "AuthSections.mcpOverview",
+    titleKey: "AuthSections.mcpOverview",
+    descriptionKey: "AuthSections.mcpOverviewDescription",
+    icon: "plug",
+  },
+  mcpApplications: {
+    id: "mcpApplications",
+    labelKey: "AuthSections.mcpApplications",
+    titleKey: "AuthSections.mcpApplications",
+    descriptionKey: "AuthSections.mcpApplicationsDescription",
+    icon: "app-window",
+  },
 } as const;
 export const settingsDialogGroups = [
   {
@@ -1023,6 +1039,11 @@ export const settingsDialogGroups = [
       settingsDialogItems.currencyFormats,
       settingsDialogItems.notifications,
     ],
+  },
+  {
+    id: "mcp",
+    labelKey: "AuthSections.mcpGroup",
+    children: [settingsDialogItems.mcpOverview, settingsDialogItems.mcpApplications],
   },
   {
     id: "aiUsage",

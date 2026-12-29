@@ -6,6 +6,7 @@ import { failed, success, timestateResponseSchema } from "@timestate/packages-er
 import { authenticatedProcedure, restRoute, runEnvelope } from "@timestate/packages-rpc";
 
 import {
+  personalBrowserAccess,
   personalInputs,
   personalProfile,
   personalSessions,
@@ -108,6 +109,35 @@ export function personalProcedures(
             context.resHeaders?.set("cache-control", "no-store");
             return allowed(context, "list.ownsessions")
               ? service.sessions(request.headers)
+              : Promise.resolve(failed("Access denied", { code: "FORBIDDEN" }));
+          },
+        ),
+      ),
+    browserAccess: authenticatedProcedure
+      .meta(
+        restRoute(
+          "GET",
+          "/auth/browser-access",
+          "Auth",
+          docs("Read own browser access summary", {
+            sessionCount: 1,
+            otherSessionCount: 0,
+            physicalDeviceRegistrationAvailable: false,
+          }),
+        ),
+      )
+      .input(personalInputs.read.clientSchema)
+      .output(timestateResponseSchema(personalBrowserAccess))
+      .handler(({ context, input }) =>
+        runEnvelope(
+          context,
+          { procedure: "auth.browserAccess" },
+          personalInputs.read,
+          input,
+          (request) => {
+            context.resHeaders?.set("cache-control", "no-store");
+            return allowed(context, "list.ownsessions")
+              ? service.browserAccess(request.headers)
               : Promise.resolve(failed("Access denied", { code: "FORBIDDEN" }));
           },
         ),

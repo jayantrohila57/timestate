@@ -16,7 +16,8 @@
   },
   "scripts": {
     "build": "tsc",
-    "check-types": "tsc --noEmit"
+    "check-types": "tsc --noEmit",
+    "test": "vitest run src"
   },
   "dependencies": {
     "@timestate/feature-auth": "workspace:*",
@@ -36,12 +37,14 @@
     "@timestate/feature-action-kit": "workspace:*",
     "@timestate/feature-intl": "workspace:*",
     "@timestate/packages-ai-provider": "workspace:*",
-    "@timestate/packages-config": "workspace:*"
+    "@timestate/packages-config": "workspace:*",
+    "lucide-react": "1.96.0"
   },
   "devDependencies": {
     "@timestate/packages-typescript-config": "workspace:*",
     "@types/node": "catalog:",
     "typescript": "catalog:",
-    "@types/react": "catalog:"
+    "@types/react": "catalog:",
+    "vitest": "catalog:"
   }
 }

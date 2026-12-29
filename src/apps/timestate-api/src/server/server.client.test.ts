@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { betterAuth } from "better-auth";
 import { memoryAdapter } from "better-auth/adapters/memory";
 import { admin, magicLink } from "better-auth/plugins";
+import { PgDialect } from "drizzle-orm/pg-core";
 import { describe, expect, it, vi } from "vitest";
 
 import { timestateApiEnv } from "@timestate/packages/config";
@@ -59,6 +60,125 @@ describe("createServer", () => {
       await server.close();
     }
   });
+  it("requires authentication for connected accounts and authorized MCP applications", async () => {
+    const server = createServer(testRuntime());
+    try {
+      for (const url of [
+        "/api/rest/auth/connected-accounts",
+        "/api/rest/auth/device-authorizations",
+        "/api/rest/auth/mcp-overview",
+        "/api/rest/auth/account-details-export",
+        "/api/rest/auth/browser-access",
+      ]) {
+        const response = await server.inject({ method: "GET", url });
+        expect(response.statusCode).toBe(401);
+        expect(response.json()).toMatchObject({
+          status: "failed",
+          data: null,
+          error: { code: "UNAUTHORIZED" },
+        });
+      }
+      const revoke = await server.inject({
+        method: "DELETE",
+        url: "/api/rest/auth/device-authorizations/synthetic-consent",
+      });
+      expect(revoke.statusCode).toBe(401);
+      expect(revoke.json()).toMatchObject({ status: "failed", error: { code: "UNAUTHORIZED" } });
+    } finally {
+      await server.close();
+    }
+  });
+  it("reads only the signed-in owner security records and never returns external credentials", async () => {
+    const runtime = testRuntime();
+    const date = new Date("2026-12-29T00:00:00.000Z");
+    const where = vi.fn();
+    const select = vi.fn((fields: Record<string, unknown>) => {
+      const rows =
+        "provider" in fields
+          ? [{ provider: "google", createdAt: date, updatedAt: date }]
+          : [
+              {
+                id: "synthetic-consent",
+                name: "Test MCP",
+                clientDisabled: false,
+                resourceDisabled: false,
+                registrationId: "registered",
+                resourceId: "resource",
+                clientScopes: ["mcp:read"],
+                resourceScopes: ["mcp:read"],
+                scopes: ["mcp:read"],
+                createdAt: date,
+                updatedAt: date,
+              },
+            ];
+      const chain = Object.assign(Promise.resolve(rows), {
+        from: vi.fn(),
+        innerJoin: vi.fn(),
+        leftJoin: vi.fn(),
+        where,
+        orderBy: vi.fn(),
+      });
+      for (const method of [
+        chain.from,
+        chain.innerJoin,
+        chain.leftJoin,
+        chain.where,
+        chain.orderBy,
+      ])
+        method.mockReturnValue(chain);
+      return chain;
+    });
+    const server = createServer({
+      ...runtime,
+      database: { db: { select } } as never,
+      auth: {
+        api: {
+          getSession: vi.fn().mockResolvedValue({ user: { id: "synthetic-owner", role: "user" } }),
+        },
+      } as ApiHostRuntime["auth"],
+    });
+    try {
+      const accounts = await server.inject({
+        method: "GET",
+        url: "/api/rest/auth/connected-accounts",
+      });
+      expect(accounts.statusCode).toBe(200);
+      expect(accounts.json().data).toEqual([
+        { provider: "google", connectedAt: date.toISOString(), updatedAt: date.toISOString() },
+      ]);
+      const grants = await server.inject({
+        method: "GET",
+        url: "/api/rest/auth/device-authorizations",
+      });
+      expect(grants.statusCode).toBe(200);
+      expect(grants.json().data).toEqual([
+        {
+          id: "synthetic-consent",
+          name: "Test MCP",
+          status: "approved",
+          scopes: ["mcp:read"],
+          createdAt: date.toISOString(),
+          updatedAt: date.toISOString(),
+          lastUsedAt: null,
+          expiresAt: null,
+        },
+      ]);
+      const overview = await server.inject({ method: "GET", url: "/api/rest/auth/mcp-overview" });
+      expect(overview.statusCode).toBe(200);
+      const base = new URL(runtime.env.BETTER_AUTH_URL);
+      expect(overview.json().data).toEqual({
+        endpoint: new URL("/api/mcp", base).href,
+        available: true,
+        scopes: ["mcp:read", "mcp:write", "mcp:admin"],
+        mode: "local-only",
+      });
+      expect(where.mock.calls).toHaveLength(2);
+      for (const [predicate] of where.mock.calls)
+        expect(new PgDialect().sqlToQuery(predicate).params[0]).toBe("synthetic-owner");
+    } finally {
+      await server.close();
+    }
+  });
   it("serves Scalar and a spec matching the mounted REST routes", async () => {
     const server = createServer(testRuntime());
 
@@ -86,6 +206,14 @@ describe("createServer", () => {
       expect(spec.paths["/health/db/ok"].get.description).toContain("DB_PING_FAILED");
       expect(spec.paths["/auth/session"].get.description).toContain("data.roles");
       expect(spec.paths["/auth/sign-in"].get).toBeUndefined();
+      expect(spec.paths["/auth/connected-accounts"].get).toBeDefined();
+      expect(spec.paths["/auth/device-authorizations"].get).toBeDefined();
+      expect(spec.paths["/auth/mcp-overview"].get).toBeDefined();
+      expect(spec.paths["/auth/account-details-export"].get).toBeDefined();
+      expect(spec.paths["/auth/browser-access"].get).toBeDefined();
+      expect(spec.paths["/auth/connected-accounts/link"].post).toBeDefined();
+      expect(spec.paths["/auth/connected-accounts/{provider}"].delete).toBeDefined();
+      expect(spec.paths["/auth/device-authorizations/{id}"].delete).toBeDefined();
       const signInResponses = spec.paths["/auth/sign-in"].post.responses;
       expect(Object.keys(signInResponses)).toEqual(["200", "400", "401", "429", "500", "503"]);
       expect(

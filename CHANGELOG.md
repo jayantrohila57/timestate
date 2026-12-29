@@ -4,6 +4,19 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.41.0-alpha.13 - 2026-12-29
+
+### Added
+
+- Widen the Settings dialog to a responsive 68-rem maximum and introduce dedicated MCP overview and authorized-applications pages. Personal sessions, sign-in availability, connected accounts, browser access, and Privacy & Data use compact status panels backed by authenticated account data.
+- Add explicit verified Google/GitHub linking and protected unlink actions, preserving the final usable provider; disable implicit OAuth account linking. Maintain the existing owner-scoped current browser session guard and authorized session revocation actions.
+- Add MCP overview and owner-scoped, transactional consent/token revocation, including verification that previously issued MCP credentials lose access after consent removal. MCP remains local-only.
+- Provide explicit account-details JSON export from an owner-scoped no-store endpoint; exclude tokens, credentials and uploaded financial documents. Physical trusted-device registration, full financial data export, and published legal-policy acceptance remain separate capabilities not represented as implemented.
+
+### Migration
+
+- Apply additive migration 0020 for unique `(provider_id, account_id)` OAuth identity. Local duplicate count was zero; local index verified. Apply on the isolated Neon branches before deploying this version; no account records were transferred or removed.
+
 ## 0.41.0-alpha.12 - 2026-12-29
 
 ### Added

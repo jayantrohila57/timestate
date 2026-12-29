@@ -45,6 +45,8 @@ export function createTimestateAuth(params: CreateTimestateAuthParams) {
       encryptOAuthTokens: true,
       accountLinking: {
         enabled: true,
+        // Existing accounts link only after an authenticated, explicit authorization.
+        disableImplicitLinking: true,
         allowDifferentEmails: false,
         requireLocalEmailVerified: true,
       },

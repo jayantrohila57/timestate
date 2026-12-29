@@ -18,4 +18,11 @@ export {
   PersonalRegionalPreference,
   PersonalTheme,
 } from "./personal-appearance.js";
+export {
+  PersonalConnectedAccounts,
+  PersonalDeviceAccess,
+  PersonalMcpApplications,
+  PersonalMcpOverview,
+  PersonalSignInMethods,
+} from "./personal-security.js";
 export * from "./web-auth.js";

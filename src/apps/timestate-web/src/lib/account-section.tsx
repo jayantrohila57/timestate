@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   ActivityIcon,
+  AppWindowIcon,
   BellIcon,
   CalendarClockIcon,
   ChartLineIcon,
@@ -13,6 +14,7 @@ import {
   HouseIcon,
   LayoutDashboardIcon,
   LockKeyholeIcon,
+  PlugIcon,
   Settings2Icon,
   ShieldCheckIcon,
   ShieldIcon,
@@ -49,6 +51,8 @@ export const accountRouteIcons = {
   "clipboard-list": ClipboardListIcon,
   database: DatabaseIcon,
   trash: TrashIcon,
+  plug: PlugIcon,
+  "app-window": AppWindowIcon,
 } satisfies Partial<Record<RouteIcon, typeof UserCircleIcon>>;
 export function WebAccountSection({
   parent,

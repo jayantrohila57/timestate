@@ -24,12 +24,14 @@ export function WorkspaceDialog({
   closeLabel,
   navigation,
   children,
+  width = "default",
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   title: string;
   description: string;
   closeLabel: string;
+  width?: "default" | "wide";
   navigation?: ReactNode;
   children?: ReactNode;
 }) {
@@ -40,7 +42,7 @@ export function WorkspaceDialog({
         bottomStickOnMobile={false}
         closeProps={{ "aria-label": closeLabel }}
         initialFocus={heading}
-        className="h-[86dvh] w-[min(86dvh,calc(100vw-2rem))] max-w-none overflow-hidden rounded-xl bg-sidebar max-sm:h-[90dvh] max-sm:w-[calc(100vw-16px)]"
+        className={`h-[86dvh] max-w-none overflow-hidden rounded-xl bg-sidebar max-sm:h-[90dvh] max-sm:w-[calc(100vw-16px)] ${width === "wide" ? "w-[min(68rem,calc(100vw-2rem))]" : "w-[min(86dvh,calc(100vw-2rem))]"}`}
       >
         <DialogHeader className="shrink-0 gap-1 px-4 py-3 pe-12">
           <DialogTitle ref={heading} tabIndex={-1} className="text-base">
@@ -55,7 +57,7 @@ export function WorkspaceDialog({
           {navigation && (
             <ShellStaticSidebar
               label={title}
-              className="w-[clamp(4rem,34%,13rem)] max-sm:w-full max-sm:max-h-[30dvh]"
+              className={`${width === "wide" ? "w-[clamp(11rem,25%,15rem)]" : "w-[clamp(4rem,34%,13rem)]"} max-sm:w-full max-sm:max-h-[30dvh]`}
             >
               {navigation}
             </ShellStaticSidebar>

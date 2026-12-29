@@ -1,10 +1,13 @@
 import type { ThemeMode } from "@timestate/feature-action-kit";
 import type { ReactNode } from "react";
 
+import { Download, FileCheck, ShieldCheck } from "lucide-react";
+
 import { ActionKit } from "@timestate/feature-action-kit";
 import { FormSection, FormShell } from "@timestate/feature-form-kit/layout";
 import { getMessages, getRegionalLocaleProfile } from "@timestate/feature-intl";
 import { Badge } from "@timestate/packages-ui/components/badge";
+import { Button } from "@timestate/packages-ui/components/button";
 import { DataDetails } from "@timestate/packages-ui/components/data-panel";
 import {
   Empty,
@@ -107,18 +110,88 @@ function PendingSettingsSection({ locale }: { locale: string }) {
   );
 }
 
-export function PersonalPrivacyData({ locale }: { locale: string }) {
+export function PersonalPrivacyData({
+  locale,
+  consentCount,
+  onExport,
+  exportPending = false,
+}: {
+  locale: string;
+  consentCount?: number;
+  onExport?: () => void;
+  exportPending?: boolean;
+}) {
   const labels = getMessages(locale).AuthSections;
+  const unavailable = <Badge variant="secondary">{labels.comingSoon}</Badge>;
+  const rowClass = "gap-0 p-3 [&>div:last-child:empty]:hidden";
   return (
-    <FormShell className="w-full min-w-0 gap-4">
-      {(["consents", "legalAcceptance", "dataExport"] as const).map((kind, index) => (
-        <div className="grid min-w-0 gap-4" key={kind}>
-          {index > 0 && <Separator />}
-          <FormSection title={labels[kind]} description={labels[`${kind}Description`]}>
-            <PendingSettingsSection locale={locale} />
-          </FormSection>
-        </div>
-      ))}
+    <FormShell className="w-full min-w-0 gap-3">
+      {consentCount === undefined && !onExport && (
+        <p className="text-xs text-muted-foreground">{labels.comingSoonDescription}</p>
+      )}
+      <div className="divide-y overflow-hidden rounded-md border bg-muted/15">
+        <FormSection
+          title={
+            <span className="flex items-center gap-2">
+              <ShieldCheck aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+              {consentCount === undefined ? labels.consents : labels.mcpConsents}
+            </span>
+          }
+          description={
+            consentCount === undefined ? labels.consentsDescription : labels.mcpConsentsDescription
+          }
+          actions={
+            consentCount === undefined ? (
+              unavailable
+            ) : (
+              <Badge variant="outline" className="tabular-nums">
+                {new Intl.NumberFormat(locale).format(consentCount)}
+              </Badge>
+            )
+          }
+          className={rowClass}
+        />
+        <FormSection
+          title={
+            <span className="flex items-center gap-2">
+              <FileCheck aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+              {labels.legalAcceptance}
+            </span>
+          }
+          description={labels.legalAcceptanceDescription}
+          actions={unavailable}
+          className={rowClass}
+        />
+        <FormSection
+          title={
+            <span className="flex items-center gap-2">
+              <Download aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+              {labels.dataExport}
+            </span>
+          }
+          description={
+            onExport ? labels.exportAccountDetailsDescription : labels.dataExportDescription
+          }
+          actions={
+            onExport ? (
+              <Button
+                size="sm"
+                variant="outline"
+                type="button"
+                disabled={exportPending}
+                aria-busy={exportPending}
+                onClick={onExport}
+              >
+                <Download aria-hidden />
+                {exportPending ? labels.exportAccountDetailsPending : labels.exportAccountDetails}
+              </Button>
+            ) : (
+              unavailable
+            )
+          }
+          className={rowClass}
+        />
+      </div>
     </FormShell>
   );
 }

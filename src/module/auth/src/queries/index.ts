@@ -38,7 +38,14 @@ export const useAuthSession = (...args: Parameters<typeof session.query>) =>
 export * from "./auth.stats.query.js";
 export * from "./personal.contracts.js";
 
-import { personalSessionList, profile } from "./personal.contracts.js";
+import {
+  browserAccess,
+  connectedAccounts,
+  deviceAuthorizations,
+  mcpOverview,
+  personalSessionList,
+  profile,
+} from "./personal.contracts.js";
 
 export const usePersonalProfile = (...args: Parameters<typeof profile.query>) =>
   useQuery(profile.query(...args));
@@ -69,3 +76,16 @@ export const useAiPreference = (...args: Parameters<typeof aiPreference.query>) 
   useQuery(aiPreference.query(...args));
 export const useAiUsage = (...args: Parameters<typeof aiUsage.query>) =>
   useQuery(aiUsage.query(...args));
+
+export const useConnectedAccounts = (...args: Parameters<typeof connectedAccounts.query>) =>
+  useQuery(connectedAccounts.query(...args));
+export const useDeviceAuthorizations = (...args: Parameters<typeof deviceAuthorizations.query>) =>
+  useQuery(deviceAuthorizations.query(...args));
+
+export const useMcpOverview = (...args: Parameters<typeof mcpOverview.query>) =>
+  useQuery(mcpOverview.query(...args));
+
+export * from "./privacy.contracts.js";
+
+export const usePersonalBrowserAccess = (...args: Parameters<typeof browserAccess.query>) =>
+  useQuery(browserAccess.query(...args));

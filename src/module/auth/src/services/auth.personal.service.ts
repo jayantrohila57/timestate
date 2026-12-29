@@ -34,6 +34,16 @@ export function createPersonalService(auth: TimestateAuth) {
         })),
     );
   }
+  async function browserAccess(values: Readonly<Record<string, string>>) {
+    const result = await sessions(values);
+    if (result.status !== "success" || !result.data)
+      return failed(result.message, { code: result.error?.code ?? "FAILED" });
+    return success({
+      sessionCount: result.data.length,
+      otherSessionCount: result.data.filter((session) => !session.current).length,
+      physicalDeviceRegistrationAvailable: false as const,
+    });
+  }
   async function revoke(
     values: Readonly<Record<string, string>>,
     id: string,
@@ -49,5 +59,5 @@ export function createPersonalService(auth: TimestateAuth) {
     if (!session) return failed("Session not found", { code: "NOT_FOUND" });
     return revokeToken(session.token);
   }
-  return { profile, sessions, revoke };
+  return { profile, sessions, browserAccess, revoke };
 }

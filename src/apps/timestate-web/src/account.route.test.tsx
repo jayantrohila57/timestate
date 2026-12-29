@@ -16,7 +16,16 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { getMessages } from "@timestate/feature-intl";
 import { MutationFeedbackProvider } from "@timestate/feature-query-kit";
 import { createSettingsDialogStore, useNavAccordion } from "@timestate/feature-shell-kit";
-import { aiPreference, aiUsage, authProviders } from "@timestate/module-auth/client";
+import {
+  aiPreference,
+  aiUsage,
+  authProviders,
+  browserAccess,
+  connectedAccounts,
+  deviceAuthorizations,
+  mcpOverview,
+  personalSessionList,
+} from "@timestate/module-auth/client";
 import { fileStorageQuota } from "@timestate/module-file/client";
 import {
   isProtectedReturnPath,
@@ -172,8 +181,8 @@ describe("modal-only account and settings", () => {
     expect(routeEntries("web")).toHaveLength(40);
     expect(routeEntries("web").filter(({ route }) => route.access === "session")).toHaveLength(36);
     const leaves = settingsDialogGroups.flatMap((group) => [...group.children]);
-    expect(leaves).toHaveLength(15);
-    expect(new Set(leaves.map((leaf) => leaf.id)).size).toBe(15);
+    expect(leaves).toHaveLength(17);
+    expect(new Set(leaves.map((leaf) => leaf.id)).size).toBe(17);
   });
 });
 
@@ -413,6 +422,64 @@ describe("single Web SPA route migration", () => {
       const { view, router, queryClient } = renderAt("/en-IN/overview");
       const scope = authScope("en-IN", "user-1");
       const input = { query: {}, params: {}, body: {} };
+      const timestamp = "2026-01-01T00:00:00.000Z";
+      const securityFixtures = [
+        [
+          connectedAccounts.key(scope, input),
+          [{ provider: "google", connectedAt: timestamp, updatedAt: timestamp }],
+        ],
+        [
+          deviceAuthorizations.key(scope, input),
+          [
+            {
+              id: "synthetic-consent",
+              name: "Synthetic MCP client",
+              status: "approved",
+              scopes: ["mcp:read"],
+              createdAt: timestamp,
+              updatedAt: timestamp,
+              lastUsedAt: null,
+              expiresAt: null,
+            },
+          ],
+        ],
+        [
+          mcpOverview.key(scope, input),
+          {
+            endpoint: "http://localhost:4001/api/mcp",
+            available: true,
+            scopes: ["mcp:read", "mcp:write", "mcp:admin"],
+            mode: "local-only",
+          },
+        ],
+        [
+          browserAccess.key(scope, input),
+          { sessionCount: 2, otherSessionCount: 1, physicalDeviceRegistrationAvailable: false },
+        ],
+        [
+          personalSessionList.key(scope, input),
+          [
+            {
+              id: "current",
+              current: true,
+              userAgent: "Chrome",
+              ipAddress: null,
+              createdAt: timestamp,
+              updatedAt: timestamp,
+              expiresAt: timestamp,
+            },
+          ],
+        ],
+      ] as const;
+      for (const [key, data] of securityFixtures) {
+        queryClient.setQueryDefaults(key, { staleTime: Infinity });
+        queryClient.setQueryData(key, data);
+      }
+      queryClient.setQueryData(authProviders.key(authScope("en-IN"), input), {
+        google: true,
+        github: true,
+        magicLink: false,
+      });
       const preferenceKey = aiPreference.key(scope, input),
         usageKey = aiUsage.key(scope, input),
         storageKey = fileStorageQuota.key(scope, input);
@@ -479,10 +546,10 @@ describe("single Web SPA route migration", () => {
           dialog.querySelectorAll('[data-slot="workspace-dialog-nav-group"] h3'),
           (heading) => heading.textContent,
         ),
-      ).toEqual(["Account", "Security", "Preferences", "AI & Usage"]);
+      ).toEqual(["Account", "Security", "Preferences", "MCP", "AI & Usage"]);
       expect(
         dialog.querySelectorAll('[data-slot="workspace-dialog-nav-group"] button'),
-      ).toHaveLength(15);
+      ).toHaveLength(17);
       expect(within(dialog).getByRole("button", { name: "Activity" })).toBeTruthy();
       expect(within(dialog).getByRole("button", { name: "Notifications" })).toBeTruthy();
       expect(within(dialog).getByRole("button", { name: "Profile" })).toBeTruthy();
@@ -539,7 +606,24 @@ describe("single Web SPA route migration", () => {
       expect(
         dialog.querySelectorAll('[data-settings-card] [data-slot="form-section"]'),
       ).toHaveLength(3);
-      expect(within(dialog).getAllByText("Coming soon")).toHaveLength(3);
+      expect(within(dialog).getAllByText("Coming soon")).toHaveLength(1);
+      expect(within(dialog).getByRole("button", { name: "Export account details" })).toBeTruthy();
+      expect(within(dialog).getByText("MCP app consents")).toBeTruthy();
+      fireEvent.click(within(dialog).getByRole("button", { name: "Connected accounts" }));
+      expect(dialog.querySelector("[data-security-connections]")).toBeTruthy();
+      expect(within(dialog).getByRole("button", { name: "Connect" })).toBeTruthy();
+      expect(
+        (within(dialog).getByRole("button", { name: "Disconnect" }) as HTMLButtonElement).disabled,
+      ).toBe(true);
+      fireEvent.click(within(dialog).getByRole("button", { name: "Device authorization" }));
+      expect(dialog.querySelector("[data-security-device-access]")).toBeTruthy();
+      fireEvent.click(within(dialog).getByRole("button", { name: "View MCP applications" }));
+      expect(dialog.querySelector("[data-security-mcp-apps]")).toBeTruthy();
+      expect(within(dialog).getByText("Synthetic MCP client")).toBeTruthy();
+      expect(within(dialog).getByRole("button", { name: "Revoke access" })).toBeTruthy();
+      fireEvent.click(within(dialog).getByRole("button", { name: "MCP overview" }));
+      expect(within(dialog).getByText("http://localhost:4001/api/mcp")).toBeTruthy();
+      expect(dialog.className).toContain("w-[min(68rem,calc(100vw-2rem))]");
       fireEvent.click(within(dialog).getByRole("button", { name: "Account Deletion" }));
       expect(dialog.querySelector('[data-slot="workspace-dialog-page-title"]')?.textContent).toBe(
         "Account Deletion",
@@ -561,6 +645,8 @@ describe("single Web SPA route migration", () => {
         settingsDialogItems.password.id,
       );
       expect(dialog.querySelectorAll("[data-settings-card]")).toHaveLength(1);
+      expect(dialog.querySelector("[data-security-methods]")).toBeTruthy();
+      expect(within(dialog).getByText("Unavailable")).toBeTruthy();
       expect(dialog.querySelectorAll('[data-settings-card] [data-slot="card"]')).toHaveLength(0);
       const viewport = dialog.querySelector<HTMLElement>(
         '[data-slot="workspace-dialog-content"] [data-slot="scroll-area-viewport"]',

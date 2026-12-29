@@ -1,14 +1,14 @@
 import type { SupportedLocale } from "@timestate/feature-intl";
 import type { SessionUser } from "@timestate/module-auth/client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "use-intl";
 
-import { getMessages } from "@timestate/feature-intl";
 import {
   type SettingsLeafPath,
   ShellPageEmptyState,
   ShellSectionState,
+  useSettingsDialog,
 } from "@timestate/feature-shell-kit";
 import {
   PersonalActivityDetail,
@@ -17,13 +17,27 @@ import {
   useActivityList,
 } from "@timestate/module-activity/client";
 import {
+  PersonalConnectedAccounts,
+  PersonalDeviceAccess,
+  PersonalMcpApplications,
+  PersonalMcpOverview,
   PersonalPrivacyData,
   PersonalProfile,
   PersonalSessions,
+  PersonalSignInMethods,
+  useAccountDetailsExport,
+  useAuthProviders,
+  useConnectedAccounts,
+  useDeviceAuthorizations,
+  useMcpOverview,
+  usePersonalBrowserAccess,
   usePersonalProfile,
   usePersonalSessions,
+  useRevokeMcpAuthorization,
   useRevokeOtherPersonalSessions,
   useRevokePersonalSession,
+  useStartSocialLink,
+  useUnlinkSocialAccount,
   useUpdatePersonalProfile,
 } from "@timestate/module-auth/client";
 import {
@@ -200,37 +214,176 @@ export function AccountSessionsContent({ locale, session }: AccountContentProps)
   );
 }
 
+const emptyInput = { query: {}, params: {}, body: {} };
+function dataState(query: { isPending: boolean; isError: boolean; data: unknown }) {
+  if (query.isPending) return "loading" as const;
+  if (query.isError) return "error" as const;
+  return query.data !== undefined && query.data !== null ? ("data" as const) : ("empty" as const);
+}
 export function AccountPasswordContent({ locale }: AccountContentProps) {
-  const labels = getMessages(locale).AuthSections;
+  const query = useAuthProviders(authScope(locale as SupportedLocale), emptyInput);
   return (
-    <div className="grid gap-3">
-      <p className="text-sm text-muted-foreground">{labels.passwordlessDescription}</p>
-      <ul className="grid gap-2 text-sm">
-        <li>{labels.passwordlessEmail}</li>
-        <li>Google</li>
-        <li>GitHub</li>
-      </ul>
+    <ShellSectionState state={dataState(query)}>
+      {query.data && <PersonalSignInMethods locale={locale} availability={query.data} />}
+    </ShellSectionState>
+  );
+}
+export const accountLinkReturnKey = "timestate:account-link-return";
+export function AccountConnectedContent({ locale, session }: AccountContentProps) {
+  const scope = authScope(locale as SupportedLocale, session.id);
+  const query = useConnectedAccounts(scope, emptyInput);
+  const availability = useAuthProviders(authScope(locale as SupportedLocale), emptyInput);
+  const start = useStartSocialLink(scope);
+  const unlink = useUnlinkSocialAccount(scope);
+  async function link(provider: "google" | "github") {
+    const result = await start.mutateAsync({
+      query: {},
+      params: {},
+      body: { provider, locale: locale as SupportedLocale, returnTo: window.location.pathname },
+    });
+    if (!result.data?.url) throw Error("Provider authorization unavailable");
+    const url = new URL(result.data.url);
+    if (
+      url.protocol !== "https:" ||
+      url.hostname !== (provider === "google" ? "accounts.google.com" : "github.com") ||
+      url.username ||
+      url.password ||
+      url.port
+    )
+      throw Error("Invalid provider authorization URL");
+    try {
+      sessionStorage.setItem(
+        accountLinkReturnKey,
+        JSON.stringify({ actor: session.id, expires: Date.now() + 10 * 60_000 }),
+      );
+    } catch {
+      /* Account list still works if sessionStorage is blocked. */
+    }
+    window.location.assign(url.href);
+  }
+  return (
+    <ShellSectionState state={dataState(query)}>
+      {query.data && (
+        <PersonalConnectedAccounts
+          locale={locale}
+          accounts={query.data}
+          {...(availability.data ? { availability: availability.data } : {})}
+          pending={start.isPending || unlink.isPending}
+          onLink={link}
+          onUnlink={async (provider) => {
+            await unlink.mutateAsync({ query: {}, params: { provider }, body: {} });
+          }}
+        />
+      )}
+    </ShellSectionState>
+  );
+}
+export function AccountDeviceContent({ locale, session }: AccountContentProps) {
+  const scope = authScope(locale as SupportedLocale, session.id);
+  const query = usePersonalBrowserAccess(scope, emptyInput);
+  const revoke = useRevokeOtherPersonalSessions(scope);
+  const select = useSettingsDialog((state) => state.selectSettings);
+  return (
+    <ShellSectionState state={dataState(query)}>
+      {query.data && (
+        <PersonalDeviceAccess
+          locale={locale}
+          sessionCount={query.data.sessionCount}
+          otherSessionCount={query.data.otherSessionCount}
+          pending={revoke.isPending}
+          onRevokeOthers={async () => {
+            await revoke.mutateAsync(emptyInput);
+          }}
+          onSessions={() => select("sessions")}
+          onMcp={() => select("mcpApplications")}
+        />
+      )}
+    </ShellSectionState>
+  );
+}
+export function AccountMcpOverviewContent({ locale, session }: AccountContentProps) {
+  const query = useMcpOverview(authScope(locale as SupportedLocale, session.id), emptyInput);
+  return (
+    <ShellSectionState state={dataState(query)}>
+      {query.data && <PersonalMcpOverview locale={locale} overview={query.data} />}
+    </ShellSectionState>
+  );
+}
+export function AccountMcpApplicationsContent({ locale, session }: AccountContentProps) {
+  const scope = authScope(locale as SupportedLocale, session.id);
+  const query = useDeviceAuthorizations(scope, emptyInput);
+  const revoke = useRevokeMcpAuthorization(scope);
+  return (
+    <ShellSectionState state={dataState(query)}>
+      {query.data && (
+        <PersonalMcpApplications
+          locale={locale}
+          grants={query.data}
+          pending={revoke.isPending}
+          onRevoke={async (id) => {
+            await revoke.mutateAsync({ query: {}, params: { id }, body: {} });
+          }}
+        />
+      )}
+    </ShellSectionState>
+  );
+}
+export function AccountPrivacyContent({ locale, session }: AccountContentProps) {
+  const t = useTranslations("AuthSecurity");
+  const scope = authScope(locale as SupportedLocale, session.id);
+  const query = useDeviceAuthorizations(scope, emptyInput);
+  const exporter = useAccountDetailsExport(scope);
+  const mounted = useRef(false);
+  const busy = useRef(false);
+  const [error, setError] = useState(false);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
+  async function requestExport() {
+    if (busy.current) return;
+    busy.current = true;
+    setError(false);
+    try {
+      const data = await exporter.mutateAsync();
+      if (!mounted.current) return;
+      if (!data || data.profile.id !== session.id) throw Error("Invalid own account export");
+      const url = URL.createObjectURL(
+        new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }),
+      );
+      const link = document.createElement("a");
+      link.download = `timestate-account-details-${new Date().toISOString().slice(0, 10)}.json`;
+      link.href = url;
+      document.body.append(link);
+      try {
+        link.click();
+      } finally {
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+    } catch {
+      if (mounted.current) setError(true);
+    } finally {
+      busy.current = false;
+      exporter.reset();
+    }
+  }
+  return (
+    <div className="grid gap-2">
+      <PersonalPrivacyData
+        locale={locale}
+        {...(query.data ? { consentCount: query.data.length } : {})}
+        onExport={() => void requestExport()}
+        exportPending={exporter.isPending}
+      />
+      {error && (
+        <p role="alert" className="text-xs text-destructive">
+          {t("exportError")}
+        </p>
+      )}
     </div>
-  );
-}
-
-export function AccountConnectedContent() {
-  const t = useTranslations("AuthSections");
-  return (
-    <ShellPageEmptyState
-      title={t("deferredTitle")}
-      description={`${t("connectedAccountsDescription")} ${t("deferredDescription")}`}
-    />
-  );
-}
-
-export function AccountDeviceContent() {
-  const t = useTranslations("AuthSections");
-  return (
-    <ShellPageEmptyState
-      title={t("deferredTitle")}
-      description={`${t("deviceAuthorizationDescription")} ${t("deferredDescription")}`}
-    />
   );
 }
 
@@ -270,7 +423,14 @@ export function AccountDialogContent({
     return <AccountNotificationsContent {...props} />;
   if (page === settingsDialogItems.sessions.id) return <AccountSessionsContent {...props} />;
   if (page === settingsDialogItems.password.id) return <AccountPasswordContent {...props} />;
-  if (page === settingsDialogItems.privacyData.id) return <PersonalPrivacyData locale={locale} />;
+  if (page === settingsDialogItems.connectedAccounts.id)
+    return <AccountConnectedContent {...props} />;
+  if (page === settingsDialogItems.deviceAuthorization.id)
+    return <AccountDeviceContent {...props} />;
+  if (page === settingsDialogItems.mcpOverview.id) return <AccountMcpOverviewContent {...props} />;
+  if (page === settingsDialogItems.mcpApplications.id)
+    return <AccountMcpApplicationsContent {...props} />;
+  if (page === settingsDialogItems.privacyData.id) return <AccountPrivacyContent {...props} />;
   return (
     <ShellPageEmptyState
       title={t("AuthSections.comingSoon")}
