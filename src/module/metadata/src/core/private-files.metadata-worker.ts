@@ -33,6 +33,8 @@ function jpegSize() {
 }
 async function inspect(): Promise<MetadataResult> {
   if (work.kind === "pdf") {
+    // Explicit dependency keeps PDF.js fake-worker module in the serverless trace.
+    await import("pdfjs-dist/legacy/build/pdf.worker.mjs");
     const { getDocument } = await import("pdfjs-dist/legacy/build/pdf.mjs");
     const task = getDocument({
       data: bytes,

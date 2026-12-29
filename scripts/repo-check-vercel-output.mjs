@@ -17,4 +17,16 @@ if (
 if (root.routes.some((route) => route.destination?.service === "jobs")) {
   throw new Error("Queue function must remain private");
 }
-console.log("Vercel backend output: API and private queue trigger verified");
+const workerFiles = Object.keys(jobs.filePathMap ?? {});
+for (const required of [
+  "/core/private-files.metadata-worker.js",
+  "/ai/rag/rag.worker.js",
+  "/legacy/build/pdf.worker.mjs",
+]) {
+  if (!workerFiles.some((file) => file.endsWith(required))) {
+    throw new Error(`Missing isolated parser runtime asset: ${required}`);
+  }
+}
+console.log(
+  "Vercel backend output: API, private queue trigger and isolated parser workers verified",
+);

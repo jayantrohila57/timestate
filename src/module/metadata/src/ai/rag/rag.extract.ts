@@ -84,6 +84,8 @@ function pdfRows(items: PositionedText[], page: number): SourceRow[] {
 }
 
 async function extractPdf(bytes: Uint8Array, password?: string): Promise<RagExtractionResult> {
+  // Explicit dependency keeps PDF.js fake-worker module in the serverless trace.
+  await import("pdfjs-dist/legacy/build/pdf.worker.mjs");
   const { getDocument } = await import("pdfjs-dist/legacy/build/pdf.mjs");
   const task = getDocument({
     data: new Uint8Array(bytes),

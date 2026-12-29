@@ -4,6 +4,12 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.41.0-alpha.25 - 2026-12-29
+
+### Fixed
+
+- Preserve the compiled jobs workspace modules in Vercel packaging so the isolated metadata and extraction Worker files resolve correctly. Explicitly trace the PDF.js fake worker and enforce parser assets in the deployment output check.
+
 ## 0.41.0-alpha.24 - 2026-12-29
 
 ### Fixed
