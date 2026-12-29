@@ -51,6 +51,17 @@ describe("timestateApiEnvSchema", () => {
       BLOB_STORE_ID: "store_example",
     };
     expect(timestateApiEnvSchema.safeParse(cloud).success).toBe(true);
+    expect(
+      timestateApiEnvSchema.safeParse({ ...cloud, AI_GATEWAY_SYNTHETIC_FIXTURES_ENABLED: "true" })
+        .success,
+    ).toBe(false);
+    expect(
+      timestateApiEnvSchema.safeParse({
+        ...cloud,
+        AI_GATEWAY_SYNTHETIC_FIXTURES_ENABLED: "true",
+        AUTH_ALPHA_TEST_EMAIL: "qa@example.invalid",
+      }).success,
+    ).toBe(true);
     for (const patch of [
       { BLOB_STORE_ID: undefined },
       { OBJECT_STORAGE_PROVIDER: "s3" },

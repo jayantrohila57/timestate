@@ -49,7 +49,7 @@ export async function createRpcContextFromHttpHeaders(
   nodeHeaders: IncomingHttpHeaders,
   options?: { clientIp?: string },
 ): Promise<TimestateRpcContext> {
-  const user = await resolveRpcUser(runtime.auth, nodeHeaders);
+  const user = await resolveRpcUser(runtime.auth, nodeHeaders, runtime.env.AUTH_ALPHA_TEST_EMAIL);
   const headers = normalizeHttpHeaders(nodeHeaders);
   const intl = createRequestIntl(headers);
 

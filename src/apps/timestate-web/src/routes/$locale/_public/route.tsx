@@ -92,6 +92,9 @@ function PublicLayout() {
           },
         ]}
       >
+        <p className="text-xs text-muted-foreground">
+          Private alpha · Fictional test documents only.
+        </p>
         <Outlet />
       </PublicHomeFrame>
       <LegalSupportDialog

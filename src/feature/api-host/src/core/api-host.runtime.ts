@@ -96,6 +96,7 @@ export function createApiHostRuntime(options: CreateApiHostRuntimeOptions): ApiH
     db: database.db,
     ...(options.onAuthSessionCreated ? { onSessionCreated: options.onAuthSessionCreated } : {}),
     passwordTestMode: env.NODE_ENV === "test",
+    ...(env.AUTH_ALPHA_TEST_EMAIL ? { alphaTestEmail: env.AUTH_ALPHA_TEST_EMAIL } : {}),
     secret: env.BETTER_AUTH_SECRET,
     baseURL: env.BETTER_AUTH_URL,
     trustedOrigins: [env.BETTER_AUTH_URL, ...timestateApiBrowserOrigins(env)],

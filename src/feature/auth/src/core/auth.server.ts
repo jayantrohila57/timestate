@@ -4,6 +4,7 @@ import { mcp } from "@better-auth/mcp";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { admin, jwt, magicLink } from "better-auth/plugins";
+import { eq } from "drizzle-orm";
 
 import {
   authAccount,
@@ -22,6 +23,7 @@ import {
   oauthResource,
 } from "@timestate/packages-db";
 
+import { alphaAccountAllowed } from "./auth.alpha.js";
 import { BETTER_AUTH_DEFAULT_ROLE } from "./auth.roles.js";
 
 export type CreateTimestateAuthParams = CreateTimestateAuthOptions & {
@@ -45,24 +47,36 @@ export function createTimestateAuth(params: CreateTimestateAuthParams) {
       window: 60,
       max: 100,
     },
-    ...(params.onSessionCreated
-      ? {
-          databaseHooks: {
-            session: {
-              create: {
-                after: async (session) => {
-                  // Record only successful session creation, never pre-auth requests, credentials or tokens.
-                  try {
-                    await params.onSessionCreated?.(session.userId);
-                  } catch {
-                    process.stderr.write("[auth] Session activity unavailable\n");
-                  }
-                },
-              },
-            },
+    databaseHooks: {
+      user: {
+        create: {
+          before: async (user) =>
+            alphaAccountAllowed(params.alphaTestEmail, user.email, user.emailVerified),
+        },
+      },
+      session: {
+        create: {
+          before: async (session) => {
+            if (!params.alphaTestEmail) return;
+            const [user] = await db
+              .select({ email: authUser.email, verified: authUser.emailVerified })
+              .from(authUser)
+              .where(eq(authUser.id, session.userId))
+              .limit(1);
+            return Boolean(
+              user && alphaAccountAllowed(params.alphaTestEmail, user.email, user.verified),
+            );
           },
-        }
-      : {}),
+          after: async (session) => {
+            try {
+              await params.onSessionCreated?.(session.userId);
+            } catch {
+              process.stderr.write("[auth] Session activity unavailable\n");
+            }
+          },
+        },
+      },
+    },
     socialProviders: {
       ...(params.google ? { google: { ...params.google, prompt: "select_account" as const } } : {}),
       ...(params.github ? { github: params.github } : {}),
@@ -102,6 +116,8 @@ export function createTimestateAuth(params: CreateTimestateAuthParams) {
         storeToken: "hashed",
         rateLimit: { window: 60, max: 3 },
         sendMagicLink: async ({ email, url }) => {
+          // Return the same success response without sending mail to an unapproved recipient.
+          if (!alphaAccountAllowed(params.alphaTestEmail, email, true)) return;
           if (!params.sendMagicLink) throw new Error("EMAIL_DELIVERY_UNAVAILABLE");
           await params.sendMagicLink({ email, url });
         },

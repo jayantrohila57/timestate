@@ -4,6 +4,12 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.41.0-alpha.19 - 2026-12-29
+
+### Security
+
+- Gate hosted fictional-data testing to the verified approved account, suppress magic-link delivery to any other address, and disclose alpha-only use and current retention limitations.
+
 ## 0.41.0-alpha.18 - 2026-12-29
 
 ### Fixed

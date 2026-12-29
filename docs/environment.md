@@ -29,3 +29,5 @@ List variables that affect Turbo caching in [turbo.json](../turbo.json) `globalE
 See [Local services](local-services.md). Compose reads `src/infra/compose/.env` via `env_file` / interpolation — plain key/value, no application code involved.
 
 Web owns authentication UI. Browser configuration validates `VITE_WEB_ORIGIN` and `VITE_API_ORIGIN`; API `TIMESTATE_WEB_ORIGIN` controls CORS and trusted origins.
+
+For the hosted fictional-fixture alpha, `AUTH_ALPHA_TEST_EMAIL` is an ignored server-only allowlist entry. Verified sign-in and magic links are restricted to this account. Production synthetic Gateway mode requires the allowlist. Remove it only after the public release/privacy gate.

@@ -58,6 +58,7 @@ export const timestateApiEnvSchema = z
     RESEND_API_KEY: z.string().trim().min(1).optional(),
     AUTH_EMAIL_FROM: z.string().trim().min(1).optional(),
     AUTH_DEV_MAGIC_LINK_EMAIL: z.email().optional(),
+    AUTH_ALPHA_TEST_EMAIL: z.email().optional(),
     BETTER_AUTH_SECRET: betterAuthSecretSchema.default(developmentAuthSecret),
     BETTER_AUTH_URL: betterAuthUrlSchema.default("http://localhost:4001"),
     /** Browser SPA origin (`@timestate/timestate-web`) — CORS and Better Auth trustedOrigins. */
@@ -128,6 +129,16 @@ export const timestateApiEnvSchema = z
     path: ["AI_PROVIDER_DEFAULT"],
     message: "Ollama is development only",
   })
+  .refine(
+    (env) =>
+      env.VERCEL !== "1" ||
+      env.AI_GATEWAY_SYNTHETIC_FIXTURES_ENABLED !== "true" ||
+      Boolean(env.AUTH_ALPHA_TEST_EMAIL),
+    {
+      path: ["AUTH_ALPHA_TEST_EMAIL"],
+      message: "Hosted fictional testing requires an approved sign-in account",
+    },
+  )
   .refine((env) => env.NODE_ENV !== "production" || !env.AUTH_DEV_MAGIC_LINK_EMAIL, {
     path: ["AUTH_DEV_MAGIC_LINK_EMAIL"],
     message: "Local test mailbox is forbidden in production",

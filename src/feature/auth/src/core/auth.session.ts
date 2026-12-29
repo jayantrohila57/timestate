@@ -6,11 +6,13 @@ import type { TimestateAuth } from "./auth.server.js";
 
 import { fromNodeHeaders } from "better-auth/node";
 
+import { alphaAccountAllowed } from "./auth.alpha.js";
 import { parseBetterAuthRoles } from "./auth.roles.js";
 
 export async function resolveRpcUser(
   auth: TimestateAuth,
   headers: IncomingHttpHeaders,
+  alphaTestEmail?: string,
 ): Promise<RpcUser | null> {
   const session = await auth.api.getSession({
     headers: fromNodeHeaders(headers),
@@ -20,7 +22,10 @@ export async function resolveRpcUser(
   }
 
   const user = session.user as UserWithRole;
-  if (user.banned === true) {
+  if (
+    user.banned === true ||
+    !alphaAccountAllowed(alphaTestEmail, user.email, user.emailVerified)
+  ) {
     return null;
   }
 

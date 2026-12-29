@@ -1,5 +1,10 @@
 const sections = [
   {
+    title: "Fictional-data alpha",
+    content:
+      "The hosted alpha is restricted to approved testing accounts. Use only fictional test documents, not actual bank statements, account numbers or other personal financial records. Real financial processing will be reviewed separately before release.",
+  },
+  {
     title: "What we collect",
     content:
       "Timestate stores the account name, email address, profile image if supplied, sign-in provider identity, browser session information (including IP address and user agent), account preferences, and security activity. You decide which financial files you upload. File contents, metadata, extracted text, classifications, embeddings and processing history can contain personal financial information.",
@@ -18,6 +23,11 @@ const sections = [
     title: "Access and security",
     content:
       "The application restricts financial records to the workspace owner and authorizes private downloads. Browser sessions and connected applications can be reviewed and revoked. HTTPS protects hosted connections. No security measure is absolute. Keep access to your sign-in email and connected accounts secure.",
+  },
+  {
+    title: "Retention during the alpha",
+    content:
+      "Sign-in links expire after ten minutes and are single-use. Revocation ends authorization; it does not automatically erase historical records. Uploaded files, extracted records, account information, audit events and backups may remain until manually removed. Automatic permanent deletion and a final production retention schedule are not yet available. Fictional test records may be cleared during testing.",
   },
   {
     title: "Your data and account",
