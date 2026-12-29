@@ -4,6 +4,12 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.41.0-alpha.20 - 2026-12-29
+
+### Fixed
+
+- Supply the framework-neutral private jobs service with the required empty static output (robots exclusion only), keeping its Queue function isolated from web ingress.
+
 ## 0.41.0-alpha.19 - 2026-12-29
 
 ### Security

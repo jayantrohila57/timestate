@@ -49,3 +49,5 @@ Verified free-tier synthetic workbook calls: extraction produced three chunks, s
 ### Hosted source builds
 
 Vercel source exports exclude all incremental TypeScript build-info files as well as generated output. An incremental compiler cache without its matching declaration files can incorrectly skip declaration emission on a clean build.
+
+The framework-neutral jobs service keeps a minimal `public/robots.txt` as the required static output directory. It has no public route, no application assets, and no server code in the static output. Queue functions remain under `api/`.
