@@ -4,7 +4,7 @@ import type { CreateWorkflowBody, WorkflowFilter } from "./import-workflow.schem
 
 import { randomUUID } from "node:crypto";
 
-import { and, eq, inArray, lt } from "drizzle-orm";
+import { and, eq, inArray, isNotNull, lt } from "drizzle-orm";
 
 import { recordNotification } from "@timestate/module-notifications";
 import {
@@ -118,6 +118,46 @@ async function reconcileCloudUploadStates(ctx: TimestateRpcContext, ownerId: str
       )
       .returning();
     for (const item of stalePasswords) await workflowNotice(tx, item);
+    // A queued delivery can be stranded on an older deployment before the worker claims it.
+    // Owner-scoped polling repairs only stale, explicitly started items; the claim/lease
+    // and generation fences keep duplicate deliveries from performing duplicate work.
+    const cutoff = new Date(Date.now() - 120_000);
+    const stuck = await tx
+      .select({ id: importWorkflowItem.id })
+      .from(importWorkflowItem)
+      .where(
+        and(
+          eq(importWorkflowItem.ownerId, ownerId),
+          eq(importWorkflowItem.status, "queued"),
+          isNotNull(importWorkflowItem.fileId),
+          lt(importWorkflowItem.updatedAt, cutoff),
+        ),
+      )
+      .limit(20);
+    if (stuck.length) {
+      const claimed = await tx
+        .update(importWorkflowItem)
+        .set({ updatedAt: new Date() })
+        .where(
+          and(
+            eq(importWorkflowItem.ownerId, ownerId),
+            eq(importWorkflowItem.status, "queued"),
+            lt(importWorkflowItem.updatedAt, cutoff),
+            inArray(
+              importWorkflowItem.id,
+              stuck.map((row) => row.id),
+            ),
+          ),
+        )
+        .returning();
+      if (claimed.length) {
+        try {
+          await ctx.importWorkflowDispatcher?.(claimed.map(importQueueMessage));
+        } catch {
+          ctx.logger.warn("Queued import redispatch unavailable; will retry after cooldown");
+        }
+      }
+    }
   });
 }
 

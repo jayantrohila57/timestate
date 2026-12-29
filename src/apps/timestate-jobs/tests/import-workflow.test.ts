@@ -6,6 +6,9 @@ const mocks = vi.hoisted(() => ({
 }));
 vi.mock("@timestate/feature-api-host", () => ({ getApiHostRuntime: mocks.runtime }));
 vi.mock("@timestate/module-upload", () => ({ createVercelImportWorkflowHandler: mocks.handler }));
+vi.mock("../api/node-callback.js", () => ({
+  createNodeQueueCallback: (callback: unknown) => callback,
+}));
 
 import handler from "../api/import-workflow.js";
 

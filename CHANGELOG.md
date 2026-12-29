@@ -4,6 +4,12 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.41.0-alpha.24 - 2026-12-29
+
+### Fixed
+
+- Adapt native Vercel Node queue callbacks to the SDK’s Web Request interface, preserving CloudEvent headers and bytes. Re-dispatch stale unclaimed owner imports on polling with a cooldown and existing delivery fences.
+
 ## 0.41.0-alpha.23 - 2026-12-29
 
 ### Changed
