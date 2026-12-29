@@ -4,6 +4,8 @@ import { parentPort, workerData } from "node:worker_threads";
 
 import { isOle, validText } from "@timestate/module-private-files";
 
+import { loadPdfRuntime } from "./pdf-runtime.js";
+
 type Work = { kind: string; body: Uint8Array };
 const work = workerData as Work;
 const bytes = new Uint8Array(work.body);
@@ -33,11 +35,10 @@ function jpegSize() {
 }
 async function inspect(): Promise<MetadataResult> {
   if (work.kind === "pdf") {
-    // Explicit dependency keeps PDF.js fake-worker module in the serverless trace.
-    await import("pdfjs-dist/legacy/build/pdf.worker.mjs");
-    const { getDocument } = await import("pdfjs-dist/legacy/build/pdf.mjs");
+    const { getDocument, CanvasFactory } = await loadPdfRuntime();
     const task = getDocument({
       data: bytes,
+      CanvasFactory,
       isEvalSupported: false,
       disableFontFace: true,
       useSystemFonts: false,

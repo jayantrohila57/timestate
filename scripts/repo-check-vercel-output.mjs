@@ -22,6 +22,8 @@ for (const required of [
   "/core/private-files.metadata-worker.js",
   "/ai/rag/rag.worker.js",
   "/legacy/build/pdf.worker.mjs",
+  "/core/pdf-runtime.js",
+  "/@napi-rs/canvas/js-binding.js",
 ]) {
   if (!workerFiles.some((file) => file.endsWith(required))) {
     throw new Error(`Missing isolated parser runtime asset: ${required}`);

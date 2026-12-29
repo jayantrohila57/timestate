@@ -49,7 +49,13 @@ export async function inspectBytes(kind: string, body: Uint8Array): Promise<Meta
       const parsed = metadataResult.safeParse(data);
       finish(parsed.success ? parsed.data : fail("Metadata parser returned invalid output"));
     });
-    worker.once("error", () => finish(fail("Metadata worker failed")));
+    worker.once("error", (error: Error & { code?: string }) => {
+      // Safe diagnostic only: never store exception text, paths, or document content.
+      const code = error.code;
+      let reason = error.name === "ReferenceError" ? "REFERENCE_ERROR" : "WORKER_ERROR";
+      if (code && /^[A-Z_]{3,64}$/u.test(code)) reason = code;
+      finish(fail(`Metadata worker failed (${reason})`));
+    });
     worker.once("exit", () => finish(fail("Metadata worker exited")));
   });
 }

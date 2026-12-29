@@ -2,6 +2,8 @@ import type { RagChunk, RagExtractionResult } from "./rag.contracts.js";
 
 import { isOle, validText } from "@timestate/module-private-files";
 
+import { loadPdfRuntime } from "../../core/pdf-runtime.js";
+
 const maxRows = 100_000;
 const maxChunks = 2000;
 const targetLength = 800;
@@ -84,11 +86,10 @@ function pdfRows(items: PositionedText[], page: number): SourceRow[] {
 }
 
 async function extractPdf(bytes: Uint8Array, password?: string): Promise<RagExtractionResult> {
-  // Explicit dependency keeps PDF.js fake-worker module in the serverless trace.
-  await import("pdfjs-dist/legacy/build/pdf.worker.mjs");
-  const { getDocument } = await import("pdfjs-dist/legacy/build/pdf.mjs");
+  const { getDocument, CanvasFactory, createCanvas } = await loadPdfRuntime();
   const task = getDocument({
     data: new Uint8Array(bytes),
+    CanvasFactory,
     ...(password === undefined ? {} : { password }),
     isEvalSupported: false,
     disableFontFace: true,
@@ -113,7 +114,6 @@ async function extractPdf(bytes: Uint8Array, password?: string): Promise<RagExtr
       });
       if (!items.length) {
         if (images.length >= 12) return { state: "blocked", reasonCode: "DOCUMENT_LIMIT" };
-        const { createCanvas } = await import("@napi-rs/canvas");
         const base = pdfPage.getViewport({ scale: 1 });
         const viewport = pdfPage.getViewport({
           scale: Math.min(2.5, 1800 / Math.max(base.width, base.height)),
