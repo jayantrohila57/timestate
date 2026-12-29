@@ -1,4 +1,4 @@
-import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
 import { FilesIcon, LockKeyholeIcon, WalletCardsIcon } from "lucide-react";
 import { useTranslations } from "use-intl";
 
@@ -25,6 +25,7 @@ function PublicRoute() {
 }
 
 function PublicLayout() {
+  const { locale } = Route.useParams();
   const common = useTranslations("Common");
   const shell = useTranslations("Shell");
   const web = useTranslations("Web");
@@ -52,16 +53,21 @@ function PublicLayout() {
         footer={{
           notice: web("homeTermsNotice"),
           actions: (
-            <Button
-              type="button"
-              variant="link"
-              className="h-auto p-0 text-xs"
-              aria-haspopup="dialog"
-              aria-expanded={open}
-              onClick={() => openLegal()}
-            >
-              {t(helpSupportDialog.labelKey)}
-            </Button>
+            <div className="flex flex-wrap items-center gap-2">
+              <Link to="/$locale/privacy" params={{ locale }} className="text-xs underline">
+                Privacy notice
+              </Link>
+              <Button
+                type="button"
+                variant="link"
+                className="h-auto p-0 text-xs"
+                aria-haspopup="dialog"
+                aria-expanded={open}
+                onClick={() => openLegal()}
+              >
+                {t(helpSupportDialog.labelKey)}
+              </Button>
+            </div>
           ),
           copyright: web("homeCopyright", { year: new Date().getFullYear() }),
           ...(typeof window !== "undefined" && window.location.protocol === "https:"

@@ -31,3 +31,6 @@ Thumbs.db
 
 # Local passwordless test mailbox; contains one-use verification links
 /src/apps/timestate-api/.auth-dev-mailbox/
+
+# Vercel CLI local deployment metadata and pulled credentials
+.vercel/

@@ -88,3 +88,8 @@ minimumReleaseAgeExclude:
   - "@tanstack/router-core@1.172.0"
   - "@tanstack/router-generator@1.169.1"
   - "@tanstack/router-plugin@1.170.1"
+
+# Narrow security overrides: avoid vulnerable transitive dev-server and queue glob dependencies.
+overrides:
+  "@esbuild-kit/core-utils>esbuild": 0.25.12
+  "@vercel/queue>minimatch": 11.0.10

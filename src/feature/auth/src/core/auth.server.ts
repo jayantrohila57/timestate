@@ -7,6 +7,7 @@ import { admin, jwt, magicLink } from "better-auth/plugins";
 
 import {
   authAccount,
+  authRateLimit,
   authSession,
   authUser,
   authVerification,
@@ -37,6 +38,13 @@ export function createTimestateAuth(params: CreateTimestateAuthParams) {
     baseURL,
     trustedOrigins: trustedOrigins ? [...trustedOrigins] : undefined,
     emailAndPassword: { enabled: passwordEnabled },
+    rateLimit: {
+      enabled: process.env["NODE_ENV"] === "production",
+      storage: "database",
+      modelName: "rateLimit",
+      window: 60,
+      max: 100,
+    },
     ...(params.onSessionCreated
       ? {
           databaseHooks: {
@@ -127,6 +135,7 @@ export function createTimestateAuth(params: CreateTimestateAuthParams) {
         user: authUser,
         session: authSession,
         account: authAccount,
+        rateLimit: authRateLimit,
         verification: authVerification,
         jwks,
         oauthClient,

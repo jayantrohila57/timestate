@@ -27,7 +27,21 @@ export function registerTimestateBrowserCors(
   const allowed = new Set(options.allowedOrigins.map((origin) => new URL(origin).origin));
 
   server.addHook("onRequest", async (request, reply) => {
+    // The API serves authenticated personal records; responses must never be shared by a CDN.
+    reply.header("Cache-Control", "no-store");
+    reply.header("X-Content-Type-Options", "nosniff");
+    reply.header("Referrer-Policy", "no-referrer");
+    reply.header("X-Frame-Options", "DENY");
     const origin = request.headers.origin;
+    if (origin !== undefined && !allowed.has(origin) && !["GET", "HEAD"].includes(request.method)) {
+      await reply.code(403).send({
+        status: "failed",
+        message: "Request origin rejected.",
+        data: null,
+        error: { code: "ORIGIN_REJECTED" },
+      });
+      return;
+    }
     if (origin !== undefined && allowed.has(origin)) {
       reply.header("Access-Control-Allow-Origin", origin);
       reply.header("Access-Control-Allow-Credentials", "true");

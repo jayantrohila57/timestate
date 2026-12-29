@@ -79,5 +79,10 @@ export async function createRpcContext(
   runtime: ApiHostRuntime,
   request: HttpRequest,
 ): Promise<TimestateRpcContext> {
-  return createRpcContextFromHttpHeaders(runtime, request.headers, { clientIp: request.ip });
+  const forwarded = request.headers["x-vercel-forwarded-for"];
+  const clientIp =
+    runtime.env.VERCEL === "1" && typeof forwarded === "string" && !forwarded.includes(",")
+      ? forwarded
+      : request.ip;
+  return createRpcContextFromHttpHeaders(runtime, request.headers, { clientIp });
 }

@@ -157,6 +157,7 @@ describe("phase 9 — core app integration (Postgres)", () => {
         "investments",
         "payments",
         "retirement",
+        "uncategorized",
       ]);
       const parentId = systemRoots.find((folder) => folder.systemKey === "banking")?.id;
       expect(parentId).toBeDefined();
@@ -193,7 +194,7 @@ describe("phase 9 — core app integration (Postgres)", () => {
       expect(events.some((event) => event.id === "folder.created")).toBe(true);
 
       const adminList = await rpc("privateFiles/folderList", {}, adminCookie);
-      expect(adminList.json().json.data.items).toHaveLength(7);
+      expect(adminList.json().json.data.items).toHaveLength(8);
       expect(adminList.json().json.data.items).toContainEqual(
         expect.objectContaining({
           id: folderId,
@@ -207,7 +208,7 @@ describe("phase 9 — core app integration (Postgres)", () => {
       expect(forbidden.json().json.error?.code).toBe("FORBIDDEN");
 
       const viewerList = await rpc("privateFiles/folderList", {}, viewerCookie);
-      expect(viewerList.json().json.data.items).toHaveLength(6);
+      expect(viewerList.json().json.data.items).toHaveLength(7);
       expect(viewerList.json().json.data.items).not.toContainEqual(
         expect.objectContaining({ id: folderId }),
       );
@@ -309,7 +310,7 @@ describe("phase 9 — core app integration (Postgres)", () => {
         .select()
         .from(privateFolder)
         .where(eq(privateFolder.ownerId, userId));
-      expect(rows).toHaveLength(7);
+      expect(rows).toHaveLength(8);
       const createdRow = rows.find((row) => row.systemKey === null);
       expect(createdRow).toBeDefined();
       expect(warnSpy).toHaveBeenCalled();

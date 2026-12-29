@@ -11,6 +11,7 @@ describe("registerTimestateBrowserCors", () => {
     });
 
     server.get("/ping", async () => "ok");
+    server.post("/ping", async () => "ok");
 
     try {
       const preflight = await server.inject({
@@ -28,6 +29,17 @@ describe("registerTimestateBrowserCors", () => {
         headers: { origin: "https://evil.example" },
       });
       expect(blocked.headers["access-control-allow-origin"]).toBeUndefined();
+      expect(blocked.headers["cache-control"]).toBe("no-store");
+      for (const origin of ["https://evil.example", "null"]) {
+        const foreign = await server.inject({ method: "POST", url: "/ping", headers: { origin } });
+        expect(foreign.statusCode).toBe(403);
+      }
+      const allowed = await server.inject({
+        method: "POST",
+        url: "/ping",
+        headers: { origin: "http://localhost:4000" },
+      });
+      expect(allowed.statusCode).toBe(200);
     } finally {
       await server.close();
     }

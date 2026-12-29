@@ -146,6 +146,44 @@ describe("shared AI provider dispatch", () => {
       expect.objectContaining({ inputTokens: 90, outputTokens: 18, outcome: "success" }),
     );
   });
+  it("requires zero-retention and no-training routing for every production Gateway modality", async () => {
+    vi.mocked(getUserAiPreference).mockResolvedValue({
+      enabled: true,
+      provider: "gateway",
+      modelSelections: {},
+    });
+    vi.mocked(embedMany).mockResolvedValue({
+      embeddings: [vector],
+      usage: { tokens: 1 },
+    } as Awaited<ReturnType<typeof embedMany>>);
+    vi.mocked(generateText).mockResolvedValue({
+      text: "Synthetic response",
+      output: { route: "bank_accounts" },
+      usage: { inputTokens: 1, outputTokens: 1 },
+      finishReason: "stop",
+    } as Awaited<ReturnType<typeof generateText>>);
+    const provider = await resolveAiProvider(
+      {
+        ...context,
+        env: { ...context.env, NODE_ENV: "production", AI_SHARED_CLOUD_ENABLED: "true" },
+      },
+      "owner",
+    );
+    await provider.embed({ texts: ["Synthetic"], operation: "embedding.index" });
+    await provider.confirmClassification(classification);
+    await provider.ocr({ bytes: new Uint8Array([1]), mimeType: "image/png" });
+    const privacy = { gateway: { zeroDataRetention: true, disallowPromptTraining: true } };
+    expect(embedMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        providerOptions: expect.objectContaining(privacy),
+        maxRetries: 0,
+      }),
+    );
+    for (const [call] of vi.mocked(generateText).mock.calls) {
+      expect(call.providerOptions).toEqual(privacy);
+      expect(call.maxRetries).toBe(0);
+    }
+  });
   it("uses Google-native embedding and generative APIs with the same provider selection", async () => {
     vi.mocked(getUserAiPreference).mockResolvedValue({
       enabled: true,

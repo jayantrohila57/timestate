@@ -21,6 +21,7 @@ import {
 } from "@timestate/packages-config/url-registry";
 
 import { accountRouteIcons } from "@/lib/account-section";
+import { PrivacyNotice } from "@/lib/privacy-notice";
 
 type LegalSupportState = {
   open: boolean;
@@ -92,10 +93,14 @@ export function LegalSupportDialog({
         title={t(item.labelKey)}
         description={t(item.descriptionKey)}
       >
-        <ShellPageEmptyState
-          title={t("AuthSections.comingSoon")}
-          description={t("AuthSections.comingSoonDescription")}
-        />
+        {selected === "privacy" ? (
+          <PrivacyNotice />
+        ) : (
+          <ShellPageEmptyState
+            title={t("AuthSections.comingSoon")}
+            description={t("AuthSections.comingSoonDescription")}
+          />
+        )}
       </WorkspaceDialogPage>
     </WorkspaceDialog>
   );

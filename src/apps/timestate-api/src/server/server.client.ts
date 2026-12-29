@@ -43,7 +43,10 @@ export function createServer(runtime: TimestateApiRuntime): FastifyInstance {
     rewriteUrl: (request) => rewriteLibraryUrl(request.url ?? "/"),
   });
   registerTimestateBrowserCors(server, {
-    allowedOrigins: timestateApiBrowserOrigins(runtime.env),
+    allowedOrigins: [
+      ...timestateApiBrowserOrigins(runtime.env),
+      new URL(runtime.env.BETTER_AUTH_URL).origin,
+    ],
   });
 
   const router = createAppRouter(runtime);
@@ -53,8 +56,8 @@ export function createServer(runtime: TimestateApiRuntime): FastifyInstance {
     router,
     largeBodyRoutes: [{ path: "/library/fileUpload", bodyLimit: 14 * 1024 * 1024 }],
     createContext: (request) => createTimestateRpcContext(runtime, request),
-    onError: (error) => {
-      runtime.logger.error({ err: error }, "rpc handler error");
+    onError: () => {
+      runtime.logger.error("rpc handler error");
     },
   });
 
@@ -62,8 +65,8 @@ export function createServer(runtime: TimestateApiRuntime): FastifyInstance {
     router,
     largeBodyRoutes: [{ path: "/library/files/upload", bodyLimit: 14 * 1024 * 1024 }],
     createContext: (request) => createTimestateRpcContext(runtime, request),
-    onError: (error) => {
-      runtime.logger.error({ err: error }, "rest handler error");
+    onError: () => {
+      runtime.logger.error("rest handler error");
     },
   });
 
@@ -126,8 +129,8 @@ export function createServer(runtime: TimestateApiRuntime): FastifyInstance {
         runtime,
         headersFromMcpRequest(serverContext.http?.req),
       ),
-    onError: (error) => {
-      runtime.logger.error({ err: error }, "mcp handler error");
+    onError: () => {
+      runtime.logger.error("mcp handler error");
     },
   });
 

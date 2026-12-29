@@ -49,6 +49,7 @@ export {
   appMeta,
   auditLog,
   authAccount,
+  authRateLimit,
   authSession,
   authUser,
   authVerification,

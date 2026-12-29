@@ -42,7 +42,10 @@ describe("timestateApiEnvSchema", () => {
       NODE_ENV: "production",
       VERCEL: "1",
       BETTER_AUTH_SECRET: "a".repeat(32),
-      DATABASE_URL: "postgresql://user:example@database.example.invalid/db",
+      DATABASE_URL: "postgresql://user:example@database.example.invalid/db?sslmode=require",
+      DIRECT_DATABASE_URL: "postgresql://user:example@direct.example.invalid/db?sslmode=require",
+      BETTER_AUTH_URL: "https://app.example.invalid",
+      TIMESTATE_WEB_ORIGIN: "https://app.example.invalid",
       OBJECT_STORAGE_PROVIDER: "blob",
       QUEUE_PROVIDER: "vercel",
       BLOB_STORE_ID: "store_example",
@@ -53,6 +56,9 @@ describe("timestateApiEnvSchema", () => {
       { OBJECT_STORAGE_PROVIDER: "s3" },
       { QUEUE_PROVIDER: "pgboss" },
       { DATABASE_URL: "postgresql://user:example@localhost/db" },
+      { DIRECT_DATABASE_URL: undefined },
+      { BETTER_AUTH_URL: "http://app.example.invalid" },
+      { TIMESTATE_WEB_ORIGIN: "https://other.example.invalid" },
     ]) {
       expect(timestateApiEnvSchema.safeParse({ ...cloud, ...patch }).success).toBe(false);
     }

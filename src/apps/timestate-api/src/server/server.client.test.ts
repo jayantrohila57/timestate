@@ -301,7 +301,8 @@ describe("Better Auth over oRPC", () => {
         undefined,
         "https://untrusted.example",
       );
-      expect(rejected.json().json.error?.code).toBe("AUTH_REJECTED");
+      expect(rejected.statusCode).toBe(403);
+      expect(rejected.json().error?.code).toBe("ORIGIN_REJECTED");
       expect(rejected.headers["set-cookie"]).toBeUndefined();
 
       const fromWeb = await post(

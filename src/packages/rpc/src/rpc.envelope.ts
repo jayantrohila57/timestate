@@ -35,7 +35,6 @@ export function logTimestateResponse(
     procedure: meta.procedure,
     requestId: meta.requestId,
     status: response.status,
-    message: response.message,
     code: response.error?.code,
   };
 

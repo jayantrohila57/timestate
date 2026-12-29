@@ -24,6 +24,7 @@ import { Route as LocaleAuthenticatedOverviewRouteRouteImport } from './routes/$
 import { Route as LocaleAuthenticatedPaymentsRouteRouteImport } from './routes/$locale/_authenticated/payments/route'
 import { Route as LocaleAuthenticatedRetirementRouteRouteImport } from './routes/$locale/_authenticated/retirement/route'
 import { Route as LocalePublicIndexRouteImport } from './routes/$locale/_public/index'
+import { Route as LocalePublicPrivacyRouteImport } from './routes/$locale/_public/privacy'
 import { Route as LocalePublicSignInRouteRouteImport } from './routes/$locale/_public/sign-in/route'
 import { Route as LocalePublicSignUpRouteRouteImport } from './routes/$locale/_public/sign-up/route'
 import { Route as LocaleAuthenticatedBankingIndexRouteImport } from './routes/$locale/_authenticated/banking/index'
@@ -175,6 +176,11 @@ const LocaleAuthenticatedRetirementRouteRoute =
 const LocalePublicIndexRoute = LocalePublicIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => LocalePublicRouteRoute,
+} as any)
+const LocalePublicPrivacyRoute = LocalePublicPrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => LocalePublicRouteRoute,
 } as any)
 const LocalePublicSignInRouteRoute = LocalePublicSignInRouteRouteImport.update({
@@ -611,6 +617,7 @@ export interface FileRoutesByFullPath {
   '/$locale/retirement': typeof LocaleAuthenticatedRetirementRouteRouteWithChildren
   '/$locale/sign-in': typeof LocalePublicSignInRouteRouteWithChildren
   '/$locale/sign-up': typeof LocalePublicSignUpRouteRouteWithChildren
+  '/$locale/privacy': typeof LocalePublicPrivacyRoute
   '/$locale/': typeof LocalePublicIndexRoute
   '/$locale/banking/bank-accounts': typeof LocaleAuthenticatedBankingBankAccountsRouteRouteWithChildren
   '/$locale/banking/deposits': typeof LocaleAuthenticatedBankingDepositsRouteRouteWithChildren
@@ -684,6 +691,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$locale': typeof LocalePublicIndexRoute
   '/$locale/$': typeof LocaleSplatRoute
+  '/$locale/privacy': typeof LocalePublicPrivacyRoute
   '/$locale/library/$': typeof LocaleAuthenticatedLibrarySplatRoute
   '/$locale/masters/$': typeof LocaleAuthenticatedMastersSplatRoute
   '/$locale/banking': typeof LocaleAuthenticatedBankingIndexRoute
@@ -743,6 +751,7 @@ export interface FileRoutesById {
   '/$locale/_authenticated/retirement': typeof LocaleAuthenticatedRetirementRouteRouteWithChildren
   '/$locale/_public/sign-in': typeof LocalePublicSignInRouteRouteWithChildren
   '/$locale/_public/sign-up': typeof LocalePublicSignUpRouteRouteWithChildren
+  '/$locale/_public/privacy': typeof LocalePublicPrivacyRoute
   '/$locale/_public/': typeof LocalePublicIndexRoute
   '/$locale/_authenticated/banking/bank-accounts': typeof LocaleAuthenticatedBankingBankAccountsRouteRouteWithChildren
   '/$locale/_authenticated/banking/deposits': typeof LocaleAuthenticatedBankingDepositsRouteRouteWithChildren
@@ -829,6 +838,7 @@ export interface FileRouteTypes {
     | '/$locale/retirement'
     | '/$locale/sign-in'
     | '/$locale/sign-up'
+    | '/$locale/privacy'
     | '/$locale/'
     | '/$locale/banking/bank-accounts'
     | '/$locale/banking/deposits'
@@ -902,6 +912,7 @@ export interface FileRouteTypes {
     | '/'
     | '/$locale'
     | '/$locale/$'
+    | '/$locale/privacy'
     | '/$locale/library/$'
     | '/$locale/masters/$'
     | '/$locale/banking'
@@ -960,6 +971,7 @@ export interface FileRouteTypes {
     | '/$locale/_authenticated/retirement'
     | '/$locale/_public/sign-in'
     | '/$locale/_public/sign-up'
+    | '/$locale/_public/privacy'
     | '/$locale/_public/'
     | '/$locale/_authenticated/banking/bank-accounts'
     | '/$locale/_authenticated/banking/deposits'
@@ -1140,6 +1152,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/$locale/'
       preLoaderRoute: typeof LocalePublicIndexRouteImport
+      parentRoute: typeof LocalePublicRouteRoute
+    }
+    '/$locale/_public/privacy': {
+      id: '/$locale/_public/privacy'
+      path: '/privacy'
+      fullPath: '/$locale/privacy'
+      preLoaderRoute: typeof LocalePublicPrivacyRouteImport
       parentRoute: typeof LocalePublicRouteRoute
     }
     '/$locale/_public/sign-in': {
@@ -2320,12 +2339,14 @@ const LocalePublicSignUpRouteRouteWithChildren =
 interface LocalePublicRouteRouteChildren {
   LocalePublicSignInRouteRoute: typeof LocalePublicSignInRouteRouteWithChildren
   LocalePublicSignUpRouteRoute: typeof LocalePublicSignUpRouteRouteWithChildren
+  LocalePublicPrivacyRoute: typeof LocalePublicPrivacyRoute
   LocalePublicIndexRoute: typeof LocalePublicIndexRoute
 }
 
 const LocalePublicRouteRouteChildren: LocalePublicRouteRouteChildren = {
   LocalePublicSignInRouteRoute: LocalePublicSignInRouteRouteWithChildren,
   LocalePublicSignUpRouteRoute: LocalePublicSignUpRouteRouteWithChildren,
+  LocalePublicPrivacyRoute: LocalePublicPrivacyRoute,
   LocalePublicIndexRoute: LocalePublicIndexRoute,
 }
 

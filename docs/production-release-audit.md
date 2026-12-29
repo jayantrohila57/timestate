@@ -1,0 +1,30 @@
+# Production readiness audit — 29 December 2026
+
+## Decision
+
+Local code and build gates passed. Public deployment is **on hold**, not a certification of production security. The current Gateway entitlement rejects privacy-restricted inference. No production financial records were uploaded or migrated, and no payment or plan upgrade was made.
+
+## Evidence
+
+| Area                       | Result                                                                                                                                                                                                                                                                                                                                                  |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Full regression            | 150/150 check tasks, 92/92 test tasks, 59/59 build tasks; two startup CSP hashes verified. Some environment-dependent tests skip on the normal gate.                                                                                                                                                                                                    |
+| Local database integration | 9/9 targeted tests pass using real local PostgreSQL, including owner isolation, role denial, protected folders and audit/event behavior. Updated stale expectations for the existing Uncategorized root. Six disposable audit-test accounts and their test-only folders were removed after verifying zero attached files.                               |
+| Authentication             | OAuth/passwordless existing development checks retained. Production database rate limiting verified across two independent auth instances: 200, 200, 200, 429; three synthetic fake-mail deliveries; no Resend email sent.                                                                                                                              |
+| Dependency audit           | 3 moderate advisories initially; all remediated with scoped transitive overrides. Final production audit: zero known advisories at every severity.                                                                                                                                                                                                      |
+| Static analysis            | Semgrep JS, TS and OWASP rules: two reports, zero scanner errors. CORS report manually reviewed: exact origin allowlist and explicit 403 mutation checks, no foreign-origin credential reflection; regression tests passed. Local backup container runs as root; it is not part of the Vercel deployment and remains a local hardening task.            |
+| Secrets and personal data  | Four ignored/untracked mode-0600 env files; 18 known secret values checked over reachable Git history (zero matches), 121 browser assets checked (zero matches). Only documented synthetic regression fixtures are tracked; no real mock-corpus files or env secrets appear in the deployment dry-run manifest.                                         |
+| HTTP security              | No-store API responses, strict mutation-origin guard, HTTPS same-origin and TLS DB config validation, raw error/log suppression, Web-only CSP and browser security headers.                                                                                                                                                                             |
+| Cloud configuration        | Existing Timestate project linked; production-only server variables synced, secret values not logged; direct free-tier Gemini key not synced. Private Blob OIDC configuration already present. Vercel CLI dry-run completed without uploading/deploying and excluded actual local data, secrets, logs and generated builds.                             |
+| Privacy notice             | Public /en-IN/privacy page and existing Legal & Support dialog render a notice matching implemented data handling; browser checked. Legal/contact/retention review is still outstanding.                                                                                                                                                                |
+| AI privacy                 | Gateway requests for production text, OCR and embeddings require zero data retention plus no prompt training; no unsafe retry. Synthetic live request blocked HTTP 403; account UI confirms controls require paid credits, Token Pass or eligible paid plan. Current free credit $4.99, minimum one-time top-up $10, auto-reload off. No purchase made. |
+
+## Release blockers
+
+1. Resolve Gateway privacy eligibility and verify the selected model routes with synthetic text, OCR and embedding requests. Do not downgrade the privacy policy.
+2. Apply additive migrations 0020–0022 to the separate Neon development and production branches; no data copying.
+3. Complete legal/retention review, verified privacy contact, and Google brand verification. Account deletion currently records requests; permanent erasure and full document export are not implemented.
+4. Stage a protected Vercel production build without alias assignment, check service packaging and routing, verify authentication, private Blob, queue delivery, Neon, Gateway, and download/owner denial with synthetic files only. Public domain assignment follows successful review.
+5. Establish production monitoring/incident and recovery procedures, review account-level MFA, and verify spend caps before opening public registration.
+
+Vercel's [ZDR documentation](https://vercel.com/docs/ai-gateway/security-and-compliance/zdr) and Google's [brand verification guidance](https://developers.google.com/identity/verification/authentication-verification) inform the remaining provider checks.

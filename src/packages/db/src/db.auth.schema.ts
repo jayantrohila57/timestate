@@ -1,5 +1,14 @@
 import { relations } from "drizzle-orm";
-import { boolean, index, pgTable, text, timestamp, uniqueIndex } from "drizzle-orm/pg-core";
+import {
+  bigint,
+  boolean,
+  index,
+  integer,
+  pgTable,
+  text,
+  timestamp,
+  uniqueIndex,
+} from "drizzle-orm/pg-core";
 
 /** Better Auth `user` table — regenerate via `@better-auth/cli` (Admin plugin), then restore `auth*` export names. */
 export const authUser = pgTable("user", {
@@ -83,6 +92,14 @@ export const authVerification = pgTable(
   },
   (table) => [index("verification_identifier_idx").on(table.identifier)],
 );
+
+/** Better Auth's durable rate limiter, shared across serverless instances. */
+export const authRateLimit = pgTable("auth_rate_limit", {
+  id: text("id").primaryKey(),
+  key: text("key").notNull().unique(),
+  count: integer("count").notNull(),
+  lastRequest: bigint("last_request", { mode: "number" }).notNull(),
+});
 
 /** Durable account-erasure request only. No row here schedules or executes a purge. */
 export const accountDeletionRequest = pgTable("account_deletion_request", {

@@ -203,7 +203,7 @@
     "workspace": "Workspace",
     "homeDescription": "Your financial life, in one private workspace. Keep the records behind every account in a single source of truth.",
     "homeCopyright": "© {year, number, ::group-off} Timestate.",
-    "homeTermsNotice": "Terms & Privacy information will be available before launch.",
+    "homeTermsNotice": "Review our privacy notice before using Timestate.",
     "homeSecureConnection": "Your connection is encrypted.",
     "homeFinancesTitle": "Personal finances",
     "homeFinancesDescription": "Organize records for accounts, borrowing and investments.",

@@ -1,0 +1,14 @@
+**/.env
+**/.env.*
+!**/.env.example
+**/.auth-dev-mailbox/**
+**/node_modules/**
+**/.turbo/**
+**/dist/**
+**/coverage/**
+**/*.log
+**/.DS_Store
+mock-data/**
+src/infra/data/**
+.git/**
+.vercel/**

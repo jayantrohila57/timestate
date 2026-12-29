@@ -4,6 +4,19 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.41.0-alpha.15 - 2026-12-29
+
+### Security
+
+- Add a production release gate: reject foreign browser mutation origins, disable API caching, suppress raw exception details and sensitive logging fields, and persist Better Auth rate limits in PostgreSQL.
+- Exclude local secrets, mailbox, mock corpus and deployment metadata from uploads and Git.
+- Add a public data-handling notice, with no representation that permanent account erasure is implemented. Set security headers and a Web-only Content Security Policy with exact inline script hashes checked in CI.
+- Patch vulnerable transitive esbuild and minimatch dependencies. Require zero-retention and no-prompt-training routing for all production Gateway inference with no less-private fallback.
+
+### Migration
+
+- Apply additive 0022 rate-limit table locally. Apply 0020, 0021 and 0022 to both Neon branches before deployment.
+
 ## 0.41.0-alpha.14 - 2026-12-29
 
 ### Added

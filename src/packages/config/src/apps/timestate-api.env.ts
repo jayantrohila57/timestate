@@ -89,6 +89,40 @@ export const timestateApiEnvSchema = z
       message: "Vercel deployment requires a cloud database",
     },
   )
+  .refine(
+    (env) => {
+      if (env.VERCEL !== "1") return true;
+      const auth = new URL(env.BETTER_AUTH_URL);
+      const web = new URL(env.TIMESTATE_WEB_ORIGIN);
+      return (
+        env.NODE_ENV === "production" &&
+        auth.protocol === "https:" &&
+        web.protocol === "https:" &&
+        auth.origin === web.origin
+      );
+    },
+    {
+      path: ["BETTER_AUTH_URL"],
+      message: "Hosted authentication requires a same-origin HTTPS web and API",
+    },
+  )
+  .refine(
+    (env) => {
+      if (env.VERCEL !== "1") return true;
+      return [env.DATABASE_URL, env.DIRECT_DATABASE_URL].every((value) => {
+        if (!value) return false;
+        const url = new URL(value);
+        return (
+          !["localhost", "127.0.0.1", "[::1]"].includes(url.hostname) &&
+          ["require", "verify-ca", "verify-full"].includes(url.searchParams.get("sslmode") ?? "")
+        );
+      });
+    },
+    {
+      path: ["DIRECT_DATABASE_URL"],
+      message: "Hosted database connections require explicit encrypted pooled and direct URLs",
+    },
+  )
   .refine((env) => env.NODE_ENV !== "production" || env.AI_PROVIDER_DEFAULT !== "ollama", {
     path: ["AI_PROVIDER_DEFAULT"],
     message: "Ollama is development only",

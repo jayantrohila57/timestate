@@ -18,4 +18,7 @@ pnpm test
 echo "==> pnpm build"
 pnpm build
 
+echo "==> Check built Web CSP"
+node scripts/repo-check-csp.mjs
+
 echo "==> CI passed"

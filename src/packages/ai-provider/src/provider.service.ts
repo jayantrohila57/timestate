@@ -248,6 +248,12 @@ export async function resolveAiProvider(
       : ((await readAiCredential(ctx.database, ownerId, id, ctx.env)) ?? credential(id, ctx.env));
   if (id !== "ollama" && !key) throw new AiPolicyError("AI_PROVIDER_UNAVAILABLE");
   const gateway = id === "gateway" && key ? createGateway({ apiKey: key }) : null;
+  // Production handles financial documents. Require privacy-eligible routing for
+  // every model request, including embeddings and OCR; never retry without it.
+  const gatewayPrivacyOptions =
+    id === "gateway" && !isDevelopment(ctx.env)
+      ? { gateway: { zeroDataRetention: true, disallowPromptTraining: true } }
+      : {};
   const google = id === "google" && key ? createGoogleGenerativeAI({ apiKey: key }) : null;
   async function embed(request: AiEmbeddingRequest) {
     if (
@@ -284,6 +290,7 @@ export async function resolveAiProvider(
           model: selected,
           values: request.texts,
           providerOptions: {
+            ...gatewayPrivacyOptions,
             google: {
               outputDimensionality: dimension,
               taskType:
@@ -355,6 +362,7 @@ export async function resolveAiProvider(
           maxOutputTokens: maxOutput,
           maxRetries: 0,
           abortSignal: signal,
+          providerOptions: gatewayPrivacyOptions,
           ...(request.responseSchema
             ? {
                 output: Output.object({
@@ -399,6 +407,7 @@ export async function resolveAiProvider(
           ],
           temperature: 0,
           maxOutputTokens: 4096,
+          providerOptions: gatewayPrivacyOptions,
           maxRetries: 0,
           abortSignal: signal,
         });

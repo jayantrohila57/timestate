@@ -1,0 +1,45 @@
+const sections = [
+  {
+    title: "What we collect",
+    content:
+      "Timestate stores the account name, email address, profile image if supplied, sign-in provider identity, browser session information (including IP address and user agent), account preferences, and security activity. You decide which financial files you upload. File contents, metadata, extracted text, classifications, embeddings and processing history can contain personal financial information.",
+  },
+  {
+    title: "How your data is used",
+    content:
+      "We use account information to authenticate you and operate your private workspace. Uploaded documents are processed to identify, organize, summarize and index them for retrieval. We collect AI usage measurements and operational activity to maintain and protect the service. Google sign-in requests basic identity information only; Timestate does not access Gmail, Drive or other Google account content through sign-in.",
+  },
+  {
+    title: "Service providers",
+    content:
+      "The hosted service uses Vercel for the application, private Blob storage and background processing, Neon for its database, and Resend to deliver sign-in links. Google and GitHub are optional sign-in providers. Document excerpts, and images where extraction requires them, may be sent to the configured Vercel AI Gateway model for classification, summarization or embedding. Direct free-tier Gemini is blocked for private document processing in production. Production AI requests require zero-retention and no-training routing, and fail if eligible routing is unavailable. Providers may process information in accordance with their applicable service terms.",
+  },
+  {
+    title: "Access and security",
+    content:
+      "The application restricts financial records to the workspace owner and authorizes private downloads. Browser sessions and connected applications can be reviewed and revoked. HTTPS protects hosted connections. No security measure is absolute. Keep access to your sign-in email and connected accounts secure.",
+  },
+  {
+    title: "Your data and account",
+    content:
+      "Settings lets you review sessions, connections, activity and export account details. That export does not include financial documents. You may submit or cancel an account-deletion request in Settings. A request does not currently perform automatic permanent erasure of the account, files, database records or backups. Until deletion is completed, data may remain stored. Do not upload documents you do not have permission to process.",
+  },
+] as const;
+
+export function PrivacyNotice() {
+  return (
+    <article className="grid min-w-0 gap-4 text-start text-sm">
+      <p className="text-xs text-muted-foreground">Last updated: 29 December 2026</p>
+      <p>
+        Timestate is a personal financial document workspace. This notice explains its current data
+        practices.
+      </p>
+      {sections.map(({ title, content }) => (
+        <section key={title} className="grid gap-1">
+          <h2 className="font-semibold">{title}</h2>
+          <p className="leading-relaxed text-muted-foreground">{content}</p>
+        </section>
+      ))}
+    </article>
+  );
+}
