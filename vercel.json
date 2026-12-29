@@ -34,7 +34,8 @@
     },
     "jobs": {
       "root": "src/apps/timestate-jobs",
-      "outputDirectory": "public",
+      "runtime": "node",
+      "entrypoint": "api/import-workflow.ts",
       "buildCommand": "cd ../../.. && pnpm turbo run build --filter=@timestate/timestate-jobs...",
       "functions": {
         "api/import-workflow.ts": {

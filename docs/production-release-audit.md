@@ -32,3 +32,9 @@ Vercel's [ZDR documentation](https://vercel.com/docs/ai-gateway/security-and-com
 ## Follow-up: synthetic QA on the free tier
 
 The owner chose to remain on Hobby and explicitly authorized ordinary Gateway processing of fictional mock data. Version 0.41.0-alpha.16 adds a server-side exact SHA-256 allowlist for the 460 original fictional fixtures, excluding all 35 public-source entries. Modified, unknown and real inputs still require production privacy-restricted routing; arbitrary search/chat never use the exception. Live synthetic workbook extraction returned three chunks; standard Gateway structured classification and 768-dimensional embedding both passed. The flag is production-only configuration and can be disabled before real data testing. No credit purchase or plan change.
+
+## Alpha release verification (29 December 2026)
+
+Both isolated Neon branches now have 23 migrations, 35 tables and pgvector 0.8.7. Production contained zero accounts, files, RAG documents or import jobs before hosted testing. A verified-account allowlist restricts the fictional-data alpha, and a real local synthetic magic-link test confirmed unapproved addresses receive no email and the approved account gets a verified session. The public notice explicitly describes alpha-only use and current retention/deletion limits. Resend’s dedicated free privacy inbox uses the provider-generated receiving address, verified by a successful synthetic delivery; no paid plan or unrelated domain deletion was needed.
+
+The protected alpha.20 build is READY and the Web privacy route renders in Chrome. The staged API route times out; actual authentication, private Blob, queues, embedding and domain promotion remain blocked pending hosted runtime diagnosis. Do not confuse build readiness with release readiness.

@@ -17,7 +17,7 @@ const sections = [
   {
     title: "Service providers",
     content:
-      "The hosted service uses Vercel for the application, private Blob storage and background processing, Neon for its database, and Resend to deliver sign-in links. Google and GitHub are optional sign-in providers. Document excerpts, and images where extraction requires them, may be sent to the configured Vercel AI Gateway model for classification, summarization or embedding. Direct free-tier Gemini is blocked for private document processing in production. Production AI requests require zero-retention and no-training routing, and fail if eligible routing is unavailable. Original fictional QA files verified by their exact byte hashes may use standard model retention while synthetic testing is enabled; modified or unknown files cannot use that exception. Providers may process information in accordance with their applicable service terms.",
+      "The hosted service uses Vercel for the application, private Blob storage and background processing, Neon for its database, and Resend to deliver sign-in links and receive privacy requests. Google and GitHub are optional sign-in providers. Document excerpts, and images where extraction requires them, may be sent to the configured Vercel AI Gateway model for classification, summarization or embedding. Direct free-tier Gemini is blocked for private document processing in production. Production AI requests require zero-retention and no-training routing, and fail if eligible routing is unavailable. Original fictional QA files verified by their exact byte hashes may use standard model retention while synthetic testing is enabled; modified or unknown files cannot use that exception. Providers may process information in accordance with their applicable service terms.",
   },
   {
     title: "Access and security",
@@ -50,6 +50,17 @@ export function PrivacyNotice() {
           <p className="leading-relaxed text-muted-foreground">{content}</p>
         </section>
       ))}
+      <section className="grid gap-1">
+        <h2 className="font-semibold">Privacy contact</h2>
+        <p className="leading-relaxed text-muted-foreground">
+          For questions, corrections or deletion requests, email{" "}
+          <a className="break-all underline" href="mailto:8fbb99ae@oldajoroiz.resend.app">
+            8fbb99ae@oldajoroiz.resend.app
+          </a>
+          . This address delivers to the Timestate Privacy inbox in Resend. Please do not attach
+          financial documents or include passwords, account numbers or other sensitive identifiers.
+        </p>
+      </section>
     </article>
   );
 }

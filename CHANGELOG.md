@@ -4,6 +4,16 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.41.0-alpha.21 - 2026-12-29
+
+### Fixed
+
+- Explicitly package the private jobs service as a Node function with the queue trigger rather than static output. Route the compiled API bootstrap into the Vercel-specific Fastify entrypoint when hosted.
+
+### Changed
+
+- Publish the verified Resend-provided privacy contact and describe alpha retention limitations.
+
 ## 0.41.0-alpha.20 - 2026-12-29
 
 ### Fixed

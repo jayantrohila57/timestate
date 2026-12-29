@@ -50,4 +50,6 @@ Verified free-tier synthetic workbook calls: extraction produced three chunks, s
 
 Vercel source exports exclude all incremental TypeScript build-info files as well as generated output. An incremental compiler cache without its matching declaration files can incorrectly skip declaration emission on a clean build.
 
-The framework-neutral jobs service keeps a minimal `public/robots.txt` as the required static output directory. It has no public route, no application assets, and no server code in the static output. Queue functions remain under `api/`.
+The jobs service explicitly selects the Node runtime with `api/import-workflow.ts` as entrypoint. Do not let the static builder silently discard the queue consumer. Local Vercel build output must include both API and jobs `.func` descriptors, with the queue/v2beta trigger on the jobs function. The API compiled index must select the Vercel bootstrap when running on the platform.
+
+On 29 December, both Neon branches reached 23 migrations / 35 tables with zero production application records before QA. Dev was pushed, and alpha.20 staged protected on Vercel without assigning custom domains. Hosted API connectivity and Queue delivery remain unverified.
