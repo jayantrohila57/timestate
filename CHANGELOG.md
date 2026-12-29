@@ -4,6 +4,12 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.41.0-alpha.18 - 2026-12-29
+
+### Fixed
+
+- Exclude local incremental TypeScript compiler metadata from Vercel source uploads to ensure declarations are emitted in clean builds.
+
 ## 0.41.0-alpha.17 - 2026-12-29
 
 ### Fixed

@@ -5,6 +5,7 @@
 **/node_modules/**
 **/.turbo/**
 **/dist/**
+**/*.tsbuildinfo
 **/coverage/**
 **/*.log
 **/.DS_Store

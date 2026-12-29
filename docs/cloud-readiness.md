@@ -45,3 +45,7 @@ Production AI calls now require Gateway zero-data-retention and no-prompt-traini
 The owner chose to stay on the free tier and authorized standard-retention processing for fictional mock data. A production-only, opt-in flag allows only the 460 original synthetic fixture byte hashes verified against the local mock catalog, excluding all downloaded or sanitized public-source examples. The server verifies stored bytes before relaxing the policy for that document workflow. All unrecognized or modified files, arbitrary search queries, and other inference require the existing zero-retention/no-training policy. No billing change.
 
 Verified free-tier synthetic workbook calls: extraction produced three chunks, structured classification passed, and embedding returned 768 dimensions. This resolves the entitlement blocker for allowlisted fictional QA only, not real financial workflows.
+
+### Hosted source builds
+
+Vercel source exports exclude all incremental TypeScript build-info files as well as generated output. An incremental compiler cache without its matching declaration files can incorrectly skip declaration emission on a clean build.
