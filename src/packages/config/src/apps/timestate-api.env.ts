@@ -36,6 +36,7 @@ export const timestateApiEnvSchema = z
     BLOB_READ_WRITE_TOKEN: z.string().trim().min(1).optional(),
     AI_PROVIDER_DEFAULT: z.enum(["ollama", "gateway", "google"]).optional(),
     AI_SHARED_CLOUD_ENABLED: z.enum(["true", "false"]).optional(),
+    AI_GATEWAY_SYNTHETIC_FIXTURES_ENABLED: z.enum(["true", "false"]).optional(),
     AI_GOOGLE_PRIVATE_DATA_ALLOWED: z.enum(["true", "false"]).optional(),
     S3_ENDPOINT: s3ClientConfigSchema.shape.endpoint.default("http://localhost:4004"),
     S3_ACCESS_KEY_ID: s3ClientConfigSchema.shape.accessKeyId.default("timestate"),

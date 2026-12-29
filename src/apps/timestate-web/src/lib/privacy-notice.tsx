@@ -12,7 +12,7 @@ const sections = [
   {
     title: "Service providers",
     content:
-      "The hosted service uses Vercel for the application, private Blob storage and background processing, Neon for its database, and Resend to deliver sign-in links. Google and GitHub are optional sign-in providers. Document excerpts, and images where extraction requires them, may be sent to the configured Vercel AI Gateway model for classification, summarization or embedding. Direct free-tier Gemini is blocked for private document processing in production. Production AI requests require zero-retention and no-training routing, and fail if eligible routing is unavailable. Providers may process information in accordance with their applicable service terms.",
+      "The hosted service uses Vercel for the application, private Blob storage and background processing, Neon for its database, and Resend to deliver sign-in links. Google and GitHub are optional sign-in providers. Document excerpts, and images where extraction requires them, may be sent to the configured Vercel AI Gateway model for classification, summarization or embedding. Direct free-tier Gemini is blocked for private document processing in production. Production AI requests require zero-retention and no-training routing, and fail if eligible routing is unavailable. Original fictional QA files verified by their exact byte hashes may use standard model retention while synthetic testing is enabled; modified or unknown files cannot use that exception. Providers may process information in accordance with their applicable service terms.",
   },
   {
     title: "Access and security",

@@ -13,6 +13,7 @@ import { AiPolicyError, classifyLocalOllama, embedLocalOllama } from "@timestate
 
 import { modelOptions, resolveAiModels } from "./provider.constants.js";
 import { getAiCredentialStatus, readAiCredential } from "./provider.credentials.js";
+import { isVerifiedFictionalFixture } from "./provider.mock-fixtures.js";
 
 export type AiProviderContext = { database: Db; ollama: OllamaClient; env?: unknown };
 type Correlation = { module?: string; workflowId?: string; itemId?: string; signal?: AbortSignal };
@@ -233,6 +234,7 @@ const classifySystem =
 export async function resolveAiProvider(
   ctx: AiProviderContext,
   ownerId: string,
+  options?: { verifiedSourceBytes: Uint8Array },
 ): Promise<AiProvider> {
   const preference = await getUserAiPreference(ctx.database, ownerId, defaultAiProvider(ctx.env));
   if (!preference.enabled) throw new AiPolicyError("AI_DISABLED");
@@ -250,8 +252,9 @@ export async function resolveAiProvider(
   const gateway = id === "gateway" && key ? createGateway({ apiKey: key }) : null;
   // Production handles financial documents. Require privacy-eligible routing for
   // every model request, including embeddings and OCR; never retry without it.
-  const gatewayPrivacyOptions =
-    id === "gateway" && !isDevelopment(ctx.env)
+  const mockDocument = isVerifiedFictionalFixture(ctx.env, options?.verifiedSourceBytes);
+  const gatewayPrivacyOptions = (fixtureDocumentOperation: boolean) =>
+    id === "gateway" && !isDevelopment(ctx.env) && !(mockDocument && fixtureDocumentOperation)
       ? { gateway: { zeroDataRetention: true, disallowPromptTraining: true } }
       : {};
   const google = id === "google" && key ? createGoogleGenerativeAI({ apiKey: key }) : null;
@@ -290,7 +293,7 @@ export async function resolveAiProvider(
           model: selected,
           values: request.texts,
           providerOptions: {
-            ...gatewayPrivacyOptions,
+            ...gatewayPrivacyOptions(request.operation === "embedding.index"),
             google: {
               outputDimensionality: dimension,
               taskType:
@@ -362,7 +365,7 @@ export async function resolveAiProvider(
           maxOutputTokens: maxOutput,
           maxRetries: 0,
           abortSignal: signal,
-          providerOptions: gatewayPrivacyOptions,
+          providerOptions: gatewayPrivacyOptions(request.operation === "document.classification"),
           ...(request.responseSchema
             ? {
                 output: Output.object({
@@ -407,7 +410,7 @@ export async function resolveAiProvider(
           ],
           temperature: 0,
           maxOutputTokens: 4096,
-          providerOptions: gatewayPrivacyOptions,
+          providerOptions: gatewayPrivacyOptions(true),
           maxRetries: 0,
           abortSignal: signal,
         });

@@ -9,6 +9,8 @@ import {
   AiPolicyError,
   type AiProvider,
   defaultAiProvider,
+  isKnownFictionalFixtureHash,
+  mockFixtureModeEnabled,
   resolveAiModels,
   resolveAiProvider,
 } from "@timestate/packages-ai-provider";
@@ -103,7 +105,24 @@ export async function processDocumentRag(options: ProcessOptions): Promise<Proce
     const modelKey = resolveAiModels(preference.provider, preference.modelSelections).modelKey;
     const count = await indexedCount(ctx.database.db, row, modelKey);
     if (count) {
-      const provider = await resolveAiProvider(providerContext(ctx), ownerId);
+      // Only a known fixture can qualify for standard-retention routing; even
+      // on a cached index we verify the immutable source bytes again.
+      const fixtureCandidate =
+        mockFixtureModeEnabled(ctx.env) && isKnownFictionalFixtureHash(row.sha256Hex);
+      const fixtureBytes = fixtureCandidate
+        ? await ctx.objectStorage.getObjectBody(row.objectKey)
+        : undefined;
+      if (
+        fixtureBytes &&
+        (fixtureBytes.length !== row.sizeBytes ||
+          createHash("sha256").update(fixtureBytes).digest("hex") !== row.sha256Hex)
+      )
+        return failed("SOURCE_HASH_MISMATCH");
+      const provider = await resolveAiProvider(
+        providerContext(ctx),
+        ownerId,
+        fixtureBytes ? { verifiedSourceBytes: fixtureBytes } : undefined,
+      );
       if (provider.embeddingModelKey !== modelKey) return blocked("AI_PROVIDER_CHANGED");
       return { state: "completed", counts: { chunks: count }, provider };
     }
@@ -121,7 +140,9 @@ export async function processDocumentRag(options: ProcessOptions): Promise<Proce
     await options.onSubstep?.("extracting", "extract_text", "running");
     const extracted = await boundedExtract(kind, bytes, signal, options.password);
     if (extracted.state === "blocked" || extracted.state === "failed") return extracted;
-    const provider = await resolveAiProvider(providerContext(ctx), ownerId);
+    const provider = await resolveAiProvider(providerContext(ctx), ownerId, {
+      verifiedSourceBytes: bytes,
+    });
     if (provider.embeddingModelKey !== modelKey) return blocked("AI_PROVIDER_CHANGED");
     const extractedChunks = [...extracted.chunks];
     if (extracted.state === "ocr_required") {

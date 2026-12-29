@@ -1,5 +1,7 @@
 import type { Db } from "@timestate/packages-db";
 
+import { readFile } from "node:fs/promises";
+
 import { embedMany, generateText } from "ai";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -182,6 +184,69 @@ describe("shared AI provider dispatch", () => {
     for (const [call] of vi.mocked(generateText).mock.calls) {
       expect(call.providerOptions).toEqual(privacy);
       expect(call.maxRetries).toBe(0);
+    }
+  });
+  it("only relaxes production routing for exact approved fixture bytes and document operations", async () => {
+    vi.mocked(getUserAiPreference).mockResolvedValue({
+      enabled: true,
+      provider: "gateway",
+      modelSelections: {},
+    });
+    vi.mocked(embedMany).mockResolvedValue({
+      embeddings: [vector],
+      usage: { tokens: 1 },
+    } as Awaited<ReturnType<typeof embedMany>>);
+    vi.mocked(generateText).mockResolvedValue({
+      text: "Synthetic response",
+      output: { route: "bank_accounts" },
+      usage: { inputTokens: 1, outputTokens: 1 },
+      finishReason: "stop",
+    } as Awaited<ReturnType<typeof generateText>>);
+    const bytes = await readFile(
+      new URL("../../../module/metadata/src/ai/rag/fixtures/image.png", import.meta.url),
+    );
+    const env = {
+      ...context.env,
+      NODE_ENV: "production",
+      AI_SHARED_CLOUD_ENABLED: "true",
+      AI_GATEWAY_SYNTHETIC_FIXTURES_ENABLED: "true",
+    };
+    const privacy = { gateway: { zeroDataRetention: true, disallowPromptTraining: true } };
+    const provider = await resolveAiProvider({ ...context, env }, "owner", {
+      verifiedSourceBytes: bytes,
+    });
+    await provider.embed({ texts: ["Synthetic"], operation: "embedding.index" });
+    expect(vi.mocked(embedMany).mock.lastCall?.[0]?.providerOptions).not.toHaveProperty("gateway");
+    await provider.confirmClassification(classification);
+    expect(vi.mocked(generateText).mock.lastCall?.[0]?.providerOptions).toEqual({});
+    await provider.ocr({ bytes, mimeType: "image/png" });
+    expect(vi.mocked(generateText).mock.lastCall?.[0]?.providerOptions).toEqual({});
+    await provider.embed({ texts: ["Arbitrary search"], operation: "embedding.search" });
+    expect(vi.mocked(embedMany).mock.lastCall?.[0]?.providerOptions).toMatchObject(privacy);
+    await provider.generate({
+      system: "Respond",
+      prompt: "Arbitrary prompt",
+      operation: "assistant.chat",
+    });
+    expect(vi.mocked(generateText).mock.lastCall?.[0]?.providerOptions).toEqual(privacy);
+    const modified = Uint8Array.from(bytes);
+    modified[0] = (modified[0] ?? 0) ^ 1;
+    for (const [settings, source] of [
+      [env, modified],
+      [env, undefined],
+      [{ ...env, AI_GATEWAY_SYNTHETIC_FIXTURES_ENABLED: "false" }, bytes],
+    ] as const) {
+      const strict = await resolveAiProvider(
+        { ...context, env: settings },
+        "owner",
+        source ? { verifiedSourceBytes: source } : undefined,
+      );
+      await strict.embed({ texts: ["Unknown"], operation: "embedding.index" });
+      expect(vi.mocked(embedMany).mock.lastCall?.[0]?.providerOptions).toMatchObject(privacy);
+      await strict.confirmClassification(classification);
+      expect(vi.mocked(generateText).mock.lastCall?.[0]?.providerOptions).toEqual(privacy);
+      await strict.ocr({ bytes: new Uint8Array([1]), mimeType: "image/png" });
+      expect(vi.mocked(generateText).mock.lastCall?.[0]?.providerOptions).toEqual(privacy);
     }
   });
   it("uses Google-native embedding and generative APIs with the same provider selection", async () => {

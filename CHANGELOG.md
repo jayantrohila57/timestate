@@ -4,6 +4,12 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.41.0-alpha.16 - 2026-12-29
+
+### Security
+
+- Allow standard-retention Gateway inference only for server-verified exact bytes of the 460 original fictional QA fixtures, with a separate explicit enable flag. Arbitrary documents, modified fixtures, search and other prompts remain subject to production privacy-protected routing.
+
 ## 0.41.0-alpha.15 - 2026-12-29
 
 ### Security

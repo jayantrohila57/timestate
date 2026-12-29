@@ -28,3 +28,7 @@ Local code and build gates passed. Public deployment is **on hold**, not a certi
 5. Establish production monitoring/incident and recovery procedures, review account-level MFA, and verify spend caps before opening public registration.
 
 Vercel's [ZDR documentation](https://vercel.com/docs/ai-gateway/security-and-compliance/zdr) and Google's [brand verification guidance](https://developers.google.com/identity/verification/authentication-verification) inform the remaining provider checks.
+
+## Follow-up: synthetic QA on the free tier
+
+The owner chose to remain on Hobby and explicitly authorized ordinary Gateway processing of fictional mock data. Version 0.41.0-alpha.16 adds a server-side exact SHA-256 allowlist for the 460 original fictional fixtures, excluding all 35 public-source entries. Modified, unknown and real inputs still require production privacy-restricted routing; arbitrary search/chat never use the exception. Live synthetic workbook extraction returned three chunks; standard Gateway structured classification and 768-dimensional embedding both passed. The flag is production-only configuration and can be disabled before real data testing. No credit purchase or plan change.
