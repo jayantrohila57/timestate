@@ -20,7 +20,8 @@
     "lucide-react": "1.96.0",
     "@timestate/feature-breadcrumbs-kit": "workspace:*",
     "zustand": "catalog:",
-    "class-variance-authority": "0.7.1"
+    "class-variance-authority": "0.7.1",
+    "@timestate/feature-intl": "workspace:*"
   },
   "devDependencies": {
     "@timestate/packages-typescript-config": "workspace:*",

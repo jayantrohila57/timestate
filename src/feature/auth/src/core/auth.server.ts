@@ -37,6 +37,24 @@ export function createTimestateAuth(params: CreateTimestateAuthParams) {
     baseURL,
     trustedOrigins: trustedOrigins ? [...trustedOrigins] : undefined,
     emailAndPassword: { enabled: passwordEnabled },
+    ...(params.onSessionCreated
+      ? {
+          databaseHooks: {
+            session: {
+              create: {
+                after: async (session) => {
+                  // Record only successful session creation, never pre-auth requests, credentials or tokens.
+                  try {
+                    await params.onSessionCreated?.(session.userId);
+                  } catch {
+                    process.stderr.write("[auth] Session activity unavailable\n");
+                  }
+                },
+              },
+            },
+          },
+        }
+      : {}),
     socialProviders: {
       ...(params.google ? { google: { ...params.google, prompt: "select_account" as const } } : {}),
       ...(params.github ? { github: params.github } : {}),

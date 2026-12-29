@@ -17,6 +17,7 @@ import { createS3Client } from "@timestate/packages-storage";
 
 export type CreateApiHostRuntimeOptions = {
   rootDir: string;
+  onAuthSessionCreated?: (userId: string) => Promise<void>;
 };
 
 type ApiHostGlobal = typeof globalThis & {
@@ -93,6 +94,7 @@ export function createApiHostRuntime(options: CreateApiHostRuntimeOptions): ApiH
 
   const auth = createTimestateAuth({
     db: database.db,
+    ...(options.onAuthSessionCreated ? { onSessionCreated: options.onAuthSessionCreated } : {}),
     passwordTestMode: env.NODE_ENV === "test",
     secret: env.BETTER_AUTH_SECRET,
     baseURL: env.BETTER_AUTH_URL,

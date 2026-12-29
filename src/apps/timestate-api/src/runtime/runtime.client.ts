@@ -17,7 +17,21 @@ type TimestateApiGlobal = typeof globalThis & {
 export function getTimestateApiRuntime(options: CreateApiHostRuntimeOptions): TimestateApiRuntime {
   const g = globalThis as TimestateApiGlobal;
   g.__timestateApiRuntime ??= attachAppEventsServices(
-    attachAppPolicyServices(createApiHostRuntime(options)),
+    attachAppPolicyServices(
+      createApiHostRuntime({
+        ...options,
+        onAuthSessionCreated: async (userId) => {
+          const runtime = g.__timestateApiRuntime;
+          if (runtime)
+            await runtime.auditRecorder.record({
+              actionId: "signin.session",
+              actorId: userId,
+              targetType: "auth",
+              metadata: { outcome: "success" },
+            });
+        },
+      }),
+    ),
   );
   if (g.__timestateApiRuntime.env.QUEUE_PROVIDER === "vercel") {
     g.__timestateApiRuntime.importWorkflowDispatcher ??= createVercelImportWorkflowDispatcher();

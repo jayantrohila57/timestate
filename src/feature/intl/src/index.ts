@@ -4,10 +4,24 @@ export {
   buildTimestateRequestHeaders,
   pickLocaleFromAcceptLanguage,
   resolveDisplayPreferencesFromHeaders,
+  timestateCurrencyDisplayHeader,
   timestateCurrencyHeader,
+  timestateDateStyleHeader,
+  timestateGroupingHeader,
+  timestateHour12Header,
   timestateLocaleHeader,
   timestateTimeZoneHeader,
 } from "./api/intl.headers.js";
+export {
+  type DisplayPreferenceOverrides,
+  deviceDateTimeFormatter,
+  deviceNumberFormatter,
+  getDevicePreferencesSnapshot,
+  getPreferredDeviceLocale,
+  parseDeviceDisplayPreferences,
+  saveDeviceDisplayPreferences,
+  subscribeDeviceDisplayPreferences,
+} from "./core/intl.device-preferences.js";
 export {
   formatPresetNames,
   formatPresetsForLocale,

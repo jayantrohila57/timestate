@@ -1,7 +1,15 @@
 import type { ThemeMode } from "@timestate/feature-action-kit";
 import type { ReactNode } from "react";
 
-import { Download, FileCheck, ShieldCheck } from "lucide-react";
+import {
+  Download,
+  FileCheck,
+  LayoutGrid,
+  Palette,
+  PanelLeft,
+  Scan,
+  ShieldCheck,
+} from "lucide-react";
 
 import { ActionKit } from "@timestate/feature-action-kit";
 import { FormSection, FormShell } from "@timestate/feature-form-kit/layout";
@@ -9,14 +17,6 @@ import { getMessages, getRegionalLocaleProfile } from "@timestate/feature-intl";
 import { Badge } from "@timestate/packages-ui/components/badge";
 import { Button } from "@timestate/packages-ui/components/button";
 import { DataDetails } from "@timestate/packages-ui/components/data-panel";
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@timestate/packages-ui/components/empty";
-import { Separator } from "@timestate/packages-ui/components/separator";
 
 export function PersonalAppearance({
   locale,
@@ -69,44 +69,28 @@ export function PersonalTheme({
   const messages = getMessages(locale);
   const labels = messages.AuthPersonal;
   return (
-    <FormSection title={labels.theme} description={messages.AuthSections.themeDescription}>
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <Badge variant="outline">{labels[theme]}</Badge>
-        <ActionKit.ThemeButton
-          value={theme}
-          onChange={setTheme}
-          variant="full"
-          label={labels.theme}
-          labels={{ light: labels.light, dark: labels.dark, system: labels.system }}
-        />
-      </div>
-    </FormSection>
-  );
-}
-
-function PendingSettingsSection({ locale }: { locale: string }) {
-  const labels = getMessages(locale).AuthSections;
-  return (
-    <Empty className="flex-row justify-start gap-3 px-0 py-1 text-start md:py-1">
-      <EmptyMedia className="mb-0">
-        <svg
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-          className="size-6 text-muted-foreground"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1"
-          strokeLinecap="round"
-        >
-          <circle cx="12" cy="12" r="8" />
-          <path d="M12 7v5l3 2M2 12h2m16 0h2M12 2v2m0 16v2" />
-        </svg>
-      </EmptyMedia>
-      <EmptyHeader className="items-start text-start">
-        <EmptyTitle className="text-xs font-medium">{labels.comingSoon}</EmptyTitle>
-        <EmptyDescription className="mt-0 text-xs">{labels.comingSoonDescription}</EmptyDescription>
-      </EmptyHeader>
-    </Empty>
+    <FormSection
+      title={
+        <span className="flex min-w-0 items-center gap-2">
+          <Palette aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+          {labels.theme}
+        </span>
+      }
+      description={messages.AuthSections.themeDescription}
+      actions={
+        <div className="flex flex-wrap items-center gap-2">
+          <Badge variant="outline">{labels[theme]}</Badge>
+          <ActionKit.ThemeButton
+            value={theme}
+            onChange={setTheme}
+            variant="full"
+            label={labels.theme}
+            labels={{ light: labels.light, dark: labels.dark, system: labels.system }}
+          />
+        </div>
+      }
+      className="gap-0 p-3 [&>div:last-child:empty]:hidden"
+    />
   );
 }
 
@@ -196,31 +180,149 @@ export function PersonalPrivacyData({
   );
 }
 
-/** Appearance preferences share one inset page; no nested cards or tabs. */
+type AppearanceLayout = {
+  density: "compact" | "comfortable";
+  sidebarOpen: boolean;
+  zoom: 90 | 100 | 110 | 125;
+};
+function PreferenceOptions<T extends string | boolean | number>({
+  label,
+  selected,
+  choices,
+  onSelect,
+}: {
+  label: string;
+  selected: T;
+  choices: readonly { value: T; label: string }[];
+  onSelect: (value: T) => void;
+}) {
+  return (
+    <fieldset className="flex min-w-0 flex-wrap items-center gap-1">
+      <legend className="sr-only">{label}</legend>
+      {choices.map((choice) => (
+        <Button
+          key={String(choice.value)}
+          type="button"
+          size="sm"
+          variant={selected === choice.value ? "default" : "outline"}
+          aria-pressed={selected === choice.value}
+          onClick={() => onSelect(choice.value)}
+        >
+          {choice.label}
+        </Button>
+      ))}
+    </fieldset>
+  );
+}
+/** Browser-local layout preferences use live, host-supplied state and callbacks. */
 export function PersonalPreferences({
   locale,
   theme,
   setTheme,
+  appearance,
+  onAppearanceChange,
+  appearancePersistent,
 }: {
   locale: string;
   theme: ThemeMode;
   setTheme: (mode: ThemeMode) => void;
+  appearance: AppearanceLayout;
+  onAppearanceChange: (patch: Partial<AppearanceLayout>) => void;
+  appearancePersistent: boolean;
 }) {
   const labels = getMessages(locale).AuthSections;
+  const rowClass = "gap-0 p-3 [&>div:last-child:empty]:hidden";
+  const formatZoom = (value: AppearanceLayout["zoom"]) =>
+    new Intl.NumberFormat(locale, { style: "percent" }).format(value / 100);
+  const zoomChoices = ([90, 100, 110, 125] as const).map((value) => ({
+    value,
+    label: formatZoom(value),
+  }));
   return (
-    <FormShell className="w-full min-w-0 gap-4">
-      <PersonalTheme locale={locale} theme={theme} setTheme={setTheme} />
-      {(["density", "sidebar", "zoom"] as const).map((kind) => (
-        <div key={kind} className="grid min-w-0 gap-4">
-          <Separator />
-          <FormSection title={labels[kind]} description={labels[`${kind}Description`]}>
-            <PendingSettingsSection locale={locale} />
-          </FormSection>
-        </div>
-      ))}
+    <FormShell className="w-full min-w-0 gap-3">
+      <div className="divide-y overflow-hidden rounded-md border bg-muted/15">
+        <PersonalTheme locale={locale} theme={theme} setTheme={setTheme} />
+        <FormSection
+          title={
+            <span className="flex items-center gap-2">
+              <LayoutGrid aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+              {labels.density}
+            </span>
+          }
+          description={labels.densityDescription}
+          actions={
+            <PreferenceOptions<AppearanceLayout["density"]>
+              label={labels.density}
+              selected={appearance.density}
+              choices={[
+                { value: "compact", label: labels.densityCompact },
+                { value: "comfortable", label: labels.densityComfortable },
+              ]}
+              onSelect={(density) => onAppearanceChange({ density })}
+            />
+          }
+          className={rowClass}
+        />
+        <FormSection
+          title={
+            <span className="flex items-center gap-2">
+              <PanelLeft aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+              {labels.sidebar}
+            </span>
+          }
+          description={labels.sidebarDescription}
+          actions={
+            <PreferenceOptions<boolean>
+              label={labels.sidebar}
+              selected={appearance.sidebarOpen}
+              choices={[
+                { value: true, label: labels.sidebarExpanded },
+                { value: false, label: labels.sidebarCollapsed },
+              ]}
+              onSelect={(sidebarOpen) => onAppearanceChange({ sidebarOpen })}
+            />
+          }
+          className={rowClass}
+        />
+        <FormSection
+          title={
+            <span className="flex items-center gap-2">
+              <Scan aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+              {labels.zoom}
+            </span>
+          }
+          description={labels.zoomDescription}
+          actions={
+            <PreferenceOptions<AppearanceLayout["zoom"]>
+              label={labels.zoom}
+              selected={appearance.zoom}
+              choices={zoomChoices}
+              onSelect={(zoom) => onAppearanceChange({ zoom })}
+            />
+          }
+          className={rowClass}
+        />
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="min-w-0 flex-1 basis-40 text-xs text-muted-foreground" role="status">
+          {appearancePersistent ? labels.appearanceBrowserScope : labels.appearanceSessionOnly}
+        </p>
+        <Button
+          variant="outline"
+          size="sm"
+          type="button"
+          disabled={
+            appearance.density === "compact" && appearance.sidebarOpen && appearance.zoom === 100
+          }
+          onClick={() => onAppearanceChange({ density: "compact", sidebarOpen: true, zoom: 100 })}
+        >
+          {labels.appearanceReset}
+        </Button>
+      </div>
     </FormShell>
   );
 }
+
 export function PersonalLanguage({ locale, languages }: { locale: string; languages: ReactNode }) {
   const labels = getMessages(locale).AuthSections;
   return (
@@ -235,33 +337,8 @@ export function PersonalLanguage({ locale, languages }: { locale: string; langua
   );
 }
 
-export function PersonalLanguageRegion({
-  locale,
-  languages,
-}: {
-  locale: string;
-  languages: ReactNode;
-}) {
-  return (
-    <FormShell className="w-full min-w-0 gap-4">
-      <PersonalLanguage locale={locale} languages={languages} />
-      <Separator />
-      <PersonalRegionalPreference locale={locale} kind="region" />
-    </FormShell>
-  );
-}
+export { PersonalCurrencyFormats, PersonalLanguageRegion } from "./personal-regional-settings.js";
 
-export function PersonalCurrencyFormats({ locale }: { locale: string }) {
-  return (
-    <FormShell className="w-full min-w-0 gap-4">
-      <PersonalRegionalPreference locale={locale} kind="currency" />
-      <Separator />
-      <PersonalRegionalPreference locale={locale} kind="dateTime" />
-      <Separator />
-      <PersonalRegionalPreference locale={locale} kind="numbers" />
-    </FormShell>
-  );
-}
 export function PersonalRegionalPreference({
   locale,
   kind,

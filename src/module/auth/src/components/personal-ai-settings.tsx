@@ -3,7 +3,7 @@ import type { AiPreferenceRecord, AiUsageRecord } from "../schema/auth.ai.schema
 import { type ReactNode, useId, useState } from "react";
 
 import { FormSection, FormShell } from "@timestate/feature-form-kit/layout";
-import { getMessages } from "@timestate/feature-intl";
+import { deviceNumberFormatter, getMessages } from "@timestate/feature-intl";
 import { Badge } from "@timestate/packages-ui/components/badge";
 import { BarList } from "@timestate/packages-ui/components/bar-list";
 import { Button } from "@timestate/packages-ui/components/button";
@@ -293,7 +293,7 @@ function PurposeIcon({
 
 export function PersonalAiUsage({ locale, usage }: { locale: string; usage: AiUsageRecord }) {
   const labels = getMessages(locale).AuthSections;
-  const number = new Intl.NumberFormat(locale);
+  const number = deviceNumberFormatter(locale);
 
   const format = (value: number) => number.format(value);
   const operationNames = {

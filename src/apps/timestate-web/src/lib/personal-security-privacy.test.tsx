@@ -48,7 +48,7 @@ describe("personal security and privacy", () => {
     expect(within(current).getByText("Chrome")).toBeTruthy();
     expect(within(current).queryByRole("button")).toBeNull();
     expect(within(other).getByText(labels.unknownDevice)).toBeTruthy();
-    expect(screen.getByText(sections.deviceAuthorization)).toBeTruthy();
+    expect(screen.queryByText(sections.deviceAuthorization)).toBeNull();
     fireEvent.click(within(other).getByRole("button", { name: labels.signOutDevice }));
     expect(revoke).not.toHaveBeenCalled();
     fireEvent.click(

@@ -13,6 +13,7 @@ import { MCP_PREFIX } from "@timestate/packages/mcp";
 import { attachAppEventsServices } from "@/runtime/runtime.events.js";
 import { attachAppPolicyServices } from "@/runtime/runtime.policy.js";
 import { createServer } from "@/server/server.client.js";
+import { localCallbackOrigin } from "./mcp.oauth-routes.js";
 
 const appRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
@@ -51,6 +52,47 @@ function parseMcpResponseBody(body: string): JsonRpcResponse {
 }
 
 describe("production MCP mount", () => {
+  it("limits allowed OAuth callback origins to native loopback ports", () => {
+    expect(localCallbackOrigin("http://127.0.0.1:8765/callback")).toBe("http://127.0.0.1:8765");
+    expect(localCallbackOrigin("http://localhost:3456/return")).toBe("http://localhost:3456");
+    for (const value of [
+      null,
+      "https://example.invalid/callback",
+      "http://localhost.evil.invalid:8765/callback",
+      "http://localhost/callback",
+      "http://user:pass@127.0.0.1:8765/callback",
+      "http://127.0.0.1:8765/callback#fragment",
+    ])
+      expect(localCallbackOrigin(value)).toBeUndefined();
+  });
+  it("allows same-origin form referrers but rejects null or foreign origins", async () => {
+    const server = createServer(testRuntime());
+    try {
+      const response = await server.inject({
+        method: "GET",
+        url: "/mcp-auth/consent?invalid=1",
+        headers: { host: "localhost:4001" },
+      });
+      expect(response.statusCode).toBe(400);
+      expect(response.headers["referrer-policy"]).toBe("same-origin");
+      expect(response.headers["content-security-policy"]).toContain("form-action 'self'");
+      for (const origin of ["null", "https://untrusted.example.invalid"]) {
+        const rejected = await server.inject({
+          method: "POST",
+          url: "/mcp-auth/consent",
+          headers: {
+            host: "localhost:4001",
+            origin,
+            "content-type": "application/x-www-form-urlencoded",
+          },
+          payload: "accept=true",
+        });
+        expect(rejected.statusCode).toBe(403);
+      }
+    } finally {
+      await server.close();
+    }
+  });
   it("challenges unauthenticated MCP clients without exposing tool discovery", async () => {
     const server = createServer(testRuntime());
     try {

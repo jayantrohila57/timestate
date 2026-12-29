@@ -69,6 +69,7 @@ describe("createServer", () => {
         "/api/rest/auth/mcp-overview",
         "/api/rest/auth/account-details-export",
         "/api/rest/auth/browser-access",
+        "/api/rest/auth/account-deletion",
       ]) {
         const response = await server.inject({ method: "GET", url });
         expect(response.statusCode).toBe(401);
@@ -211,6 +212,9 @@ describe("createServer", () => {
       expect(spec.paths["/auth/mcp-overview"].get).toBeDefined();
       expect(spec.paths["/auth/account-details-export"].get).toBeDefined();
       expect(spec.paths["/auth/browser-access"].get).toBeDefined();
+      expect(spec.paths["/auth/account-deletion"].get).toBeDefined();
+      expect(spec.paths["/auth/account-deletion"].post).toBeDefined();
+      expect(spec.paths["/auth/account-deletion/{id}"].delete).toBeDefined();
       expect(spec.paths["/auth/connected-accounts/link"].post).toBeDefined();
       expect(spec.paths["/auth/connected-accounts/{provider}"].delete).toBeDefined();
       expect(spec.paths["/auth/device-authorizations/{id}"].delete).toBeDefined();

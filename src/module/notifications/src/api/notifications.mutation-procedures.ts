@@ -27,6 +27,27 @@ export function notificationsMutationProcedures() {
           (req) => notificationsService.markRead(context, notificationParams.parse(req.params).id),
         ),
       ),
+    markUnread: authenticatedProcedure
+      .meta(
+        restRoute(
+          "POST",
+          "/notifications/{id}/unread",
+          "Notifications",
+          docs("Mark own notification unread", sample),
+        ),
+      )
+      .input(notificationInputs.markUnread.clientSchema)
+      .output(timestateResponseSchema(notificationRecord))
+      .handler(({ context, input }) =>
+        runEnvelope(
+          context,
+          { procedure: "notifications.markUnread" },
+          notificationInputs.markUnread,
+          input,
+          (req) =>
+            notificationsService.markUnread(context, notificationParams.parse(req.params).id),
+        ),
+      ),
     markAllRead: authenticatedProcedure
       .meta(
         restRoute(

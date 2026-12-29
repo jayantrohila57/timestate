@@ -26,10 +26,13 @@ export const notificationList = z.object({
   offset: z.number().int(),
 });
 export const countData = z.object({ count: z.number().int().nonnegative() });
+export const notificationStatus = z.enum(["all", "unread", "read"]);
 export const notificationFilter = z.strictObject({
   limit: z.coerce.number().int().min(1).max(100).default(25),
   offset: z.coerce.number().int().min(0).max(1000000).default(0),
   unread: z.enum(["true", "false"]).optional(),
+  status: notificationStatus.optional(),
+  kind: notificationKindSchema.optional(),
 });
 export const notificationParams = z.strictObject({ id: z.uuid() });
 const empty = z.strictObject({});
@@ -38,6 +41,9 @@ export const notificationInputs = {
   unreadCount: rpcProcedureInput({ body: empty }),
   markRead: rpcProcedureInput({ body: empty, params: notificationParams }),
   markAllRead: rpcProcedureInput({ body: empty }),
+  markUnread: rpcProcedureInput({ body: empty, params: notificationParams }),
 };
 export type NotificationKind = z.infer<typeof notificationKindSchema>;
 export type NotificationFilter = z.infer<typeof notificationFilter>;
+
+export type NotificationStatus = z.infer<typeof notificationStatus>;

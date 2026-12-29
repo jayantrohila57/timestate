@@ -1,16 +1,26 @@
-import type { SupportedLocale } from "@timestate/feature-intl";
+import type { DisplayPreferenceOverrides, SupportedLocale } from "@timestate/feature-intl";
 import type { SessionUser } from "@timestate/module-auth/client";
 
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import { Files, FileType, FolderTree } from "lucide-react";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 
-import { getMessages } from "@timestate/feature-intl";
+import {
+  getDevicePreferencesSnapshot,
+  getMessages,
+  parseDeviceDisplayPreferences,
+  saveDeviceDisplayPreferences,
+  subscribeDeviceDisplayPreferences,
+} from "@timestate/feature-intl";
 import {
   type SettingsLeafPath,
   ShellSectionState,
   useShellTheme,
 } from "@timestate/feature-shell-kit";
+import {
+  type PreferenceChangeCategory,
+  useReportPreferenceChange,
+} from "@timestate/module-activity/client";
 import {
   PersonalAiPreference,
   PersonalAiUsage,
@@ -32,13 +42,13 @@ import {
 import {
   routeHref,
   settingsDialogItems,
-  urlLocales,
   urlRegistry,
 } from "@timestate/packages-config/url-registry";
 import { Button } from "@timestate/packages-ui/components/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@timestate/packages-ui/components/tabs";
 
 import { authScope } from "@/lib/auth-scope";
+import { type BrowserAppearance, useBrowserAppearance } from "@/lib/browser-appearance";
 
 type SettingsAccountProps = { locale: string; session: SessionUser };
 const emptyInput = { query: {}, params: {}, body: {} };
@@ -212,35 +222,87 @@ export function SettingsContent({
   const { theme, setTheme } = useShellTheme();
   const navigate = useNavigate();
   const location = useLocation();
+  const { appearance, updateAppearance, persistent } = useBrowserAppearance();
+  const snapshot = useSyncExternalStore(
+    subscribeDeviceDisplayPreferences,
+    getDevicePreferencesSnapshot,
+    () => "",
+  );
+  const supportedLocale = locale as SupportedLocale;
+  const preferences = parseDeviceDisplayPreferences(supportedLocale, snapshot);
+  const activity = useReportPreferenceChange(authScope(supportedLocale, session.id));
+  const report = (category: PreferenceChangeCategory) =>
+    activity.mutate({ query: {}, params: {}, body: { category } });
+  const updateLayout = (patch: Partial<BrowserAppearance>) => {
+    const changes: PreferenceChangeCategory[] = [];
+    if (patch.density !== undefined && patch.density !== appearance.density)
+      changes.push("density");
+    if (patch.sidebarOpen !== undefined && patch.sidebarOpen !== appearance.sidebarOpen)
+      changes.push("sidebar");
+    if (patch.zoom !== undefined && patch.zoom !== appearance.zoom) changes.push("zoom");
+    updateAppearance(patch);
+    for (const category of changes) report(category);
+  };
+  function updateDisplay(patch: Partial<DisplayPreferenceOverrides>) {
+    saveDeviceDisplayPreferences(supportedLocale, patch);
+    const next = parseDeviceDisplayPreferences(supportedLocale);
+    const groups = new Set<PreferenceChangeCategory>();
+    if (
+      next.currency !== preferences.currency ||
+      next.currencyDisplay !== preferences.currencyDisplay
+    )
+      groups.add("currency");
+    if (
+      next.timeZone !== preferences.timeZone ||
+      next.hour12 !== preferences.hour12 ||
+      next.dateStyle !== preferences.dateStyle
+    )
+      groups.add("datetime");
+    if (next.useGrouping !== preferences.useGrouping) groups.add("number-format");
+    for (const kind of groups) report(kind);
+  }
+  function changeLocale(next: SupportedLocale) {
+    if (next === supportedLocale) return;
+    const href =
+      routeHref(urlRegistry.web.localeRoot, { locale: next }) +
+      location.href.slice(routeHref(urlRegistry.web.localeRoot, { locale }).length);
+    saveDeviceDisplayPreferences(next);
+    report(next.split("-")[0] === supportedLocale.split("-")[0] ? "region" : "language");
+    void navigate({ href });
+  }
   if (page === settingsDialogItems.preferences.id)
-    return <PersonalPreferences locale={locale} theme={theme} setTheme={setTheme} />;
+    return (
+      <PersonalPreferences
+        locale={locale}
+        theme={theme}
+        setTheme={(next) => {
+          if (next !== theme) {
+            setTheme(next);
+            report("theme");
+          }
+        }}
+        appearance={appearance}
+        onAppearanceChange={updateLayout}
+        appearancePersistent={persistent}
+      />
+    );
   if (page === settingsDialogItems.languageRegion.id)
     return (
       <PersonalLanguageRegion
         locale={locale}
-        languages={urlLocales.map((language) => {
-          const href =
-            routeHref(urlRegistry.web.localeRoot, { locale: language }) +
-            location.href.slice(routeHref(urlRegistry.web.localeRoot, { locale }).length);
-          return (
-            <a
-              key={language}
-              href={href}
-              aria-current={locale === language ? "page" : undefined}
-              onClick={(event) => {
-                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-                event.preventDefault();
-                void navigate({ href });
-              }}
-            >
-              {new Intl.DisplayNames([locale], { type: "language" }).of(language) ?? language}
-            </a>
-          );
-        })}
+        preferences={preferences}
+        onLocaleChange={changeLocale}
+        onPreferenceChange={updateDisplay}
       />
     );
   if (page === settingsDialogItems.currencyFormats.id)
-    return <PersonalCurrencyFormats locale={locale} />;
+    return (
+      <PersonalCurrencyFormats
+        locale={locale}
+        preferences={preferences}
+        onPreferenceChange={updateDisplay}
+      />
+    );
   if (page === settingsDialogItems.aiSettings.id)
     return <AiPreferenceContent locale={locale} session={session} />;
   if (page === settingsDialogItems.usage.id)

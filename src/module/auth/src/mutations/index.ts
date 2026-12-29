@@ -54,4 +54,5 @@ export const useStartSocialSignIn = (scope: QueryScope) =>
   useKitMutation(scope, startSocialSignIn, ["auth"]);
 
 export * from "./connection.contracts.js";
+export * from "./deletion.contracts.js";
 export * from "./mcp.contracts.js";

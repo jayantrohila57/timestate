@@ -2,6 +2,8 @@ import type { UploaderQueueLabelOverrides } from "@timestate/feature-uploader-ki
 
 import { useLocale, useTranslations } from "use-intl";
 
+import { deviceDateTimeFormatter, deviceNumberFormatter } from "@timestate/feature-intl";
+
 export function useUploadQueueLabels(): UploaderQueueLabelOverrides {
   const t = useTranslations("Web.uploadQueue"),
     history = useTranslations("Web.importHistory");
@@ -71,7 +73,7 @@ export function useUploadQueueLabels(): UploaderQueueLabelOverrides {
     attentionCount: (count) => t("attentionCount", { count }),
     encryptedCount: (count) => t("encryptedCount", { count }),
     formatDuration: (milliseconds) => {
-      const format = new Intl.NumberFormat(locale, {
+      const format = deviceNumberFormatter(locale, {
         style: "unit",
         unit: "second",
         unitDisplay: "narrow",
@@ -83,7 +85,7 @@ export function useUploadQueueLabels(): UploaderQueueLabelOverrides {
         : format.format(milliseconds / 1000);
     },
     formatTime: (time) =>
-      new Intl.DateTimeFormat(locale, { dateStyle: "short", timeStyle: "medium" }).format(
+      deviceDateTimeFormatter(locale, { dateStyle: "short", timeStyle: "medium" }).format(
         new Date(time),
       ),
     journalStep: (substep, stage) => {

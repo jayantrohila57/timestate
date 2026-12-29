@@ -38,19 +38,35 @@ const clientInput = z.strictObject({
     );
   }, "Use a native loopback redirect URI"),
 });
-function page(reply: FastifyReply, title: string, body: string, status = 200) {
-  return reply
-    .code(status)
-    .header(
-      "content-security-policy",
-      "default-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
-    )
-    .header("referrer-policy", "no-referrer")
-    .header("cache-control", "no-store")
-    .type("text/html; charset=utf-8")
-    .send(
-      `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)}</title><main><h1>${escapeHtml(title)}</h1>${body}</main></html>`,
-    );
+/** Called only after signed OAuth query validation. Permit the registered native callback
+ * origin in form-action because Chromium checks form redirect destinations too. */
+export function localCallbackOrigin(value: string | null): string | undefined {
+  const parsed = clientInput.shape.redirectUri.safeParse(value);
+  return parsed.success ? new URL(parsed.data).origin : undefined;
+}
+function page(
+  reply: FastifyReply,
+  title: string,
+  body: string,
+  status = 200,
+  callbackOrigins: readonly string[] = [],
+) {
+  return (
+    reply
+      .code(status)
+      .header(
+        "content-security-policy",
+        `default-src 'none'; form-action 'self'${callbackOrigins.map((origin) => ` ${origin}`).join("")}; frame-ancestors 'none'; base-uri 'none'`,
+      )
+      // Chromium emits Origin: null for same-origin form POSTs under no-referrer.
+      // same-origin preserves the strict origin gate while still suppressing external referrers.
+      .header("referrer-policy", "same-origin")
+      .header("cache-control", "no-store")
+      .type("text/html; charset=utf-8")
+      .send(
+        `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)}</title><main><h1>${escapeHtml(title)}</h1>${body}</main></html>`,
+      )
+  );
 }
 export function registerMcpOAuthRoutes(server: FastifyInstance, runtime: TimestateApiRuntime) {
   const apiOrigin = new URL(runtime.env.BETTER_AUTH_URL).origin;
@@ -162,6 +178,15 @@ export function registerMcpOAuthRoutes(server: FastifyInstance, runtime: Timesta
             runtime.env.NODE_ENV === "test"
               ? `<p>Continue to the requested local MCP client.</p><form method="post" action="${path}">${hidden}<p><label>Email <input name="email" type="email" autocomplete="email" required></label></p><p><label>Password <input name="password" type="password" autocomplete="current-password" required></label></p><button type="submit">Sign in</button></form>`
               : `<p>Continue to the requested local MCP client with your configured provider.</p><form method="post" action="${path}">${hidden}${runtime.env.GOOGLE_CLIENT_ID && runtime.env.GOOGLE_CLIENT_SECRET ? '<button name="provider" value="google" type="submit">Continue with Google</button>' : ""} ${runtime.env.GITHUB_CLIENT_ID && runtime.env.GITHUB_CLIENT_SECRET ? '<button name="provider" value="github" type="submit">Continue with GitHub</button>' : ""}</form><p>If no provider is available, sign in to the local Timestate web application and restart authorization.</p>`,
+            200,
+            [
+              ...(runtime.env.GOOGLE_CLIENT_ID && runtime.env.GOOGLE_CLIENT_SECRET
+                ? ["https://accounts.google.com"]
+                : []),
+              ...(runtime.env.GITHUB_CLIENT_ID && runtime.env.GITHUB_CLIENT_SECRET
+                ? ["https://github.com"]
+                : []),
+            ],
           );
         const explanations: Record<string, string> = {
           "mcp:read": "Read records allowed by your account role.",
@@ -172,6 +197,10 @@ export function registerMcpOAuthRoutes(server: FastifyInstance, runtime: Timesta
           reply,
           "Authorize local MCP client",
           `<p>Client ID: ${escapeHtml(params.get("client_id") ?? "")}</p><ul>${scope.map((s) => `<li>${escapeHtml(s)}: ${escapeHtml(explanations[s] ?? s)}</li>`).join("")}</ul><p>This access expires in five minutes, and revoking your session stops access.</p><form method="post" action="${path}">${hidden}<button name="accept" value="true" type="submit">Approve</button> <button name="accept" value="false" type="submit">Deny</button></form>`,
+          200,
+          [localCallbackOrigin(params.get("redirect_uri"))].filter((origin): origin is string =>
+            Boolean(origin),
+          ),
         );
       });
       instance.post(path, async (req, reply) => {
@@ -225,12 +254,40 @@ export function registerMcpOAuthRoutes(server: FastifyInstance, runtime: Timesta
             body: JSON.stringify(body),
           }),
         );
+        const recordConsent = async (location: string | null) => {
+          if (screen !== "consent" || form.get("accept") !== "true" || !location) return;
+          try {
+            const redirect = new URL(location, apiOrigin);
+            const approved = new URLSearchParams(signed).get("redirect_uri");
+            if (!approved) return;
+            const original = new URL(approved);
+            if (
+              redirect.origin !== original.origin ||
+              redirect.pathname !== original.pathname ||
+              !redirect.searchParams.has("code") ||
+              redirect.searchParams.has("error")
+            )
+              return;
+            const actor = await createTimestateRpcContext(runtime, req);
+            if (actor.user)
+              await runtime.auditRecorder.record({
+                actionId: "authorize.deviceauthorization",
+                actorId: actor.user.id,
+                targetType: "auth",
+                metadata: { outcome: "success" },
+              });
+          } catch {
+            runtime.logger.warn("MCP consent activity unavailable");
+          }
+        };
         if (result.status >= 300 && result.status < 400) {
+          await recordConsent(result.headers.get("location"));
           await sendWebResponseToFastify(reply, result);
           return;
         }
         const payload = await result.json().catch(() => null);
         if (result.ok && payload && typeof payload.url === "string" && payload.redirect === true) {
+          await recordConsent(payload.url);
           const responseHeaders = new Headers({
             location: payload.url,
             "cache-control": "no-store",

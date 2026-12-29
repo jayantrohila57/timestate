@@ -1,4 +1,6 @@
-"use client";
+import { deviceDateTimeFormatter } from "@timestate/feature-intl";
+
+("use client");
 
 import { Button } from "@timestate/packages-ui/components/button";
 import {
@@ -51,7 +53,7 @@ export function LibraryFileDetailsDialog({
   const date = visibleFile && new Date(visibleFile.updatedAt);
   const updated =
     date && Number.isFinite(date.getTime())
-      ? new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }).format(date)
+      ? deviceDateTimeFormatter(locale, { dateStyle: "medium", timeStyle: "short" }).format(date)
       : undefined;
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

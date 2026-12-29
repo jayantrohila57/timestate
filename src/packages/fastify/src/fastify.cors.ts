@@ -9,6 +9,10 @@ const allowedRequestHeaders = [
   "timestate-locale",
   "timestate-currency",
   "timestate-timezone",
+  "timestate-hour12",
+  "timestate-date-style",
+  "timestate-number-grouping",
+  "timestate-currency-display",
 ].join(", ");
 
 export type RegisterTimestateBrowserCorsOptions = {

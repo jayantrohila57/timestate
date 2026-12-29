@@ -47,6 +47,18 @@ export const notificationsService = {
     });
     return record ? success(record) : failed("Notification not found", { code: "NOT_FOUND" });
   },
+  async markUnread(ctx: TimestateRpcContext, id: string) {
+    if (!(ctx.user && ctx.permissionPolicy.can(ctx.user, "unread.notification")))
+      return forbiddenResponse(ctx);
+    const record = await repo.markUnread(ctx.database.db, ctx.user.id, id);
+    await audit(ctx, id, "unread.notification", {
+      outcome: record ? "success" : "failed",
+      readAt: record?.readAt ?? null,
+    });
+    return record
+      ? success(record, "Notification marked unread")
+      : failed("Notification not found", { code: "NOT_FOUND" });
+  },
   async markAllRead(ctx: TimestateRpcContext) {
     if (!(ctx.user && ctx.permissionPolicy.can(ctx.user, "readall.notification")))
       return forbiddenResponse(ctx);

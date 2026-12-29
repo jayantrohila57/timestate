@@ -44,6 +44,7 @@ export {
 } from "./db.oauth.schema.js";
 export * as schema from "./db.schema.js";
 export {
+  accountDeletionRequest,
   aiUsageEvent,
   appMeta,
   auditLog,

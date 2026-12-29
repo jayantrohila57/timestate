@@ -1,13 +1,17 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
-import { useLayoutEffect } from "react";
+import { useLayoutEffect, useSyncExternalStore } from "react";
 import { IntlProvider } from "use-intl";
 
 import {
   buildIntlConfigForPreferences,
   buildUseIntlProviderProps,
   defaultLocale,
+  getDevicePreferencesSnapshot,
   isSupportedLocale,
+  parseDeviceDisplayPreferences,
   type SupportedLocale,
+  saveDeviceDisplayPreferences,
+  subscribeDeviceDisplayPreferences,
 } from "@timestate/feature-intl";
 import { urlRegistry } from "@timestate/packages-config/url-registry";
 
@@ -25,7 +29,14 @@ export const Route = createFileRoute("/$locale")({
 
 function LocaleLayout() {
   const { locale } = Route.useParams();
+  const snapshot = useSyncExternalStore(
+    subscribeDeviceDisplayPreferences,
+    getDevicePreferencesSnapshot,
+    () => "",
+  );
   useLayoutEffect(() => {
+    saveDeviceDisplayPreferences(locale as SupportedLocale);
+
     const root = document.documentElement;
     const previousLang = root.lang;
     const previousDir = root.dir;
@@ -37,7 +48,9 @@ function LocaleLayout() {
     };
   }, [locale]);
   const intl = buildUseIntlProviderProps(
-    buildIntlConfigForPreferences({ locale: locale as SupportedLocale }),
+    buildIntlConfigForPreferences(
+      parseDeviceDisplayPreferences(locale as SupportedLocale, snapshot),
+    ),
   );
 
   return (

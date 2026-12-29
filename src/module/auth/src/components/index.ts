@@ -18,6 +18,7 @@ export {
   PersonalRegionalPreference,
   PersonalTheme,
 } from "./personal-appearance.js";
+export { PersonalAccountDeletion } from "./personal-deletion.js";
 export {
   PersonalConnectedAccounts,
   PersonalDeviceAccess,

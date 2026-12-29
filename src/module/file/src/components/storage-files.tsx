@@ -1,5 +1,6 @@
 import type { FileList } from "./file-workspace.js";
 
+import { deviceDateTimeFormatter, deviceNumberFormatter } from "@timestate/feature-intl";
 import { Button } from "@timestate/packages-ui/components/button";
 import { Card } from "@timestate/packages-ui/components/card";
 import { FileType, getFileType } from "@timestate/packages-ui/components/file-type";
@@ -57,8 +58,8 @@ export function PersonalStorageFiles({
     type: labels.storageSortType,
     size: labels.storageSortSize,
   };
-  const number = new Intl.NumberFormat(locale);
-  const date = new Intl.DateTimeFormat(locale, { dateStyle: "medium" });
+  const number = deviceNumberFormatter(locale);
+  const date = deviceDateTimeFormatter(locale, { dateStyle: "medium" });
   return (
     <section className="grid min-w-0 gap-1.5">
       <div className="flex flex-wrap items-center justify-between gap-2">

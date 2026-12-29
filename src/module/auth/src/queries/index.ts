@@ -89,3 +89,5 @@ export * from "./privacy.contracts.js";
 
 export const usePersonalBrowserAccess = (...args: Parameters<typeof browserAccess.query>) =>
   useQuery(browserAccess.query(...args));
+
+export * from "./deletion.contracts.js";

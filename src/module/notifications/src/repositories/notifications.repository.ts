@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 
-import { and, asc, count, desc, eq, gt, isNull, or, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, gt, isNotNull, isNull, or, sql } from "drizzle-orm";
 
 import { type Db, userNotification } from "@timestate/packages-db";
 
@@ -37,12 +37,18 @@ export async function recordNotification(
     .values({ id: randomUUID(), ...input })
     .onConflictDoNothing({ target: [userNotification.ownerId, userNotification.eventKey] });
 }
+export function notificationWhere(ownerId: string, filter: NotificationFilter) {
+  const status = filter.status ?? (filter.unread === "true" ? "unread" : "all");
+  const readWhere = status === "read" ? isNotNull(userNotification.readAt) : undefined;
+  return and(
+    eq(userNotification.ownerId, ownerId),
+    status === "unread" ? isNull(userNotification.readAt) : readWhere,
+    filter.kind ? eq(userNotification.kind, filter.kind) : undefined,
+  );
+}
 export const notificationsRepository = {
   async list(db: Executor, ownerId: string, filter: NotificationFilter) {
-    const where = and(
-      eq(userNotification.ownerId, ownerId),
-      filter.unread === "true" ? isNull(userNotification.readAt) : undefined,
-    );
+    const where = notificationWhere(ownerId, filter);
     const [rows, total] = await Promise.all([
       db
         .select()
@@ -79,6 +85,22 @@ export const notificationsRepository = {
         .update(userNotification)
         .set({ readAt: new Date() })
         .where(and(where, isNull(userNotification.readAt)))
+        .returning()
+    )[0];
+    return output(
+      row ?? (await db.select().from(userNotification).where(where).limit(1))[0] ?? current,
+    );
+  },
+  async markUnread(db: Executor, ownerId: string, id: string) {
+    const where = and(eq(userNotification.ownerId, ownerId), eq(userNotification.id, id));
+    const current = (await db.select().from(userNotification).where(where).limit(1))[0];
+    if (!current) return undefined;
+    if (!current.readAt) return output(current);
+    const row = (
+      await db
+        .update(userNotification)
+        .set({ readAt: null })
+        .where(and(where, isNotNull(userNotification.readAt)))
         .returning()
     )[0];
     return output(

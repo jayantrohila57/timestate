@@ -4,6 +4,7 @@ import { authenticatedProcedure, restRoute, runEnvelope } from "@timestate/packa
 
 import { getAccountDetailsExport } from "../repositories/auth.privacy.repository.js";
 import { accountDetailsExportRecord, privacyInputs } from "../schema/auth.privacy.schema.js";
+import { trackAuth } from "./auth.route-support.js";
 
 const exampleTime = "2026-01-01T00:00:00.000Z";
 
@@ -69,14 +70,17 @@ export function privacyProcedures(baseUrl: string) {
             ) {
               return failed("Access denied", { code: "FORBIDDEN" });
             }
-            const snapshot = await getAccountDetailsExport(
-              context.database.db,
-              context.user.id,
-              mcpResource(baseUrl),
-            );
-            return snapshot
-              ? success(snapshot, "Account details export generated")
-              : failed("Account not found", { code: "NOT_FOUND" });
+            const actorId = context.user.id;
+            return trackAuth(context, "get.accountdetailsexport", async () => {
+              const snapshot = await getAccountDetailsExport(
+                context.database.db,
+                actorId,
+                mcpResource(baseUrl),
+              );
+              return snapshot
+                ? success(snapshot, "Account details export generated")
+                : failed("Account not found", { code: "NOT_FOUND" });
+            });
           },
         ),
       ),

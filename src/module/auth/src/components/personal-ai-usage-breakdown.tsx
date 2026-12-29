@@ -1,5 +1,6 @@
 import { useId } from "react";
 
+import { deviceNumberFormatter } from "@timestate/feature-intl";
 import { Badge } from "@timestate/packages-ui/components/badge";
 
 export type AiUsageBreakdownRow = {
@@ -146,7 +147,7 @@ export function AiUsageBreakdown({
   moduleLabel?: (key: string) => string;
 }) {
   const heading = useId();
-  const number = new Intl.NumberFormat(locale);
+  const number = deviceNumberFormatter(locale);
   const format = (value: number) => number.format(value);
   const groups = groupByModel(rows, locale);
   return (

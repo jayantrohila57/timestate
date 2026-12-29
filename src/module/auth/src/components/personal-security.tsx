@@ -20,7 +20,11 @@ import {
 } from "lucide-react";
 
 import { ActionButton } from "@timestate/feature-action-kit";
-import { getMessages } from "@timestate/feature-intl";
+import {
+  deviceDateTimeFormatter,
+  deviceNumberFormatter,
+  getMessages,
+} from "@timestate/feature-intl";
 import { Badge } from "@timestate/packages-ui/components/badge";
 import { Button } from "@timestate/packages-ui/components/button";
 
@@ -68,7 +72,7 @@ function Summary({
   count: ReactNode;
 }) {
   return (
-    <div className="flex min-w-0 items-center gap-2.5 rounded-md border bg-muted/20 p-3">
+    <div className="flex min-w-0 items-center gap-2.5 rounded-md border bg-muted/15 p-3">
       <span className="grid size-9 shrink-0 place-items-center rounded-md border bg-background text-muted-foreground">
         {icon}
       </span>
@@ -99,7 +103,7 @@ function SecurityRow({
   return (
     <li className="min-w-0 rounded-md border bg-background p-2.5">
       <div className="flex min-w-0 items-start gap-2.5">
-        <span className="grid size-8 shrink-0 place-items-center rounded-md bg-muted/70 text-muted-foreground">
+        <span className="grid size-8 shrink-0 place-items-center rounded-md border bg-muted/50 text-muted-foreground">
           {icon}
         </span>
         <div className="min-w-0 flex-1">
@@ -124,7 +128,7 @@ function Panel({ children, label }: { children: ReactNode; label: string }) {
   return (
     <ul
       aria-label={label}
-      className="grid min-w-0 list-none gap-1.5 rounded-lg border bg-muted/15 p-1.5"
+      className="grid min-w-0 list-none gap-1.5 rounded-md border bg-muted/15 p-1.5"
     >
       {children}
     </ul>
@@ -144,7 +148,7 @@ export function PersonalSignInMethods({
     { id: "google", name: "Google", detail: labels.googleDetail },
     { id: "github", name: "GitHub", detail: labels.githubDetail },
   ] as const;
-  const format = new Intl.NumberFormat(locale);
+  const format = deviceNumberFormatter(locale);
   const enabled = methods.filter(({ id }) => availability[id]).length;
   return (
     <div className="grid min-w-0 gap-2.5" data-security-methods>
@@ -194,8 +198,8 @@ export function PersonalConnectedAccounts({
     { id: "google", name: "Google", detail: labels.googleDetail },
     { id: "github", name: "GitHub", detail: labels.githubDetail },
   ] as const;
-  const date = new Intl.DateTimeFormat(locale, { dateStyle: "medium" });
-  const count = new Intl.NumberFormat(locale).format(accounts.length);
+  const date = deviceDateTimeFormatter(locale, { dateStyle: "medium" });
+  const count = deviceNumberFormatter(locale).format(accounts.length);
   return (
     <div className="grid min-w-0 gap-2.5" data-security-connections>
       <Summary
@@ -277,13 +281,13 @@ export function PersonalMcpApplications({
   pending?: boolean;
 }) {
   const { AuthSections: section, AuthSecurity: labels } = getMessages(locale);
-  const date = new Intl.DateTimeFormat(locale, { dateStyle: "medium" });
+  const date = deviceDateTimeFormatter(locale, { dateStyle: "medium" });
   const scopeNames = {
     "mcp:read": labels.scopeRead,
     "mcp:write": labels.scopeWrite,
     "mcp:admin": labels.scopeAdmin,
   };
-  const count = new Intl.NumberFormat(locale).format(grants.length);
+  const count = deviceNumberFormatter(locale).format(grants.length);
   return (
     <div className="grid min-w-0 gap-2.5" data-security-mcp-apps>
       <Summary
@@ -381,7 +385,7 @@ export function PersonalMcpOverview({
           </Badge>
         }
       />
-      <section className="grid gap-2 rounded-lg border bg-muted/15 p-3">
+      <section className="grid gap-2 rounded-md border bg-muted/15 p-3">
         <h3 className="text-sm font-medium">{labels.mcpEndpoint}</h3>
         {overview.endpoint ? (
           <div className="rounded-md border bg-background p-2.5 text-xs">
@@ -435,9 +439,9 @@ export function PersonalDeviceAccess({
         icon={<Monitor aria-hidden className="size-5" />}
         title={labels.browserSessions}
         detail={section.sessionsDescription}
-        count={new Intl.NumberFormat(locale).format(sessionCount)}
+        count={deviceNumberFormatter(locale).format(sessionCount)}
       />
-      <div className="grid gap-1.5 rounded-lg border bg-muted/15 p-1.5">
+      <div className="grid gap-1.5 rounded-md border bg-muted/15 p-1.5">
         <div className="grid gap-2 rounded-md border bg-background p-3">
           <div className="flex items-start gap-2">
             <Monitor aria-hidden className="mt-0.5 size-4 shrink-0 text-muted-foreground" />

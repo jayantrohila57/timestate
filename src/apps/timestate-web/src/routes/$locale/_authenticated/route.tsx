@@ -45,6 +45,7 @@ import {
   authSessionQueryOptions,
   clearAuthCache,
 } from "@/lib/auth-query";
+import { BrowserAppearanceProvider, useBrowserAppearance } from "@/lib/browser-appearance";
 import {
   LibraryFooterNavigation,
   LibraryNavigation,
@@ -130,9 +131,11 @@ function AuthenticatedLayout() {
             accept: importFileLimits.accept,
           }}
         >
-          <SettingsDialogProvider>
-            <AuthenticatedShell />
-          </SettingsDialogProvider>
+          <BrowserAppearanceProvider actorId={session.id}>
+            <SettingsDialogProvider>
+              <AuthenticatedShell />
+            </SettingsDialogProvider>
+          </BrowserAppearanceProvider>
         </UploaderQueueProvider>
       </UploaderProvider>
     </UrlPresentationProvider>
@@ -140,6 +143,7 @@ function AuthenticatedLayout() {
 }
 
 function AuthenticatedShell() {
+  const { appearance, updateAppearance } = useBrowserAppearance();
   const common = useTranslations("Common");
   const labels = useTranslations("Shell");
   const nav = useTranslations("Web.nav");
@@ -256,6 +260,8 @@ function AuthenticatedShell() {
   return (
     <>
       <ApplicationShell
+        sidebarOpen={appearance.sidebarOpen}
+        onSidebarOpenChange={(sidebarOpen) => updateAppearance({ sidebarOpen })}
         brand={common("appName")}
         title={title}
         backNavigation={{

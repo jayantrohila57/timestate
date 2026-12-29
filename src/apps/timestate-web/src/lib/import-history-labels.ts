@@ -23,9 +23,12 @@ export function useImportHistoryLabels(): ImportHistoryLabels {
     finished: (count, total) => t("finished", { count, total }),
     status: (status) => t(`status.${status}`),
     stage: (stage) => t(`stage.${stage}`),
-    date: (date) => format.dateTime(new Date(date), { dateStyle: "medium", timeStyle: "short" }),
+    date: (date) => format.dateTime(new Date(date), "dateTime"),
     bytes: (received, total) =>
-      t("bytes", { received: format.number(received), total: format.number(total) }),
+      t("bytes", {
+        received: format.number(received, "decimal"),
+        total: format.number(total, "decimal"),
+      }),
     category: (key) => (categories.has(key) ? categories(key) : key),
     reason: (reason) => (t.has(`reason.${reason}`) ? t(`reason.${reason}`) : t("reason.unknown")),
   };

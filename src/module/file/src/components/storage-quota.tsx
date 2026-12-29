@@ -1,5 +1,6 @@
 import type { StorageQuota, StorageQuotaSegment } from "../schema/file.schema.js";
 
+import { deviceNumberFormatter } from "@timestate/feature-intl";
 import { Card } from "@timestate/packages-ui/components/card";
 import { FileType } from "@timestate/packages-ui/components/file-type";
 import { QuotaAllowance } from "@timestate/packages-ui/components/quota-allowance";
@@ -12,7 +13,7 @@ export function formatStorageBytes(value: number, locale: string) {
     ["byte", 1],
   ] as const;
   const [unit, divisor] = units.find(([, size]) => value >= size) ?? units[3];
-  return new Intl.NumberFormat(locale, {
+  return deviceNumberFormatter(locale, {
     style: "unit",
     unit,
     unitDisplay: "short",
@@ -167,7 +168,7 @@ export function PersonalStorageCategoryBreakdown({
   labels: StorageQuotaLabels;
   byType?: boolean;
 }) {
-  const number = new Intl.NumberFormat(locale);
+  const number = deviceNumberFormatter(locale);
   const format = (bytes: number) => formatStorageBytes(bytes, locale);
   const segments = displaySegments(quota, labels, byType);
   return (

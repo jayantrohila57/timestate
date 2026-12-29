@@ -1,4 +1,4 @@
-import { and, count, desc, eq, gte, lte, sql } from "drizzle-orm";
+import { and, count, desc, eq, gte, inArray, lte, sql } from "drizzle-orm";
 
 import { auditLog, type Db } from "@timestate/packages-db";
 
@@ -31,11 +31,12 @@ function output(row: Row) {
   });
 }
 export const activityRepository = {
-  async list(db: Db, filter: ActivityFilter, actorId?: string) {
+  async list(db: Db, filter: ActivityFilter, actorId?: string, actionIds?: readonly string[]) {
     const effectiveActor = actorId ?? filter.actorId;
     const where = and(
       effectiveActor ? eq(auditLog.actorId, effectiveActor) : undefined,
       filter.actionId ? eq(auditLog.actionId, filter.actionId) : undefined,
+      actionIds ? inArray(auditLog.actionId, [...actionIds]) : undefined,
       filter.outcome ? sql`${auditLog.metadata}->>'outcome' = ${filter.outcome}` : undefined,
       filter.from ? gte(auditLog.occurredAt, new Date(filter.from)) : undefined,
       filter.to ? lte(auditLog.occurredAt, new Date(filter.to)) : undefined,

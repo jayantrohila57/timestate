@@ -1,6 +1,6 @@
 import type { personalProfile, personalSessions } from "../schema/auth.personal.schema.js";
 
-import { Monitor, ShieldCheck, Smartphone } from "lucide-react";
+import { Monitor, ShieldCheck } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { z } from "zod";
 
@@ -8,7 +8,11 @@ import { ActionKit } from "@timestate/feature-action-kit";
 import { PasswordField, TextField } from "@timestate/feature-field-kit";
 import { FormKit } from "@timestate/feature-form-kit";
 import { FormBody, FormFooter, FormSection, FormShell } from "@timestate/feature-form-kit/layout";
-import { getMessages } from "@timestate/feature-intl";
+import {
+  deviceDateTimeFormatter,
+  deviceNumberFormatter,
+  getMessages,
+} from "@timestate/feature-intl";
 import { Avatar, AvatarFallback } from "@timestate/packages-ui/components/avatar";
 import { Badge } from "@timestate/packages-ui/components/badge";
 import {
@@ -96,7 +100,9 @@ export function PersonalOverview({
               },
               {
                 label: labels.created,
-                value: new Date(profile.createdAt).toLocaleDateString(locale),
+                value: deviceDateTimeFormatter(locale, { dateStyle: "medium" }).format(
+                  new Date(profile.createdAt),
+                ),
               },
               {
                 label: getMessages(locale).AuthSections.permissions,
@@ -148,8 +154,10 @@ export function PersonalProfile({
         {({ control }) => (
           <>
             <div className="space-y-4 min-w-0">
-              <ProfileIdentity profile={profile} locale={locale} />
-              <FormBody>
+              <div className="rounded-md border bg-muted/15 p-3">
+                <ProfileIdentity profile={profile} locale={locale} />
+              </div>
+              <FormBody className="rounded-md border bg-muted/15 p-3">
                 <FormSection
                   title={<span className="sr-only">{labels.profile}</span>}
                   className="gap-0"
@@ -171,7 +179,9 @@ export function PersonalProfile({
                   <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-3 text-xs">
                     <span className="text-muted-foreground">{labels.created}</span>
                     <time dateTime={profile.createdAt}>
-                      {new Date(profile.createdAt).toLocaleDateString(locale)}
+                      {deviceDateTimeFormatter(locale, { dateStyle: "medium" }).format(
+                        new Date(profile.createdAt),
+                      )}
                     </time>
                   </div>
                 </FormSection>
@@ -225,7 +235,7 @@ export function PersonalSessions({
         description={labels.sessionsDescription}
         actions={
           <Badge variant="outline" className="tabular-nums">
-            {new Intl.NumberFormat(locale).format(sessions.length)}
+            {deviceNumberFormatter(locale).format(sessions.length)}
           </Badge>
         }
         className="gap-2 rounded-md border bg-muted/15 p-3"
@@ -276,13 +286,19 @@ export function PersonalSessions({
                       <span>
                         {labels.lastActive}{" "}
                         <time dateTime={item.updatedAt}>
-                          {new Date(item.updatedAt).toLocaleString(locale)}
+                          {deviceDateTimeFormatter(locale, {
+                            dateStyle: "medium",
+                            timeStyle: "short",
+                          }).format(new Date(item.updatedAt))}
                         </time>
                       </span>
                       <span>
                         {labels.expires}{" "}
                         <time dateTime={item.expiresAt}>
-                          {new Date(item.expiresAt).toLocaleString(locale)}
+                          {deviceDateTimeFormatter(locale, {
+                            dateStyle: "medium",
+                            timeStyle: "short",
+                          }).format(new Date(item.expiresAt))}
                         </time>
                       </span>
                     </div>
@@ -333,19 +349,6 @@ export function PersonalSessions({
             />
           </div>
         )}
-      </FormSection>
-      <FormSection
-        title={
-          <span className="flex items-center gap-2">
-            <Smartphone aria-hidden className="size-4 shrink-0 text-muted-foreground" />
-            {securityLabels.deviceAuthorization}
-          </span>
-        }
-        description={securityLabels.deviceAuthorizationDescription}
-        actions={<Badge variant="secondary">{securityLabels.comingSoon}</Badge>}
-        className="gap-1 rounded-md border bg-muted/15 p-3"
-      >
-        <p className="text-xs text-muted-foreground">{securityLabels.deferredDescription}</p>
       </FormSection>
     </FormShell>
   );

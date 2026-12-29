@@ -5,6 +5,7 @@ import { rpcBase } from "@timestate/packages-rpc";
 import { type CreateAuthRpcRouterOptions, createAuthService } from "../services/auth.service.js";
 import { aiProcedures } from "./auth.ai-procedures.js";
 import { connectionProcedures } from "./auth.connection-procedures.js";
+import { accountDeletionProcedures } from "./auth.deletion-procedures.js";
 import { authMutationProcedures } from "./auth.mutation-procedures.js";
 import { personalProcedures } from "./auth.personal-procedures.js";
 import { privacyProcedures } from "./auth.privacy-procedures.js";
@@ -24,6 +25,7 @@ export function createAuthRpcRouter(
     ...securityProcedures(baseUrl),
     ...connectionProcedures(auth, baseUrl, options),
     ...privacyProcedures(baseUrl),
+    ...accountDeletionProcedures(auth, baseUrl, options),
     ...aiProcedures(),
   });
 }

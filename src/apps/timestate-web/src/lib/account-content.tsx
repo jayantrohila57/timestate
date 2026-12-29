@@ -11,12 +11,18 @@ import {
   useSettingsDialog,
 } from "@timestate/feature-shell-kit";
 import {
+  activityActionLabel,
+  activityFilterForSelection,
   PersonalActivityDetail,
+  PersonalActivityFilters,
+  PersonalActivityHeatmap,
   PersonalActivityList,
   useActivityGet,
   useActivityList,
+  useActivityStats,
 } from "@timestate/module-activity/client";
 import {
+  PersonalAccountDeletion,
   PersonalConnectedAccounts,
   PersonalDeviceAccess,
   PersonalMcpApplications,
@@ -25,14 +31,17 @@ import {
   PersonalProfile,
   PersonalSessions,
   PersonalSignInMethods,
+  useAccountDeletion,
   useAccountDetailsExport,
   useAuthProviders,
+  useCancelAccountDeletion,
   useConnectedAccounts,
   useDeviceAuthorizations,
   useMcpOverview,
   usePersonalBrowserAccess,
   usePersonalProfile,
   usePersonalSessions,
+  useRequestAccountDeletion,
   useRevokeMcpAuthorization,
   useRevokeOtherPersonalSessions,
   useRevokePersonalSession,
@@ -41,10 +50,13 @@ import {
   useUpdatePersonalProfile,
 } from "@timestate/module-auth/client";
 import {
+  type NotificationKind,
+  type NotificationStatus,
   PersonalNotifications,
   useNotificationList,
   useNotificationMarkAllRead,
   useNotificationMarkRead,
+  useNotificationMarkUnread,
   useNotificationUnreadCount,
 } from "@timestate/module-notifications/client";
 import { settingsDialogItems } from "@timestate/packages-config/url-registry";
@@ -83,8 +95,31 @@ export function AccountActivityListContent({
 }: AccountContentProps & { onActivity?: (id: string) => void }) {
   const t = useTranslations("AuthSections");
   const [offset, setOffset] = useState(0);
-  const query = useActivityList(authScope(locale as SupportedLocale, session.id), {
-    query: { limit: 25, offset },
+  const [selection, setSelection] = useState<string | undefined>();
+  const [outcome, setOutcome] = useState<"success" | "failed" | "error" | undefined>();
+  const [day, setDay] = useState<string | undefined>();
+  const [range] = useState(() => {
+    const to = new Date();
+    to.setUTCHours(23, 59, 59, 999);
+    const from = new Date(to);
+    from.setUTCHours(0, 0, 0, 0);
+    from.setUTCDate(from.getUTCDate() - 90);
+    return { from: from.toISOString(), to: to.toISOString() };
+  });
+  const scope = authScope(locale as SupportedLocale, session.id);
+  const stats = useActivityStats(scope, {
+    query: { ...range, bucket: "day" },
+    params: {},
+    body: {},
+  });
+  const query = useActivityList(scope, {
+    query: {
+      limit: 25,
+      offset,
+      ...activityFilterForSelection(selection),
+      ...(outcome ? { outcome } : {}),
+      ...(day ? { from: `${day}T00:00:00.000Z`, to: `${day}T23:59:59.999Z` } : {}),
+    },
     params: {},
     body: {},
   });
@@ -93,34 +128,65 @@ export function AccountActivityListContent({
   else if (query.isError) state = "error";
   else if (query.data?.total) state = "data";
   return (
-    <ShellSectionState
-      state={state}
-      empty={
-        <ShellPageEmptyState
-          title={t("activityEmptyTitle")}
-          description={t("activityEmptyDescription")}
-        />
-      }
-    >
-      {query.data && (
-        <PersonalActivityList
-          data={query.data}
+    <div className="grid gap-3 min-w-0">
+      {stats.data && (
+        <PersonalActivityHeatmap
+          data={stats.data}
           locale={locale}
-          onPageChange={setOffset}
-          renderLink={(item) => (
-            <Button
-              type="button"
-              variant="link"
-              className="h-auto min-w-0 whitespace-normal break-words p-0 text-start"
-              title={item.actionId}
-              onClick={() => onActivity?.(item.id)}
-            >
-              {item.actionId}
-            </Button>
-          )}
+          selectedDate={day}
+          onDateChange={(date) => {
+            setDay(date);
+            setOffset(0);
+          }}
         />
       )}
-    </ShellSectionState>
+      <PersonalActivityFilters
+        locale={locale}
+        actionId={selection}
+        outcome={outcome}
+        onActionIdChange={(value) => {
+          setSelection(value);
+          setOffset(0);
+        }}
+        onOutcomeChange={(value) => {
+          setOutcome(value);
+          setOffset(0);
+        }}
+        onRefresh={() => {
+          void query.refetch();
+          void stats.refetch();
+        }}
+        refreshing={query.isFetching || stats.isFetching}
+      />
+      <ShellSectionState
+        state={state}
+        empty={
+          <ShellPageEmptyState
+            title={t("activityEmptyTitle")}
+            description={t("activityEmptyDescription")}
+          />
+        }
+      >
+        {query.data && (
+          <PersonalActivityList
+            data={query.data}
+            locale={locale}
+            onPageChange={setOffset}
+            renderLink={(item) => (
+              <Button
+                type="button"
+                variant="link"
+                className="h-auto min-w-0 whitespace-normal break-words p-0 text-start"
+                title={item.actionId}
+                onClick={() => onActivity?.(item.id)}
+              >
+                {activityActionLabel(item.actionId, locale)}
+              </Button>
+            )}
+          />
+        )}
+      </ShellSectionState>
+    </div>
   );
 }
 
@@ -147,16 +213,18 @@ export function AccountActivityDetailContent({
 
 export function AccountNotificationsContent({ locale, session }: AccountContentProps) {
   const t = useTranslations("AuthSections");
-  const [offset, setOffset] = useState(0),
-    [unread, setUnread] = useState(false);
+  const [offset, setOffset] = useState(0);
+  const [status, setStatus] = useState<NotificationStatus>("all");
+  const [kind, setKind] = useState<NotificationKind | "all">("all");
   const scope = authScope(locale as SupportedLocale, session.id);
   const query = useNotificationList(scope, {
-    query: { limit: 25, offset, ...(unread ? { unread: "true" as const } : {}) },
+    query: { limit: 25, offset, status, ...(kind !== "all" ? { kind } : {}) },
     params: {},
     body: {},
   });
   const count = useNotificationUnreadCount(scope, { query: {}, params: {}, body: {} });
   const mark = useNotificationMarkRead(scope),
+    unread = useNotificationMarkUnread(scope),
     all = useNotificationMarkAllRead(scope);
   let state: "loading" | "error" | "empty" | "data" = "empty";
   if (query.isPending || count.isPending) state = "loading";
@@ -174,16 +242,24 @@ export function AccountNotificationsContent({ locale, session }: AccountContentP
             />
           }
           unreadCount={count.data.count}
-          unreadOnly={unread}
-          onUnreadOnly={(value) => {
-            setUnread(value);
+          status={status}
+          kind={kind}
+          onStatusChange={(value) => {
+            setStatus(value);
             setOffset(0);
           }}
-          pending={mark.isPending || all.isPending}
+          onKindChange={(value) => {
+            setKind(value);
+            setOffset(0);
+          }}
+          pending={mark.isPending || unread.isPending || all.isPending}
           onRead={(id) => mark.mutateAsync({ query: {}, params: { id }, body: {} })}
+          onMarkUnread={(id) => unread.mutateAsync({ query: {}, params: { id }, body: {} })}
           onReadAll={() => all.mutateAsync({ query: {}, params: {}, body: {} })}
           onPageChange={setOffset}
           locale={locale}
+          refreshing={query.isFetching || count.isFetching}
+          onRefresh={() => Promise.all([query.refetch(), count.refetch()])}
         />
       )}
     </ShellSectionState>
@@ -387,6 +463,28 @@ export function AccountPrivacyContent({ locale, session }: AccountContentProps) 
   );
 }
 
+export function AccountDeletionContent({ locale, session }: AccountContentProps) {
+  const scope = authScope(locale as SupportedLocale, session.id);
+  const query = useAccountDeletion(scope);
+  const request = useRequestAccountDeletion(scope),
+    cancel = useCancelAccountDeletion(scope);
+  return (
+    <ShellSectionState state={dataState(query)}>
+      {query.data && (
+        <PersonalAccountDeletion
+          locale={locale}
+          data={query.data}
+          pending={request.isPending || cancel.isPending}
+          onRequest={(confirmation) =>
+            request.mutateAsync({ query: {}, params: {}, body: { confirmation } })
+          }
+          onCancel={(id) => cancel.mutateAsync({ query: {}, params: { id }, body: {} })}
+        />
+      )}
+    </ShellSectionState>
+  );
+}
+
 /** Reuses the same query/mutation orchestration as the direct owner-scoped pages. */
 export function AccountDialogContent({
   page,
@@ -404,6 +502,7 @@ export function AccountDialogContent({
   const t = useTranslations();
   const props = { locale, session };
   if (page === settingsDialogItems.profile.id) return <AccountProfileContent {...props} />;
+  if (page === settingsDialogItems.accountDeletion.id) return <AccountDeletionContent {...props} />;
   if (page === settingsDialogItems.accountActivity.id)
     return (
       <div className="grid min-w-0 gap-3">

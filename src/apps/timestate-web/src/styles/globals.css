@@ -253,3 +253,35 @@
   min-block-size: 0;
   flex: 1 1 0%;
 }
+
+/* Account/browser appearance. Default compact spacing matches the original Mira layout.
+ * Relative root sizes preserve the browser's own font and zoom preferences. */
+:root[data-timestate-zoom="90"] {
+  font-size: 90%;
+}
+:root[data-timestate-zoom="110"] {
+  font-size: 110%;
+}
+:root[data-timestate-zoom="125"] {
+  font-size: 125%;
+}
+:root[data-timestate-density="comfortable"] {
+  --spacing: 0.275rem;
+}
+:root[data-timestate-density="comfortable"]
+  .app-shell-sidebar[data-state="expanded"]
+  :is(
+    .shell-nav-link,
+    .shell-nav-group-items > a,
+    .shell-nav-children > a,
+    .shell-nav-single > a,
+    .shell-nav-expandable-row
+  ) {
+  min-height: 2rem;
+}
+:root[data-timestate-density="comfortable"]
+  .app-shell-sidebar[data-state="expanded"]
+  .shell-nav-expandable-row
+  > button {
+  min-height: 2rem;
+}

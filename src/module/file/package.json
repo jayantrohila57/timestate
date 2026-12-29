@@ -56,7 +56,8 @@
     "@timestate/module-upload": "workspace:*",
     "@timestate/packages-ui": "workspace:*",
     "@timestate/feature-form-kit": "workspace:*",
-    "@timestate/feature-field-kit": "workspace:*"
+    "@timestate/feature-field-kit": "workspace:*",
+    "@timestate/feature-intl": "workspace:*"
   },
   "devDependencies": {
     "@timestate/packages-typescript-config": "workspace:*",

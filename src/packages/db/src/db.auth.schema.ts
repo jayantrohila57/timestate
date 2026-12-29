@@ -84,6 +84,16 @@ export const authVerification = pgTable(
   (table) => [index("verification_identifier_idx").on(table.identifier)],
 );
 
+/** Durable account-erasure request only. No row here schedules or executes a purge. */
+export const accountDeletionRequest = pgTable("account_deletion_request", {
+  ownerId: text("owner_id")
+    .primaryKey()
+    .references(() => authUser.id, { onDelete: "cascade" }),
+  id: text("id").notNull().unique(),
+  requestedAt: timestamp("requested_at", { withTimezone: true, mode: "date" }).notNull(),
+  canceledAt: timestamp("canceled_at", { withTimezone: true, mode: "date" }),
+});
+
 export const authUserRelations = relations(authUser, ({ many }) => ({
   sessions: many(authSession),
   accounts: many(authAccount),

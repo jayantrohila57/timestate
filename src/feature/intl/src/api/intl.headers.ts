@@ -16,6 +16,10 @@ export const timestateLocaleHeader = "timestate-locale";
 /** Optional display overrides — must not change domain transaction currency on records. */
 export const timestateCurrencyHeader = "timestate-currency";
 export const timestateTimeZoneHeader = "timestate-timezone";
+export const timestateHour12Header = "timestate-hour12";
+export const timestateDateStyleHeader = "timestate-date-style";
+export const timestateGroupingHeader = "timestate-number-grouping";
+export const timestateCurrencyDisplayHeader = "timestate-currency-display";
 
 function normalizeLocaleTag(raw: string): string {
   return raw.trim().replace(/_/g, "-");
@@ -68,12 +72,26 @@ export function resolveDisplayPreferencesFromHeaders(
   const currency = headers[timestateCurrencyHeader]?.trim().toUpperCase();
   const timeZone = headers[timestateTimeZoneHeader]?.trim();
 
-  if (currency) {
-    draft.currency = currency;
-  }
-  if (timeZone) {
-    draft.timeZone = timeZone;
-  }
+  const setOverride = <K extends Exclude<keyof DisplayPreferences, "locale">>(
+    key: K,
+    value: unknown,
+  ) => {
+    const parsed = displayPreferencesSchema.safeParse({ ...draft, [key]: value });
+    // Malformed display headers must not fail API operations.
+    if (parsed.success) Object.assign(draft, parsed.data);
+  };
+  const bool = (value: string | undefined) => {
+    if (value === "true") return true;
+    if (value === "false") return false;
+    return undefined;
+  };
+
+  if (currency) setOverride("currency", currency);
+  if (timeZone) setOverride("timeZone", timeZone);
+  setOverride("hour12", bool(headers[timestateHour12Header]));
+  setOverride("dateStyle", headers[timestateDateStyleHeader]);
+  setOverride("useGrouping", bool(headers[timestateGroupingHeader]));
+  setOverride("currencyDisplay", headers[timestateCurrencyDisplayHeader]);
 
   return displayPreferencesSchema.parse(draft);
 }
@@ -91,5 +109,11 @@ export function buildTimestateRequestHeaders(
   if (preferences.timeZone) {
     headers[timestateTimeZoneHeader] = preferences.timeZone;
   }
+  if (preferences.hour12 !== undefined) headers[timestateHour12Header] = String(preferences.hour12);
+  if (preferences.dateStyle) headers[timestateDateStyleHeader] = preferences.dateStyle;
+  if (preferences.useGrouping !== undefined)
+    headers[timestateGroupingHeader] = String(preferences.useGrouping);
+  if (preferences.currencyDisplay)
+    headers[timestateCurrencyDisplayHeader] = preferences.currencyDisplay;
   return headers;
 }

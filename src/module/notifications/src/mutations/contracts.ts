@@ -19,3 +19,10 @@ export const markAllRead = defineMutationProcedure(
   notificationInputs.markAllRead,
   countData,
 );
+
+export const markUnread = defineMutationProcedure(
+  "notifications",
+  "notifications/markUnread",
+  notificationInputs.markUnread,
+  notificationRecord,
+);

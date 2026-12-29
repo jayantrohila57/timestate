@@ -148,6 +148,13 @@
       "when": 1798535177096,
       "tag": "0020_account_provider_identity_unique",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1798536241532,
+      "tag": "0021_account_deletion_request",
+      "breakpoints": true
     }
   ]
 }

@@ -1,6 +1,6 @@
 import { type QueryScope, useKitMutation } from "@timestate/feature-query-kit";
 
-import { markAllRead, markRead } from "./contracts.js";
+import { markAllRead, markRead, markUnread } from "./contracts.js";
 
 export const useMarkReadMutation = (scope: QueryScope) =>
   useKitMutation(scope, markRead, ["notifications", "activity", "stats"]);
@@ -14,3 +14,7 @@ export const useNotificationMarkRead = useMarkReadMutation;
 
 export const callNotificationMarkAllRead = markAllRead.callEnvelope;
 export const useNotificationMarkAllRead = useMarkAllReadMutation;
+
+export const useNotificationMarkUnread = (scope: QueryScope) =>
+  useKitMutation(scope, markUnread, ["notifications", "activity", "stats"]);
+export const callNotificationMarkUnread = markUnread.callEnvelope;

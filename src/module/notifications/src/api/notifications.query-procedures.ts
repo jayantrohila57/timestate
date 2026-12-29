@@ -29,7 +29,10 @@ export function notificationsQueryProcedures() {
           { procedure: "notifications.list" },
           notificationInputs.list,
           input,
-          (req) => notificationsService.list(context, notificationFilter.parse(req.query)),
+          (req) => {
+            context.resHeaders?.set("cache-control", "no-store");
+            return notificationsService.list(context, notificationFilter.parse(req.query));
+          },
         ),
       ),
     unreadCount: authenticatedProcedure
@@ -49,7 +52,10 @@ export function notificationsQueryProcedures() {
           { procedure: "notifications.unreadCount" },
           notificationInputs.unreadCount,
           input,
-          () => notificationsService.count(context),
+          () => {
+            context.resHeaders?.set("cache-control", "no-store");
+            return notificationsService.count(context);
+          },
         ),
       ),
   };

@@ -44,6 +44,14 @@ export const notificationActions = defineModuleActions("notifications", [
     },
   },
   {
+    id: "unread.notification",
+    name: "Mark notification unread",
+    description: "Mark own notification unread",
+    resource: "notification",
+    operation: "unread",
+    audit: true,
+  },
+  {
     id: "readall.notification",
     name: "Mark all notifications read",
     description: "Mark all own notifications read",

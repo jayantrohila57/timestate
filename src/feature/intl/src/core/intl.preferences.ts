@@ -17,9 +17,27 @@ import { getRegionalLocaleProfile, type IntlConfig } from "./intl.profile.js";
  */
 export const displayPreferencesSchema = z.object({
   locale: supportedLocaleSchema,
-  currency: z.string().length(3).optional(),
-  timeZone: z.string().min(1).optional(),
+  currency: z
+    .string()
+    .regex(/^[A-Z]{3}$/u)
+    .optional(),
+  timeZone: z
+    .string()
+    .min(1)
+    .max(100)
+    .refine((zone) => {
+      try {
+        new Intl.DateTimeFormat("en", { timeZone: zone });
+        return true;
+      } catch {
+        return false;
+      }
+    }, "Invalid time zone")
+    .optional(),
   hour12: z.boolean().optional(),
+  dateStyle: z.enum(["short", "medium", "long"]).optional(),
+  useGrouping: z.boolean().optional(),
+  currencyDisplay: z.enum(["symbol", "code", "name"]).optional(),
 });
 
 export type DisplayPreferences = z.infer<typeof displayPreferencesSchema>;
@@ -30,7 +48,7 @@ export function defaultDisplayPreferences(locale: SupportedLocale): DisplayPrefe
 
 function applyFormatOverrides(
   base: IntlFormatPresets,
-  options: { currency: string; hour12?: boolean | undefined },
+  options: Omit<DisplayPreferences, "locale"> & { currency: string },
 ): IntlFormatPresets {
   const formats: IntlFormatPresets = {};
   if (base.dateTime) {
@@ -44,7 +62,29 @@ function applyFormatOverrides(
   if (currencyPreset) {
     formats.number = {
       ...formats.number,
-      [formatPresetNames.currency]: { ...currencyPreset, currency: options.currency },
+      [formatPresetNames.currency]: {
+        ...currencyPreset,
+        currency: options.currency,
+        ...(options.currencyDisplay ? { currencyDisplay: options.currencyDisplay } : {}),
+      },
+    };
+  }
+
+  if (options.useGrouping !== undefined && formats.number) {
+    formats.number = Object.fromEntries(
+      Object.entries(formats.number).map(([name, preset]) => [
+        name,
+        { ...preset, useGrouping: options.useGrouping },
+      ]),
+    );
+  }
+
+  if (options.dateStyle && formats.dateTime) {
+    formats.dateTime = {
+      ...formats.dateTime,
+      [formatPresetNames.dateShort]: { dateStyle: options.dateStyle },
+      [formatPresetNames.dateMedium]: { dateStyle: options.dateStyle },
+      [formatPresetNames.dateTime]: { dateStyle: options.dateStyle, timeStyle: "short" },
     };
   }
 
@@ -52,7 +92,7 @@ function applyFormatOverrides(
     const dateTime = { ...formats.dateTime };
     for (const key of Object.keys(dateTime)) {
       const preset = dateTime[key];
-      if (preset && "hour" in preset) {
+      if (preset && ("hour" in preset || "timeStyle" in preset)) {
         dateTime[key] = { ...preset, hour12: options.hour12 };
       }
     }
@@ -73,6 +113,6 @@ export function buildIntlConfigForPreferences(input: DisplayPreferences): IntlCo
     locale: profile.locale,
     messages: getMessages(profile.locale),
     timeZone,
-    formats: applyFormatOverrides(baseFormats, { currency, hour12: prefs.hour12 }),
+    formats: applyFormatOverrides(baseFormats, { ...prefs, currency }),
   };
 }

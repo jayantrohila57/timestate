@@ -67,6 +67,9 @@ export type ApplicationShellProps = {
   children: ReactNode;
   labels?: typeof defaultLabels;
   direction?: "ltr" | "rtl";
+  /** Optional controlled desktop sidebar state; compact/mobile sheet state stays local. */
+  sidebarOpen?: boolean;
+  onSidebarOpenChange?: (open: boolean) => void;
 };
 
 function SidebarBrand({ brand }: { brand: string }) {
@@ -147,6 +150,8 @@ export function ApplicationShell({
   children,
   labels = defaultLabels,
   direction = "ltr",
+  sidebarOpen,
+  onSidebarOpenChange,
 }: ApplicationShellProps) {
   const { theme, setTheme } = useShellTheme();
   const navigating = useDocumentNavigationPending();
@@ -157,7 +162,12 @@ export function ApplicationShell({
   );
 
   return (
-    <ShellKit.Provider className="app-shell app-protected-shell" sidebarWidth="14rem">
+    <ShellKit.Provider
+      className="app-shell app-protected-shell"
+      sidebarWidth="14rem"
+      {...(sidebarOpen === undefined ? {} : { open: sidebarOpen })}
+      {...(onSidebarOpenChange ? { onOpenChange: onSidebarOpenChange } : {})}
+    >
       <ShellKit.Sidebar
         variant="inset"
         collapsible="icon"

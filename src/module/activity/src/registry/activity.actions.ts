@@ -43,5 +43,19 @@ export const activityActions = defineModuleActions("activity", [
       rpcPath: ["stats", "activities"],
     },
   },
+  {
+    id: "report.preferencechange",
+    name: "Report browser preference change",
+    description:
+      "Record the authenticated actor's browser-reported preference change, without preference values",
+    resource: "preferencechange",
+    operation: "report",
+    audit: true,
+  },
 ]);
-export const activityActorActions = ["list.activity", "get.activity", "stats.activities"] as const;
+export const activityActorActions = [
+  "list.activity",
+  "get.activity",
+  "stats.activities",
+  "report.preferencechange",
+] as const;

@@ -42,7 +42,7 @@ export function WorkspaceDialog({
         bottomStickOnMobile={false}
         closeProps={{ "aria-label": closeLabel }}
         initialFocus={heading}
-        className={`h-[86dvh] max-w-none overflow-hidden rounded-xl bg-sidebar max-sm:h-[90dvh] max-sm:w-[calc(100vw-16px)] ${width === "wide" ? "w-[min(68rem,calc(100vw-2rem))]" : "w-[min(86dvh,calc(100vw-2rem))]"}`}
+        className={`h-[86dvh] max-w-none overflow-hidden rounded-xl bg-sidebar max-sm:h-[90dvh] max-sm:w-[calc(100vw-2rem)] ${width === "wide" ? "w-[min(68rem,calc(100vw-2rem))]" : "w-[min(86dvh,calc(100vw-2rem))]"}`}
       >
         <DialogHeader className="shrink-0 gap-1 px-4 py-3 pe-12">
           <DialogTitle ref={heading} tabIndex={-1} className="text-base">

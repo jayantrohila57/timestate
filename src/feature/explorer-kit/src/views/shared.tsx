@@ -8,6 +8,7 @@ import type {
 
 import { Folder } from "lucide-react";
 
+import { deviceDateTimeFormatter, deviceNumberFormatter } from "@timestate/feature-intl";
 import { Button } from "@timestate/packages-ui/components/button";
 import { Spinner } from "@timestate/packages-ui/components/spinner";
 
@@ -281,7 +282,7 @@ export function ExplorerLoadMore({
 export function formatExplorerSize(value: string | null | undefined, locale?: string) {
   if (!(value && /^\d+$/.test(value))) return "";
   try {
-    return new Intl.NumberFormat(locale, {
+    return deviceNumberFormatter(locale, {
       style: "unit",
       unit: "byte",
       unitDisplay: "short",
@@ -296,7 +297,7 @@ export function formatExplorerDate(value: string | null | undefined, locale?: st
   const date = new Date(value);
   if (!Number.isFinite(date.getTime())) return "";
   try {
-    return new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(date);
+    return deviceDateTimeFormatter(locale, { dateStyle: "medium" }).format(date);
   } catch {
     return date.toISOString().slice(0, 10);
   }

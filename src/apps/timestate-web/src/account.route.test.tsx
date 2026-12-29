@@ -17,6 +17,7 @@ import { getMessages } from "@timestate/feature-intl";
 import { MutationFeedbackProvider } from "@timestate/feature-query-kit";
 import { createSettingsDialogStore, useNavAccordion } from "@timestate/feature-shell-kit";
 import {
+  accountDeletion,
   aiPreference,
   aiUsage,
   authProviders,
@@ -425,6 +426,20 @@ describe("single Web SPA route migration", () => {
       const timestamp = "2026-01-01T00:00:00.000Z";
       const securityFixtures = [
         [
+          accountDeletion.key(scope, input),
+          {
+            request: null,
+            freshSession: false,
+            erasureAvailable: false,
+            inventory: {
+              fileRecords: 2,
+              folderRecords: 3,
+              uploadRecords: 1,
+              uploadChunkRecords: 1,
+            },
+          },
+        ],
+        [
           connectedAccounts.key(scope, input),
           [{ provider: "google", connectedAt: timestamp, updatedAt: timestamp }],
         ],
@@ -571,7 +586,10 @@ describe("single Web SPA route migration", () => {
       ).toHaveLength(4);
       expect(within(dialog).queryByRole("switch", { name: "Enable AI" })).toBeNull();
       expect(dialog.querySelectorAll('[data-settings-card] [data-slot="card"]')).toHaveLength(0);
-      expect(within(dialog).getAllByText("Coming soon")).toHaveLength(3);
+      expect(within(dialog).queryByText("Coming soon")).toBeNull();
+      expect(
+        within(dialog).getByRole("button", { name: "Compact" }).getAttribute("aria-pressed"),
+      ).toBe("true");
       const aiGroup = dialog.querySelector<HTMLElement>(
         '[data-slot="workspace-dialog-nav-group"][aria-label="AI & Usage"]',
       );
@@ -593,7 +611,8 @@ describe("single Web SPA route migration", () => {
       fireEvent.click(within(dialog).getByRole("button", { name: "Language & Region" }));
       expect(
         dialog.querySelectorAll('[data-settings-card] [data-slot="form-section"]'),
-      ).toHaveLength(2);
+      ).toHaveLength(1);
+      expect(within(dialog).getByText("Time zone", { exact: true })).toBeTruthy();
       expect(dialog.querySelectorAll('[data-settings-card] [data-slot="card"]')).toHaveLength(0);
       fireEvent.click(within(dialog).getByRole("button", { name: "Currency & Formats" }));
       expect(
@@ -631,8 +650,15 @@ describe("single Web SPA route migration", () => {
       expect(dialog.querySelector("[data-settings-card]")?.getAttribute("data-settings-card")).toBe(
         "accountDeletion",
       );
-      expect(within(dialog).getByText("Coming soon")).toBeTruthy();
-      expect(dialog.querySelectorAll("[data-settings-card] button")).toHaveLength(0);
+      expect(within(dialog).getByText("Automatic erasure unavailable")).toBeTruthy();
+      expect(within(dialog).getByText("No active request")).toBeTruthy();
+      expect(
+        (
+          within(dialog).getByRole("button", {
+            name: "Request account deletion",
+          }) as HTMLButtonElement
+        ).disabled,
+      ).toBe(true);
       fireEvent.click(within(dialog).getByRole("button", { name: "Usage" }));
       expect(within(dialog).getByRole("meter", { name: "Token allowance" })).toBeTruthy();
       expect(dialog.querySelector("[data-settings-card]")?.getAttribute("data-settings-card")).toBe(

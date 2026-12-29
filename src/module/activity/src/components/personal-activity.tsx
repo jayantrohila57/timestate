@@ -2,9 +2,89 @@ import type { ReactNode } from "react";
 import type { z } from "zod";
 import type { activityListData, activityRecord } from "../schema/activity.schema.js";
 
-import { getMessages } from "@timestate/feature-intl";
+import {
+  deviceDateTimeFormatter,
+  deviceNumberFormatter,
+  getMessages,
+} from "@timestate/feature-intl";
 import { Badge } from "@timestate/packages-ui/components/badge";
 import { Button } from "@timestate/packages-ui/components/button";
+
+import { activityGroups } from "../schema/activity.groups.js";
+import { activityActionLabel, activityLabels, preferenceCategoryLabel } from "./activity-labels.js";
+
+type ActivityOutcome = "success" | "failed" | "error";
+export function PersonalActivityFilters({
+  locale,
+  actionId,
+  outcome,
+  onActionIdChange,
+  onOutcomeChange,
+  onRefresh,
+  refreshing,
+}: {
+  locale: string;
+  actionId?: string | undefined;
+  outcome?: ActivityOutcome | undefined;
+  onActionIdChange: (value?: string) => void;
+  onOutcomeChange: (value?: ActivityOutcome) => void;
+  onRefresh?: (() => void) | undefined;
+  refreshing?: boolean | undefined;
+}) {
+  const labels = activityLabels(locale);
+  const status = getMessages(locale).AuthSections;
+  const selectClass =
+    "h-8 min-w-0 w-full rounded-md border border-input bg-background px-2 text-xs";
+  return (
+    <div className="flex min-w-0 flex-wrap items-end gap-2 rounded-md border bg-muted/15 p-3">
+      <label className="grid min-w-0 flex-1 gap-1 text-xs text-muted-foreground">
+        {labels.actionFilter}
+        <select
+          className={selectClass}
+          value={actionId ?? ""}
+          onChange={(e) => onActionIdChange(e.target.value || undefined)}
+        >
+          <option value="">{labels.allActions}</option>
+          {activityGroups.map((group) => (
+            <optgroup label={labels[group.label]} key={group.label}>
+              <option value={`group:${group.id}`}>
+                {labels.allActions} · {labels[group.label]}
+              </option>
+              {Object.keys(group.actions).map((id) => (
+                <option key={id} value={id}>
+                  {activityActionLabel(id, locale)}
+                </option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
+      </label>
+      <label className="grid min-w-0 flex-1 gap-1 text-xs text-muted-foreground">
+        {labels.outcomeFilter}
+        <select
+          className={selectClass}
+          value={outcome ?? ""}
+          onChange={(e) => {
+            const value = e.target.value;
+            onOutcomeChange(
+              value === "success" || value === "failed" || value === "error" ? value : undefined,
+            );
+          }}
+        >
+          <option value="">{labels.allOutcomes}</option>
+          <option value="success">{status.activitySuccess}</option>
+          <option value="failed">{status.activityFailed}</option>
+          <option value="error">{status.activityError}</option>
+        </select>
+      </label>
+      {onRefresh && (
+        <Button size="sm" variant="outline" disabled={refreshing} onClick={onRefresh}>
+          {labels.refresh}
+        </Button>
+      )}
+    </div>
+  );
+}
 
 type Activity = z.infer<typeof activityRecord>;
 export function PersonalActivityList({
@@ -20,8 +100,8 @@ export function PersonalActivityList({
 }) {
   const labels = getMessages(locale).AuthPersonal;
   const sections = new Map<string, Activity[]>();
-  const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: "long" });
-  const timeFormat = new Intl.DateTimeFormat(locale, { timeStyle: "short" });
+  const dateFormat = deviceDateTimeFormatter(locale, { dateStyle: "long" });
+  const timeFormat = deviceDateTimeFormatter(locale, { timeStyle: "short" });
   for (const item of data.items) {
     const date = dateFormat.format(new Date(item.occurredAt));
     const group = sections.get(date) ?? [];
@@ -38,7 +118,11 @@ export function PersonalActivityList({
   return (
     <section aria-label={labels.activity} className="grid min-w-0 gap-4">
       {Array.from(sections, ([date, items]) => (
-        <section key={date} className="grid min-w-0 gap-2" data-slot="activity-day">
+        <section
+          key={date}
+          className="grid min-w-0 gap-2 rounded-md border bg-muted/15 p-3"
+          data-slot="activity-day"
+        >
           <h3 className="text-xs font-medium text-muted-foreground">{date}</h3>
           <ol className="ms-2 border-s ps-4 space-y-3">
             {items.map((item) => (
@@ -57,7 +141,10 @@ export function PersonalActivityList({
                   <time dateTime={item.occurredAt}>
                     {timeFormat.format(new Date(item.occurredAt))}
                   </time>{" "}
-                  · {item.targetType ?? labels.account}
+                  ·{" "}
+                  {item.actionId === "report.preferencechange"
+                    ? preferenceCategoryLabel(item.targetId, locale)
+                    : (item.targetType ?? labels.account)}
                 </p>
               </li>
             ))}
@@ -66,8 +153,11 @@ export function PersonalActivityList({
       ))}
       <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-3 text-xs text-muted-foreground">
         <p>
-          {data.total === 0 ? 0 : data.offset + 1}–
-          {Math.min(data.offset + data.items.length, data.total)} {labels.of} {data.total}
+          {deviceNumberFormatter(locale).format(data.total === 0 ? 0 : data.offset + 1)}–
+          {deviceNumberFormatter(locale).format(
+            Math.min(data.offset + data.items.length, data.total),
+          )}{" "}
+          {labels.of} {deviceNumberFormatter(locale).format(data.total)}
         </p>
         <div className="flex gap-2">
           <Button
@@ -93,27 +183,46 @@ export function PersonalActivityList({
 }
 export function PersonalActivityDetail({ item, locale }: { item: Activity; locale: string }) {
   const labels = getMessages(locale).AuthPersonal;
+  const activity = activityLabels(locale);
+  const statuses = getMessages(locale).AuthSections;
+  const status = {
+    success: statuses.activitySuccess,
+    failed: statuses.activityFailed,
+    error: statuses.activityError,
+    recorded: labels.recorded,
+  }[item.outcome ?? "recorded"];
+  const reported = item.actionId === "report.preferencechange";
   const entries = [
-    [labels.action, item.actionId],
-    [labels.outcome, item.outcome ?? labels.recorded],
-    [labels.time, new Date(item.occurredAt).toLocaleString(locale)],
-    [labels.targetType, item.targetType],
-    [labels.targetId, item.targetId],
-    [labels.resultCode, item.code],
+    [labels.action, activityActionLabel(item.actionId, locale)],
+    [labels.outcome, status],
+    [
+      labels.time,
+      deviceDateTimeFormatter(locale, { dateStyle: "medium", timeStyle: "short" }).format(
+        new Date(item.occurredAt),
+      ),
+    ],
+    [
+      labels.targetType,
+      reported ? preferenceCategoryLabel(item.targetId, locale) : item.targetType,
+    ],
+    [labels.resultCode, item.code && /^[A-Z][A-Z0-9_]{0,63}$/.test(item.code) ? item.code : null],
   ] as const;
   return (
-    <dl className="grid min-w-0 divide-y text-xs">
-      {entries
-        .filter(([, value]) => value !== null)
-        .map(([label, value]) => (
-          <div
-            key={label}
-            className="grid min-w-0 gap-1 py-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
-          >
-            <dt className="text-muted-foreground">{label}</dt>
-            <dd className="break-all">{value}</dd>
-          </div>
-        ))}
-    </dl>
+    <div className="grid min-w-0 gap-3 rounded-md border bg-muted/15 p-3">
+      {reported && <p className="text-xs text-muted-foreground">{activity.browserReported}</p>}
+      <dl className="grid min-w-0 divide-y text-xs">
+        {entries
+          .filter(([, value]) => value !== null)
+          .map(([label, value]) => (
+            <div
+              key={label}
+              className="grid min-w-0 gap-1 py-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
+            >
+              <dt className="text-muted-foreground">{label}</dt>
+              <dd className="break-all">{value}</dd>
+            </div>
+          ))}
+      </dl>
+    </div>
   );
 }

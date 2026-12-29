@@ -4,6 +4,19 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.41.0-alpha.14 - 2026-12-29
+
+### Added
+
+- Complete browser-persisted appearance and regional display preferences, owner-scoped notification management, filterable activity history and daily heatmap.
+- Add cancellable account-deletion requests with recent-session and typed confirmation requirements. Permanent erasure is not implemented; no account was deleted.
+- Align Settings page headers, panel treatments, spacing, responsive dialog and remove the duplicate device-authorization placeholder on the session page.
+- Verify local MCP read-only authorization, PKCE and safe tool discovery; retain strict loopback and origin checks.
+
+### Migration
+
+- Apply additive migration 0021 locally for account-deletion requests. Apply 0020 and 0021 to both Neon branches before deployment.
+
 ## 0.41.0-alpha.13 - 2026-12-29
 
 ### Added
