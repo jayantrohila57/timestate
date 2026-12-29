@@ -16,7 +16,7 @@ See [versioning](versioning.md) for the changelog, version bump, and tagging ste
 
 ## Git hooks
 
-`pnpm install` runs the root `prepare` script. Run `pnpm prepare` to reinstall the hooks directly. [Lefthook](../lefthook.yml) runs `pnpm verify` on pre-commit and pre-push, and a failure blocks the operation. Use `git commit --no-verify` only if the user explicitly asks.
+`pnpm install` runs the root `prepare` script. In a Git working tree it installs Lefthook; exported build sources without Git metadata skip hook installation rather than failing dependency installation. Run `pnpm prepare` to reinstall the hooks directly. [Lefthook](../lefthook.yml) runs `pnpm verify` on pre-commit and pre-push, and a failure blocks the operation. Use `git commit --no-verify` only if the user explicitly asks.
 
 The gate runs locally. If GitHub CI is introduced, have its workflow run `pnpm verify`.
 

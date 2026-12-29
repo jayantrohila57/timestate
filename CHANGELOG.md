@@ -4,6 +4,12 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.41.0-alpha.17 - 2026-12-29
+
+### Fixed
+
+- Install Git hooks only in Git working trees, allowing Vercel exported-source builds to install dependencies without weakening local hooks.
+
 ## 0.41.0-alpha.16 - 2026-12-29
 
 ### Security

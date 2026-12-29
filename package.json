@@ -1,6 +1,6 @@
 {
   "name": "timestate",
-  "version": "0.41.0-alpha.16",
+  "version": "0.41.0-alpha.17",
   "private": true,
   "license": "MIT",
   "scripts": {
@@ -14,7 +14,7 @@
     "format": "biome format --write .",
     "verify": "bash scripts/repo-ci.sh",
     "new:package": "bash scripts/repo-new-package.sh",
-    "prepare": "lefthook install"
+    "prepare": "node scripts/repo-install-hooks.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
