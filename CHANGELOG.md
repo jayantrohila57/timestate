@@ -4,6 +4,12 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.41.0-alpha.30 - 2026-12-31
+
+### Fixed
+
+- Pin patched Vercel queue minimatch and Vercel Functions optional WebSocket transitive dependencies to remediate current production audit advisories.
+
 ## 0.41.0-alpha.29 - 2026-12-31
 
 ### Changed

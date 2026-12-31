@@ -92,4 +92,5 @@ minimumReleaseAgeExclude:
 # Narrow security overrides: avoid vulnerable transitive dev-server and queue glob dependencies.
 overrides:
   "@esbuild-kit/core-utils>esbuild": 0.25.12
-  "@vercel/queue>minimatch": 11.0.10
+  "@vercel/queue>minimatch": 11.0.25
+  "@vercel/functions>ws": 8.23.4
