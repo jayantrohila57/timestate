@@ -10,7 +10,8 @@
   },
   "dependencies": {
     "@timestate/feature-api-host": "workspace:*",
-    "@timestate/module-upload": "workspace:*"
+    "@timestate/module-upload": "workspace:*",
+    "@timestate/packages-logger": "workspace:*"
   },
   "devDependencies": {
     "@timestate/packages-typescript-config": "workspace:*",

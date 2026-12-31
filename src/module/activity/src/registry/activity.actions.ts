@@ -44,6 +44,14 @@ export const activityActions = defineModuleActions("activity", [
     },
   },
   {
+    id: "invoke.mcp",
+    name: "Invoke MCP tool",
+    description: "Record the result of an authenticated MCP tool call without arguments or results",
+    resource: "mcp",
+    operation: "invoke",
+    audit: true,
+  },
+  {
     id: "report.preferencechange",
     name: "Report browser preference change",
     description:

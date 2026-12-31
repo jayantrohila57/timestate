@@ -23,7 +23,7 @@ export function ExplorerListView(props: ExplorerViewProps) {
   return (
     <div data-slot="explorer-list-view" className="flex min-h-0 min-w-0 flex-1 flex-col">
       <ExplorerViewState {...props}>
-        <div className={`${columns} shrink-0 px-3 py-1.5 text-xs text-muted-foreground`}>
+        <div className={`${columns} shrink-0 px-3 py-2 text-xs text-muted-foreground`}>
           <span>{labels.name}</span>
           <span className="truncate">{labels.kind}</span>
           <span className="hidden truncate sm:block">{labels.sizeOrItems}</span>
@@ -31,7 +31,11 @@ export function ExplorerListView(props: ExplorerViewProps) {
         </div>
         <Separator aria-hidden="true" />
         <ScrollArea className="min-h-0 flex-1" scrollFade>
-          <fieldset aria-label={labels.items} data-explorer-collection="" className="min-w-0 p-1">
+          <fieldset
+            aria-label={labels.items}
+            data-explorer-collection=""
+            className="min-w-0 px-1 py-1"
+          >
             {items.map((item) => (
               <ExplorerItemButton
                 key={item.id}
@@ -42,7 +46,7 @@ export function ExplorerListView(props: ExplorerViewProps) {
                 onSelect={onSelect}
                 onOpen={onOpen}
                 labels={labels}
-                className={`${columns} h-8 w-full px-2 text-xs font-normal`}
+                className={`${columns} h-10 w-full px-2 text-sm font-normal sm:h-9`}
               >
                 <span className="flex min-w-0 items-center gap-2">
                   <ExplorerItemIcon item={item} size="mini" />

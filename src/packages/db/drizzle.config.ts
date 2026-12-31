@@ -18,6 +18,7 @@ export default defineConfig({
     "./src/db.queue-probe.schema.ts",
     "./src/db.private-files.schema.ts",
     "./src/db.file-taxonomy.schema.ts",
+    "./src/db.finance-catalog.schema.ts",
     "./src/db.upload.schema.ts",
     "./src/db.import-workflow.schema.ts",
     "./src/db.rag.schema.ts",

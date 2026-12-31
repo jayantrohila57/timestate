@@ -39,7 +39,8 @@
     "react": "catalog:",
     "react-dom": "catalog:",
     "zustand": "catalog:",
-    "lucide-react": "1.96.0"
+    "lucide-react": "1.96.0",
+    "@timestate/feature-field-kit": "workspace:*"
   },
   "devDependencies": {
     "@timestate/packages-typescript-config": "workspace:*",

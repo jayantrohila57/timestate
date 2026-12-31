@@ -74,6 +74,7 @@ import { Route as LocaleAuthenticatedCreditBorrowingCreditCardsIndexRouteImport 
 import { Route as LocaleAuthenticatedCreditBorrowingCreditLinesIndexRouteImport } from './routes/$locale/_authenticated/credit-borrowing/credit-lines/index'
 import { Route as LocaleAuthenticatedCreditBorrowingSecuredLoansIndexRouteImport } from './routes/$locale/_authenticated/credit-borrowing/secured-loans/index'
 import { Route as LocaleAuthenticatedCreditBorrowingUnsecuredLoansIndexRouteImport } from './routes/$locale/_authenticated/credit-borrowing/unsecured-loans/index'
+import { Route as LocaleAuthenticatedFinanceDomainIndexRouteImport } from './routes/$locale/_authenticated/finance/$domain/index'
 import { Route as LocaleAuthenticatedInsuranceHealthInsuranceIndexRouteImport } from './routes/$locale/_authenticated/insurance/health-insurance/index'
 import { Route as LocaleAuthenticatedInsuranceLifeInsuranceIndexRouteImport } from './routes/$locale/_authenticated/insurance/life-insurance/index'
 import { Route as LocaleAuthenticatedInsuranceMotorInsuranceIndexRouteImport } from './routes/$locale/_authenticated/insurance/motor-insurance/index'
@@ -94,6 +95,7 @@ import { Route as LocaleAuthenticatedPaymentsDigitalMoneyIndexRouteImport } from
 import { Route as LocaleAuthenticatedPaymentsTransfersMandatesIndexRouteImport } from './routes/$locale/_authenticated/payments/transfers-mandates/index'
 import { Route as LocaleAuthenticatedRetirementPensionSchemesIndexRouteImport } from './routes/$locale/_authenticated/retirement/pension-schemes/index'
 import { Route as LocaleAuthenticatedRetirementProvidentFundsIndexRouteImport } from './routes/$locale/_authenticated/retirement/provident-funds/index'
+import { Route as LocaleAuthenticatedFinanceDomainCategoryIndexRouteImport } from './routes/$locale/_authenticated/finance/$domain/$category/index'
 import { Route as LocaleAuthenticatedLibraryHistoryUploadIdIndexRouteImport } from './routes/$locale/_authenticated/library/history/$uploadId/index'
 
 const IndexRoute = IndexRouteImport.update({
@@ -478,6 +480,12 @@ const LocaleAuthenticatedCreditBorrowingUnsecuredLoansIndexRoute =
     getParentRoute: () =>
       LocaleAuthenticatedCreditBorrowingUnsecuredLoansRouteRoute,
   } as any)
+const LocaleAuthenticatedFinanceDomainIndexRoute =
+  LocaleAuthenticatedFinanceDomainIndexRouteImport.update({
+    id: '/finance/$domain/',
+    path: '/finance/$domain/',
+    getParentRoute: () => LocaleAuthenticatedRouteRoute,
+  } as any)
 const LocaleAuthenticatedInsuranceHealthInsuranceIndexRoute =
   LocaleAuthenticatedInsuranceHealthInsuranceIndexRouteImport.update({
     id: '/',
@@ -602,6 +610,12 @@ const LocaleAuthenticatedRetirementProvidentFundsIndexRoute =
     path: '/',
     getParentRoute: () => LocaleAuthenticatedRetirementProvidentFundsRouteRoute,
   } as any)
+const LocaleAuthenticatedFinanceDomainCategoryIndexRoute =
+  LocaleAuthenticatedFinanceDomainCategoryIndexRouteImport.update({
+    id: '/finance/$domain/$category/',
+    path: '/finance/$domain/$category/',
+    getParentRoute: () => LocaleAuthenticatedRouteRoute,
+  } as any)
 const LocaleAuthenticatedLibraryHistoryUploadIdIndexRoute =
   LocaleAuthenticatedLibraryHistoryUploadIdIndexRouteImport.update({
     id: '/',
@@ -674,6 +688,7 @@ export interface FileRoutesByFullPath {
   '/$locale/credit-borrowing/credit-lines/': typeof LocaleAuthenticatedCreditBorrowingCreditLinesIndexRoute
   '/$locale/credit-borrowing/secured-loans/': typeof LocaleAuthenticatedCreditBorrowingSecuredLoansIndexRoute
   '/$locale/credit-borrowing/unsecured-loans/': typeof LocaleAuthenticatedCreditBorrowingUnsecuredLoansIndexRoute
+  '/$locale/finance/$domain/': typeof LocaleAuthenticatedFinanceDomainIndexRoute
   '/$locale/insurance/health-insurance/': typeof LocaleAuthenticatedInsuranceHealthInsuranceIndexRoute
   '/$locale/insurance/life-insurance/': typeof LocaleAuthenticatedInsuranceLifeInsuranceIndexRoute
   '/$locale/insurance/motor-insurance/': typeof LocaleAuthenticatedInsuranceMotorInsuranceIndexRoute
@@ -693,6 +708,7 @@ export interface FileRoutesByFullPath {
   '/$locale/payments/transfers-mandates/': typeof LocaleAuthenticatedPaymentsTransfersMandatesIndexRoute
   '/$locale/retirement/pension-schemes/': typeof LocaleAuthenticatedRetirementPensionSchemesIndexRoute
   '/$locale/retirement/provident-funds/': typeof LocaleAuthenticatedRetirementProvidentFundsIndexRoute
+  '/$locale/finance/$domain/$category/': typeof LocaleAuthenticatedFinanceDomainCategoryIndexRoute
   '/$locale/library/history/$uploadId/': typeof LocaleAuthenticatedLibraryHistoryUploadIdIndexRoute
 }
 export interface FileRoutesByTo {
@@ -721,6 +737,7 @@ export interface FileRoutesByTo {
   '/$locale/credit-borrowing/credit-lines': typeof LocaleAuthenticatedCreditBorrowingCreditLinesIndexRoute
   '/$locale/credit-borrowing/secured-loans': typeof LocaleAuthenticatedCreditBorrowingSecuredLoansIndexRoute
   '/$locale/credit-borrowing/unsecured-loans': typeof LocaleAuthenticatedCreditBorrowingUnsecuredLoansIndexRoute
+  '/$locale/finance/$domain': typeof LocaleAuthenticatedFinanceDomainIndexRoute
   '/$locale/insurance/health-insurance': typeof LocaleAuthenticatedInsuranceHealthInsuranceIndexRoute
   '/$locale/insurance/life-insurance': typeof LocaleAuthenticatedInsuranceLifeInsuranceIndexRoute
   '/$locale/insurance/motor-insurance': typeof LocaleAuthenticatedInsuranceMotorInsuranceIndexRoute
@@ -740,6 +757,7 @@ export interface FileRoutesByTo {
   '/$locale/payments/transfers-mandates': typeof LocaleAuthenticatedPaymentsTransfersMandatesIndexRoute
   '/$locale/retirement/pension-schemes': typeof LocaleAuthenticatedRetirementPensionSchemesIndexRoute
   '/$locale/retirement/provident-funds': typeof LocaleAuthenticatedRetirementProvidentFundsIndexRoute
+  '/$locale/finance/$domain/$category': typeof LocaleAuthenticatedFinanceDomainCategoryIndexRoute
   '/$locale/library/history/$uploadId': typeof LocaleAuthenticatedLibraryHistoryUploadIdIndexRoute
 }
 export interface FileRoutesById {
@@ -810,6 +828,7 @@ export interface FileRoutesById {
   '/$locale/_authenticated/credit-borrowing/credit-lines/': typeof LocaleAuthenticatedCreditBorrowingCreditLinesIndexRoute
   '/$locale/_authenticated/credit-borrowing/secured-loans/': typeof LocaleAuthenticatedCreditBorrowingSecuredLoansIndexRoute
   '/$locale/_authenticated/credit-borrowing/unsecured-loans/': typeof LocaleAuthenticatedCreditBorrowingUnsecuredLoansIndexRoute
+  '/$locale/_authenticated/finance/$domain/': typeof LocaleAuthenticatedFinanceDomainIndexRoute
   '/$locale/_authenticated/insurance/health-insurance/': typeof LocaleAuthenticatedInsuranceHealthInsuranceIndexRoute
   '/$locale/_authenticated/insurance/life-insurance/': typeof LocaleAuthenticatedInsuranceLifeInsuranceIndexRoute
   '/$locale/_authenticated/insurance/motor-insurance/': typeof LocaleAuthenticatedInsuranceMotorInsuranceIndexRoute
@@ -829,6 +848,7 @@ export interface FileRoutesById {
   '/$locale/_authenticated/payments/transfers-mandates/': typeof LocaleAuthenticatedPaymentsTransfersMandatesIndexRoute
   '/$locale/_authenticated/retirement/pension-schemes/': typeof LocaleAuthenticatedRetirementPensionSchemesIndexRoute
   '/$locale/_authenticated/retirement/provident-funds/': typeof LocaleAuthenticatedRetirementProvidentFundsIndexRoute
+  '/$locale/_authenticated/finance/$domain/$category/': typeof LocaleAuthenticatedFinanceDomainCategoryIndexRoute
   '/$locale/_authenticated/library/history/$uploadId/': typeof LocaleAuthenticatedLibraryHistoryUploadIdIndexRoute
 }
 export interface FileRouteTypes {
@@ -898,6 +918,7 @@ export interface FileRouteTypes {
     | '/$locale/credit-borrowing/credit-lines/'
     | '/$locale/credit-borrowing/secured-loans/'
     | '/$locale/credit-borrowing/unsecured-loans/'
+    | '/$locale/finance/$domain/'
     | '/$locale/insurance/health-insurance/'
     | '/$locale/insurance/life-insurance/'
     | '/$locale/insurance/motor-insurance/'
@@ -917,6 +938,7 @@ export interface FileRouteTypes {
     | '/$locale/payments/transfers-mandates/'
     | '/$locale/retirement/pension-schemes/'
     | '/$locale/retirement/provident-funds/'
+    | '/$locale/finance/$domain/$category/'
     | '/$locale/library/history/$uploadId/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -945,6 +967,7 @@ export interface FileRouteTypes {
     | '/$locale/credit-borrowing/credit-lines'
     | '/$locale/credit-borrowing/secured-loans'
     | '/$locale/credit-borrowing/unsecured-loans'
+    | '/$locale/finance/$domain'
     | '/$locale/insurance/health-insurance'
     | '/$locale/insurance/life-insurance'
     | '/$locale/insurance/motor-insurance'
@@ -964,6 +987,7 @@ export interface FileRouteTypes {
     | '/$locale/payments/transfers-mandates'
     | '/$locale/retirement/pension-schemes'
     | '/$locale/retirement/provident-funds'
+    | '/$locale/finance/$domain/$category'
     | '/$locale/library/history/$uploadId'
   id:
     | '__root__'
@@ -1033,6 +1057,7 @@ export interface FileRouteTypes {
     | '/$locale/_authenticated/credit-borrowing/credit-lines/'
     | '/$locale/_authenticated/credit-borrowing/secured-loans/'
     | '/$locale/_authenticated/credit-borrowing/unsecured-loans/'
+    | '/$locale/_authenticated/finance/$domain/'
     | '/$locale/_authenticated/insurance/health-insurance/'
     | '/$locale/_authenticated/insurance/life-insurance/'
     | '/$locale/_authenticated/insurance/motor-insurance/'
@@ -1052,6 +1077,7 @@ export interface FileRouteTypes {
     | '/$locale/_authenticated/payments/transfers-mandates/'
     | '/$locale/_authenticated/retirement/pension-schemes/'
     | '/$locale/_authenticated/retirement/provident-funds/'
+    | '/$locale/_authenticated/finance/$domain/$category/'
     | '/$locale/_authenticated/library/history/$uploadId/'
   fileRoutesById: FileRoutesById
 }
@@ -1517,6 +1543,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleAuthenticatedCreditBorrowingUnsecuredLoansIndexRouteImport
       parentRoute: typeof LocaleAuthenticatedCreditBorrowingUnsecuredLoansRouteRoute
     }
+    '/$locale/_authenticated/finance/$domain/': {
+      id: '/$locale/_authenticated/finance/$domain/'
+      path: '/finance/$domain'
+      fullPath: '/$locale/finance/$domain/'
+      preLoaderRoute: typeof LocaleAuthenticatedFinanceDomainIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedRouteRoute
+    }
     '/$locale/_authenticated/insurance/health-insurance/': {
       id: '/$locale/_authenticated/insurance/health-insurance/'
       path: '/'
@@ -1656,6 +1689,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/$locale/retirement/provident-funds/'
       preLoaderRoute: typeof LocaleAuthenticatedRetirementProvidentFundsIndexRouteImport
       parentRoute: typeof LocaleAuthenticatedRetirementProvidentFundsRouteRoute
+    }
+    '/$locale/_authenticated/finance/$domain/$category/': {
+      id: '/$locale/_authenticated/finance/$domain/$category/'
+      path: '/finance/$domain/$category'
+      fullPath: '/$locale/finance/$domain/$category/'
+      preLoaderRoute: typeof LocaleAuthenticatedFinanceDomainCategoryIndexRouteImport
+      parentRoute: typeof LocaleAuthenticatedRouteRoute
     }
     '/$locale/_authenticated/library/history/$uploadId/': {
       id: '/$locale/_authenticated/library/history/$uploadId/'
@@ -2300,6 +2340,8 @@ interface LocaleAuthenticatedRouteRouteChildren {
   LocaleAuthenticatedPaymentsRouteRoute: typeof LocaleAuthenticatedPaymentsRouteRouteWithChildren
   LocaleAuthenticatedRetirementRouteRoute: typeof LocaleAuthenticatedRetirementRouteRouteWithChildren
   LocaleAuthenticatedNotificationsRoute: typeof LocaleAuthenticatedNotificationsRoute
+  LocaleAuthenticatedFinanceDomainIndexRoute: typeof LocaleAuthenticatedFinanceDomainIndexRoute
+  LocaleAuthenticatedFinanceDomainCategoryIndexRoute: typeof LocaleAuthenticatedFinanceDomainCategoryIndexRoute
 }
 
 const LocaleAuthenticatedRouteRouteChildren: LocaleAuthenticatedRouteRouteChildren =
@@ -2324,6 +2366,10 @@ const LocaleAuthenticatedRouteRouteChildren: LocaleAuthenticatedRouteRouteChildr
       LocaleAuthenticatedRetirementRouteRouteWithChildren,
     LocaleAuthenticatedNotificationsRoute:
       LocaleAuthenticatedNotificationsRoute,
+    LocaleAuthenticatedFinanceDomainIndexRoute:
+      LocaleAuthenticatedFinanceDomainIndexRoute,
+    LocaleAuthenticatedFinanceDomainCategoryIndexRoute:
+      LocaleAuthenticatedFinanceDomainCategoryIndexRoute,
   }
 
 const LocaleAuthenticatedRouteRouteWithChildren =

@@ -1,9 +1,10 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
+import { Info } from "lucide-react";
+import { useState } from "react";
 
 import { cn } from "../lib/utils.js";
-import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "./collapsible.js";
+import { Popover, PopoverPopup, PopoverTrigger } from "./popover.js";
 
 export type AiActivityMetaRow = {
   provider: string;
@@ -82,12 +83,10 @@ export function AiActivityMeta({
   moduleLabel?: ((key: string) => string) | undefined;
   className?: string | undefined;
 }) {
+  const [open, setOpen] = useState(false);
   if (rows.length === 0) return null;
   const labels = { ...defaultLabels, ...overrides };
   const number = new Intl.NumberFormat(locale);
-  const models = [
-    ...new Set(rows.map((row) => `${providerName(row.provider)} · ${row.model}`)),
-  ].join(" / ");
   const tokens = rows
     .flatMap((row) => [row.inputTokens, row.outputTokens, row.embeddingTokens])
     .filter((value): value is number => value !== null);
@@ -98,23 +97,37 @@ export function AiActivityMeta({
     <section
       data-slot="ai-activity-meta"
       aria-label={labels.title}
-      className={cn("grid min-w-0 gap-1 text-[11px] leading-snug text-muted-foreground", className)}
+      className={cn(
+        "flex min-w-0 flex-wrap items-center gap-x-1.5 text-[11px] leading-none text-muted-foreground",
+        className,
+      )}
     >
-      <Collapsible>
-        <CollapsibleTrigger className="group flex w-full min-w-0 items-center gap-1 rounded-sm py-1 text-start hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">
-          <span className="shrink-0 font-medium">{labels.title}</span>
-          <span aria-hidden="true">·</span>
-          <span className="min-w-0 flex-1 truncate" title={models}>
-            {models}
-          </span>
-          <span className="shrink-0 whitespace-nowrap tabular-nums">{tokenLabel}</span>
-          <ChevronDown
-            aria-hidden="true"
-            className="size-3 shrink-0 transition-transform group-aria-expanded:rotate-180"
-          />
-        </CollapsibleTrigger>
-        <CollapsiblePanel className="min-w-0">
-          <ul className="grid min-w-0 gap-1.5 pt-1">
+      <span className="font-medium">{labels.title}</span>
+      <span aria-hidden="true">·</span>
+      <span className="whitespace-nowrap tabular-nums">{tokenLabel}</span>
+      <Popover open={open} onOpenChange={setOpen}>
+        <PopoverTrigger
+          type="button"
+          aria-label={labels.title}
+          openOnHover
+          delay={150}
+          closeDelay={150}
+          onFocus={(event) => {
+            if (event.currentTarget.matches(":focus-visible")) setOpen(true);
+          }}
+          className="inline-flex size-6 shrink-0 items-center justify-center rounded-sm hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <Info aria-hidden="true" className="size-3.5" />
+        </PopoverTrigger>
+        <PopoverPopup
+          initialFocus={false}
+          finalFocus={false}
+          align="end"
+          side="top"
+          className="w-80 max-w-[calc(100vw-2rem)] text-start text-[11px] leading-snug"
+        >
+          <p className="mb-2 text-xs font-medium">{labels.title}</p>
+          <ul className="grid min-w-0 gap-2 divide-y text-muted-foreground">
             {rows.map((row) => {
               const metrics = [
                 [labels.requests, row.calls],
@@ -125,7 +138,7 @@ export function AiActivityMeta({
               return (
                 <li
                   key={JSON.stringify([row.provider, row.model, row.operation, row.module])}
-                  className="grid min-w-0 gap-0.5"
+                  className="grid min-w-0 gap-0.5 pb-2 last:pb-0"
                 >
                   <p className="min-w-0 wrap-break-word font-medium text-foreground">
                     <span className="sr-only">{labels.provider}: </span>
@@ -156,8 +169,8 @@ export function AiActivityMeta({
               );
             })}
           </ul>
-        </CollapsiblePanel>
-      </Collapsible>
+        </PopoverPopup>
+      </Popover>
     </section>
   );
 }

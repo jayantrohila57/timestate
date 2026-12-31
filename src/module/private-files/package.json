@@ -33,7 +33,8 @@
     "@timestate/packages-files": "workspace:*",
     "@timestate/packages-rpc": "workspace:*",
     "drizzle-orm": "catalog:",
-    "zod": "catalog:"
+    "zod": "catalog:",
+    "@timestate/packages-logger": "workspace:*"
   },
   "devDependencies": {
     "@timestate/packages-storage": "workspace:*",

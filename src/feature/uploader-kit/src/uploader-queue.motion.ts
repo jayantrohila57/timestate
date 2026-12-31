@@ -1,6 +1,6 @@
 "use client";
 
-import { type RefObject, useEffect, useLayoutEffect, useRef } from "react";
+import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 const easing = "cubic-bezier(0.22, 1, 0.36, 1)";
 const windowReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -96,7 +96,16 @@ export function useUploaderConversationMotion(
 }
 
 /** Stay at the active conversation only when the reader is already near its end. */
-export function useUploaderConversationScroll(ref: RefObject<HTMLDivElement | null>) {
+export function useUploaderConversationScroll(
+  ref: RefObject<HTMLDivElement | null>,
+  version?: string,
+) {
+  const [following, setFollowing] = useState(true);
+  const update = useRef<(() => void) | null>(null);
+  const resume = useRef<(() => void) | null>(null);
+  useLayoutEffect(() => {
+    update.current?.();
+  }, [version]);
   useEffect(() => {
     const node = ref.current;
     const scroll = node?.parentElement;
@@ -107,6 +116,14 @@ export function useUploaderConversationScroll(ref: RefObject<HTMLDivElement | nu
     const previousMask = scroll.style.maskImage;
     const previousLeadingSpace = node.style.getPropertyValue("--uploader-leading-space");
     const nearEnd = () => scroll.scrollHeight - scroll.clientHeight - scroll.scrollTop < 48;
+    const editing = () =>
+      document.activeElement instanceof HTMLElement &&
+      node.contains(document.activeElement) &&
+      Boolean(document.activeElement.closest("input,textarea,select,[contenteditable=true]"));
+    const changeFollow = (value: boolean) => {
+      follow = value;
+      setFollowing(value);
+    };
     const syncSpace = () => {
       const value = `${Math.round(scroll.clientHeight / 2)}px`;
       if (node.style.getPropertyValue("--uploader-leading-space") !== value)
@@ -122,7 +139,7 @@ export function useUploaderConversationScroll(ref: RefObject<HTMLDivElement | nu
     };
     const settle = () => {
       programmatic = false;
-      follow = nearEnd();
+      changeFollow(nearEnd() && !editing());
       if (timer !== undefined) window.clearTimeout(timer);
       timer = undefined;
       updateFade();
@@ -130,12 +147,12 @@ export function useUploaderConversationScroll(ref: RefObject<HTMLDivElement | nu
     const stopFollow = () => {
       if (programmatic) scroll.scrollTo({ top: scroll.scrollTop, behavior: "instant" });
       programmatic = false;
-      follow = false;
+      changeFollow(false);
       if (timer !== undefined) window.clearTimeout(timer);
       timer = undefined;
     };
     const onScroll = () => {
-      if (!programmatic) follow = nearEnd();
+      if (!programmatic) changeFollow(nearEnd() && !editing());
       updateFade();
     };
     const onWheel = (event: WheelEvent) => {
@@ -149,10 +166,16 @@ export function useUploaderConversationScroll(ref: RefObject<HTMLDivElement | nu
         stopFollow();
     };
     const onPointer = (event: PointerEvent) => {
-      if (event.target === scroll) stopFollow();
+      if (
+        event.target === scroll ||
+        (event.target instanceof HTMLElement &&
+          event.target.closest("button,input,textarea,select,[contenteditable=true]"))
+      )
+        stopFollow();
     };
     const followEnd = () => {
-      if (!follow || scroll.scrollHeight - scroll.clientHeight - scroll.scrollTop <= 1) return;
+      if (!follow || editing() || scroll.scrollHeight - scroll.clientHeight - scroll.scrollTop <= 1)
+        return;
       if (windowReducedMotion()) {
         scroll.scrollTop = scroll.scrollHeight;
         return;
@@ -161,6 +184,14 @@ export function useUploaderConversationScroll(ref: RefObject<HTMLDivElement | nu
       scroll.scrollTo({ top: scroll.scrollHeight, behavior: "smooth" });
       if (timer !== undefined) window.clearTimeout(timer);
       timer = window.setTimeout(settle, 600);
+    };
+    const onFocus = () => {
+      if (editing()) stopFollow();
+    };
+    update.current = followEnd;
+    resume.current = () => {
+      changeFollow(true);
+      followEnd();
     };
     syncSpace();
     // Initial opening must not pull an already-restored sheet through a scroll animation.
@@ -176,6 +207,7 @@ export function useUploaderConversationScroll(ref: RefObject<HTMLDivElement | nu
     scroll.addEventListener("touchmove", stopFollow, { passive: true });
     scroll.addEventListener("keydown", onKey);
     scroll.addEventListener("pointerdown", onPointer);
+    scroll.addEventListener("focusin", onFocus);
     scroll.addEventListener("uploader:navigate", stopFollow);
     observer.observe(node);
     observer.observe(scroll);
@@ -188,6 +220,9 @@ export function useUploaderConversationScroll(ref: RefObject<HTMLDivElement | nu
       scroll.removeEventListener("touchmove", stopFollow);
       scroll.removeEventListener("keydown", onKey);
       scroll.removeEventListener("pointerdown", onPointer);
+      scroll.removeEventListener("focusin", onFocus);
+      update.current = null;
+      resume.current = null;
       scroll.removeEventListener("uploader:navigate", stopFollow);
       observer.disconnect();
       scroll.style.maskImage = previousMask;
@@ -196,4 +231,5 @@ export function useUploaderConversationScroll(ref: RefObject<HTMLDivElement | nu
       else node.style.removeProperty("--uploader-leading-space");
     };
   }, [ref]);
+  return { following, resumeFollowing: () => resume.current?.() };
 }

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { z } from "zod";
 import type { activityListData, activityRecord } from "../schema/activity.schema.js";
 
+import { MenuSelectField } from "@timestate/feature-field-kit";
 import {
   deviceDateTimeFormatter,
   deviceNumberFormatter,
@@ -33,50 +34,40 @@ export function PersonalActivityFilters({
 }) {
   const labels = activityLabels(locale);
   const status = getMessages(locale).AuthSections;
-  const selectClass =
-    "h-8 min-w-0 w-full rounded-md border border-input bg-background px-2 text-xs";
   return (
     <div className="flex min-w-0 flex-wrap items-end gap-2 rounded-md border bg-muted/15 p-3">
-      <label className="grid min-w-0 flex-1 gap-1 text-xs text-muted-foreground">
-        {labels.actionFilter}
-        <select
-          className={selectClass}
-          value={actionId ?? ""}
-          onChange={(e) => onActionIdChange(e.target.value || undefined)}
-        >
-          <option value="">{labels.allActions}</option>
-          {activityGroups.map((group) => (
-            <optgroup label={labels[group.label]} key={group.label}>
-              <option value={`group:${group.id}`}>
-                {labels.allActions} · {labels[group.label]}
-              </option>
-              {Object.keys(group.actions).map((id) => (
-                <option key={id} value={id}>
-                  {activityActionLabel(id, locale)}
-                </option>
-              ))}
-            </optgroup>
-          ))}
-        </select>
-      </label>
-      <label className="grid min-w-0 flex-1 gap-1 text-xs text-muted-foreground">
-        {labels.outcomeFilter}
-        <select
-          className={selectClass}
-          value={outcome ?? ""}
-          onChange={(e) => {
-            const value = e.target.value;
-            onOutcomeChange(
-              value === "success" || value === "failed" || value === "error" ? value : undefined,
-            );
-          }}
-        >
-          <option value="">{labels.allOutcomes}</option>
-          <option value="success">{status.activitySuccess}</option>
-          <option value="failed">{status.activityFailed}</option>
-          <option value="error">{status.activityError}</option>
-        </select>
-      </label>
+      <MenuSelectField
+        className="min-w-0 flex-1"
+        label={labels.actionFilter}
+        value={actionId ?? null}
+        placeholder={labels.allActions}
+        options={activityGroups.flatMap((group) => [
+          { value: `group:${group.id}`, label: `${labels.allActions} · ${labels[group.label]}` },
+          ...Object.keys(group.actions).map((id) => ({
+            value: id,
+            label: activityActionLabel(id, locale),
+          })),
+        ])}
+        onValueChange={(value) => onActionIdChange(value ?? undefined)}
+        compact
+      />
+      <MenuSelectField
+        className="min-w-0 flex-1"
+        label={labels.outcomeFilter}
+        value={outcome ?? null}
+        placeholder={labels.allOutcomes}
+        options={[
+          { value: "success", label: status.activitySuccess },
+          { value: "failed", label: status.activityFailed },
+          { value: "error", label: status.activityError },
+        ]}
+        onValueChange={(value) =>
+          onOutcomeChange(
+            value === "success" || value === "failed" || value === "error" ? value : undefined,
+          )
+        }
+        compact
+      />
       {onRefresh && (
         <Button size="sm" variant="outline" disabled={refreshing} onClick={onRefresh}>
           {labels.refresh}

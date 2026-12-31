@@ -13,6 +13,7 @@ import {
 } from "@timestate/packages-ui/components/dialog";
 import { ScrollArea } from "@timestate/packages-ui/components/scroll-area";
 
+import { PageHeading } from "./page-heading.js";
 import { ShellInset, ShellStaticSidebar } from "./shell-kit.js";
 
 /** Full workspace overlay; the host owns its open state and any future section navigation. */
@@ -116,20 +117,24 @@ export function WorkspaceDialogNavItem({
 export function WorkspaceDialogPage({
   title,
   description,
+  icon,
   children,
 }: {
   title: string;
   description: string;
+  icon?: LucideIcon | undefined;
   children: ReactNode;
 }) {
   return (
     <section className="grid min-w-0 gap-4 p-4 sm:p-5" data-slot="workspace-dialog-page">
-      <header className="min-w-0 space-y-1 pb-3 border-b">
-        <h2 className="text-base font-semibold" data-slot="workspace-dialog-page-title">
-          {title}
-        </h2>
-        <p className="text-xs text-muted-foreground">{description}</p>
-      </header>
+      <PageHeading
+        title={title}
+        description={description}
+        icon={icon}
+        headingLevel={2}
+        titleSlot="workspace-dialog-page-title"
+        className="workspace-dialog-page-heading"
+      />
       <div className="min-w-0 grid gap-3">{children}</div>
     </section>
   );

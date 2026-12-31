@@ -4,6 +4,17 @@ See the [versioning guide](docs/versioning.md) for how to record changes and tag
 
 ## Unreleased
 
+## 0.41.0-alpha.29 - 2026-12-31
+
+### Changed
+
+- Refine file imports, automatic display names, resource layout, compact filters, pagination, shared detail sheets, category and tag management, Field Kit controls, command search, and responsive settings.
+- Add the owner-scoped categorized Activity feed and annual heat map, safe audit metadata, and prospective MCP invocation recording without exposing arguments or results.
+- Add an authenticated, database-backed finance catalog with six existing domains, 23 seeded categories, compatible legacy links, dynamic child pages, and approved renderer keys.
+- Correlate structured logs and traces across API and document jobs; retain controlled observability settings.
+
+Migration: apply additive migrations 0024 and 0025 through the existing tracked migration runner. Do not overwrite owner data.
+
 ## 0.41.0-alpha.28 - 2026-12-29
 
 ### Changed

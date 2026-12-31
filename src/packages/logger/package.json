@@ -8,7 +8,15 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./instrumentation": {
+      "types": "./dist/logger.instrumentation.d.ts",
+      "default": "./dist/logger.instrumentation.js"
+    },
+    "./metrics": {
+      "types": "./dist/logger.metrics.d.ts",
+      "default": "./dist/logger.metrics.js"
+    }
   },
   "scripts": {
     "build": "tsc",
@@ -16,10 +24,16 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@opentelemetry/api": "1.9.0",
+    "@opentelemetry/api-logs": "0.223.0",
+    "@opentelemetry/sdk-trace-base": "2.12.2",
+    "@vercel/functions": "4.0.8",
+    "@vercel/otel": "2.3.0",
     "pino": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {
+    "@opentelemetry/context-async-hooks": "2.12.2",
     "@timestate/packages-typescript-config": "workspace:*",
     "@types/node": "catalog:",
     "typescript": "catalog:",

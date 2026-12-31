@@ -99,6 +99,10 @@
     "./rate-limit": {
       "types": "./rate-limit/dist/index.d.ts",
       "default": "./rate-limit/dist/index.js"
+    },
+    "./config/url-registry": {
+      "types": "./config/dist/url-registry.d.ts",
+      "default": "./config/dist/url-registry.js"
     }
   }
 }

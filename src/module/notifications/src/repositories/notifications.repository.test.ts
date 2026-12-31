@@ -66,6 +66,22 @@ describe("owner-scoped notification management", () => {
     expect(notificationFilter.safeParse({ kind: "invented" }).success).toBe(false);
     expect(notificationFilter.safeParse({ status: "invented" }).success).toBe(false);
   });
+  it("keeps hidden events replayable with only the owner-scoped visibility flag", async () => {
+    const selected = [
+      { ...notification, inboxVisible: false },
+      { ...notification, id: "00000000-0000-4000-8000-000000000002", inboxVisible: true },
+    ];
+    const where = vi.fn().mockReturnValue({
+      orderBy: vi.fn().mockReturnValue({ limit: vi.fn().mockResolvedValue(selected) }),
+    });
+    const db = {
+      select: vi.fn().mockReturnValue({ from: vi.fn().mockReturnValue({ where }) }),
+    } as unknown as Db;
+    const result = await notificationsRepository.since(db, owner, date, id);
+    expect(result.map((event) => event.inboxVisible)).toEqual([false, true]);
+    expect(result[0]).not.toHaveProperty("ownerId");
+    expect(compiled(where.mock.calls[0]?.[0]).params).toContain(owner);
+  });
   it("marks only the owner's selected read notification unread and strips internal fields", async () => {
     const fake = mockDb([notification], [{ ...notification, readAt: null }]);
     const result = await notificationsRepository.markUnread(fake.db, owner, id);

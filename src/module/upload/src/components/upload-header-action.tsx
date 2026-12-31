@@ -45,7 +45,7 @@ export function UploadSidebarAction({
     <Button
       type="button"
       size={collapsed ? "icon-lg" : "lg"}
-      variant="outline"
+      variant="default"
       aria-label={label}
       aria-haspopup="dialog"
       aria-expanded={open}
@@ -53,7 +53,7 @@ export function UploadSidebarAction({
       className={
         collapsed
           ? "size-8 justify-center p-0 [&_svg]:mx-0"
-          : "w-full min-w-0 justify-start gap-2 overflow-hidden px-2 [&_svg]:mx-0"
+          : "w-full min-w-0 justify-start gap-2 overflow-hidden px-2.5 font-semibold [&_svg]:mx-0"
       }
     >
       <UploadIcon aria-hidden className="size-4" />

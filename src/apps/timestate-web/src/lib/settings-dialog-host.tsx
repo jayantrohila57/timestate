@@ -67,8 +67,8 @@ export function SettingsDialogHost({ locale, session }: { locale: string; sessio
       open={dialog === "settings"}
       onOpenChange={(next) => (next ? openSettings() : closeSettings())}
       width="wide"
-      title={t("Web.sections.appSettingsTitle")}
-      description={t("Web.sections.appSettingsDescription")}
+      title={t(settingsDialogItems.settings.titleKey)}
+      description={t(settingsDialogItems.settings.descriptionKey)}
       closeLabel={t("Web.actions.closeSettings")}
       navigation={settingsDialogGroups.map((group) => (
         <WorkspaceDialogNavGroup key={group.labelKey} label={t(group.labelKey)}>
@@ -88,7 +88,11 @@ export function SettingsDialogHost({ locale, session }: { locale: string; sessio
       ))}
     >
       <div key={child.id} data-settings-card={child.id} className="min-w-0 w-full">
-        <WorkspaceDialogPage title={t(child.titleKey)} description={t(child.descriptionKey)}>
+        <WorkspaceDialogPage
+          title={t(child.titleKey)}
+          description={t(child.descriptionKey)}
+          icon={accountRouteIcons[child.icon as keyof typeof accountRouteIcons]}
+        >
           {(group.id === "preferences" && child.id !== settingsDialogItems.notifications.id) ||
           group.id === "aiUsage" ? (
             <SettingsContent page={child.id} locale={locale} session={session} />

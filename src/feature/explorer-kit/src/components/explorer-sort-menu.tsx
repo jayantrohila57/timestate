@@ -49,11 +49,18 @@ export function ExplorerSortMenu({
         <TooltipTrigger
           render={
             <MenuTrigger
-              render={<Button variant="outline" size="icon-sm" aria-label={labels.title} />}
+              render={
+                <Button
+                  variant="outline"
+                  size="icon-sm"
+                  className="size-7 sm:size-7"
+                  aria-label={labels.title}
+                />
+              }
             />
           }
         >
-          <ArrowDownUp aria-hidden className="size-3.5" />
+          <ArrowDownUp aria-hidden className="size-4" />
         </TooltipTrigger>
         <TooltipPopup>{labels.title}</TooltipPopup>
       </Tooltip>

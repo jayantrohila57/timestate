@@ -1,8 +1,13 @@
-import type { UploaderQueueLabelOverrides } from "@timestate/feature-uploader-kit";
+import type {
+  UploaderFeedback,
+  UploaderQueueLabelOverrides,
+} from "@timestate/feature-uploader-kit";
 
+import { useRef } from "react";
 import { useLocale, useTranslations } from "use-intl";
 
 import { deviceDateTimeFormatter, deviceNumberFormatter } from "@timestate/feature-intl";
+import { useMutationFeedback } from "@timestate/feature-query-kit";
 
 export function useUploadQueueLabels(): UploaderQueueLabelOverrides {
   const t = useTranslations("Web.uploadQueue"),
@@ -21,6 +26,8 @@ export function useUploadQueueLabels(): UploaderQueueLabelOverrides {
     canceled: history("status.canceled"),
   };
   return {
+    aiActivityLocale: locale,
+    resumeFollowing: t("resumeFollowing"),
     optionalPassword: (name) => t("optionalPassword", { name }),
     passwordProvided: t("passwordProvided"),
     inspecting: t("inspecting"),
@@ -185,5 +192,100 @@ export function useUploadQueueLabels(): UploaderQueueLabelOverrides {
     },
     reason: (code) =>
       history.has(`reason.${code}`) ? history(`reason.${code}`) : history("reason.unknown"),
+  };
+}
+
+/** Pure localized copy: only fully completed processing receives a success title. */
+export function formatUploadQueueFeedback(
+  event: UploaderFeedback,
+  labels: UploaderQueueLabelOverrides,
+) {
+  const passwordRequired =
+    event.kind === "fileIssue" &&
+    ["PASSWORD_REQUIRED", "needs_password"].includes(event.reason ?? "");
+  const action =
+    {
+      start: labels.start,
+      process: labels.startProcessing,
+      retry: labels.retry,
+      resume: labels.resume,
+      cancelItem: labels.cancel,
+      cancelBatch: labels.cancelBatch,
+      password: labels.unlock,
+      refresh: labels.refresh,
+      history: labels.history,
+      removed: labels.removeFile?.(event.name ?? ""),
+      deferred: labels.passwordDeferred,
+      uploadComplete: labels.uploaded,
+      processingComplete:
+        event.outcome === "success"
+          ? labels.processingCompleted
+          : event.outcome === "attention"
+            ? labels.pendingProcessing
+            : labels.summaryIssues,
+      fileIssue: passwordRequired
+        ? labels.passwordRequired
+        : event.outcome === "attention"
+          ? labels.classificationReview
+          : labels.failed,
+      selectionIssue: labels.failed,
+    }[event.kind] ?? "";
+  const subject = event.name && event.kind !== "removed" ? `${action} · ${event.name}` : action;
+  const reasons: Record<string, string | undefined> = {
+    transfer_failed: labels.transferFailed,
+    resume_mismatch: labels.resumeMismatch,
+    action_failed: labels.actionFailed,
+    refresh_failed: labels.refreshFailed,
+    start_failed: labels.startFailed,
+    password_invalid: labels.passwordInvalid,
+    PASSWORD_INVALID: labels.passwordInvalid,
+    needs_password: labels.passwordRequired,
+  };
+  const outcome = event.outcome ?? "failed";
+  let message = `${subject}: ${labels.done}`;
+  if (event.kind === "uploadComplete" || event.kind === "processingComplete")
+    message = `${action} · ${labels.completedItems?.(event.count ?? 0, event.total ?? 0)}`;
+  else if (passwordRequired) message = `${subject}: ${labels.passwordRequiredDescription}`;
+  else if (event.kind === "deferred") message = `${subject}: ${labels.passwordDeferredDescription}`;
+  else if (event.kind === "selectionIssue" && (event.count ?? 0) > 1)
+    message = `${subject}: ${labels.attentionCount?.(event.count ?? 0)}`;
+  else if (outcome !== "success")
+    message = `${subject}: ${
+      outcome === "aborted"
+        ? labels.canceled
+        : (
+            event.reason &&
+              (reasons[event.reason] ??
+                labels.issue?.[event.reason as keyof NonNullable<typeof labels.issue>] ??
+                labels.reason?.(event.reason))
+          ) || labels.actionFailed
+    }`;
+  else if (event.reason === "upload_verified") message = `${subject}: ${labels.verificationStored}`;
+  else if (event.kind === "process" || event.kind === "retry" || event.kind === "password")
+    message = `${subject}: ${labels.itemStatus?.queued}`;
+  else if (event.kind === "start") message = `${subject}: ${labels.fileRegistered}`;
+  else if (event.kind === "cancelItem" || event.kind === "cancelBatch")
+    message = `${subject}: ${labels.canceled}`;
+  return { subject, message, outcome };
+}
+
+/** Transient feedback shares the shell toast system; no durable inbox writes. */
+export function useUploadQueueFeedback() {
+  const feedback = useMutationFeedback(),
+    labels = useUploadQueueLabels();
+  const ids = useRef(new Map<string, number>());
+  return (event: UploaderFeedback) => {
+    const { subject, message, outcome } = formatUploadQueueFeedback(event, labels);
+    if (event.phase === "begin") {
+      ids.current.set(event.key, feedback.begin(subject, `${subject}: ${labels.working}`));
+      return;
+    }
+    const id = event.phase === "finish" ? ids.current.get(event.key) : undefined;
+    ids.current.delete(event.key);
+    feedback.finish(
+      id ?? feedback.begin(subject),
+      outcome === "aborted" || outcome === "attention" ? "failed" : outcome,
+      message,
+    );
   };
 }

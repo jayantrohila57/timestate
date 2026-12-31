@@ -19,6 +19,7 @@ import {
   importProcess,
   importRetryItem,
 } from "./import-workflow.client.js";
+import { createImportInvalidation } from "./import-workflow.invalidation.js";
 import { inspectPdfPassword } from "./pdf-password-preflight.js";
 
 const mimeByExt: Record<string, string> = {
@@ -59,10 +60,14 @@ export const importFileLimits = {
     .join(","),
 };
 /** Time State transport; the kit owns presentation, drafts and lifecycle, never provider credentials. */
-export function createImportWorkflowAdapter(scope: QueryScope, onChanged: () => void = () => {}) {
+export function createImportWorkflowAdapter(
+  scope: QueryScope,
+  onChanged: (inboxChanged: boolean) => void = () => {},
+) {
+  const invalidation = createImportInvalidation(onChanged);
   const getBatch = (id: string, signal: AbortSignal) => importGet.call(scope, bodyless(id), signal);
-  const notify = (batch: Awaited<ReturnType<typeof getBatch>>) => {
-    onChanged();
+  const notify = (batch: Awaited<ReturnType<typeof getBatch>>, inboxChanged = true) => {
+    invalidation.schedule(inboxChanged);
     return batch;
   };
   async function cancelUploadIfActive(
@@ -151,7 +156,7 @@ export function createImportWorkflowAdapter(scope: QueryScope, onChanged: () => 
           "VALIDATION_FAILED",
         );
       onProgress(current.receivedBytes);
-      if (current.status === "completed") return notify(await getBatch(batchId, signal));
+      if (current.status === "completed") return notify(await getBatch(batchId, signal), false);
       if (current.status !== "initiated" && current.status !== "uploading")
         throw new ApiFailure("Upload is no longer active.", "failed", "VALIDATION_FAILED");
       for (let offset = current.receivedBytes; offset < file.size; ) {
@@ -171,7 +176,7 @@ export function createImportWorkflowAdapter(scope: QueryScope, onChanged: () => 
         onProgress(offset);
       }
       await uploadComplete.call(scope, bodyless(item.uploadId), signal);
-      return notify(await getBatch(batchId, signal));
+      return notify(await getBatch(batchId, signal), false);
     },
     async listBatches(signal: AbortSignal) {
       const recent = await importList.call(
@@ -232,8 +237,8 @@ export function createImportWorkflowAdapter(scope: QueryScope, onChanged: () => 
         ),
       );
     },
-    subscribe(onChange: () => void) {
-      return subscribeNotificationStream(
+    subscribe(onChange: () => void, onConnection?: (connected: boolean) => void) {
+      const unsubscribe = subscribeNotificationStream(
         scope,
         (event) => {
           if (event.kind === "import.workflow" || event.kind.startsWith("upload.")) onChange();
@@ -241,10 +246,14 @@ export function createImportWorkflowAdapter(scope: QueryScope, onChanged: () => 
             event.kind === "import.workflow" ||
             ["upload.completed", "upload.canceled", "upload.failed"].includes(event.kind)
           )
-            onChanged();
+            invalidation.schedule(event.inboxVisible !== false);
         },
-        () => {},
+        (status) => onConnection?.(status === "connected"),
       );
+      return () => {
+        unsubscribe();
+        invalidation.clear();
+      };
     },
   };
 }

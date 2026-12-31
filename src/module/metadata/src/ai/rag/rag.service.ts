@@ -16,6 +16,7 @@ import {
   resolveAiProvider,
 } from "@timestate/packages-ai-provider";
 import { getUserAiPreference } from "@timestate/packages-db";
+import { setSafeSpanFields, withSafeSpan } from "@timestate/packages-logger";
 
 import { ragExtractionResult, ragSearchInput, ragSearchResult } from "./rag.contracts.js";
 import { chunksFromOcr } from "./rag.extract.js";
@@ -92,6 +93,17 @@ const providerContext = (ctx: RagContext) => ({
 });
 
 export async function processDocumentRag(options: ProcessOptions): Promise<ProcessResult> {
+  return withSafeSpan("document.process", { module: "metadata" }, async (span) => {
+    const result = await processDocumentRagBody(options);
+    setSafeSpanFields(span, {
+      outcome: result.state,
+      errorCode: result.state === "completed" ? undefined : result.reasonCode,
+      count: result.state === "completed" ? result.counts.chunks : undefined,
+    });
+    return result;
+  });
+}
+async function processDocumentRagBody(options: ProcessOptions): Promise<ProcessResult> {
   const { ctx, ownerId, fileId, signal } = options;
   const current = async () =>
     !signal?.aborted && (options.assertCurrent ? await options.assertCurrent() : true);
@@ -140,7 +152,19 @@ export async function processDocumentRag(options: ProcessOptions): Promise<Proce
     )
       return failed("SOURCE_HASH_MISMATCH");
     await options.onSubstep?.("extracting", "extract_text", "running");
-    const extracted = await boundedExtract(kind, bytes, signal, options.password);
+    const extracted = await withSafeSpan(
+      "document.extract",
+      { module: "metadata", bytes: bytes.length },
+      async (span) => {
+        const result = await boundedExtract(kind, bytes, signal, options.password);
+        setSafeSpanFields(span, {
+          outcome: result.state,
+          errorCode:
+            result.state === "blocked" || result.state === "failed" ? result.reasonCode : undefined,
+        });
+        return result;
+      },
+    );
     if (extracted.state === "blocked" || extracted.state === "failed") return extracted;
     const provider = await resolveAiProvider(providerContext(ctx), ownerId, {
       verifiedSourceBytes: bytes,
@@ -156,13 +180,18 @@ export async function processDocumentRag(options: ProcessOptions): Promise<Proce
           await pause(nextOcrStart - Date.now(), undefined, { signal });
         // Local same-attempt pacing avoids restarting multi-page extraction on its own sequential calls.
         nextOcrStart = Date.now() + 6250;
-        const text = await provider.ocr({
-          ...image,
-          module: "upload",
-          workflowId: options.workflowId,
-          itemId: options.itemId,
-          ...(signal ? { signal } : {}),
-        });
+        const text = await withSafeSpan(
+          "document.ocr",
+          { module: "metadata", provider: provider.id },
+          () =>
+            provider.ocr({
+              ...image,
+              module: "upload",
+              workflowId: options.workflowId,
+              itemId: options.itemId,
+              ...(signal ? { signal } : {}),
+            }),
+        );
         if (!text || text === "NO_USABLE_TEXT") return blocked("NO_USABLE_TEXT");
         const result = chunksFromOcr(text, image.page);
         if (result.state !== "completed") return failed("OCR_PROCESSING_FAILED");
@@ -174,7 +203,7 @@ export async function processDocumentRag(options: ProcessOptions): Promise<Proce
     await options.onSubstep?.("extracting", "extract_text", "completed");
     await options.onStage?.("indexing");
     await options.onSubstep?.("indexing", "embed_chunks", "running");
-    const chunks = [];
+    const chunks: Parameters<typeof replaceRagIndex>[2] = [];
     let nextEmbedStart = 0;
     for (let offset = 0; offset < extractedChunks.length; offset += 8) {
       if (!(await current())) return failed("ATTEMPT_CANCELLED");
@@ -182,14 +211,19 @@ export async function processDocumentRag(options: ProcessOptions): Promise<Proce
       if (provider.id !== "ollama" && nextEmbedStart > Date.now())
         await pause(nextEmbedStart - Date.now(), undefined, { signal });
       nextEmbedStart = Date.now() + 6250;
-      const vectors = await provider.embed({
-        texts: batch.map((chunk) => chunk.content),
-        operation: "embedding.index",
-        module: "upload",
-        ...(signal ? { signal } : {}),
-        workflowId: options.workflowId,
-        itemId: options.itemId,
-      });
+      const vectors = await withSafeSpan(
+        "document.embed",
+        { module: "metadata", provider: provider.id, count: batch.length },
+        () =>
+          provider.embed({
+            texts: batch.map((chunk) => chunk.content),
+            operation: "embedding.index",
+            module: "upload",
+            ...(signal ? { signal } : {}),
+            workflowId: options.workflowId,
+            itemId: options.itemId,
+          }),
+      );
       for (const [index, chunk] of batch.entries()) {
         const embedding = vectors[index];
         if (!embedding) return failed("INVALID_EMBEDDING");
@@ -198,7 +232,9 @@ export async function processDocumentRag(options: ProcessOptions): Promise<Proce
     }
     await options.onSubstep?.("indexing", "embed_chunks", "completed");
     await options.onSubstep?.("indexing", "save_index", "running");
-    const saved = await replaceRagIndex(ctx.database.db, row, chunks, current, modelKey);
+    const saved = await withSafeSpan("document.index", { module: "db", count: chunks.length }, () =>
+      replaceRagIndex(ctx.database.db, row, chunks, current, modelKey),
+    );
     if (saved) await options.onSubstep?.("indexing", "save_index", "completed");
     return saved
       ? { state: "completed", counts: { chunks: chunks.length }, provider }
@@ -218,26 +254,28 @@ export async function processDocumentRag(options: ProcessOptions): Promise<Proce
 }
 
 export async function searchDocumentRag(ctx: RagContext, ownerId: string, input: RagSearchInput) {
-  const query = ragSearchInput.parse(input);
-  const provider = await resolveAiProvider(providerContext(ctx), ownerId);
-  const [vector] = await provider.embed({
-    texts: [query.query],
-    operation: "embedding.search",
-    module: "metadata",
+  return withSafeSpan("document.search", { module: "metadata" }, async () => {
+    const query = ragSearchInput.parse(input);
+    const provider = await resolveAiProvider(providerContext(ctx), ownerId);
+    const [vector] = await provider.embed({
+      texts: [query.query],
+      operation: "embedding.search",
+      module: "metadata",
+    });
+    if (!vector) throw new Error("EMBEDDING_UNAVAILABLE");
+    return ragSearchResult
+      .array()
+      .parse(
+        await searchRagIndex(
+          ctx.database.db,
+          ownerId,
+          query.query,
+          vector,
+          query.limit,
+          query.fileId,
+          true,
+          provider.embeddingModelKey,
+        ),
+      );
   });
-  if (!vector) throw new Error("EMBEDDING_UNAVAILABLE");
-  return ragSearchResult
-    .array()
-    .parse(
-      await searchRagIndex(
-        ctx.database.db,
-        ownerId,
-        query.query,
-        vector,
-        query.limit,
-        query.fileId,
-        true,
-        provider.embeddingModelKey,
-      ),
-    );
 }

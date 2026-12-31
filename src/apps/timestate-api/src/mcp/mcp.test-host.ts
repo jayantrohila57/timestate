@@ -19,12 +19,15 @@ function headersFromRequest(request: Request | undefined): IncomingHttpHeaders {
   return headers;
 }
 
-export function createMcpTestHost(runtime: ApiHostRuntime): FastifyInstance {
+export function createMcpTestHost(
+  runtime: ApiHostRuntime,
+  onToolCall?: (owner: string | null, path: string, outcome: string) => Promise<void>,
+): FastifyInstance {
   const server = createFastifyServer({ logger: runtime.logger });
   const router = createMcpFixtureRouter();
   const allowedProcedurePaths = collectMcpAllowedProcedurePaths(mcpFixtureActionRegistry);
 
-  registerMcpOnFastify(server, {
+  registerMcpOnFastify<Awaited<ReturnType<typeof createRpcContextFromHttpHeaders>>>(server, {
     router,
     allowedProcedurePaths,
     prefix: MCP_PREFIX,
@@ -32,6 +35,12 @@ export function createMcpTestHost(runtime: ApiHostRuntime): FastifyInstance {
     serverVersion: "0.0.0",
     createContext: (serverContext: ServerContext) =>
       createRpcContextFromHttpHeaders(runtime, headersFromRequest(serverContext.http?.req)),
+    ...(onToolCall
+      ? {
+          onToolCall: (context, path, outcome) =>
+            onToolCall(context.user?.id ?? null, path, outcome),
+        }
+      : {}),
     onError: (error) => {
       runtime.logger.error({ err: error }, "mcp handler error");
     },

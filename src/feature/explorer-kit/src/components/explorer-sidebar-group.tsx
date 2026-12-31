@@ -1,6 +1,5 @@
-import type { ReactNode } from "react";
-
 import { ChevronDown, Folder, Layers, Tag } from "lucide-react";
+import { createContext, type ReactNode, useContext } from "react";
 
 import { Button } from "@timestate/packages-ui/components/button";
 import {
@@ -22,6 +21,8 @@ export const explorerSidebarSelectedClass = "bg-sidebar-accent text-sidebar-acce
 export const explorerSidebarMutedClass =
   "text-muted-foreground hover:text-foreground hover:bg-sidebar-accent/50";
 
+export const ExplorerMenuScope = createContext(false);
+
 /** All explorer groups share one controlled COSS disclosure and spacing recipe. */
 export function ExplorerSidebarGroup({
   id,
@@ -36,7 +37,8 @@ export function ExplorerSidebarGroup({
   const openAsideGroup = useExplorerStore((state) => state.actions.openAsideGroup);
   const open = useExplorerStore((state) => state.sidebarGroups[id]);
   const setOpen = useExplorerStore((state) => state.actions.setSidebarGroupOpen);
-  if (asideCollapsed) {
+  const inMenu = useContext(ExplorerMenuScope);
+  if (asideCollapsed && !inMenu) {
     const Icon = groupIcons[id];
     return (
       <Tooltip>

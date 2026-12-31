@@ -32,7 +32,8 @@
     "@timestate/feature-metrics": "workspace:*",
     "react": "catalog:",
     "@timestate/packages-ui": "workspace:*",
-    "@timestate/feature-intl": "workspace:*"
+    "@timestate/feature-intl": "workspace:*",
+    "@timestate/feature-field-kit": "workspace:*"
   },
   "devDependencies": {
     "@timestate/packages-typescript-config": "workspace:*",

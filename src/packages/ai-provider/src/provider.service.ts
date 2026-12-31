@@ -9,6 +9,7 @@ import { APICallError, embedMany, generateText, jsonSchema, Output } from "ai";
 import { z } from "zod";
 
 import { finishUserAiCall, getUserAiPreference, reserveUserAiCall } from "@timestate/packages-db";
+import { setSafeSpanFields, withSafeSpan } from "@timestate/packages-logger";
 import { AiPolicyError, classifyLocalOllama, embedLocalOllama } from "@timestate/packages-ollama";
 import {
   configuredRedisRateLimiter,
@@ -253,9 +254,29 @@ async function metered<T>(
   let providerCooldown: number | undefined;
   const started = performance.now();
   try {
-    const value = await run(signal, usage);
-    outcome = "success";
-    return value;
+    return await withSafeSpan(
+      "ai.provider.call",
+      { module: call.module, provider, model, operation },
+      async (span) => {
+        try {
+          const value = await run(signal, usage);
+          outcome = "success";
+          setSafeSpanFields(span, {
+            outcome,
+            inputTokens: usage.input,
+            outputTokens: usage.output,
+          });
+          return value;
+        } catch (error) {
+          setSafeSpanFields(span, {
+            outcome: providerRateLimitSeconds(error) !== undefined ? "rate_limited" : "error",
+            inputTokens: usage.input,
+            outputTokens: usage.output,
+          });
+          throw error;
+        }
+      },
+    );
   } catch (err) {
     // Keep all actually attempted requests in the usage ledger, but don't charge
     // the entire reserved token ceiling for an explicit HTTP 429 rejection.

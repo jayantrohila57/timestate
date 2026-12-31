@@ -79,7 +79,9 @@ export function createServer(runtime: TimestateApiRuntime): FastifyInstance {
   });
 
   registerFileContentRoute(server, runtime);
-  registerNotificationsStream(server, (request) => createTimestateRpcContext(runtime, request));
+  registerNotificationsStream(server, (request, traceAuth) =>
+    createTimestateRpcContext(runtime, request, traceAuth),
+  );
 
   registerAuthCallbackRoutes(server, runtime);
   registerMcpOAuthRoutes(server, runtime);
@@ -137,6 +139,15 @@ export function createServer(runtime: TimestateApiRuntime): FastifyInstance {
         runtime,
         headersFromMcpRequest(serverContext.http?.req),
       ),
+    onToolCall: async (context, path, outcome) => {
+      if (context.user && mcpAllowedProcedurePaths.has(path))
+        await runtime.auditRecorder.record({
+          actionId: "invoke.mcp",
+          actorId: context.user.id,
+          targetType: "mcp",
+          metadata: { tool: path, outcome },
+        });
+    },
     onError: () => {
       runtime.logger.error("mcp handler error");
     },

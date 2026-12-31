@@ -56,6 +56,10 @@ export const privateFile = pgTable(
     folderId: text("folder_id").references(() => privateFolder.id),
     objectKey: text("object_key").notNull().unique(),
     fileName: text("file_name").notNull(),
+    originalFileName: text("original_file_name"),
+    renameState: text("rename_state", {
+      enum: ["pending", "auto", "manual", "restored", "skipped"],
+    }),
     mimeType: text("mime_type").notNull(),
     sizeBytes: bigint("size_bytes", { mode: "number" }).notNull(),
     sha256Hex: text("sha256_hex").notNull(),

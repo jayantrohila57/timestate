@@ -9,6 +9,7 @@ import { and, asc, eq, inArray, isNull, lt, lte, or, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import {
+  applyAutomaticDocumentName,
   applyDocumentClassification,
   type ClassificationDecision,
   classifyIndexedDocument,
@@ -25,6 +26,7 @@ import {
   importWorkflowJournal,
 } from "@timestate/packages-db";
 import { failed, success } from "@timestate/packages-errors";
+import { setSafeSpanFields, withQueueTrace, withSafeSpan } from "@timestate/packages-logger";
 import { QueueClient } from "@timestate/packages-queue";
 
 import { resolveDuplicateWorkflowClaim } from "./import-workflow.dedup.js";
@@ -35,6 +37,7 @@ import {
   importQueuePayload,
   VERCEL_IMPORT_TOPIC,
 } from "./import-workflow.dispatcher.js";
+import { terminalWorkflowMetrics } from "./import-workflow.metrics.js";
 import { type WorkflowItemRow, workflowRepo } from "./import-workflow.repository.js";
 import { workflowNotice } from "./import-workflow.service.js";
 
@@ -146,7 +149,7 @@ async function finish(
   chunkCount: number | null = null,
   classification?: ClassificationDecision,
 ) {
-  await files.transaction(ctx.database, item.ownerId, async (tx) => {
+  const committed = await files.transaction(ctx.database, item.ownerId, async (tx) => {
     const [changed] = await tx
       .update(importWorkflowItem)
       .set({
@@ -159,8 +162,9 @@ async function finish(
       })
       .where(itemIdWhere(item))
       .returning();
-    if (!changed) return;
+    if (!changed) return false;
     if (classification && item.fileId) {
+      const classifiedFileId = item.fileId;
       const startedAt = new Date();
       const [upload] = await tx
         .select({ folderId: fileUpload.folderId, deduplicated: fileUpload.deduplicated })
@@ -169,14 +173,32 @@ async function finish(
         .limit(1);
       const reason =
         classification.route && upload
-          ? await applyDocumentClassification(
-              tx,
-              item.ownerId,
-              item.fileId,
-              upload.deduplicated ? null : upload.folderId,
-              classification,
+          ? await withSafeSpan("document.organize", { module: "upload" }, () =>
+              applyDocumentClassification(
+                tx,
+                item.ownerId,
+                classifiedFileId,
+                upload.deduplicated ? null : upload.folderId,
+                classification,
+              ),
             )
           : "FOLDER_REVIEW";
+      if (status === "completed" && upload && !upload.deduplicated) {
+        // Naming is optional display metadata. A savepoint keeps an otherwise
+        // successful import intact if the naming step encounters a DB error.
+        const fileId = item.fileId;
+        try {
+          await tx.transaction((namingTx) =>
+            applyAutomaticDocumentName(namingTx, item.ownerId, fileId, classification),
+          );
+        } catch {
+          // Neither filenames nor provider/SQL error text belong in logs.
+          ctx.logger.warn(
+            { workflowId: item.batchId, itemId: item.id },
+            "Automatic file naming skipped",
+          );
+        }
+      }
       await tx.insert(importWorkflowJournal).values({
         id: randomUUID(),
         ownerId: item.ownerId,
@@ -194,7 +216,23 @@ async function finish(
       });
     }
     await workflowNotice(tx, changed);
+    return true;
   });
+  if (committed) {
+    const fields = {
+      module: "upload",
+      stage: item.stage,
+      outcome: status,
+      errorCode: reasonCode ?? undefined,
+      attempt: item.attempts,
+      count: chunkCount ?? 0,
+    };
+    if (status === "failed") ctx.logger.error(fields, "import.processing_failed");
+    else if (status === "needs_password" || status === "blocked")
+      ctx.logger.warn(fields, "import.processing_attention");
+    else ctx.logger.info(fields, "import.processing_finished");
+    await terminalWorkflowMetrics(ctx, item, status, classification);
+  }
 }
 /** A substep starts only after the authoritative current lease check, and closes on actual completion. */
 async function substep(
@@ -258,7 +296,7 @@ async function deferRateLimited(
       ? "AI_CLASSIFICATION_RETRIES_EXHAUSTED"
       : "AI_RATE_RETRIES_EXHAUSTED"
     : reasonCode;
-  await files.transaction(ctx.database, item.ownerId, async (tx) => {
+  const committed = await files.transaction(ctx.database, item.ownerId, async (tx) => {
     const now = new Date();
     const [changed] = await tx
       .update(importWorkflowItem)
@@ -274,7 +312,7 @@ async function deferRateLimited(
       })
       .where(itemIdWhere(item))
       .returning();
-    if (!changed) return;
+    if (!changed) return false;
     await tx
       .update(importWorkflowJournal)
       .set({ status: "skipped", reasonCode: finalReason, endedAt: now })
@@ -287,7 +325,22 @@ async function deferRateLimited(
         ),
       );
     await workflowNotice(tx, changed);
+    return true;
   });
+  if (committed) {
+    const fields = {
+      module: "upload",
+      stage: item.stage,
+      outcome: exhausted ? "failed" : "deferred",
+      errorCode: finalReason,
+      attempt: item.attempts,
+      retryAfterSeconds: requested,
+    };
+    if (exhausted) {
+      ctx.logger.error(fields, "import.retry_exhausted");
+      await terminalWorkflowMetrics(ctx, item, "failed");
+    } else ctx.logger.warn(fields, "import.rate_limited");
+  }
 }
 async function verifyMetadata(ctx: WorkflowWorkerContext, item: WorkflowItemRow) {
   if (!item.fileId) return { status: "failed" as const, reason: "FILE_NOT_FOUND" };
@@ -348,7 +401,18 @@ async function runClaimed(ctx: WorkflowWorkerContext, item: WorkflowItemRow, pas
   }, 15_000);
   try {
     if (password === undefined) {
-      const verified = await verifyMetadata(ctx, item);
+      const verified = await withSafeSpan(
+        "upload.verify_metadata",
+        { module: "upload", attempt: item.attempts },
+        async (span) => {
+          const result = await verifyMetadata(ctx, item);
+          setSafeSpanFields(span, {
+            outcome: result.status,
+            errorCode: result.status === "ready" ? undefined : result.reason,
+          });
+          return result;
+        },
+      );
       if (verified.status !== "ready") {
         await finish(ctx, item, verified.status, verified.reason);
         return;
@@ -512,6 +576,32 @@ export async function consumeImportWorkflowMessage(
   ctx: WorkflowWorkerContext,
   payload: ImportQueueMessage,
 ) {
+  return withQueueTrace(payload, async () => {
+    const deferred = await withSafeSpan(
+      "queue.consume",
+      { module: "upload", queue: VERCEL_IMPORT_TOPIC },
+      async (span) => {
+        try {
+          await consumeImportWorkflowBody(ctx, payload);
+          setSafeSpanFields(span, { outcome: "ack" });
+          return undefined;
+        } catch (error) {
+          if (error instanceof ImportQueueDelay) {
+            setSafeSpanFields(span, { outcome: "deferred", retryAfterSeconds: error.afterSeconds });
+            return error;
+          }
+          ctx.logger.error(
+            { module: "upload", errorCode: "QUEUE_DELIVERY_FAILED" },
+            "queue.consume_failed",
+          );
+          throw error;
+        }
+      },
+    );
+    if (deferred) throw deferred;
+  });
+}
+async function consumeImportWorkflowBody(ctx: WorkflowWorkerContext, payload: ImportQueueMessage) {
   const db = ctx.database.db;
   const [candidate] = await db
     .select({ ownerId: importWorkflowItem.ownerId })

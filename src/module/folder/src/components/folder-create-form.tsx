@@ -1,5 +1,7 @@
 import { useId, useState } from "react";
 
+import { TextField } from "@timestate/feature-field-kit";
+
 export function FolderCreateForm({
   creating,
   onCreate,
@@ -20,12 +22,12 @@ export function FolderCreateForm({
         }
       }}
     >
-      <label htmlFor={inputId}>New folder</label>
-      <input
+      <TextField
+        label="New folder"
         id={inputId}
         placeholder="Folder name"
         value={name}
-        onChange={(event) => setName(event.target.value)}
+        onValueChange={setName}
         required
         maxLength={200}
       />

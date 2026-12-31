@@ -1,6 +1,5 @@
 import {
-  ArrowLeft,
-  ArrowRight,
+  ChevronLeft,
   ChevronRight,
   Columns3,
   Folder,
@@ -11,10 +10,7 @@ import {
   List,
   Maximize2,
   Minimize2,
-  PanelLeftClose,
-  PanelLeftOpen,
   RefreshCw,
-  Settings,
   X,
 } from "lucide-react";
 import {
@@ -25,9 +21,11 @@ import {
   useEffect,
   useLayoutEffect,
   useRef,
+  useState,
 } from "react";
 
 import { BreadcrumbTrail } from "@timestate/feature-breadcrumbs-kit";
+import { InlineTextField } from "@timestate/feature-field-kit";
 import { Button } from "@timestate/packages-ui/components/button";
 import { Card, CardHeader, CardPanel, CardTitle } from "@timestate/packages-ui/components/card";
 import {
@@ -36,14 +34,12 @@ import {
   CollapsibleTrigger,
 } from "@timestate/packages-ui/components/collapsible";
 import { Group, GroupSeparator, GroupText } from "@timestate/packages-ui/components/group";
-import { Input } from "@timestate/packages-ui/components/input";
 import {
   Popover,
   PopoverPopup,
   PopoverTitle,
   PopoverTrigger,
 } from "@timestate/packages-ui/components/popover";
-import { ScrollArea } from "@timestate/packages-ui/components/scroll-area";
 import { Separator } from "@timestate/packages-ui/components/separator";
 import { Spinner } from "@timestate/packages-ui/components/spinner";
 import {
@@ -55,7 +51,7 @@ import { Tooltip, TooltipPopup, TooltipTrigger } from "@timestate/packages-ui/co
 
 import { type ExplorerSortCriterion, useExplorerStore } from "../store/index.js";
 import { ExplorerSearch, type ExplorerSearchProps } from "./explorer-search.js";
-import { ExplorerSidebarGroup } from "./explorer-sidebar-group.js";
+import { ExplorerMenuScope, ExplorerSidebarGroup } from "./explorer-sidebar-group.js";
 import { type ExplorerSortLabels, ExplorerSortMenu } from "./explorer-sort-menu.js";
 
 export type ExplorerFolder = { id: string; parentId: string | null; name: string };
@@ -101,6 +97,7 @@ export type ExplorerLabels = {
 
 export type ExplorerProps = {
   folderId?: string | undefined;
+  navigationKey?: string | undefined;
   showFolderSelection?: boolean;
   labels: ExplorerLabels;
   locale: string;
@@ -162,19 +159,22 @@ function ExplorerAddress({
     actions.finishAddressRequest(signal, result);
   }
   return (
-    <GroupText className="h-7 w-full min-w-0 max-w-[240px] justify-start gap-1.5 overflow-hidden rounded-md bg-background px-2 text-xs dark:bg-input/32 before:rounded-[calc(var(--radius-md)-1px)] max-[480px]:col-span-2 max-[480px]:row-start-2 max-[480px]:max-w-none sm:h-6">
+    <GroupText
+      className={`h-7 w-full min-w-0 flex-1 justify-start gap-1.5 overflow-hidden rounded-md px-2 text-xs sm:h-7 ${editing ? "bg-background dark:bg-input/32" : "border-0 bg-transparent shadow-none before:hidden dark:bg-transparent"}`}
+    >
       <Link2
         aria-hidden
         className="pointer-events-none relative z-1 size-3 shrink-0 text-muted-foreground"
       />
       {editing ? (
         <>
-          <Input
+          <InlineTextField
+            label={labels.address}
             nativeInput
             unstyled
             size="sm"
             ref={input}
-            className="min-w-0 flex-1 [&_[data-slot=input]]:h-5 [&_[data-slot=input]]:px-0 [&_[data-slot=input]]:[font-size:var(--explorer-title-size,10px)] [&_[data-slot=input]]:[line-height:var(--explorer-title-line-height,12px)] [&_[data-slot=input]]:[font-weight:var(--explorer-title-weight,400)]"
+            className="min-w-0 flex-1 [&_[data-slot=input]]:h-6 [&_[data-slot=input]]:px-0 [&_[data-slot=input]]:[font-size:var(--explorer-title-size,10px)] [&_[data-slot=input]]:[line-height:var(--explorer-title-line-height,12px)] [&_[data-slot=input]]:[font-weight:var(--explorer-title-weight,400)]"
             aria-label={labels.address}
             aria-invalid={invalid}
             aria-describedby={invalid ? "library-address-error" : undefined}
@@ -267,37 +267,35 @@ function ExplorerActions({
   const sortDirection = useExplorerStore((state) => state.sortDirection);
   const actions = useExplorerStore((state) => state.actions);
   const maximized = useExplorerStore((state) => state.maximized);
-  const settingsOpen = useExplorerStore((state) => state.settingsOpen);
   const newFolderOpen = useExplorerStore((state) => state.newFolderOpen);
   return (
-    <div className="flex min-w-0 shrink-0 items-center justify-self-end gap-1 max-[480px]:col-start-2 max-[480px]:row-start-1 max-[480px]:justify-self-end max-[420px]:gap-0.5">
+    <div className="flex min-w-0 flex-1 basis-full flex-wrap items-center justify-start gap-1.5 sm:justify-end lg:flex-none lg:basis-auto">
       <ExplorerSearch {...props.searchResults} />
       {props.canCreateFolder && props.renderCreateFolder && (
-        <Separator orientation="vertical" className="mx-1 h-4 self-center" aria-hidden />
+        <Separator orientation="vertical" className="hidden h-4 self-center sm:block" aria-hidden />
       )}
-      <div className="flex w-7 justify-end sm:w-6">
-        {props.canCreateFolder && props.renderCreateFolder && (
-          <Tooltip>
-            <TooltipTrigger
-              render={
-                <Button
-                  variant="outline"
-                  size="icon-sm"
-                  aria-label={labels.newFolder}
-                  aria-haspopup="dialog"
-                  aria-expanded={newFolderOpen}
-                  ref={newFolderAnchor}
-                  onClick={onNewFolder}
-                />
-              }
-            >
-              <FolderPlus aria-hidden className="size-3.5" />
-            </TooltipTrigger>
-            <TooltipPopup>{labels.newFolder}</TooltipPopup>
-          </Tooltip>
-        )}
-      </div>
-      <Separator orientation="vertical" className="mx-1 h-4 self-center" aria-hidden />
+      {props.canCreateFolder && props.renderCreateFolder && (
+        <Tooltip>
+          <TooltipTrigger
+            render={
+              <Button
+                variant="outline"
+                size="icon-sm"
+                className="size-7 sm:size-7"
+                aria-label={labels.newFolder}
+                aria-haspopup="dialog"
+                aria-expanded={newFolderOpen}
+                ref={newFolderAnchor}
+                onClick={onNewFolder}
+              />
+            }
+          >
+            <FolderPlus aria-hidden className="size-3.5" />
+          </TooltipTrigger>
+          <TooltipPopup>{labels.newFolder}</TooltipPopup>
+        </Tooltip>
+      )}
+      <Separator orientation="vertical" className="hidden h-4 self-center sm:block" aria-hidden />
       <ExplorerSortMenu
         criterion={sortCriterion}
         direction={sortDirection}
@@ -306,7 +304,7 @@ function ExplorerActions({
         onCriterionChange={actions.setSortCriterion}
         onDirectionChange={actions.setSortDirection}
       />
-      <Separator orientation="vertical" className="mx-1 h-4 self-center" aria-hidden />
+      <Separator orientation="vertical" className="hidden h-4 self-center sm:block" aria-hidden />
       <ToggleGroup
         variant="outline"
         size="sm"
@@ -328,7 +326,7 @@ function ExplorerActions({
                     <ToggleGroupItem
                       value={view}
                       aria-label={labels.viewModes[view]}
-                      className="h-7 min-w-7 rounded-md before:rounded-[calc(var(--radius-md)-1px)] sm:h-6 sm:min-w-6"
+                      className="size-7 min-w-7 rounded-md before:rounded-[calc(var(--radius-md)-1px)] sm:size-7 sm:min-w-7"
                     />
                   }
                 >
@@ -340,30 +338,14 @@ function ExplorerActions({
           );
         })}
       </ToggleGroup>
-      <Separator orientation="vertical" className="mx-1 h-4 self-center" aria-hidden />
-      <Popover open={settingsOpen} onOpenChange={actions.setSettingsOpen}>
-        <Tooltip>
-          <TooltipTrigger
-            render={
-              <PopoverTrigger
-                render={<Button variant="outline" size="icon-sm" aria-label={labels.settings} />}
-              />
-            }
-          >
-            <Settings aria-hidden className="size-3.5" />
-          </TooltipTrigger>
-          <TooltipPopup>{labels.settings}</TooltipPopup>
-        </Tooltip>
-        <PopoverPopup align="end" className="w-48 p-3">
-          <PopoverTitle className="text-xs font-medium">{labels.settings}</PopoverTitle>
-        </PopoverPopup>
-      </Popover>
+      <Separator orientation="vertical" className="hidden h-4 self-center sm:block" aria-hidden />
       <Tooltip>
         <TooltipTrigger
           render={
             <Button
               variant="outline"
               size="icon-sm"
+              className="size-7 sm:size-7"
               aria-label={maximized ? labels.restore : labels.maximize}
               aria-pressed={maximized}
               onClick={onToggleMaximized}
@@ -395,8 +377,8 @@ export function ExplorerLayout(props: ExplorerProps) {
   } | null>(null);
   const focusedId = useExplorerStore((state) => state.focusedId);
   const newFolderOpen = useExplorerStore((state) => state.newFolderOpen);
-  const asideCollapsed = useExplorerStore((state) => state.asideCollapsed);
-  const setAsideCollapsed = useExplorerStore((state) => state.actions.setAsideCollapsed);
+  const [navigationOpen, setNavigationOpen] = useState(false);
+  useEffect(() => setNavigationOpen(false), [folderId, props.navigationKey]);
   const rootExpanded = useExplorerStore((state) => state.rootExpanded);
   const refreshPending = useExplorerStore((state) => state.refreshPending);
   const maximized = useExplorerStore((state) => state.maximized);
@@ -562,6 +544,7 @@ export function ExplorerLayout(props: ExplorerProps) {
       case "Enter":
       case " ":
         props.onSelectFolder(folder.id || undefined);
+        setNavigationOpen(false);
         break;
       default:
         return;
@@ -675,6 +658,7 @@ export function ExplorerLayout(props: ExplorerProps) {
               onClick={() => {
                 setFocusedId(folder.id);
                 props.onSelectFolder(folder.id || undefined);
+                setNavigationOpen(false);
               }}
             >
               <Icon aria-hidden className="size-3.5 shrink-0" />
@@ -693,7 +677,7 @@ export function ExplorerLayout(props: ExplorerProps) {
       {maximized && <div aria-hidden="true" className="fixed inset-0 z-[39] bg-sidebar/90" />}
       <Card
         ref={cardRef}
-        className={`library-explorer min-h-0 min-w-0 flex-1 overflow-hidden rounded-lg shadow-none before:hidden [--explorer-title-size:10px] [--explorer-title-line-height:12px] [--explorer-title-weight:400] ${maximized ? "fixed inset-1.5 z-40 h-auto w-auto shadow-xl/15 dark:shadow-black/40" : ""}`}
+        className={`library-explorer min-h-0 min-w-0 flex-1 overflow-hidden rounded-none border-0 bg-background shadow-none before:hidden [--explorer-title-size:13px] [--explorer-title-line-height:18px] [--explorer-title-weight:400] ${maximized ? "fixed inset-1.5 z-40 h-auto w-auto rounded-lg bg-background p-3 shadow-xl/15 dark:shadow-black/40" : ""}`}
         data-slot="library-explorer"
         data-folder-selected={Boolean(folderId)}
         data-maximized={maximized}
@@ -704,132 +688,124 @@ export function ExplorerLayout(props: ExplorerProps) {
       >
         <CardHeader
           render={<header />}
-          className="grid h-10 shrink-0 grid-rows-1 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-1.5 border-b px-2 py-1.5 max-[480px]:h-[72px] max-[480px]:gap-y-1 max-[480px]:grid-cols-[auto_minmax(0,1fr)] max-[480px]:grid-rows-2"
+          className="flex w-full shrink-0 flex-col items-stretch gap-1.5 p-0 pb-2"
         >
           <CardTitle render={<h2>{labels.explorer}</h2>} className="sr-only" />
-          <div className="flex min-w-0 shrink-0 items-center gap-1.5 max-[480px]:col-start-1 max-[480px]:row-start-1 max-[420px]:gap-1">
-            <Group
-              orientation="horizontal"
-              aria-label={labels.breadcrumb}
-              className="min-w-0 items-stretch"
-            >
-              <Tooltip>
-                <TooltipTrigger
-                  render={
-                    <Button
-                      variant="outline"
-                      size="icon-sm"
-                      aria-label={labels.back}
-                      disabled={!props.canBack}
-                      onClick={props.onBack}
-                    />
-                  }
-                >
-                  <ArrowLeft className="size-3.5 rtl:rotate-180" aria-hidden />
-                </TooltipTrigger>
-                <TooltipPopup>{labels.back}</TooltipPopup>
-              </Tooltip>
-              <GroupSeparator />
-              <Tooltip>
-                <TooltipTrigger
-                  render={
-                    <Button
-                      variant="outline"
-                      size="icon-sm"
-                      aria-label={labels.forward}
-                      disabled={!props.canForward}
-                      onClick={props.onForward}
-                    />
-                  }
-                >
-                  <ArrowRight className="size-3.5 rtl:rotate-180" aria-hidden />
-                </TooltipTrigger>
-                <TooltipPopup>{labels.forward}</TooltipPopup>
-              </Tooltip>
-            </Group>
-            <Separator orientation="vertical" className="h-4 self-center" aria-hidden />
-            <Tooltip>
-              <TooltipTrigger
-                render={
-                  <Button
-                    variant="outline"
-                    size="icon-sm"
-                    aria-label={labels.refresh}
-                    aria-busy={refreshPending}
-                    disabled={refreshPending}
-                    onClick={() => void refresh().catch(() => undefined)}
-                  />
-                }
-              >
-                {refreshPending ? (
-                  <Spinner aria-hidden className="size-3.5" />
-                ) : (
-                  <RefreshCw aria-hidden className="size-3.5" />
-                )}
-              </TooltipTrigger>
-              <TooltipPopup>{labels.refresh}</TooltipPopup>
-            </Tooltip>
-          </div>
-          <ExplorerAddress key={folderId ?? "root"} props={props} crumbs={crumbs} />
-          <ExplorerActions
-            props={props}
-            onNewFolder={() => setNewFolderOpen(!newFolderOpen)}
-            newFolderAnchor={newFolderAnchor}
-            onToggleMaximized={toggleExplorerMaximized}
-          />
-        </CardHeader>
-        <CardPanel className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden p-0 md:flex-row">
-          <aside
-            aria-label={labels.folders}
-            className={`flex max-h-[42%] min-h-0 min-w-0 shrink-0 overflow-hidden bg-background motion-safe:transition-[width] motion-safe:duration-200 md:max-h-none md:flex-col ${asideCollapsed ? "h-9 flex-row md:h-auto md:w-11" : "flex-col md:w-56"}`}
-            data-slot="library-folder-tree"
+          <div
+            className="flex w-full min-w-0 flex-wrap items-center gap-1.5"
+            data-slot="library-toolbar"
           >
-            <ScrollArea
-              className={`h-auto min-h-0 flex-1 ${asideCollapsed ? "w-auto px-1 py-1 [&_[data-slot=scroll-area-viewport]>div]:flex [&_[data-slot=scroll-area-viewport]>div]:items-center md:w-full md:[&_[data-slot=scroll-area-viewport]>div]:flex-col" : "w-full px-2 pb-2"}`}
-              scrollFade
-              overscrollContain
-            >
-              {props.perspectives}
-              <ExplorerSidebarGroup id="folders" label={labels.folders}>
-                {/* biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: WAI-ARIA tree uses a nested list structure. */}
-                <ul ref={treeRef} role="tree" aria-label={labels.folders}>
-                  {renderNode(root)}
-                </ul>
-              </ExplorerSidebarGroup>
-              {props.tagPerspectives}
-            </ScrollArea>
-            <div
-              className={`flex shrink-0 items-center px-1 py-1 ${asideCollapsed ? "justify-center" : "justify-end"}`}
-            >
+            <div className="flex min-w-0 shrink-0 flex-wrap items-center gap-1.5">
+              <Group
+                orientation="horizontal"
+                aria-label={labels.breadcrumb}
+                className="min-w-0 items-stretch"
+              >
+                <Tooltip>
+                  <TooltipTrigger
+                    render={
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        className="size-7 sm:size-7"
+                        aria-label={labels.back}
+                        disabled={!props.canBack}
+                        onClick={props.onBack}
+                      />
+                    }
+                  >
+                    <ChevronLeft className="size-4 rtl:rotate-180" aria-hidden />
+                  </TooltipTrigger>
+                  <TooltipPopup>{labels.back}</TooltipPopup>
+                </Tooltip>
+                <GroupSeparator />
+                <Tooltip>
+                  <TooltipTrigger
+                    render={
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        className="size-7 sm:size-7"
+                        aria-label={labels.forward}
+                        disabled={!props.canForward}
+                        onClick={props.onForward}
+                      />
+                    }
+                  >
+                    <ChevronRight className="size-4 rtl:rotate-180" aria-hidden />
+                  </TooltipTrigger>
+                  <TooltipPopup>{labels.forward}</TooltipPopup>
+                </Tooltip>
+              </Group>
+              <Separator orientation="vertical" className="h-4 self-center" aria-hidden />
               <Tooltip>
                 <TooltipTrigger
                   render={
                     <Button
-                      variant="ghost"
+                      variant="outline"
                       size="icon-sm"
-                      aria-label={asideCollapsed ? labels.expandAside : labels.collapseAside}
-                      aria-expanded={!asideCollapsed}
-                      onClick={() => setAsideCollapsed(!asideCollapsed)}
+                      className="size-7 sm:size-7"
+                      aria-label={labels.refresh}
+                      aria-busy={refreshPending}
+                      disabled={refreshPending}
+                      onClick={() => void refresh().catch(() => undefined)}
                     />
                   }
                 >
-                  {asideCollapsed ? (
-                    <PanelLeftOpen className="size-3.5" aria-hidden />
+                  {refreshPending ? (
+                    <Spinner aria-hidden className="size-3.5" />
                   ) : (
-                    <PanelLeftClose className="size-3.5" aria-hidden />
+                    <RefreshCw aria-hidden className="size-3.5" />
                   )}
                 </TooltipTrigger>
-                <TooltipPopup>
-                  {asideCollapsed ? labels.expandAside : labels.collapseAside}
-                </TooltipPopup>
+                <TooltipPopup>{labels.refresh}</TooltipPopup>
               </Tooltip>
+              <Popover open={navigationOpen} onOpenChange={setNavigationOpen}>
+                <PopoverTrigger
+                  render={
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="h-7 sm:h-7"
+                      aria-label={labels.folders}
+                    />
+                  }
+                >
+                  <Folder aria-hidden className="size-3.5" /> {labels.folders}
+                </PopoverTrigger>
+                <PopoverPopup
+                  align="start"
+                  className="w-72 max-w-[calc(100vw-2rem)] [--explorer-title-size:13px] [--explorer-title-line-height:18px]"
+                >
+                  <PopoverTitle className="sr-only">{labels.folders}</PopoverTitle>
+                  <ExplorerMenuScope.Provider value={true}>
+                    {props.perspectives}
+                    <ExplorerSidebarGroup id="folders" label={labels.folders}>
+                      {/* biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: WAI-ARIA tree uses a nested list structure. */}
+                      <ul ref={treeRef} role="tree" aria-label={labels.folders}>
+                        {renderNode(root)}
+                      </ul>
+                    </ExplorerSidebarGroup>
+                    {props.tagPerspectives}
+                  </ExplorerMenuScope.Provider>
+                </PopoverPopup>
+              </Popover>
             </div>
-          </aside>
-          <Separator className="md:hidden" orientation="horizontal" aria-hidden />
-          <Separator className="hidden md:block" orientation="vertical" aria-hidden />
+            <div data-slot="library-breadcrumb-row" className="flex min-w-24 flex-1 lg:min-w-32">
+              <ExplorerAddress key={folderId ?? "root"} props={props} crumbs={crumbs} />
+            </div>
+            <ExplorerActions
+              props={props}
+              onNewFolder={() => setNewFolderOpen(!newFolderOpen)}
+              newFolderAnchor={newFolderAnchor}
+              onToggleMaximized={toggleExplorerMaximized}
+            />
+          </div>
+        </CardHeader>
+        <CardPanel className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden p-0">
           <section
             aria-label={labels.content}
-            className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-sidebar"
+            className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-lg border border-border bg-muted/35 dark:bg-muted/20"
             data-slot="library-explorer-main"
           >
             {props.content}

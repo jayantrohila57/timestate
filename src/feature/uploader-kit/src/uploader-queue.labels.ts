@@ -24,6 +24,7 @@ export type UploaderQueueLabels = {
   loading: string;
   empty: string;
   disconnected: string;
+  resumeFollowing: string;
   refresh: string;
   cancel: string;
   cancelBatch: string;
@@ -161,6 +162,7 @@ export const defaultUploaderQueueLabels: UploaderQueueLabels = {
   loading: "Loading imports",
   empty: "No imports yet",
   disconnected: "Connection lost. Retrying…",
+  resumeFollowing: "Resume following",
   refresh: "Refresh",
   cancel: "Cancel",
   cancelBatch: "Cancel batch",

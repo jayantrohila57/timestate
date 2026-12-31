@@ -28,6 +28,7 @@ import {
   validateUploadIntent,
 } from "../services/upload.service.js";
 import { importQueueMessage } from "./import-workflow.dispatcher.js";
+import { terminalWorkflowMetrics } from "./import-workflow.metrics.js";
 import {
   isSettledImportStatus,
   summarizeImportNotification,
@@ -512,6 +513,7 @@ export const workflowService = {
   async cancel(ctx: TimestateRpcContext, id: string, itemId?: string) {
     const ownerId = owner(ctx);
     const cleanupIds = new Set<string>();
+    const newlyCanceled: WorkflowItemRow[] = [];
     const response = await files.transaction(ctx.database, ownerId, async (tx) => {
       const batch = await workflowRepo.batch(tx, ownerId, id);
       if (!batch) return missing();
@@ -560,6 +562,13 @@ export const workflowService = {
         for (const item of changed) {
           await workflowNotice(tx, item);
           canceledItems.push(item);
+          // Count a newly canceled in-flight import, not a previously settled failure/review.
+          if (
+            targets.some(
+              (target) => target.id === item.id && !["failed", "blocked"].includes(target.status),
+            )
+          )
+            newlyCanceled.push(item);
         }
       }
       // No network inside the transaction. The upload and item changes commit atomically;
@@ -571,6 +580,7 @@ export const workflowService = {
       return view(tx, ownerId, batch);
     });
     for (const uploadId of cleanupIds) await discardTerminalUploadChunks(ctx, ownerId, uploadId);
+    for (const item of newlyCanceled) await terminalWorkflowMetrics(ctx, item, "canceled");
     return response;
   },
 };

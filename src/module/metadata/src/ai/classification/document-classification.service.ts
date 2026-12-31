@@ -9,15 +9,17 @@ import { and, asc, eq, isNull, sql } from "drizzle-orm";
 import { privateFilesRepository } from "@timestate/module-private-files";
 import { AiPolicyError, type AiProvider } from "@timestate/packages-ai-provider";
 import { fileCategory, privateFile, privateFolder, schema } from "@timestate/packages-db";
+import { setSafeSpanFields, withSafeSpan } from "@timestate/packages-logger";
 
 import {
   documentClassificationCandidates,
   documentRoutes,
 } from "./document-classification.catalog.js";
+import { documentDisplayName, explicitDocumentDate } from "./document-display-name.js";
 
 const { ragDocument, ragChunk } = schema;
 export type ClassificationDecision =
-  | { route: DocumentRouteKey; reasonCode: "CLASSIFIED" }
+  | { route: DocumentRouteKey; reasonCode: "CLASSIFIED"; documentDate?: string }
   | {
       route: null;
       reasonCode:
@@ -33,7 +35,7 @@ export type ClassificationDecision =
 type Context = Pick<TimestateRpcContext, "database" | "ollama">;
 
 /** Use only the current hash's indexed source text; neither filename nor model output is a folder path. */
-export async function classifyIndexedDocument(options: {
+type ClassificationOptions = {
   ctx: Context;
   provider: AiProvider;
   ownerId: string;
@@ -41,7 +43,26 @@ export async function classifyIndexedDocument(options: {
   workflowId: string;
   itemId: string;
   signal: AbortSignal;
-}): Promise<ClassificationDecision> {
+};
+export async function classifyIndexedDocument(
+  options: ClassificationOptions,
+): Promise<ClassificationDecision> {
+  return withSafeSpan(
+    "document.classify",
+    { module: "metadata", provider: options.provider.id },
+    async (span) => {
+      const result = await classifyIndexedDocumentBody(options);
+      setSafeSpanFields(span, {
+        outcome: result.route ? "classified" : "review",
+        errorCode: result.reasonCode,
+      });
+      return result;
+    },
+  );
+}
+async function classifyIndexedDocumentBody(
+  options: ClassificationOptions,
+): Promise<ClassificationDecision> {
   const { ctx, provider, ownerId, fileId, workflowId, itemId, signal } = options;
   try {
     signal.throwIfAborted();
@@ -78,8 +99,9 @@ export async function classifyIndexedDocument(options: {
       itemId,
       signal,
     });
+    const documentDate = explicitDocumentDate(text);
     return confirmed
-      ? { route: candidate, reasonCode: "CLASSIFIED" }
+      ? { route: candidate, reasonCode: "CLASSIFIED", ...(documentDate ? { documentDate } : {}) }
       : { route: null, reasonCode: "CLASSIFICATION_REVIEW" };
   } catch (error) {
     if (signal.aborted) throw error;
@@ -195,4 +217,53 @@ export async function applyDocumentClassification(
       ),
     );
   return "FOLDER_ASSIGNED";
+}
+
+/** Owner-locked finalization. Filename is metadata only; bytes, hash and object key are untouched. */
+export async function applyAutomaticDocumentName(
+  tx: PrivateFilesExecutor,
+  ownerId: string,
+  fileId: string,
+  decision: ClassificationDecision,
+) {
+  const file = await privateFilesRepository.findFile(tx, ownerId, fileId);
+  if (!file?.originalFileName || file.renameState !== "pending") return;
+  const condition = and(
+    eq(privateFile.id, fileId),
+    eq(privateFile.ownerId, ownerId),
+    isNull(privateFile.deletedAt),
+    eq(privateFile.renameState, "pending"),
+  );
+  if (!decision.route) {
+    await tx.update(privateFile).set({ renameState: "skipped" }).where(condition);
+    return;
+  }
+  for (let suffix = 1; suffix <= 100; suffix++) {
+    const candidate = documentDisplayName(
+      decision.route,
+      file.originalFileName,
+      decision.documentDate,
+      suffix,
+    );
+    if (!candidate) break;
+    if (candidate === file.fileName) break;
+    const [collision] = await tx
+      .select({ id: privateFile.id })
+      .from(privateFile)
+      .where(
+        and(
+          eq(privateFile.ownerId, ownerId),
+          isNull(privateFile.deletedAt),
+          sql`lower(${privateFile.fileName}) = lower(${candidate})`,
+        ),
+      )
+      .limit(1);
+    if (collision) continue;
+    await tx
+      .update(privateFile)
+      .set({ fileName: candidate, renameState: "auto", updatedAt: new Date() })
+      .where(condition);
+    return;
+  }
+  await tx.update(privateFile).set({ renameState: "skipped" }).where(condition);
 }

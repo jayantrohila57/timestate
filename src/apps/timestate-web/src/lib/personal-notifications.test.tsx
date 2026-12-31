@@ -55,6 +55,14 @@ function fixtures(overrides: Partial<PersonalNotificationsProps> = {}): Personal
 }
 afterEach(cleanup);
 describe("notification settings inbox", () => {
+  it("omits duplicate identity when the host supplies the page header while retaining actions", async () => {
+    const props = fixtures({ showPageIdentity: false });
+    render(<PersonalNotifications {...props} />);
+    expect(screen.queryByText(settings.inboxTitle)).toBeNull();
+    expect(screen.queryByText(settings.inboxDescription)).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: labels.markAllRead }));
+    await waitFor(() => expect(props.onReadAll).toHaveBeenCalledTimes(1));
+  });
   it("renders actual event kinds, statuses and owner-directed reversible actions", async () => {
     const props = fixtures();
     render(<PersonalNotifications {...props} />);
@@ -84,9 +92,8 @@ describe("notification settings inbox", () => {
       }),
     );
     expect(props.onStatusChange).toHaveBeenCalledWith("read");
-    fireEvent.change(screen.getByRole("combobox", { name: settings.typeFilter }), {
-      target: { value: "import.workflow" },
-    });
+    fireEvent.click(screen.getByRole("button", { name: new RegExp(`^${settings.typeFilter} `) }));
+    fireEvent.click(await screen.findByRole("menuitemradio", { name: settings.importWorkflow }));
     expect(props.onKindChange).toHaveBeenCalledWith("import.workflow");
     rerender(
       <PersonalNotifications

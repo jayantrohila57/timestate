@@ -1,14 +1,18 @@
 import type {
   UploaderAdapter,
   UploaderBatch,
+  UploaderFeedback,
   UploaderItem,
   UploaderLimits,
+  UploaderOperation,
   UploaderQueueIssue,
   UploaderQueueState,
   UploaderTransfer,
 } from "./uploader-queue.types.js";
 
 import { createStore } from "zustand/vanilla";
+
+import { createUploaderSyncScheduler, type UploaderRefreshMode } from "./uploader-queue.sync.js";
 
 export const defaultUploaderLimits = { maxFiles: 20, maxBytesPerFile: 10 * 1024 * 1024 };
 const activeItem = (item: UploaderItem) =>
@@ -57,6 +61,16 @@ export function canViewSummary(batch: UploaderBatch, state: UploaderQueueState) 
     )
   );
 }
+export const isLocaleSwitchUnsafe = (state: UploaderQueueState) =>
+  Boolean(
+    state.draft.length ||
+      state.refreshing ||
+      hasBrowserTransfer(state) ||
+      Object.values(state.pending).some(Boolean) ||
+      state.batches.some((b) =>
+        b.items.some((i) => ["waiting_upload", "queued", "running"].includes(i.status)),
+      ),
+  );
 export const hasBackendWork = (state: UploaderQueueState) =>
   state.batches.some((batch) => batch.items.some(activeItem));
 
@@ -102,6 +116,7 @@ export function createUploaderQueue(
   adapter: UploaderAdapter,
   limits: UploaderLimits = defaultUploaderLimits,
   recoveryScope?: string,
+  onFeedback?: (event: UploaderFeedback) => void,
 ) {
   const dismissedKey = recoveryScope
     ? `uploader-queue:dismissed:v1:${encodeURIComponent(recoveryScope)}`
@@ -147,6 +162,7 @@ export function createUploaderQueue(
     loaded: false,
     problem: null,
     pending: {},
+    pendingOperations: {},
   }));
   const files = new Map<string, File>();
   const draftPasswords = new Map<string, string>();
@@ -159,13 +175,144 @@ export function createUploaderQueue(
   let refreshController: AbortController | undefined;
   let refreshPromise: Promise<boolean> | undefined;
   let trailingRefresh: Promise<boolean> | undefined;
+  let trailingMode: UploaderRefreshMode = "active";
+  let connectionGeneration = 0;
   let createKey: string | undefined;
   let hydratedConversation = false;
+  const emitted = new Set<string>();
+  const emit = (event: UploaderFeedback) => {
+    try {
+      onFeedback?.(event);
+    } catch {
+      /* Feedback must never change queue outcomes. */
+    }
+  };
+  const notice = (event: Omit<UploaderFeedback, "phase">, dedupe = false) => {
+    if (dedupe && emitted.has(event.key)) return;
+    if (dedupe) emitted.add(event.key);
+    emit({ ...event, phase: "notice" });
+  };
+  const feedback = (kind: UploaderOperation, name?: string) => {
+    const key = crypto.randomUUID();
+    emit({ kind, key, phase: "begin", ...(name ? { name } : {}) });
+    return (outcome: NonNullable<UploaderFeedback["outcome"]>, reason?: string) =>
+      emit({
+        kind,
+        key,
+        phase: "finish",
+        outcome,
+        ...(name ? { name } : {}),
+        ...(reason ? { reason } : {}),
+      });
+  };
+  const uploadSettled = (b: UploaderBatch) =>
+    b.items.length > 0 &&
+    b.items.every(
+      (i) =>
+        ["completed", "failed", "canceled"].includes(i.uploadStatus) ||
+        ["failed", "blocked", "canceled"].includes(i.status),
+    );
+  const processingSettled = (b: UploaderBatch) =>
+    isProcessingStarted(b) &&
+    b.items.length > 0 &&
+    b.items.every((i) =>
+      ["completed", "failed", "blocked", "needs_password", "canceled"].includes(i.status),
+    );
+  function reportTransitions(previous: UploaderBatch, next: UploaderBatch) {
+    const previousById = new Map(previous.items.map((i) => [i.id, i]));
+    for (const item of next.items) {
+      const old = previousById.get(item.id);
+      if (!old) continue;
+      const review =
+        item.status === "completed" &&
+        ["CLASSIFICATION_REVIEW", "CLASSIFICATION_UNAVAILABLE"].includes(
+          item.classificationReason ?? "",
+        );
+      const previousReview =
+        old.status === "completed" &&
+        ["CLASSIFICATION_REVIEW", "CLASSIFICATION_UNAVAILABLE"].includes(
+          old.classificationReason ?? "",
+        );
+      if (
+        !actionControllers.has(item.id) &&
+        (["failed", "blocked", "needs_password"].includes(item.status) || review) &&
+        (old.status !== item.status ||
+          old.attempts !== item.attempts ||
+          old.reasonCode !== item.reasonCode ||
+          review !== previousReview)
+      ) {
+        notice(
+          {
+            kind: "fileIssue",
+            key: `file:${item.id}:${item.attempts}:${item.status}:${item.reasonCode}:${review}`,
+            outcome:
+              item.status === "failed"
+                ? "error"
+                : item.status === "needs_password" || review
+                  ? "attention"
+                  : "failed",
+            name: item.fileName,
+            reason: item.reasonCode ?? item.classificationReason ?? item.status,
+          },
+          true,
+        );
+      }
+    }
+    if (!uploadSettled(previous) && uploadSettled(next)) {
+      const count = next.items.filter((i) => i.uploadStatus === "completed").length;
+      notice(
+        {
+          kind: "uploadComplete",
+          key: `upload:${next.id}:${next.items.map((i) => i.uploadStatus).join(",")}`,
+          outcome: count === next.items.length ? "success" : "failed",
+          count,
+          total: next.items.length,
+        },
+        true,
+      );
+    }
+    if (!processingSettled(previous) && processingSettled(next)) {
+      const count = next.items.filter(
+        (i) =>
+          i.status === "completed" &&
+          !["CLASSIFICATION_REVIEW", "CLASSIFICATION_UNAVAILABLE"].includes(
+            i.classificationReason ?? "",
+          ),
+      ).length;
+      notice(
+        {
+          kind: "processingComplete",
+          key: `processing:${next.id}:${next.items
+            .map((i) => `${i.id}:${i.attempts}:${i.status}:${i.classificationReason}`)
+            .sort()
+            .join("|")}`,
+          outcome:
+            count === next.items.length
+              ? "success"
+              : next.items.filter((i) => i.status === "needs_password").length + count ===
+                  next.items.length
+                ? "attention"
+                : "failed",
+          ...(next.items.some((i) => i.status === "needs_password")
+            ? { reason: "needs_password" }
+            : {}),
+          count,
+          total: next.items.length,
+        },
+        true,
+      );
+    }
+  }
 
   function upsert(incoming: readonly UploaderBatch[]) {
     const state = store.getState();
     const byId = new Map(state.batches.map((batch) => [batch.id, batch]));
-    for (const batch of incoming) byId.set(batch.id, mergeBatch(byId.get(batch.id), batch));
+    for (const batch of incoming) {
+      const previous = byId.get(batch.id);
+      const merged = mergeBatch(previous, batch);
+      if (previous && hydratedConversation) reportTransitions(previous, merged);
+      byId.set(batch.id, merged);
+    }
     const batches = [...byId.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
     const transfers = { ...state.transfers };
     const deferredPasswordIds = Object.fromEntries(
@@ -235,6 +382,7 @@ export function createUploaderQueue(
   }
   function addFiles(incoming: Iterable<File>) {
     const current = store.getState();
+    if (current.starting) return;
     if (current.conversationBatchId) {
       const batch = current.batches.find((b) => b.id === current.conversationBatchId);
       if (
@@ -261,6 +409,16 @@ export function createUploaderQueue(
       if (draft.length !== state.draft.length) createKey = undefined;
       return { draft, issues };
     });
+    const issues = store.getState().issues;
+    const singleIssue = issues.length === 1 ? issues[0] : undefined;
+    if (issues.length)
+      notice({
+        kind: "selectionIssue",
+        key: crypto.randomUUID(),
+        outcome: "failed",
+        count: issues.length,
+        ...(singleIssue ? { name: singleIssue.name, reason: singleIssue.code } : {}),
+      });
     for (const entry of store.getState().draft) {
       if (entry.inspection !== "checking" || inspections.has(entry.id) || !adapter.inspectFile)
         continue;
@@ -298,17 +456,32 @@ export function createUploaderQueue(
 
   function removeFile(id: string) {
     if (store.getState().starting) return;
+    const draft = store.getState().draft.find((entry) => entry.id === id);
+    if (!draft) return;
     inspections.get(id)?.abort();
     inspections.delete(id);
     draftPasswords.delete(id);
     createKey = undefined;
     store.setState((state) => ({ draft: state.draft.filter((entry) => entry.id !== id) }));
+    notice({ kind: "removed", key: id, outcome: "success", name: draft.file.name });
   }
-  async function performRefresh(): Promise<boolean> {
+  async function performRefresh(mode: UploaderRefreshMode): Promise<boolean> {
     const controller = new AbortController();
     refreshController = controller;
     try {
-      const list = await adapter.listBatches(controller.signal);
+      const state = store.getState();
+      const known = state.batches.filter((batch) => batch.items.some(activeItem));
+      const selected = state.batches.find((batch) => batch.id === state.conversationBatchId);
+      // An active batch is cheaper and more current than repeatedly fetching all history pages.
+      // If there is no active batch, an SSE hint may describe a new import from another tab.
+      const list =
+        mode === "active" && known.length
+          ? await Promise.all(
+              [
+                ...new Set([...known, ...(selected ? [selected] : [])].map((batch) => batch.id)),
+              ].map((id) => adapter.getBatch(id, controller.signal)),
+            )
+          : await adapter.listBatches(controller.signal);
       if (!controller.signal.aborted) {
         upsert(list);
         const ids = new Set(list.map((batch) => batch.id));
@@ -346,39 +519,49 @@ export function createUploaderQueue(
       if (refreshController === controller) refreshController = undefined;
     }
   }
-  function launchRefresh() {
-    const task = performRefresh().finally(() => {
+  function launchRefresh(mode: UploaderRefreshMode) {
+    const task = performRefresh(mode).finally(() => {
       if (refreshPromise === task) refreshPromise = undefined;
     });
     refreshPromise = task;
     return task;
   }
-  function refresh() {
-    if (!refreshPromise) return launchRefresh();
+  function refresh(mode: UploaderRefreshMode = "full") {
+    if (!refreshPromise) return launchRefresh(mode);
+    if (mode === "full") trailingMode = "full";
     if (!trailingRefresh) {
-      trailingRefresh = refreshPromise.then(() => {
-        trailingRefresh = undefined;
-        return launchRefresh();
+      const generation = connectionGeneration;
+      const trailing = refreshPromise.then(() => {
+        if (trailingRefresh === trailing) trailingRefresh = undefined;
+        if (generation !== connectionGeneration) return false;
+        const nextMode = trailingMode;
+        trailingMode = "active";
+        return launchRefresh(nextMode);
       });
+      trailingRefresh = trailing;
     }
     return trailingRefresh;
   }
   async function refreshNow() {
     if (store.getState().refreshing) return;
     store.setState({ refreshing: true });
+    const finish = feedback("refresh");
     try {
-      if (await refresh()) store.setState({ lastRefreshedAt: new Date().toISOString() });
+      if (await refresh()) {
+        store.setState({ lastRefreshedAt: new Date().toISOString() });
+        finish("success");
+      } else finish("error", "refresh_failed");
     } finally {
       store.setState({ refreshing: false });
     }
   }
-  async function transfer(batchId: string, item: UploaderItem, file: File) {
-    if (running.has(item.id) || canceled.has(item.id)) return;
+  async function transfer(batchId: string, item: UploaderItem, file: File, announceFailure = true) {
+    if (running.has(item.id) || canceled.has(item.id)) return false;
     const latest = getItem(batchId, item.id) ?? item;
     if (!transferable(latest)) {
       updateTransfer(item.id, null);
       files.delete(item.id);
-      return;
+      return latest.uploadStatus === "completed";
     }
     const controller = new AbortController();
     running.set(item.id, controller);
@@ -408,25 +591,46 @@ export function createUploaderQueue(
         if (updated && transferable(updated)) {
           itemPasswords.delete(item.id);
           updateTransfer(item.id, { status: "failed", receivedBytes: updated.receivedBytes });
+          if (announceFailure)
+            notice({
+              kind: "fileIssue",
+              key: crypto.randomUUID(),
+              outcome: "error",
+              name: latest.fileName,
+              reason: "transfer_failed",
+            });
+          return false;
         } else {
           updateTransfer(item.id, null);
           files.delete(item.id);
+          return updated?.uploadStatus === "completed";
         }
       }
+      return getItem(batchId, item.id)?.uploadStatus === "completed";
     } catch {
       if (!controller.signal.aborted) {
         const authoritative = getItem(batchId, item.id);
         if (authoritative && !transferable(authoritative)) {
           updateTransfer(item.id, null);
           files.delete(item.id);
+          return authoritative.uploadStatus === "completed";
         } else {
           const acknowledged =
             store.getState().transfers[item.id]?.receivedBytes ?? latest.receivedBytes;
           itemPasswords.delete(item.id);
           updateTransfer(item.id, { status: "failed", receivedBytes: acknowledged });
+          if (announceFailure)
+            notice({
+              kind: "fileIssue",
+              key: crypto.randomUUID(),
+              outcome: "error",
+              name: latest.fileName,
+              reason: "transfer_failed",
+            });
           void refresh();
         }
       }
+      return false;
     } finally {
       running.delete(item.id);
     }
@@ -446,13 +650,18 @@ export function createUploaderQueue(
     createController = controller;
     createKey ??= crypto.randomUUID();
     store.setState({ starting: true, problem: null, issues: [] });
+    const finish = feedback("start");
+    let registered = false;
     try {
       const { batch, assignments } = await adapter.createBatch({
         files: draft,
         idempotencyKey: createKey,
         signal: controller.signal,
       });
-      if (controller.signal.aborted) return;
+      if (controller.signal.aborted) {
+        finish("aborted");
+        return;
+      }
       const items = new Map(batch.items.map((item) => [item.id, item]));
       const entries = draft.map((entry) => ({
         draftId: entry.id,
@@ -481,6 +690,21 @@ export function createUploaderQueue(
         },
       }));
       upsert([batch]);
+      if (uploadSettled(batch)) {
+        const count = batch.items.filter((i) => i.uploadStatus === "completed").length;
+        notice(
+          {
+            kind: "uploadComplete",
+            key: `upload:${batch.id}:${batch.items.map((i) => i.uploadStatus).join(",")}`,
+            outcome: count === batch.items.length ? "success" : "failed",
+            count,
+            total: batch.items.length,
+          },
+          true,
+        );
+      }
+      registered = true;
+      finish("success");
       store.setState({ conversationBatchId: batch.id, summaryBatchId: null });
       for (const { draftId, item } of entries) {
         const current = item && getItem(batch.id, item.id);
@@ -507,35 +731,72 @@ export function createUploaderQueue(
     } catch {
       draftPasswords.clear();
       if (!controller.signal.aborted) store.setState({ problem: "start_failed" });
+      if (!registered) finish(controller.signal.aborted ? "aborted" : "error", "start_failed");
     } finally {
       if (createController === controller) createController = undefined;
       store.setState({ starting: false });
     }
   }
-  async function action(key: string, fn: (signal: AbortSignal) => Promise<UploaderBatch>) {
+  async function action(
+    key: string,
+    kind: UploaderOperation,
+    fn: (signal: AbortSignal) => Promise<UploaderBatch>,
+    item?: UploaderItem,
+  ) {
     if (actionControllers.has(key)) return false;
     const controller = new AbortController();
     actionControllers.set(key, controller);
     store.setState((state) => ({
       pending: { ...state.pending, [key]: true },
+      pendingOperations: { ...state.pendingOperations, [key]: kind },
       problem: null,
       summaryBatchId: null,
     }));
+    const finish = feedback(kind, item?.fileName);
     try {
       const result = await fn(controller.signal);
-      if (controller.signal.aborted) return false;
+      if (controller.signal.aborted) {
+        finish("aborted");
+        return false;
+      }
       upsert([result]);
+      const updated = item ? getItem(result.id, item.id) : undefined;
+      if (
+        kind === "password" &&
+        (!updated || ["needs_password", "failed", "blocked", "canceled"].includes(updated.status))
+      ) {
+        finish("failed", updated?.reasonCode ?? "password_invalid");
+        return false;
+      }
+      if (kind === "cancelItem" && updated?.status !== "canceled") {
+        store.setState({ problem: "action_failed" });
+        finish("failed", "action_failed");
+        return false;
+      }
+      if (
+        kind === "cancelBatch" &&
+        (result.items.some(activeItem) ||
+          !result.items.some((entry) => entry.status === "canceled"))
+      ) {
+        store.setState({ problem: "action_failed" });
+        finish("failed", "action_failed");
+        return false;
+      }
+      finish("success");
       return true;
     } catch {
       if (!controller.signal.aborted) store.setState({ problem: "action_failed" });
-      void refresh();
+      finish(controller.signal.aborted ? "aborted" : "error", "action_failed");
+      if (!controller.signal.aborted) void refresh();
       return false;
     } finally {
       actionControllers.delete(key);
       store.setState((state) => {
         const pending = { ...state.pending };
         delete pending[key];
-        return { pending };
+        const pendingOperations = { ...state.pendingOperations };
+        delete pendingOperations[key];
+        return { pending, pendingOperations };
       });
     }
   }
@@ -543,7 +804,7 @@ export function createUploaderQueue(
     const state = store.getState();
     const batch = state.batches.find((b) => b.id === batchId);
     if (!(batch && canStartProcessing(batch, state))) return false;
-    return action(batchId, (signal) => adapter.startProcessing(batchId, signal));
+    return action(batchId, "process", (signal) => adapter.startProcessing(batchId, signal));
   }
   function viewSummary(batchId: string) {
     const state = store.getState();
@@ -556,11 +817,17 @@ export function createUploaderQueue(
   async function retryItem(batchId: string, id: string) {
     const item = getItem(batchId, id);
     const file = files.get(id);
-    if (!item || running.has(id) || actionControllers.has(id)) return false;
+    if (!item || running.has(id) || actionControllers.has(id) || actionControllers.has(batchId))
+      return false;
     if (file && transferable(item)) {
       canceled.delete(id);
-      await transfer(batchId, item, file);
-      return true;
+      const finish = feedback("retry", item.fileName);
+      const success = await transfer(batchId, item, file, false);
+      finish(
+        success ? "success" : canceled.has(id) ? "aborted" : "error",
+        success ? "upload_verified" : "transfer_failed",
+      );
+      return success;
     }
     if (
       item.uploadStatus !== "completed" ||
@@ -571,33 +838,57 @@ export function createUploaderQueue(
       )
     )
       return false;
-    return action(id, (signal) => adapter.retryItem(batchId, id, signal));
+    return action(id, "retry", (signal) => adapter.retryItem(batchId, id, signal), item);
   }
   async function resumeItem(batchId: string, id: string, file: File) {
     const item = getItem(batchId, id);
-    if (!(item && transferable(item)) || running.has(id) || actionControllers.has(id)) return false;
+    if (
+      !(item && transferable(item)) ||
+      running.has(id) ||
+      actionControllers.has(id) ||
+      actionControllers.has(batchId)
+    )
+      return false;
     if (file.name !== item.fileName || file.size !== item.totalBytes || validate(file, 0, limits)) {
       store.setState({ problem: "resume_mismatch" });
+      notice({
+        kind: "resume",
+        key: crypto.randomUUID(),
+        outcome: "failed",
+        name: item.fileName,
+        reason: "resume_mismatch",
+      });
       return false;
     }
     files.set(id, file);
     canceled.delete(id);
-    await transfer(batchId, item, file);
-    return true;
+    const finish = feedback("resume", item.fileName);
+    const success = await transfer(batchId, item, file, false);
+    finish(
+      success ? "success" : canceled.has(id) ? "aborted" : "error",
+      success ? "upload_verified" : "transfer_failed",
+    );
+    return success;
   }
   async function cancelItem(batchId: string, id: string) {
     if (actionControllers.has(id) || actionControllers.has(batchId)) return false;
     itemPasswords.delete(id);
     canceled.add(id);
     running.get(id)?.abort();
-    const result = await action(id, (signal) => adapter.cancelItem(batchId, id, signal));
+    const result = await action(
+      id,
+      "cancelItem",
+      (signal) => adapter.cancelItem(batchId, id, signal),
+      getItem(batchId, id),
+    );
     if (result) {
       updateTransfer(id, null);
       files.delete(id);
     } else {
       canceled.delete(id);
       const previous = store.getState().transfers[id];
-      if (previous) updateTransfer(id, { ...previous, status: "failed" });
+      if (previous && getItem(batchId, id)?.status === "waiting_upload")
+        updateTransfer(id, { ...previous, status: "failed" });
     }
     return result;
   }
@@ -610,7 +901,9 @@ export function createUploaderQueue(
       canceled.add(item.id);
       running.get(item.id)?.abort();
     }
-    const result = await action(batchId, (signal) => adapter.cancelBatch(batchId, signal));
+    const result = await action(batchId, "cancelBatch", (signal) =>
+      adapter.cancelBatch(batchId, signal),
+    );
     for (const item of items) {
       if (result) {
         updateTransfer(item.id, null);
@@ -618,15 +911,30 @@ export function createUploaderQueue(
       } else {
         canceled.delete(item.id);
         const previous = store.getState().transfers[item.id];
-        if (previous) updateTransfer(item.id, { ...previous, status: "failed" });
+        if (previous && getItem(batchId, item.id)?.status === "waiting_upload")
+          updateTransfer(item.id, { ...previous, status: "failed" });
       }
     }
     return result;
   }
   /** Local presentation only: do not cancel the import or alter the durable status. */
   function setPasswordDeferred(batchId: string, id: string, deferred: boolean) {
-    if (getItem(batchId, id)?.status !== "needs_password" || actionControllers.has(id)) return;
-    if (deferred) itemPasswords.delete(id);
+    const item = getItem(batchId, id);
+    if (
+      item?.status !== "needs_password" ||
+      actionControllers.has(id) ||
+      actionControllers.has(batchId)
+    )
+      return;
+    if (deferred && !store.getState().deferredPasswordIds[id]) {
+      itemPasswords.delete(id);
+      notice({
+        kind: "deferred",
+        key: id,
+        outcome: "success",
+        name: item.fileName,
+      });
+    }
     store.setState((state) => {
       const next = { ...state.deferredPasswordIds };
       if (deferred) next[id] = true;
@@ -636,8 +944,18 @@ export function createUploaderQueue(
   }
   /** A password is never stored in this store or in mutation/query cache variables. */
   async function submitPassword(batchId: string, id: string, password: string) {
-    if (getItem(batchId, id)?.status !== "needs_password" || !password) return false;
-    return action(id, (signal) => adapter.submitPassword(batchId, id, password, signal));
+    if (
+      getItem(batchId, id)?.status !== "needs_password" ||
+      !password ||
+      actionControllers.has(batchId)
+    )
+      return false;
+    return action(
+      id,
+      "password",
+      (signal) => adapter.submitPassword(batchId, id, password, signal),
+      getItem(batchId, id),
+    );
   }
   function requestScroll(step: number, key: string) {
     store.setState((state) => ({
@@ -681,43 +999,86 @@ export function createUploaderQueue(
       store.setState({ conversationBatchId: id, summaryBatchId: null });
       return true;
     }
+    if (store.getState().pending[id]) return false;
+    const finish = feedback("history");
     const controller = new AbortController();
+    actionControllers.set(id, controller);
+    store.setState((state) => ({
+      pending: { ...state.pending, [id]: true },
+      pendingOperations: { ...state.pendingOperations, [id]: "history" },
+    }));
     try {
-      upsert([await adapter.getBatch(id, controller.signal)]);
+      const result = await adapter.getBatch(id, controller.signal);
+      if (controller.signal.aborted) {
+        finish("aborted");
+        return false;
+      }
+      upsert([result]);
       setDismissed(id, false);
       store.setState({ conversationBatchId: id, summaryBatchId: null });
+      finish("success");
       return true;
     } catch {
+      finish(controller.signal.aborted ? "aborted" : "error", "action_failed");
       return false;
+    } finally {
+      actionControllers.delete(id);
+      store.setState((state) => {
+        const pending = { ...state.pending },
+          pendingOperations = { ...state.pendingOperations };
+        delete pending[id];
+        delete pendingOperations[id];
+        return { pending, pendingOperations };
+      });
     }
   }
   function connect() {
-    void refresh();
+    connectionGeneration++;
+    const scheduler = createUploaderSyncScheduler({
+      refresh,
+      activity: () => {
+        const state = store.getState();
+        return {
+          loaded: state.loaded,
+          connected: state.connected,
+          active:
+            hasBrowserTransfer(state) ||
+            state.batches.some((b) =>
+              b.items.some((i) => i.status === "queued" || i.status === "running"),
+            ),
+        };
+      },
+      visible: () => typeof document === "undefined" || document.visibilityState !== "hidden",
+      online: () => typeof navigator === "undefined" || navigator.onLine !== false,
+    });
     let unsubscribe: (() => void) | undefined;
     try {
-      unsubscribe = adapter.subscribe?.(() => void refresh());
+      unsubscribe = adapter.subscribe?.(scheduler.signalChange, scheduler.streamStatus);
     } catch {
       /* polling remains authoritative */
     }
-    const interval = setInterval(() => {
-      const state = store.getState();
-      if (
-        !(state.loaded && state.connected) ||
-        hasBrowserTransfer(state) ||
-        state.batches.some((b) =>
-          b.items.some((i) => i.status === "queued" || i.status === "running"),
-        )
-      )
-        void refresh();
-    }, 2500);
+    if (typeof window !== "undefined") {
+      window.addEventListener("focus", scheduler.signalRecovery);
+      window.addEventListener("online", scheduler.signalRecovery);
+      document.addEventListener("visibilitychange", scheduler.signalRecovery);
+    }
     return () => {
+      connectionGeneration++;
       draftPasswords.clear();
       itemPasswords.clear();
       for (const inspection of inspections.values()) inspection.abort();
       inspections.clear();
-      clearInterval(interval);
+      scheduler.dispose();
       unsubscribe?.();
+      if (typeof window !== "undefined") {
+        window.removeEventListener("focus", scheduler.signalRecovery);
+        window.removeEventListener("online", scheduler.signalRecovery);
+        document.removeEventListener("visibilitychange", scheduler.signalRecovery);
+      }
       refreshController?.abort();
+      refreshPromise = undefined;
+      trailingRefresh = undefined;
+      trailingMode = "active";
       createController?.abort();
       for (const controller of running.values()) controller.abort();
       for (const controller of actionControllers.values()) controller.abort();

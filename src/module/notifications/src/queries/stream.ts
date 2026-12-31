@@ -4,10 +4,10 @@ import type { z } from "zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
-import { notificationRecord } from "../schema/notifications.schema.js";
+import { streamNotificationRecord } from "../schema/notifications.schema.js";
 
 export type NotificationStreamStatus = "idle" | "connecting" | "connected" | "disconnected";
-export type StreamNotification = z.output<typeof notificationRecord>;
+export type StreamNotification = z.output<typeof streamNotificationRecord>;
 
 /** Native credentialed SSE subscription; the API resumes with Last-Event-ID automatically. */
 export function subscribeNotificationStream(
@@ -29,7 +29,7 @@ export function subscribeNotificationStream(
   source.onerror = () => onStatus("disconnected");
   source.addEventListener("notification", (event) => {
     try {
-      const result = notificationRecord.safeParse(JSON.parse(event.data));
+      const result = streamNotificationRecord.safeParse(JSON.parse(event.data));
       if (result.success) onNotification(result.data);
     } catch {
       /* Ignore malformed events, never guess state. */
@@ -54,7 +54,8 @@ export function useNotificationStream(scope: QueryScope, enabled = true) {
 
     return subscribeNotificationStream(
       { actorId, config: { apiOrigin: origin } },
-      () => {
+      (event) => {
+        if (event.inboxVisible === false) return;
         for (const domain of ["notifications", "stats"])
           void queryClient.invalidateQueries({ queryKey: ["timestate", origin, actorId, domain] });
       },

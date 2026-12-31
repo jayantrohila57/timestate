@@ -36,7 +36,8 @@ export async function createTimestateRpcContextFromHttpHeaders(
 export async function createTimestateRpcContext(
   runtime: TimestateApiRuntime,
   request: FastifyRequest,
+  traceAuth = true,
 ): Promise<TimestateRpcContext> {
-  const base = await createBaseRpcContext(runtime, request);
+  const base = await createBaseRpcContext(runtime, request, traceAuth);
   return attachAppRpcServices(runtime, base);
 }

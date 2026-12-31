@@ -11,15 +11,26 @@ import {
   useNavigate,
   useRouterState,
 } from "@tanstack/react-router";
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import {
+  createElement,
+  lazy,
+  Suspense,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useTranslations } from "use-intl";
 
 import { invalidateDomains } from "@timestate/feature-query-kit";
 import {
   ApplicationShell,
   SettingsDialogProvider,
+  UiActionProvider,
+  UiCommandPalette,
   useSettingsDialog,
-  useShellKit,
+  useUiActionBinding,
 } from "@timestate/feature-shell-kit";
 import { UploaderProvider, useUploaderKit } from "@timestate/feature-uploader-kit/provider";
 import { UploaderQueueProvider } from "@timestate/feature-uploader-kit/queue-provider";
@@ -34,9 +45,8 @@ import {
   importFileLimits,
   importGet,
 } from "@timestate/module-upload/client";
-import { UploadSidebarAction } from "@timestate/module-upload/trigger";
 import { absoluteAppHref, createAppBackNavigation } from "@timestate/packages-config/auth-redirect";
-import { routeHref, urlRegistry } from "@timestate/packages-config/url-registry";
+import { financeText, routeHref, urlRegistry } from "@timestate/packages-config/url-registry";
 
 import { env } from "@/env";
 import {
@@ -46,43 +56,24 @@ import {
   clearAuthCache,
 } from "@/lib/auth-query";
 import { BrowserAppearanceProvider, useBrowserAppearance } from "@/lib/browser-appearance";
+import { financeHref, resolveFinancePage, useFinanceCatalog } from "@/lib/finance-catalog";
 import {
   LibraryFooterNavigation,
   LibraryNavigation,
+  sectionIcons,
   useLibraryRouteTitle,
 } from "@/lib/library-navigation";
+import { LocaleSwitcher } from "@/lib/locale-switcher";
+import { buildNavigationCommands } from "@/lib/navigation-commands";
 import { NotificationBell } from "@/lib/notification-bell";
 import { SettingsDialogHost } from "@/lib/settings-dialog-host";
-import { useUploadQueueLabels } from "@/lib/upload-queue-labels";
+import { useUploadQueueFeedback, useUploadQueueLabels } from "@/lib/upload-queue-labels";
 
 const LazyUploadSheet = lazy(() =>
   import("@timestate/module-upload/sheet").then((module) => ({
     default: module.UploadSheetController,
   })),
 );
-
-function WebUploadAction({
-  label,
-  open,
-  onOpen,
-}: {
-  label: string;
-  open: boolean;
-  onOpen: () => void;
-}) {
-  const { compact, open: sidebarOpen, closeMobile } = useShellKit();
-  return (
-    <UploadSidebarAction
-      label={label}
-      open={open}
-      collapsed={!(compact || sidebarOpen)}
-      onOpen={() => {
-        closeMobile();
-        onOpen();
-      }}
-    />
-  );
-}
 
 export const Route = createFileRoute("/$locale/_authenticated")({
   beforeLoad: async ({ context, params, location }) => {
@@ -106,15 +97,17 @@ function AuthenticatedLayout() {
   const actorKey = `${session.id}:${[...session.roles].sort().join(",")}`;
   const { locale } = Route.useParams();
   const queryClient = useQueryClient();
+  const routeKey = useRouterState({ select: committedRoutePathname });
+  const onUploadFeedback = useUploadQueueFeedback();
   const adapter = useMemo(() => {
     const scope = authScope(locale as SupportedLocale, session.id);
-    return createImportWorkflowAdapter(scope, () => {
+    return createImportWorkflowAdapter(scope, (inboxChanged) => {
       void invalidateDomains(queryClient, scope, [
         "upload",
         "file",
         "folder",
         "metadata",
-        "notifications",
+        ...(inboxChanged ? ["notifications"] : []),
         "activity",
         "stats",
       ]);
@@ -122,10 +115,11 @@ function AuthenticatedLayout() {
   }, [locale, session.id, queryClient]);
   return (
     <UrlPresentationProvider actorKey={actorKey}>
-      <UploaderProvider key={actorKey}>
+      <UploaderProvider key={`${actorKey}:${locale}`}>
         <UploaderQueueProvider
           adapter={adapter}
           recoveryScope={session.id}
+          onFeedback={onUploadFeedback}
           limits={{
             maxFiles: importFileLimits.maxFiles,
             maxBytesPerFile: importFileLimits.maxFileBytes,
@@ -134,7 +128,17 @@ function AuthenticatedLayout() {
         >
           <BrowserAppearanceProvider actorId={session.id}>
             <SettingsDialogProvider>
-              <AuthenticatedShell />
+              <UiActionProvider
+                context={{
+                  actorKey,
+                  routeKey,
+                  permissions: session.roles.some((role) => role === "user" || role === "admin")
+                    ? ["ui.upload.open"]
+                    : [],
+                }}
+              >
+                <AuthenticatedShell />
+              </UiActionProvider>
             </SettingsDialogProvider>
           </BrowserAppearanceProvider>
         </UploaderQueueProvider>
@@ -146,6 +150,8 @@ function AuthenticatedLayout() {
 function AuthenticatedShell() {
   const { appearance, updateAppearance } = useBrowserAppearance();
   const common = useTranslations("Common");
+  const t = useTranslations();
+  const commandLabels = useTranslations("Shell.commands");
   const labels = useTranslations("Shell");
   const nav = useTranslations("Web.nav");
   const actions = useTranslations("Web.actions");
@@ -159,10 +165,72 @@ function AuthenticatedShell() {
   const navigate = useNavigate();
   const { session } = Route.useRouteContext();
   const openSettings = useSettingsDialog((state) => state.openSettings);
-  const title = useLibraryRouteTitle(committedPath);
+  const catalog = useFinanceCatalog();
+  const finance = catalog.data?.domains ?? [];
+  const financePage = resolveFinancePage(committedPath, finance);
+  const title = useLibraryRouteTitle(
+    committedPath,
+    financePage
+      ? financeText((financePage.category ?? financePage.domain).label, locale)
+      : undefined,
+  );
+  const catalogItems = financePage
+    ? [
+        {
+          id: financePage.domain.id,
+          label: financeText(financePage.domain.label, locale),
+          ...(financePage.category ? { href: financeHref(locale, financePage.domain) } : {}),
+          children: financePage.domain.categories.map((category) => ({
+            id: category.id,
+            label: financeText(category.label, locale),
+            href: financeHref(locale, financePage.domain, category),
+            active: category.id === financePage.category?.id,
+          })),
+        },
+        ...(financePage.category
+          ? [
+              {
+                id: financePage.category.id,
+                label: financeText(financePage.category.label, locale),
+              },
+            ]
+          : []),
+      ]
+    : undefined;
   const canUpload = session.roles.includes("user") || session.roles.includes("admin");
   const { visibility, open: openSheet } = useUploaderKit();
-  const uploadOpen = visibility === "open";
+  useUiActionBinding({
+    id: "ui.upload.open",
+    label: actions("upload"),
+    keywords: ["upload", "import"],
+    scope: "global",
+    exposure: "searchable",
+    permission: "ui.upload.open",
+    run: () => openSheet(),
+  });
+  const invokeAccount = useUiActionBinding({
+    id: "ui.account.profile",
+    label: nav("account"),
+    keywords: ["profile", "settings"],
+    scope: "global",
+    exposure: "searchable",
+    run: () => openSettings("profile"),
+  });
+  const navigationContext = { locale: supportedLocale, roles: session.roles, finance };
+  const navigationContextRef = useRef(navigationContext);
+  useLayoutEffect(() => {
+    navigationContextRef.current = navigationContext;
+  }, [navigationContext]);
+  const commandNavigation = buildNavigationCommands(
+    navigationContext,
+    () => navigationContextRef.current,
+    (key) => t(key),
+    (href) => navigate({ href }),
+    (icon) =>
+      icon in sectionIcons
+        ? createElement(sectionIcons[icon as keyof typeof sectionIcons], { "aria-hidden": true })
+        : null,
+  );
   const [uploaderActivated, setUploaderActivated] = useState(false);
   useEffect(() => {
     if (visibility !== "closed") setUploaderActivated(true);
@@ -264,8 +332,32 @@ function AuthenticatedShell() {
         sidebarOpen={appearance.sidebarOpen}
         onSidebarOpenChange={(sidebarOpen) => updateAppearance({ sidebarOpen })}
         brand={common("appName")}
+        brandVersion={import.meta.env.VITE_TIMESTATE_VERSION}
         title={title}
-        headerActions={<NotificationBell locale={supportedLocale} actorId={session.id} />}
+        headerActions={
+          <>
+            <UiCommandPalette
+              navigation={commandNavigation}
+              labels={{
+                title: commandLabels("title"),
+                description: commandLabels("description"),
+                placeholder: commandLabels("placeholder"),
+                navigation: commandLabels("navigation"),
+                actions: commandLabels("actions"),
+                empty: commandLabels("empty"),
+                cancel: common("cancel"),
+                confirm: commandLabels("confirm"),
+                failed: commandLabels("failed"),
+                unavailable: commandLabels("unavailable"),
+                trigger: commandLabels("trigger"),
+                all: commandLabels("all"),
+                keyboardHint: commandLabels("keyboardHint"),
+              }}
+            />
+            <LocaleSwitcher locale={supportedLocale} actorId={session.id} />
+            <NotificationBell locale={supportedLocale} actorId={session.id} />
+          </>
+        }
         backNavigation={{
           ...createAppBackNavigation(
             "web",
@@ -289,6 +381,7 @@ function AuthenticatedShell() {
             app="web"
             pathname={committedPath}
             fallbackLabel={title}
+            catalogItems={catalogItems}
             onNavigate={(href) => void navigate({ href })}
           />
         }
@@ -313,20 +406,19 @@ function AuthenticatedShell() {
           signingOut: labels("signingOut"),
           loadingNavigation: labels("loadingNavigation"),
         }}
-        navigationAction={
-          canUpload && (
-            <WebUploadAction
-              label={actions("upload")}
-              open={uploadOpen}
-              onOpen={() => openSheet()}
-            />
-          )
-        }
         navigation={<LibraryNavigation locale={locale} />}
         navigationFooter={<LibraryFooterNavigation />}
         account={{
-          onNavigate: () => openSettings("profile"),
+          onNavigate: () => {
+            void invokeAccount().catch(() => undefined);
+          },
           identity: accountIdentity,
+        }}
+        signOutConfirmation={{
+          title: commandLabels("signOutTitle"),
+          description: commandLabels("signOutDescription"),
+          cancelLabel: common("cancel"),
+          confirmLabel: labels("signOut"),
         }}
         signingOut={signingOut.isPending}
         onSignOut={signOut}

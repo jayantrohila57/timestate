@@ -61,6 +61,7 @@ export type RegistryBreadcrumbsProps = {
   roles?: readonly string[];
   pathname: string;
   fallbackLabel: string;
+  catalogItems?: readonly BreadcrumbEntry[] | undefined;
   onNavigate: (href: string) => void;
   basepath?: string;
   home?: { href: string; label: string; onNavigate?: (href: string) => void };
@@ -153,6 +154,7 @@ export function RegistryBreadcrumbs({
   roles = [],
   pathname,
   fallbackLabel,
+  catalogItems,
   onNavigate,
   basepath = "/",
   home,
@@ -244,7 +246,9 @@ export function RegistryBreadcrumbs({
       overflowLabel={t("Shell.breadcrumbOverflow")}
       maxVisible={compact ? 3 : 4}
       separator={<ChevronRightIcon aria-hidden="true" className="size-3.5 rtl:rotate-180" />}
-      items={items.length > 0 ? items : [{ id: "fallback", label: fallbackLabel }]}
+      items={
+        catalogItems ?? (items.length > 0 ? items : [{ id: "fallback", label: fallbackLabel }])
+      }
       onNavigate={(href) => {
         if (home?.href === href) {
           if (home.onNavigate) home.onNavigate(href);

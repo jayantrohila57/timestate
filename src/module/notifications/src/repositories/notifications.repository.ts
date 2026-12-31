@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { and, asc, count, desc, eq, gt, isNotNull, isNull, or, sql } from "drizzle-orm";
 
 import { type Db, userNotification, userNotificationPreference } from "@timestate/packages-db";
+import { withSafeSpan } from "@timestate/packages-logger";
 
 import {
   defaultNotificationPreferences,
@@ -40,10 +41,16 @@ export async function recordNotification(
   const visible =
     inboxVisible &&
     (!preference || (await notificationsRepository.preferences(db, input.ownerId))[preference]);
-  await db
-    .insert(userNotification)
-    .values({ id: randomUUID(), ...event, inboxVisible: visible })
-    .onConflictDoNothing({ target: [userNotification.ownerId, userNotification.eventKey] });
+  await withSafeSpan(
+    "notification.record",
+    { module: "notifications", operation: event.kind },
+    async () => {
+      await db
+        .insert(userNotification)
+        .values({ id: randomUUID(), ...event, inboxVisible: visible })
+        .onConflictDoNothing({ target: [userNotification.ownerId, userNotification.eventKey] });
+    },
+  );
 }
 export function notificationWhere(ownerId: string, filter: NotificationFilter) {
   const status = filter.status ?? (filter.unread === "true" ? "unread" : "all");
@@ -189,6 +196,6 @@ export const notificationsRepository = {
           asc(userNotification.id),
         )
         .limit(50)
-    ).map(output);
+    ).map((row) => ({ ...output(row), inboxVisible: row.inboxVisible }));
   },
 };

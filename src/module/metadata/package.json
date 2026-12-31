@@ -45,7 +45,8 @@
     "read-excel-file": "^9.3.32",
     "sharp": "0.35.6",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
-    "zod": "catalog:"
+    "zod": "catalog:",
+    "@timestate/packages-logger": "workspace:*"
   },
   "devDependencies": {
     "@timestate/packages-typescript-config": "workspace:*",

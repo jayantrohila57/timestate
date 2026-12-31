@@ -26,6 +26,8 @@ import {
 } from "@timestate/packages-ui/components/sheet";
 import { Skeleton } from "@timestate/packages-ui/components/skeleton";
 
+import { ShellList } from "./shell-list.js";
+
 type ShellContext = {
   compact: boolean;
   open: boolean;
@@ -33,6 +35,7 @@ type ShellContext = {
   sidebarId: string;
   setOpen: (open: boolean) => void;
   closeMobile: () => void;
+  setMobileOpen: (open: boolean) => void;
 };
 
 const Context = createContext<ShellContext | null>(null);
@@ -104,6 +107,7 @@ export function ShellProvider({
     sidebarId,
     setOpen,
     closeMobile: () => setMobileOpen(false),
+    setMobileOpen,
   };
   return (
     <Context.Provider value={value}>
@@ -216,7 +220,7 @@ export function ShellSidebar({
         </>
       )}
       {headerAction && (
-        <div data-slot="shell-sidebar-header-action" className="shrink-0 px-2 pt-1">
+        <div data-slot="shell-sidebar-header-action" className="shrink-0 px-2 py-1.5">
           {headerAction}
         </div>
       )}
@@ -414,7 +418,7 @@ export function ShellHeader({
         {breadcrumbs && outlineBreadcrumb ? (
           <GroupText
             data-shell-breadcrumb-transition
-            className="h-7 w-max min-w-[min(18.25rem,100%)] max-w-full overflow-hidden rounded-md bg-background px-[5px] dark:bg-input/32 [&_svg]:mx-0 [&_[data-slot=breadcrumb-item]:first-child]:shrink-0 [&_[data-slot=breadcrumb-item]:first-child_a]:px-0 [&_[data-slot=breadcrumb-item]:first-child_a]:shrink-0 [&_[data-slot=breadcrumb-item]:first-child_svg]:size-4 [&_[data-slot=breadcrumb-separator]]:shrink-0 [&_[data-slot=breadcrumb-item]:last-child]:min-w-0 [&_[data-slot=breadcrumb-page]]:truncate"
+            className="h-7 w-fit min-w-0 max-w-full overflow-hidden rounded-none border-0 bg-transparent px-1 shadow-none before:hidden dark:bg-transparent [&_svg]:mx-0 [&_[data-slot=breadcrumb-item]:first-child]:shrink-0 [&_[data-slot=breadcrumb-item]:first-child_a]:shrink-0 [&_[data-slot=breadcrumb-item]:first-child_svg]:size-4 [&_[data-slot=breadcrumb-separator]]:shrink-0 [&_[data-slot=breadcrumb-item]:last-child]:min-w-0 [&_[data-slot=breadcrumb-page]]:truncate"
           >
             {breadcrumbs}
           </GroupText>
@@ -555,5 +559,6 @@ export const ShellKit = {
   Header: ShellHeader,
   SecondaryHeader: ShellSecondaryHeader,
   Section: ShellSection,
+  List: ShellList,
   State: ShellSectionState,
 } as const;

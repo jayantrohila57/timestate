@@ -123,7 +123,10 @@ describe("MCP test host (/api/mcp)", () => {
       },
     } as ApiHostRuntime["auth"];
     const runtime = runtimeWithAuth(auth);
-    const server = createMcpTestHost(runtime);
+    const observed = vi.fn(
+      async (_owner: string | null, _path: string, _outcome: string) => undefined,
+    );
+    const server = createMcpTestHost(runtime, observed);
 
     try {
       const anonymousWhoami = await mcpCall<{
@@ -142,6 +145,7 @@ describe("MCP test host (/api/mcp)", () => {
       const authedWhoami = await mcpCall<{
         content: Array<{ type: string; text?: string }>;
       }>(server, "tools/call", { name: "fixture_whoami", arguments: {} }, { cookie: userSession });
+      expect(observed).toHaveBeenCalledWith("fixture-user", expect.any(String), "success");
       const whoamiData = JSON.parse(toolTextContent(authedWhoami)).data;
       expect(whoamiData.authenticated).toBe(true);
       expect(whoamiData.roles).toContain("user");
@@ -167,6 +171,7 @@ describe("MCP test host (/api/mcp)", () => {
         error: { code: "FORBIDDEN" },
       });
 
+      expect(observed).toHaveBeenCalledWith("fixture-user", expect.any(String), "failed");
       const adminSession = "better-auth.fixture-admin-session=fixture-admin-session";
 
       const allowedAdmin = await mcpCall<{

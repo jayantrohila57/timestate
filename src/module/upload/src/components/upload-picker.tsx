@@ -1,3 +1,7 @@
+import { useId } from "react";
+
+import { FileField } from "@timestate/feature-field-kit";
+
 export function UploadPicker({
   uploading,
   onUpload,
@@ -5,11 +9,13 @@ export function UploadPicker({
   uploading: boolean;
   onUpload: (file: File) => void;
 }) {
+  const id = useId();
   return (
-    <label className="workspace-primary workspace-upload-button">
+    <label htmlFor={id} className="workspace-primary workspace-upload-button">
       {uploading ? "Uploading…" : "Upload file"}
-      <input
-        type="file"
+      <FileField
+        id={id}
+        label="Upload file"
         accept=".pdf,.xls,.xlsx,.csv,.txt,.jpg,.jpeg,.png,.webp,.tif,.tiff,.bmp,.gif"
         disabled={uploading}
         onChange={(event) => {

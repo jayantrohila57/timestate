@@ -116,7 +116,7 @@ export type UploaderAdapter = {
     password: string,
     signal: AbortSignal,
   ): Promise<UploaderBatch>;
-  subscribe?: (onChange: () => void) => () => void;
+  subscribe?: (onChange: () => void, onConnection?: (connected: boolean) => void) => () => void;
 };
 export type UploaderLimits = {
   maxFiles: number;
@@ -128,6 +128,34 @@ export type UploaderQueueIssue = "empty_file" | "file_too_large" | "file_type" |
 export type UploaderTransfer = {
   status: "pending" | "sending" | "failed";
   receivedBytes: number;
+};
+export type UploaderOperation =
+  | "start"
+  | "process"
+  | "retry"
+  | "resume"
+  | "cancelItem"
+  | "cancelBatch"
+  | "password"
+  | "refresh"
+  | "history";
+export type UploaderFeedbackKind =
+  | UploaderOperation
+  | "removed"
+  | "deferred"
+  | "uploadComplete"
+  | "processingComplete"
+  | "fileIssue"
+  | "selectionIssue";
+export type UploaderFeedback = {
+  kind: UploaderFeedbackKind;
+  phase: "begin" | "finish" | "notice";
+  key: string;
+  outcome?: "success" | "attention" | "failed" | "error" | "aborted";
+  name?: string;
+  reason?: string;
+  count?: number;
+  total?: number;
 };
 export type UploaderQueueState = {
   conversationBatchId: string | null;
@@ -147,4 +175,5 @@ export type UploaderQueueState = {
   loaded: boolean;
   problem: "start_failed" | "refresh_failed" | "action_failed" | "resume_mismatch" | null;
   pending: Readonly<Record<string, boolean>>;
+  pendingOperations: Readonly<Record<string, UploaderOperation>>;
 };

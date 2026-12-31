@@ -1,7 +1,6 @@
 import type { DisplayPreferenceOverrides, SupportedLocale } from "@timestate/feature-intl";
 import type { SessionUser } from "@timestate/module-auth/client";
 
-import { useLocation, useNavigate } from "@tanstack/react-router";
 import { Files, FileType, FolderTree } from "lucide-react";
 import { useState, useSyncExternalStore } from "react";
 
@@ -39,16 +38,13 @@ import {
   PersonalStorageQuota,
   type StorageFileSort,
 } from "@timestate/module-file/components";
-import {
-  routeHref,
-  settingsDialogItems,
-  urlRegistry,
-} from "@timestate/packages-config/url-registry";
+import { settingsDialogItems } from "@timestate/packages-config/url-registry";
 import { Button } from "@timestate/packages-ui/components/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@timestate/packages-ui/components/tabs";
 
 import { authScope } from "@/lib/auth-scope";
 import { type BrowserAppearance, useBrowserAppearance } from "@/lib/browser-appearance";
+import { useLocaleChange } from "@/lib/locale-switcher";
 
 type SettingsAccountProps = { locale: string; session: SessionUser };
 const emptyInput = { query: {}, params: {}, body: {} };
@@ -220,8 +216,6 @@ export function SettingsContent({
   session,
 }: { page: SettingsLeafPath } & SettingsAccountProps) {
   const { theme, setTheme } = useShellTheme();
-  const navigate = useNavigate();
-  const location = useLocation();
   const { appearance, updateAppearance, persistent } = useBrowserAppearance();
   const snapshot = useSyncExternalStore(
     subscribeDeviceDisplayPreferences,
@@ -261,15 +255,10 @@ export function SettingsContent({
     if (next.useGrouping !== preferences.useGrouping) groups.add("number-format");
     for (const kind of groups) report(kind);
   }
-  function changeLocale(next: SupportedLocale) {
-    if (next === supportedLocale) return;
-    const href =
-      routeHref(urlRegistry.web.localeRoot, { locale: next }) +
-      location.href.slice(routeHref(urlRegistry.web.localeRoot, { locale }).length);
-    saveDeviceDisplayPreferences(next);
-    report(next.split("-")[0] === supportedLocale.split("-")[0] ? "region" : "language");
-    void navigate({ href });
-  }
+  const { blocked: localeChangeBlocked, changeLocale } = useLocaleChange(
+    supportedLocale,
+    session.id,
+  );
   if (page === settingsDialogItems.preferences.id)
     return (
       <PersonalPreferences
@@ -292,6 +281,7 @@ export function SettingsContent({
         locale={locale}
         preferences={preferences}
         onLocaleChange={changeLocale}
+        localeChangeBlocked={localeChangeBlocked}
         onPreferenceChange={updateDisplay}
       />
     );

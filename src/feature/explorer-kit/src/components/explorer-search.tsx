@@ -1,11 +1,11 @@
 import { File, Folder, Search, X } from "lucide-react";
 
+import { ComboboxSearchField } from "@timestate/feature-field-kit";
 import { Button } from "@timestate/packages-ui/components/button";
 import {
   Combobox,
   ComboboxGroup,
   ComboboxGroupLabel,
-  ComboboxInput,
   ComboboxItem,
   ComboboxList,
   ComboboxPopup,
@@ -40,7 +40,7 @@ export function ExplorerSearch({ items, status, labels, onSelect }: ExplorerSear
   const open = useExplorerStore((state) => state.searchOpen);
   const actions = useExplorerStore((state) => state.actions);
   return (
-    <div className="relative w-16 min-w-0 shrink-0 sm:w-[clamp(96px,calc(100vw-810px),256px)]">
+    <div className="relative min-w-28 max-w-64 flex-1 basis-40">
       <Combobox<ExplorerSearchItem>
         modal={false}
         items={items}
@@ -63,21 +63,23 @@ export function ExplorerSearch({ items, status, labels, onSelect }: ExplorerSear
           }
         }}
       >
-        <ComboboxInput
+        <ComboboxSearchField
+          label={labels.search}
+          hideLabel
           size="sm"
           showTrigger={false}
           showClear={false}
-          startAddon={<Search className="size-3.5" />}
+          startAddon={<Search className="size-4" />}
           aria-label={labels.search}
           placeholder={labels.search}
           maxLength={200}
-          className="!w-full h-6 [&_input]:w-full [&_input]:h-5.5 [&_input]:min-w-0 [&_input]:!ps-6 [&_input]:!pe-6 [&_input]:!text-[11px] [&_input]:!leading-3"
+          controlClassName="!w-full h-7 sm:h-7 [&_input]:h-[26px] sm:[&_input]:h-[26px] [&_input]:w-full [&_input]:min-w-0 [&_input]:!ps-8 [&_input]:!pe-8 [&_input]:!text-sm"
         />
         {draft && (
           <Button
             variant="ghost"
             size="icon-xs"
-            className="absolute end-0.5 top-0.5 z-10 size-5 min-w-0"
+            className="absolute end-0.5 top-1/2 z-10 size-6 min-w-0 -translate-y-1/2 sm:size-6"
             aria-label={labels.clear}
             onClick={() => {
               actions.setSearchDraft("");
@@ -107,7 +109,7 @@ export function ExplorerSearch({ items, status, labels, onSelect }: ExplorerSear
                 const Icon = kind === "folder" ? Folder : File;
                 return (
                   <ComboboxGroup key={kind}>
-                    <ComboboxGroupLabel className="py-1 text-[10px]">
+                    <ComboboxGroupLabel className="py-1 text-xs">
                       {kind === "folder" ? labels.folders : labels.files}
                     </ComboboxGroupLabel>
                     {matches.map((item) => (
@@ -119,10 +121,8 @@ export function ExplorerSearch({ items, status, labels, onSelect }: ExplorerSear
                         <span className="flex min-w-0 items-center gap-2">
                           <Icon aria-hidden className="size-3.5 shrink-0" />
                           <span className="min-w-0">
-                            <span className="block truncate text-[10px] leading-3">
-                              {item.name}
-                            </span>
-                            <span className="block truncate text-[9px] leading-3 text-muted-foreground">
+                            <span className="block truncate text-sm">{item.name}</span>
+                            <span className="block truncate text-xs text-muted-foreground">
                               {item.subtitle}
                             </span>
                           </span>

@@ -64,7 +64,7 @@ export function ExplorerColumnsView(props: ExplorerColumnsViewProps) {
               aria-label={column.label}
               className="flex min-h-0 w-56 shrink-0 flex-col border-e"
             >
-              <div className="min-w-0 shrink-0 truncate border-b px-3 py-1.5 text-xs font-medium text-muted-foreground">
+              <div className="min-w-0 shrink-0 truncate border-b px-3 py-2 text-xs font-medium text-muted-foreground">
                 {column.label}
               </div>
               <ExplorerViewState
@@ -90,7 +90,7 @@ export function ExplorerColumnsView(props: ExplorerColumnsViewProps) {
                         tabStop={tabStop === item.id}
                         onSelect={onSelect}
                         onOpen={onOpen}
-                        className="h-8 w-full gap-2 px-2 text-xs font-normal"
+                        className="h-10 w-full gap-2 px-2 text-sm font-normal sm:h-9"
                       >
                         <ExplorerItemIcon item={item} size="mini" />
                         <span className="min-w-0 flex-1 truncate [font-size:var(--explorer-title-size,10px)] [line-height:var(--explorer-title-line-height,12px)] [font-weight:var(--explorer-title-weight,400)] underline-offset-2 group-hover/item:underline group-focus-visible/item:underline">
@@ -100,7 +100,7 @@ export function ExplorerColumnsView(props: ExplorerColumnsViewProps) {
                           <ExplorerItemCount
                             item={item}
                             labels={labels}
-                            className="shrink-0 text-[10px]"
+                            className="shrink-0 text-xs"
                           />
                         )}
                         {item.kind === "folder" && (

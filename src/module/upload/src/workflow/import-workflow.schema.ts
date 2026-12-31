@@ -145,12 +145,21 @@ const createBody = z.union([
       ),
   }),
 ]);
-export const workflowFilter = z.strictObject({
-  limit: z.coerce.number().int().min(1).max(25).default(10),
-  offset: z.coerce.number().int().min(0).max(1000000).default(0),
-  unresolved: z.enum(["true"]).optional(),
-  cursor: z.uuid().optional(),
-});
+export const workflowFilter = z
+  .strictObject({
+    limit: z.coerce.number().int().min(1).max(25).default(10),
+    offset: z.coerce.number().int().min(0).max(1000000).default(0),
+    unresolved: z.enum(["true"]).optional(),
+    cursor: z.uuid().optional(),
+    q: z.string().trim().min(1).max(200).optional(),
+    status: workflowBatchRecord.shape.status.optional(),
+    createdFrom: z.iso.date().optional(),
+    createdTo: z.iso.date().optional(),
+  })
+  .refine(
+    (value) => !(value.createdFrom && value.createdTo) || value.createdFrom <= value.createdTo,
+    "Invalid date range",
+  );
 export const workflowInputs = {
   create: rpcProcedureInput({ body: createBody }),
   get: rpcProcedureInput({ body: empty, params: batchParams }),

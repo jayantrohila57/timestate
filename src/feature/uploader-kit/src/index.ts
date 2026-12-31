@@ -20,6 +20,7 @@ export {
   createUploaderQueue,
   defaultUploaderLimits,
   hasBrowserTransfer,
+  isLocaleSwitchUnsafe,
 } from "./uploader-queue.controller.js";
 export {
   type UploaderFileIconRenderer,
@@ -29,7 +30,11 @@ export {
   UploaderQueueLayout,
   useUploaderQueueStatus,
 } from "./uploader-queue.js";
-export { UploaderQueueProvider, useUploaderQueue } from "./uploader-queue.provider.js";
+export {
+  UploaderQueueProvider,
+  useUploaderLocaleBlocked,
+  useUploaderQueue,
+} from "./uploader-queue.provider.js";
 export const UploaderKit = {
   Provider: UploaderProvider,
   Layout: UploaderLayout,

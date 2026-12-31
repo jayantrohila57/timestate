@@ -121,9 +121,17 @@ export const updateFolder = z
   .strictObject({ name: name.optional(), parentId: id.nullable().optional() })
   .refine((value) => value.name !== undefined || value.parentId !== undefined, "Provide a change");
 export const updateFile = z
-  .strictObject({ fileName: name.optional(), folderId: id.nullable().optional() })
+  .strictObject({
+    fileName: name.optional(),
+    folderId: id.nullable().optional(),
+    restoreOriginalName: z.literal(true).optional(),
+  })
   .refine(
-    (value) => value.fileName !== undefined || value.folderId !== undefined,
+    (value) =>
+      (value.fileName !== undefined ||
+        value.folderId !== undefined ||
+        value.restoreOriginalName === true) &&
+      !(value.restoreOriginalName && value.fileName !== undefined),
     "Provide a change",
   );
 
@@ -145,6 +153,7 @@ export const fileRecordSchema = z.object({
   ownerId: z.string(),
   folderId: id.nullable(),
   fileName: z.string(),
+  originalFileName: z.string().optional(),
   mimeType: z.string(),
   sizeBytes: z.number().int().nonnegative(),
   sha256Hex: z.string().regex(/^[0-9a-f]{64}$/u),

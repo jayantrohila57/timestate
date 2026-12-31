@@ -153,41 +153,36 @@ export function PersonalProfile({
       >
         {({ control }) => (
           <>
-            <div className="space-y-4 min-w-0">
-              <div className="rounded-md border bg-muted/15 p-3">
+            <div className="grid gap-3 min-w-0">
+              <div className="border-b pb-3">
                 <ProfileIdentity profile={profile} locale={locale} />
               </div>
-              <FormBody className="rounded-md border bg-muted/15 p-3">
-                <FormSection
-                  title={<span className="sr-only">{labels.profile}</span>}
-                  className="gap-0"
-                >
-                  <FormKit.Field
-                    name="name"
-                    control={control}
-                    render={({ field, fieldState }) => (
-                      <TextField
-                        {...FormKit.bindField({ field, fieldState }, pending)}
-                        id="profile-name"
-                        label={labels.displayName}
-                        required
-                        locale={locale}
-                      />
-                    )}
-                  />
+              <FormBody className="gap-3">
+                <FormKit.Field
+                  name="name"
+                  control={control}
+                  render={({ field, fieldState }) => (
+                    <TextField
+                      {...FormKit.bindField({ field, fieldState }, pending)}
+                      id="profile-name"
+                      label={labels.displayName}
+                      required
+                      locale={locale}
+                    />
+                  )}
+                />
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-3 text-xs">
-                    <span className="text-muted-foreground">{labels.created}</span>
-                    <time dateTime={profile.createdAt}>
-                      {deviceDateTimeFormatter(locale, { dateStyle: "medium" }).format(
-                        new Date(profile.createdAt),
-                      )}
-                    </time>
-                  </div>
-                </FormSection>
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-3 text-xs">
+                  <span className="text-muted-foreground">{labels.created}</span>
+                  <time dateTime={profile.createdAt}>
+                    {deviceDateTimeFormatter(locale, { dateStyle: "medium" }).format(
+                      new Date(profile.createdAt),
+                    )}
+                  </time>
+                </div>
               </FormBody>
             </div>
-            <div className="border-t pt-3 mt-3">
+            <div className="border-t pt-3">
               <FormFooter className="w-full">
                 <FormKit.Reset />
                 <FormKit.Submit>{labels.save}</FormKit.Submit>

@@ -70,3 +70,5 @@ Storage Settings uses the official free DashboardCN DistributionBar with real ca
 Storage Settings keeps capacity visible above compact By file type, Category breakdown and Library files tabs. Both actual file-kind and financial category segment totals are represented; the selected breakdown determines meter colors. It lists owner-scoped active library files separately with server-side type, size or newest upload sorting before pagination. This does not modify Library Explorer or stored file records.
 
 The floating uploader sheet has its own brighter theme-aware surface and soft external shadow; its inner cards and existing minimized-card styling are unchanged.
+
+All app fields use Field Kit plugins. Compact toolbar and inline editors use the Field Kit inline text/menu-select adapters, file pickers use FileField, and app settings use the Field Kit switch plugin. Native primitives remain inside plugin implementations only.

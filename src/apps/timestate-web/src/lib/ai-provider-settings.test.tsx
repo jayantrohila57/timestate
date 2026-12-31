@@ -5,7 +5,7 @@ import { PersonalAiPreference } from "@timestate/module-auth/client";
 
 afterEach(cleanup);
 describe("AI provider preferences", () => {
-  it("selects one provider and permits setup of unconfigured cloud providers", () => {
+  it("selects one provider and permits setup of unconfigured cloud providers", async () => {
     const change = vi.fn();
     const select = vi.fn();
     render(
@@ -25,9 +25,10 @@ describe("AI provider preferences", () => {
         onRetry={() => {}}
       />,
     );
-    const picker = screen.getByRole("combobox");
-    expect((picker as HTMLSelectElement).value).toBe("ollama");
-    fireEvent.change(picker, { target: { value: "gateway" } });
+    const picker = screen.getByRole("button", { name: /AI provider Ollama/ });
+    expect(picker.textContent).toContain("Ollama");
+    fireEvent.click(picker);
+    fireEvent.click(await screen.findByRole("menuitemradio", { name: "Vercel AI Gateway" }));
     expect(select).toHaveBeenCalledWith("gateway");
     expect(change).not.toHaveBeenCalled();
   });

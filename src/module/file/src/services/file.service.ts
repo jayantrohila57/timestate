@@ -136,11 +136,30 @@ export const privateFilesService = {
       if (!(current && (await folderValid(tx, ownerId, body.folderId)))) return notFound();
       if (body.fileName !== undefined && fileKind(body.fileName) !== fileKind(current.fileName))
         return invalid("Renaming cannot change the file kind");
+      if (
+        body.restoreOriginalName &&
+        current.renameState === "restored" &&
+        current.originalFileName === current.fileName &&
+        body.folderId === undefined
+      )
+        return success(toFileRecord(current), "Original filename restored");
+      const restore =
+        body.restoreOriginalName && current.renameState === "auto" && current.originalFileName;
+      if (body.restoreOriginalName && !restore)
+        return invalid("Original name is not available to restore");
       const row = await fileRepository.updateFile(tx, ownerId, id, {
-        ...(body.fileName === undefined ? {} : { fileName: body.fileName }),
+        ...(restore ? { fileName: restore, renameState: "restored" as const } : {}),
+        ...(body.fileName === undefined
+          ? {}
+          : { fileName: body.fileName, renameState: "manual" as const }),
         ...(body.folderId === undefined ? {} : { folderId: body.folderId }),
       });
-      return row ? success(toFileRecord(row)) : notFound();
+      return row
+        ? success(
+            toFileRecord(row),
+            body.restoreOriginalName ? "Original filename restored" : undefined,
+          )
+        : notFound();
     });
   },
   async deleteFile(ctx: TimestateRpcContext, id: string) {

@@ -169,6 +169,20 @@
       "when": 1798548508515,
       "tag": "0023_alpha28_rate_dedup_notifications",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1798651904086,
+      "tag": "0024_automatic_file_names",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1798694729504,
+      "tag": "0025_finance_catalog",
+      "breakpoints": true
     }
   ]
 }

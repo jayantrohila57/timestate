@@ -1,5 +1,6 @@
 export { documentClassificationCandidates } from "./ai/classification/document-classification.catalog.js";
 export {
+  applyAutomaticDocumentName,
   applyDocumentClassification,
   type ClassificationDecision,
   classifyIndexedDocument,

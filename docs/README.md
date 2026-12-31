@@ -68,3 +68,5 @@ Keep each guide focused on one topic. Capture only what someone needs to underst
 - [Explorer Kit](explorer-kit.md) — reusable client-side explorer layout, tree/navigation helpers and scoped interaction state.
 
 - [Production release audit](production-release-audit.md) — security and privacy evidence, release blockers, and verified readiness checks.
+
+- [Finance catalog](finance-catalog.md) — database-backed domains, categories and approved page renderers.

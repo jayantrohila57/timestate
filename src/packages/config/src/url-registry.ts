@@ -589,6 +589,14 @@ export const urlRegistry = {
       parent: "web.library",
       searchable: false,
     },
+    privacy: {
+      path: "/$locale/privacy",
+      labelKey: "LegalSupport.privacy",
+      titleKey: "LegalSupport.privacy",
+      access: "public",
+      icon: "shield",
+      searchable: false,
+    },
     signIn: {
       path: "/$locale/sign-in",
       labelKey: "Auth.signIn",
@@ -732,7 +740,13 @@ export const urlNavigationGroups = {
   "web.main": { labelKey: "Web.nav.mainGroup", order: 0 },
   "web.finance": { labelKey: "Web.nav.financeGroup", order: 1 },
   "web.masters": { labelKey: "Web.nav.mastersGroup", order: 2 },
-  "web.resources": { labelKey: "Web.nav.resourcesGroup", order: 3 },
+  "web.resources": {
+    labelKey: "Web.nav.resourcesGroup",
+    titleKey: "Web.nav.resourcesGroup",
+    descriptionKey: "Web.sections.resourcesDescription",
+    icon: "library",
+    order: 3,
+  },
   "web.library": { labelKey: "Web.sections.libraryTitle", order: 1 },
   "web.legalSettings": { labelKey: "Web.nav.legalSettingsGroup", order: 4 },
   "web.personal": { labelKey: "AuthSections.personal", order: 0 },
@@ -1258,3 +1272,5 @@ export function isProtectedReturnPath(app: UrlApp, pathname: string): boolean {
     }
   });
 }
+
+export * from "./finance-catalog.js";

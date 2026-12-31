@@ -1,10 +1,22 @@
 import { describe, expect, it } from "vitest";
 
 import { collectMcpAllowedProcedurePaths } from "@timestate/feature/actions";
+import { feedAuditActions } from "@timestate/module/activity";
 
 import { appActionRegistry, appPermissionPolicy } from "./actions.catalog.js";
 
 describe("app action catalog", () => {
+  it("classifies every actually audited registered action once", () => {
+    const categorized = Object.values(feedAuditActions).flat();
+    expect(new Set(categorized).size).toBe(categorized.length);
+    expect([...categorized].sort()).toEqual(
+      appActionRegistry
+        .list()
+        .filter((action) => action.audit)
+        .map((action) => action.id)
+        .sort(),
+    );
+  });
   it("merges platform, health, and infrastructure catalogs and validates role permissions", () => {
     expect(appActionRegistry.ids().sort()).toEqual(
       [
@@ -87,6 +99,7 @@ describe("app action catalog", () => {
 
         "list.activity",
         "report.preferencechange",
+        "invoke.mcp",
         "get.activity",
         "list.audit",
         "get.audit",

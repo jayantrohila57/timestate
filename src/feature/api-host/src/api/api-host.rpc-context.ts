@@ -8,8 +8,11 @@ import type {
 import type { FastifyRequest, RawServerDefault, RouteGenericInterface } from "fastify";
 import type { ApiHostRuntime } from "../types/api-host.types.js";
 
+import { randomUUID } from "node:crypto";
+
 import { resolveRpcUser } from "@timestate/feature-auth";
 import { createRequestIntl } from "@timestate/feature-intl";
+import { currentOperationContext, withSafeSpan } from "@timestate/packages-logger";
 
 const unwiredActionRegistry: RpcActionRegistry = {
   has: () => false,
@@ -47,9 +50,14 @@ function normalizeHttpHeaders(raw: IncomingHttpHeaders): Readonly<Record<string,
 export async function createRpcContextFromHttpHeaders(
   runtime: ApiHostRuntime,
   nodeHeaders: IncomingHttpHeaders,
-  options?: { clientIp?: string },
+  options?: { clientIp?: string; traceAuth?: boolean },
 ): Promise<TimestateRpcContext> {
-  const user = await resolveRpcUser(runtime.auth, nodeHeaders, runtime.env.AUTH_ALPHA_TEST_EMAIL);
+  const resolve = () =>
+    resolveRpcUser(runtime.auth, nodeHeaders, runtime.env.AUTH_ALPHA_TEST_EMAIL);
+  const user =
+    options?.traceAuth === false
+      ? await resolve()
+      : await withSafeSpan("auth.session.resolve", { module: "auth" }, resolve);
   const headers = normalizeHttpHeaders(nodeHeaders);
   const intl = createRequestIntl(headers);
 
@@ -61,7 +69,7 @@ export async function createRpcContextFromHttpHeaders(
     objectStorage: runtime.objectStorage,
     ollama: runtime.ollama,
     user,
-    requestId: "",
+    requestId: currentOperationContext()?.requestId ?? randomUUID(),
     headers,
     display: intl.display,
     localizeError: intl.localizeError,
@@ -78,11 +86,12 @@ type HttpRequest = FastifyRequest<RouteGenericInterface, RawServerDefault>;
 export async function createRpcContext(
   runtime: ApiHostRuntime,
   request: HttpRequest,
+  traceAuth = true,
 ): Promise<TimestateRpcContext> {
   const forwarded = request.headers["x-vercel-forwarded-for"];
   const clientIp =
     runtime.env.VERCEL === "1" && typeof forwarded === "string" && !forwarded.includes(",")
       ? forwarded
       : request.ip;
-  return createRpcContextFromHttpHeaders(runtime, request.headers, { clientIp });
+  return createRpcContextFromHttpHeaders(runtime, request.headers, { clientIp, traceAuth });
 }

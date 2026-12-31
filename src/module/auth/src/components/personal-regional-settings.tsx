@@ -5,6 +5,7 @@ import type {
 } from "@timestate/feature-intl";
 import type { ReactNode } from "react";
 
+import { MenuSelectField } from "@timestate/feature-field-kit";
 import { FormSection, FormShell } from "@timestate/feature-form-kit/layout";
 import { getMessages, getRegionalLocaleProfile, supportedLocales } from "@timestate/feature-intl";
 import { Button } from "@timestate/packages-ui/components/button";
@@ -48,19 +49,17 @@ function ChoiceControl({
   disabled?: boolean;
 }) {
   return (
-    <select
-      aria-label={label}
-      className="h-8 w-full max-w-56 rounded-md border bg-background px-2 text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
-      value={value}
-      onChange={(event) => onChange(event.target.value)}
+    <MenuSelectField
+      label={label}
+      hideLabel
+      className="w-full max-w-56"
+      value={value || null}
+      options={options.filter((option) => option.value !== "")}
+      placeholder={options.find((option) => option.value === "")?.label}
+      onValueChange={(next) => onChange(next ?? "")}
       disabled={disabled}
-    >
-      {options.map((option) => (
-        <option key={option.value} value={option.value}>
-          {option.label}
-        </option>
-      ))}
-    </select>
+      compact
+    />
   );
 }
 const groupClass = "divide-y overflow-hidden rounded-md border bg-muted/15";
@@ -104,7 +103,11 @@ export function PersonalLanguageRegion({
   preferences,
   onPreferenceChange,
   onLocaleChange,
-}: RegionalSettingsProps & { onLocaleChange: (locale: SupportedLocale) => void }) {
+  localeChangeBlocked = false,
+}: RegionalSettingsProps & {
+  onLocaleChange: (locale: SupportedLocale) => void;
+  localeChangeBlocked?: boolean;
+}) {
   const labels = getMessages(locale).AuthSections;
   const profile = getRegionalLocaleProfile(locale);
   const language = profile.locale.split("-")[0] ?? "en";
@@ -127,6 +130,12 @@ export function PersonalLanguageRegion({
     <FormShell className="w-full min-w-0 gap-3">
       <p className="text-xs text-muted-foreground">{labels.displayDeviceOnly}</p>
       <FormSection title={labels.languageRegion} description={labels.languageRegionDescription}>
+        {localeChangeBlocked && (
+          <p role="status" className="text-xs text-muted-foreground">
+            {getMessages(locale).Web.uploadSheet.title}:{" "}
+            {getMessages(locale).Web.uploadQueue.working}
+          </p>
+        )}
         <div className={groupClass}>
           <SettingRow label={labels.language} description={labels.languageDescription}>
             <ChoiceControl
@@ -137,6 +146,7 @@ export function PersonalLanguageRegion({
                 label: languageNames.of(code) ?? code,
               }))}
               onChange={changeLanguage}
+              disabled={localeChangeBlocked}
             />
           </SettingRow>
           <SettingRow label={labels.region} description={labels.regionDescription}>
@@ -151,7 +161,7 @@ export function PersonalLanguageRegion({
                 const match = regionalLocales.find((item) => item === next);
                 if (match) onLocaleChange(match);
               }}
-              disabled={regionalLocales.length < 2}
+              disabled={localeChangeBlocked || regionalLocales.length < 2}
             />
           </SettingRow>
           <SettingRow label={labels.displayTimeZone}>

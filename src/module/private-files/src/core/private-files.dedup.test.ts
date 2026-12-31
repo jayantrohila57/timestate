@@ -19,6 +19,8 @@ const file = {
   id: "existing",
   ownerId: "owner-a",
   fileName: "old-name.txt",
+  originalFileName: "old-name.txt",
+  renameState: "pending",
   mimeType: "text/plain",
   objectKey: "users/owner-a/original",
   sizeBytes: bytes.length,

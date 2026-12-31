@@ -12,6 +12,7 @@ import {
   privateFolder,
   ragDocument,
 } from "@timestate/packages-db";
+import { withSafeSpan } from "@timestate/packages-logger";
 
 type Tx = Parameters<Parameters<Db["transaction"]>[0]>[0];
 export type PrivateFilesExecutor = Db | Tx;
@@ -28,6 +29,9 @@ export function toFileRecord(row: FileRow): FileRecord {
     ownerId: row.ownerId,
     folderId: row.folderId,
     fileName: row.fileName,
+    ...(row.renameState === "auto" && row.originalFileName && row.originalFileName !== row.fileName
+      ? { originalFileName: row.originalFileName }
+      : {}),
     mimeType: row.mimeType,
     sizeBytes: row.sizeBytes,
     sha256Hex: row.sha256Hex,
@@ -50,10 +54,12 @@ export function toFolderRecord(row: FolderRow): FolderRecord {
 export const privateFilesRepository = {
   // Serialize tree mutations by owner; readers are naturally scoped by owner ID.
   transaction<T>(database: Database, ownerId: string, run: (tx: Tx) => Promise<T>): Promise<T> {
-    return database.db.transaction(async (tx) => {
-      await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${ownerId}))`);
-      return run(tx);
-    });
+    return withSafeSpan("db.owner_transaction", { module: "db" }, () =>
+      database.db.transaction(async (tx) => {
+        await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${ownerId}))`);
+        return run(tx);
+      }),
+    );
   },
   async ensureUncategorizedFolder(db: PrivateFilesExecutor, ownerId: string) {
     const where = and(activeFolder(ownerId), eq(privateFolder.systemKey, "uncategorized"));
@@ -138,7 +144,12 @@ export const privateFilesRepository = {
     return created;
   },
   async insertFile(db: PrivateFilesExecutor, row: typeof privateFile.$inferInsert) {
-    const created = (await db.insert(privateFile).values(row).returning())[0];
+    const created = (
+      await db
+        .insert(privateFile)
+        .values({ ...row, originalFileName: row.fileName, renameState: "pending" })
+        .returning()
+    )[0];
     if (!created) throw new Error("File insert returned no row");
     return created;
   },

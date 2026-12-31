@@ -35,7 +35,9 @@
     "@timestate/feature-metrics": "workspace:*",
     "@timestate/packages-ui": "workspace:*",
     "@timestate/feature-intl": "workspace:*",
-    "lucide-react": "1.96.0"
+    "lucide-react": "1.96.0",
+    "@timestate/packages-logger": "workspace:*",
+    "@timestate/feature-field-kit": "workspace:*"
   },
   "devDependencies": {
     "@timestate/packages-typescript-config": "workspace:*",

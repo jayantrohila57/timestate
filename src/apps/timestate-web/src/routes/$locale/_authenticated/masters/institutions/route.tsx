@@ -1,22 +1,22 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
-import { useTranslations } from "use-intl";
 
 import { SectionFrame } from "@timestate/feature-shell-kit";
-import { useRoutePresentation } from "@timestate/feature-url-registry";
-import { urlRegistry } from "@timestate/packages-config/url-registry";
+
+import { sectionIcons } from "@/lib/library-navigation";
+import { usePagePresentation } from "@/lib/page-presentation";
 
 export const Route = createFileRoute("/$locale/_authenticated/masters/institutions")({
   component: InstitutionsSection,
 });
 
 function InstitutionsSection() {
-  const t = useTranslations();
-  const view = useRoutePresentation("web.institutions", "breadcrumb");
+  const page = usePagePresentation("web.institutions");
 
   return (
     <SectionFrame
-      title={t(view.titleKey)}
-      description={t(view.descriptionKey ?? urlRegistry.web.institutions.descriptionKey)}
+      title={page.title}
+      description={page.description}
+      icon={sectionIcons[page.icon as keyof typeof sectionIcons]}
     >
       <Outlet />
     </SectionFrame>

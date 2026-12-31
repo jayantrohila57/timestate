@@ -1,10 +1,11 @@
 import type { ImportHistoryLabels } from "@timestate/module-upload/components";
 
-import { useFormatter, useTranslations } from "use-intl";
+import { useFormatter, useLocale, useTranslations } from "use-intl";
 
 export function useImportHistoryLabels(): ImportHistoryLabels {
   const t = useTranslations("Web.importHistory");
   const format = useFormatter();
+  const locale = useLocale();
   const queue = useTranslations("Web.uploadQueue");
   const categories = useTranslations("AuthSections.storageCategoryLabels");
   return {
@@ -19,6 +20,8 @@ export function useImportHistoryLabels(): ImportHistoryLabels {
     openLibraryFile: t("openLibraryFile"),
     viewWorkflow: t("viewWorkflow"),
     resumeProcessing: queue("resumeProcessing"),
+    duplicateReused: queue("duplicateReused"),
+    aiActivityLocale: locale,
     itemCount: (count) => t("itemCount", { count }),
     finished: (count, total) => t("finished", { count, total }),
     status: (status) => t(`status.${status}`),

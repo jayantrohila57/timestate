@@ -14,7 +14,7 @@ const message = { itemId: id, generation: 0 };
 const now = new Date("2026-12-29T00:00:00Z");
 
 describe("Vercel import dispatch", () => {
-  it("accepts only opaque ID and generation, never owner, source, password or token", () => {
+  it("accepts only opaque ID, generation and validated trace correlation, never owner, source, password or token", () => {
     expect(importQueuePayload.safeParse(message).success).toBe(true);
     for (const extra of [
       { ownerId: id },
@@ -25,6 +25,22 @@ describe("Vercel import dispatch", () => {
       expect(importQueuePayload.safeParse({ ...message, ...extra }).success).toBe(false);
     }
     expect(importQueuePayload.safeParse({ ...message, generation: -1 }).success).toBe(false);
+    expect(
+      importQueuePayload.safeParse({
+        ...message,
+        traceparent: "00-0123456789abcdef0123456789abcdef-0123456789abcdef-01",
+        correlationId: id,
+      }).success,
+    ).toBe(true);
+    for (const traceparent of [
+      "bad",
+      "00-00000000000000000000000000000000-0123456789abcdef-01",
+      "00-0123456789abcdef0123456789abcdef-0000000000000000-01",
+    ])
+      expect(importQueuePayload.safeParse({ ...message, traceparent }).success).toBe(false);
+    expect(
+      importQueuePayload.safeParse({ ...message, correlationId: "user@example.com" }).success,
+    ).toBe(false);
   });
   it("keeps a generation stable across automated attempts and advances on manual retry", () => {
     expect(importGeneration({ attempts: 0, consecutiveAttempts: 0 })).toBe(0);

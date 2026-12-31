@@ -2,6 +2,7 @@ import type { TimestateRpcContext } from "@timestate/packages-rpc";
 import type { FastifyInstance, FastifyRequest } from "fastify";
 
 import { failed } from "@timestate/packages-errors";
+import { setSafeSpanFields, withSafeSpan } from "@timestate/packages-logger";
 
 import { notificationsRepository as repo } from "../repositories/notifications.repository.js";
 
@@ -9,10 +10,18 @@ const maxStreams = 16;
 let activeStreams = 0;
 export function registerNotificationsStream(
   server: FastifyInstance,
-  createContext: (request: FastifyRequest) => Promise<TimestateRpcContext>,
+  createContext: (request: FastifyRequest, traceAuth?: boolean) => Promise<TimestateRpcContext>,
 ) {
   server.get("/api/rest/notifications/stream", async (request, reply) => {
-    const initial = await createContext(request);
+    const initial = await withSafeSpan(
+      "notification.stream",
+      { module: "notifications" },
+      async (span) => {
+        const result = await createContext(request, true);
+        setSafeSpanFields(span, { outcome: result.user ? "authenticated" : "rejected" });
+        return result;
+      },
+    );
     if (!initial.user)
       return reply.code(401).send(failed("Unauthorized", { code: "UNAUTHORIZED" }));
     if (!initial.permissionPolicy.can(initial.user, "stream.notification"))
@@ -63,7 +72,8 @@ export function registerNotificationsStream(
           stop();
           return;
         }
-        const ctx = await createContext(request);
+        // Reauthorize every poll as before, without generating a span for every idle heartbeat.
+        const ctx = await createContext(request, false);
         if (
           !ctx.user ||
           ctx.user.id !== ownerId ||
@@ -89,7 +99,7 @@ export function registerNotificationsStream(
           stop();
           return;
         }
-        timer = setTimeout(() => void poll(), 1000);
+        timer = setTimeout(() => void poll(), rows.length ? 1000 : 2000);
       } catch {
         stop();
       }

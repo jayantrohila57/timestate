@@ -7,7 +7,7 @@ import { PersonalAiPreference, PersonalAiUsage } from "@timestate/module-auth/cl
 afterEach(cleanup);
 
 describe("AI settings and usage", () => {
-  it("keeps provider and model selection accessible, with distinct credential management", () => {
+  it("keeps provider and model selection accessible, with distinct credential management", async () => {
     const onProviderChange = vi.fn();
     const onModelChange = vi.fn();
     const onCredentialChange = vi.fn().mockResolvedValue(undefined);
@@ -47,14 +47,12 @@ describe("AI settings and usage", () => {
         onRetry={vi.fn()}
       />,
     );
-    expect(screen.queryByRole("option", { name: "Ollama (development only)" })).toBeNull();
-    fireEvent.change(screen.getByRole("combobox", { name: "AI provider" }), {
-      target: { value: "google" },
-    });
+    fireEvent.click(screen.getByRole("button", { name: /^AI provider / }));
+    expect(screen.queryByRole("menuitemradio", { name: "Ollama (development only)" })).toBeNull();
+    fireEvent.click(await screen.findByRole("menuitemradio", { name: "Google Gemini" }));
     expect(onProviderChange).toHaveBeenCalledWith("google");
-    fireEvent.change(screen.getByRole("combobox", { name: "Document processing" }), {
-      target: { value: "test/model-b" },
-    });
+    fireEvent.click(screen.getByRole("button", { name: /^Document processing / }));
+    fireEvent.click(await screen.findByRole("menuitemradio", { name: "test/model-b" }));
     expect(onModelChange).toHaveBeenCalledWith("documentProcessing", "test/model-b");
     const key = screen.getByPlaceholderText("Key saved") as HTMLInputElement;
     expect(key.type).toBe("password");

@@ -19,6 +19,10 @@ export const notificationRecord = z.object({
   createdAt: z.iso.datetime(),
   readAt: z.iso.datetime().nullable(),
 });
+// Stream-only visibility is additive; legacy servers without the flag are treated conservatively.
+export const streamNotificationRecord = notificationRecord.extend({
+  inboxVisible: z.boolean().optional(),
+});
 export const notificationList = z.object({
   items: z.array(notificationRecord),
   total: z.number().int().nonnegative(),

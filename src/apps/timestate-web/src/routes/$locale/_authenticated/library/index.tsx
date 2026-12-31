@@ -20,13 +20,16 @@ import {
   type ExplorerViewLabels,
   useExplorerStore,
 } from "@timestate/feature-explorer-kit";
+import { menuSelectPlugin } from "@timestate/feature-field-kit";
 import { domainKey, useMutationFeedback } from "@timestate/feature-query-kit";
-import { fileGet, fileList } from "@timestate/module-file/client";
+import { categories, categoriesList } from "@timestate/module-category/client";
+import { fileGet, fileList, useFileUpdate } from "@timestate/module-file/client";
 import { LibraryFileDetailsDialog } from "@timestate/module-file/file-details-dialog";
 import { LibraryNewFolderDialog } from "@timestate/module-file/new-folder-dialog";
 import { folderGet, folderList, useFolderCreate } from "@timestate/module-folder/client";
 import { tagsList, useTagList } from "@timestate/module-tag/client";
 import { routeHref, urlRegistry } from "@timestate/packages-config/url-registry";
+import { Button } from "@timestate/packages-ui/components/button";
 
 import { env } from "@/env";
 import { authScope } from "@/lib/auth-query";
@@ -44,6 +47,7 @@ import {
 } from "@/lib/library-folders";
 import { sortLibraryItems, toLibraryFile, toLibraryFolder } from "@/lib/library-items";
 import { useLibraryCategoryListing, useLibraryTagListing } from "@/lib/library-perspectives";
+import { LibraryFileTaxonomy, LibraryTagManager } from "@/lib/library-taxonomy";
 
 const searchSchema = z
   .object({
@@ -54,6 +58,10 @@ const searchSchema = z
       .optional()
       .catch(undefined),
     tagId: z.uuid().optional().catch(undefined),
+    categoryKey: z
+      .enum([...categories, "uncategorized"])
+      .optional()
+      .catch(undefined),
     folderId: z.uuid().optional(),
     treeOpen: z.boolean().optional().catch(undefined),
     asideCollapsed: z.boolean().optional().catch(undefined),
@@ -156,6 +164,7 @@ function OwnerLibraryExplorer() {
     view = "icons",
     perspective = "domains",
     tagId: requestedTagId,
+    categoryKey: requestedCategory,
     expandedFolders,
     collapsedSections,
     treeOpen,
@@ -164,9 +173,12 @@ function OwnerLibraryExplorer() {
   const q = ""; // Legacy q no longer filters the canvas.
   const folderId = perspective === "domains" ? requestedFolderId : undefined;
   const tagId = perspective === "tag" ? requestedTagId : undefined;
+  const categoryKey = perspective === "categories" ? requestedCategory : undefined;
   const { locale } = Route.useParams();
   const { session } = Route.useRouteContext();
   const t = useTranslations("Web.explorer");
+  const categoryLabels = useTranslations("AuthSections.storageCategoryLabels");
+  const [tagManagerOpen, setTagManagerOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
   const client = useQueryClient();
@@ -215,6 +227,14 @@ function OwnerLibraryExplorer() {
   const rootHref = folderHref();
   const create = useFolderCreate(scope);
   const canWrite = session.roles.includes("user") || session.roles.includes("admin");
+  const restoreName = useFileUpdate({
+    ...scope,
+    mutationFeedback: {
+      pending: t("restoringOriginalName"),
+      success: t("originalNameRestored"),
+      failure: () => t("originalNameRestoreFailed"),
+    },
+  });
   const canonicalHref = new URL(rootHref, env.VITE_WEB_ORIGIN).href;
 
   const opened = useExplorerStore((state) => state.opened);
@@ -423,8 +443,7 @@ function OwnerLibraryExplorer() {
   const categoryListing = useLibraryCategoryListing({
     ...virtualInput,
     enabled: perspective === "categories",
-    rootBranch: branches[rootFolderKey],
-    onRetryRoot: () => retry(),
+    category: categoryKey,
   });
   const tagListing = useLibraryTagListing({
     ...virtualInput,
@@ -450,7 +469,12 @@ function OwnerLibraryExplorer() {
     bin: emptyListing,
   };
   const listing = listings[perspective];
-  const perspectiveName = perspective === "tag" ? (activeTag?.name ?? t("tags")) : t(perspective);
+  const perspectiveName =
+    perspective === "tag"
+      ? (activeTag?.name ?? t("tags"))
+      : perspective === "categories" && categoryKey
+        ? categoryLabels(categoryKey)
+        : t(perspective);
   let emptyLabel = t("empty");
   if (perspective === "products") emptyLabel = t("noProducts");
   else if (perspective === "bin") emptyLabel = t("binUnavailable");
@@ -586,7 +610,8 @@ function OwnerLibraryExplorer() {
   }
   function selectPerspective(next: ExplorerPerspective | "tag", nextTagId?: string) {
     if (next === "tag" && !(nextTagId && ownerTags.some((tag) => tag.id === nextTagId))) return;
-    if (next === perspective && nextTagId === tagId && folderId === undefined) return;
+    if (next === perspective && nextTagId === tagId && folderId === undefined && !categoryKey)
+      return;
     actions.selectItem(undefined);
     void navigate({
       to: urlRegistry.web.library.path,
@@ -693,7 +718,12 @@ function OwnerLibraryExplorer() {
   async function refreshExplorer() {
     const toastId = feedback.begin(t("refresh"), t("refreshing"));
     try {
-      const domains = new Set([folderList.domain, fileList.domain, tagsList.domain]);
+      const domains = new Set([
+        folderList.domain,
+        fileList.domain,
+        tagsList.domain,
+        categoriesList.domain,
+      ]);
       await Promise.all(
         [...domains].map((domain) =>
           client.refetchQueries(
@@ -711,8 +741,60 @@ function OwnerLibraryExplorer() {
     <>
       <ExplorerLayout
         folderId={folderId}
+        navigationKey={JSON.stringify([perspective, tagId, categoryKey, folderId])}
         showFolderSelection={perspective === "domains" && folderId !== undefined}
-        content={content}
+        content={
+          perspective === "categories" ? (
+            <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+              <div className="flex min-w-0 flex-wrap items-end gap-2 border-b p-3">
+                <menuSelectPlugin.Component
+                  label={t("taxonomy.category")}
+                  className="min-w-36 flex-1 sm:max-w-72"
+                  placeholder={t("taxonomy.allCategories")}
+                  value={categoryKey ?? null}
+                  disabled={categoryListing.summary.isPending || categoryListing.summary.isError}
+                  options={[
+                    ...categories.map((value) => ({
+                      value,
+                      label: `${categoryLabels(value)} (${categoryListing.summary.data?.items.find((row) => row.key === value)?.count ?? 0})`,
+                    })),
+                    {
+                      value: "uncategorized",
+                      label: `${categoryLabels("uncategorized")} (${categoryListing.summary.data?.uncategorized ?? 0})`,
+                    },
+                  ]}
+                  onValueChange={(value) => {
+                    const parsed = z.enum([...categories, "uncategorized"]).safeParse(value);
+                    actions.selectItem(undefined);
+                    void navigate({
+                      to: urlRegistry.web.library.path,
+                      params: { locale },
+                      search: (previous) => ({
+                        ...previous,
+                        categoryKey: parsed.success ? parsed.data : undefined,
+                        fileId: undefined,
+                        fileAction: undefined,
+                      }),
+                    });
+                  }}
+                />
+                {categoryListing.summary.isError && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => void categoryListing.summary.refetch()}
+                  >
+                    {t("retry")}
+                  </Button>
+                )}
+                <p className="text-xs text-muted-foreground">{t("taxonomy.categoryDescription")}</p>
+              </div>
+              {content}
+            </div>
+          ) : (
+            content
+          )
+        }
         perspectives={
           <ExplorerPerspectives
             value={
@@ -731,20 +813,32 @@ function OwnerLibraryExplorer() {
           />
         }
         tagPerspectives={
-          <ExplorerTagPerspectives
-            tags={ownerTags}
-            selectedTagId={tagId}
-            status={tagStatus}
-            onSelectTag={(id) => selectPerspective("tag", id)}
-            onRetry={() => void tagsQuery.refetch()}
-            labels={{
-              tags: t("tags"),
-              noTags: t("noTags"),
-              loading: t("loading"),
-              error: t("error"),
-              retry: t("retry"),
-            }}
-          />
+          <>
+            <ExplorerTagPerspectives
+              tags={ownerTags}
+              selectedTagId={tagId}
+              status={tagStatus}
+              onSelectTag={(id) => selectPerspective("tag", id)}
+              onRetry={() => void tagsQuery.refetch()}
+              labels={{
+                tags: t("tags"),
+                noTags: t("noTags"),
+                loading: t("loading"),
+                error: t("error"),
+                retry: t("retry"),
+              }}
+            />
+            {canWrite && (
+              <Button
+                variant="ghost"
+                size="sm"
+                className="w-full justify-start"
+                onClick={() => setTagManagerOpen(true)}
+              >
+                {t("taxonomy.manageTags")}
+              </Button>
+            )}
+          </>
         }
         disabledSortCriteria={["lastOpened"]}
         locale={locale}
@@ -867,6 +961,9 @@ function OwnerLibraryExplorer() {
           },
         }}
       />
+      {canWrite && tagManagerOpen && (
+        <LibraryTagManager scope={scope} open={tagManagerOpen} onOpenChange={setTagManagerOpen} />
+      )}
       {fileId && (
         <LibraryFileDetailsDialog
           key={fileId}
@@ -877,9 +974,30 @@ function OwnerLibraryExplorer() {
           locale={locale}
           status={fileDetailsStatus}
           file={validatedFile}
+          taxonomy={
+            validatedFile ? (
+              <LibraryFileTaxonomy scope={scope} fileId={validatedFile.id} canWrite={canWrite} />
+            ) : undefined
+          }
+          restoringOriginalName={restoreName.isPending}
+          onRestoreOriginalName={
+            canWrite && validatedFile && validatedFile.originalFileName
+              ? () => {
+                  if (!restoreName.isPending)
+                    restoreName.mutate({
+                      query: {},
+                      params: { id: validatedFile.id },
+                      body: { restoreOriginalName: true },
+                    });
+                }
+              : undefined
+          }
           labels={{
             file: t("file"),
             fileDetails: t("fileDetails"),
+            originalName: t("originalName"),
+            restoreOriginalName: t("restoreOriginalName"),
+            restoringOriginalName: t("restoringOriginalName"),
             loading: t("loading"),
             error: t("error"),
             size: t("size"),

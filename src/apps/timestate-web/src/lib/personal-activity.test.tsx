@@ -58,7 +58,7 @@ describe("personal activity presentation", () => {
     fireEvent.click(screen.getByRole("button", { name: "Clear date" }));
     expect(onDateChange).toHaveBeenLastCalledWith();
   });
-  it("maps module and outcome selections to real server filters", () => {
+  it("maps module and outcome selections to real server filters", async () => {
     const action = vi.fn();
     const outcome = vi.fn();
     render(
@@ -68,10 +68,10 @@ describe("personal activity presentation", () => {
         onOutcomeChange={outcome}
       />,
     );
-    fireEvent.change(screen.getByLabelText("Filter by action"), {
-      target: { value: "group:security" },
-    });
-    fireEvent.change(screen.getByLabelText("Filter by outcome"), { target: { value: "failed" } });
+    fireEvent.click(screen.getByRole("button", { name: /^Filter by action / }));
+    fireEvent.click(await screen.findByRole("menuitemradio", { name: /All actions · Security/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Filter by outcome / }));
+    fireEvent.click(await screen.findByRole("menuitemradio", { name: "Failed" }));
     expect(action).toHaveBeenCalledWith("group:security");
     expect(activityFilterForSelection("group:security")).toEqual({ group: "security" });
     expect(activityFilterForSelection("revoke.ownsession")).toEqual({

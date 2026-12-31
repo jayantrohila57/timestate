@@ -39,7 +39,8 @@
     "@timestate/feature-query-kit": "workspace:*",
     "react": "catalog:",
     "@tanstack/react-query": "catalog:",
-    "@timestate/feature-metrics": "workspace:*"
+    "@timestate/feature-metrics": "workspace:*",
+    "@timestate/feature-field-kit": "workspace:*"
   },
   "devDependencies": {
     "@timestate/packages-typescript-config": "workspace:*",

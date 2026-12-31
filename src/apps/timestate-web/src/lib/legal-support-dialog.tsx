@@ -92,6 +92,7 @@ export function LegalSupportDialog({
         key={item.id}
         title={t(item.labelKey)}
         description={t(item.descriptionKey)}
+        icon={accountRouteIcons[item.icon]}
       >
         {selected === "privacy" ? (
           <PrivacyNotice />

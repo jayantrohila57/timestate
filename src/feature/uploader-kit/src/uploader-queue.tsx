@@ -1,4 +1,6 @@
-"use client";
+import { FileField } from "@timestate/feature-field-kit";
+
+("use client");
 
 import type {
   UploaderBatch,
@@ -35,6 +37,7 @@ import {
   useState,
 } from "react";
 
+import { InlineTextField } from "@timestate/feature-field-kit";
 import { AiActivityMeta } from "@timestate/packages-ui/components/ai-activity-meta";
 import { Badge } from "@timestate/packages-ui/components/badge";
 import { Button } from "@timestate/packages-ui/components/button";
@@ -44,7 +47,6 @@ import {
   CollapsiblePanel,
   CollapsibleTrigger,
 } from "@timestate/packages-ui/components/collapsible";
-import { Input } from "@timestate/packages-ui/components/input";
 import { Spinner } from "@timestate/packages-ui/components/spinner";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "@timestate/packages-ui/components/tooltip";
 import {
@@ -181,7 +183,8 @@ function DraftPassword({
     if (starting && input.current) input.current.value = "";
   }, [starting]);
   return (
-    <Input
+    <InlineTextField
+      label={labels.optionalPassword(name)}
       ref={input}
       type="password"
       autoComplete="new-password"
@@ -284,9 +287,9 @@ function FileSelection({
         role="region"
         aria-label={labels.addFiles}
       >
-        <input
+        <FileField
           ref={input}
-          type="file"
+          label={labels.chooseFiles}
           multiple
           accept={limits.accept}
           aria-label={labels.chooseFiles}
@@ -420,7 +423,8 @@ function PasswordPrompt({
       <label htmlFor={id} className="text-xs font-medium">
         {labels.password}
       </label>
-      <Input
+      <InlineTextField
+        label={labels.password}
         id={id}
         ref={input}
         type="password"
@@ -465,7 +469,7 @@ function FileActions({
   transfer?: UploaderTransfer | undefined;
   labels: UploaderQueueLabels;
 }) {
-  const { cancelItem, retryItem, resumeItem, pending } = useUploaderQueue();
+  const { cancelItem, retryItem, resumeItem, pending, pendingOperations } = useUploaderQueue();
   const input = useRef<HTMLInputElement>(null);
   const busy = Boolean(pending[item.id] || pending[batchId]);
   const unfinished = item.status !== "completed" && item.status !== "canceled";
@@ -499,14 +503,17 @@ function FileActions({
             disabled={busy}
             onClick={() => void retryItem(batchId, item.id)}
           >
+            {pendingOperations[item.id] === "retry" && (
+              <Spinner aria-hidden="true" className="size-3.5" />
+            )}
             {retryClassification(item) ? labels.retryClassification : labels.retry}
           </Button>
         )}
         {resume && (
           <>
-            <input
+            <FileField
               ref={input}
-              type="file"
+              label={labels.resume}
               aria-label={labels.resume}
               tabIndex={-1}
               className="sr-only"
@@ -536,6 +543,9 @@ function FileActions({
             disabled={busy}
             onClick={() => void cancelItem(batchId, item.id)}
           >
+            {pendingOperations[item.id] === "cancelItem" && (
+              <Spinner aria-hidden="true" className="size-3.5" />
+            )}
             {labels.cancel}
           </Button>
         )}
@@ -611,7 +621,7 @@ function VerifiedUploadDetail({
   item: UploaderItem;
   labels: UploaderQueueLabels;
 }) {
-  const { cancelItem, pending } = useUploaderQueue();
+  const { cancelItem, pending, pendingOperations } = useUploaderQueue();
   const ready = item.status === "waiting_processing";
   return (
     <Card
@@ -640,6 +650,9 @@ function VerifiedUploadDetail({
           disabled={pending[item.id] || pending[batchId]}
           onClick={() => void cancelItem(batchId, item.id)}
         >
+          {pendingOperations[item.id] === "cancelItem" && (
+            <Spinner aria-hidden="true" className="size-3.5" />
+          )}
           {labels.cancel}
         </Button>
       )}
@@ -1364,6 +1377,19 @@ function ConversationStep({
     </section>
   );
 }
+/** Stable partition: terminal transfers first; pending and active transfers remain at the bottom. */
+export function completedFirstUploadItems<T extends Pick<UploaderItem, "uploadStatus">>(
+  items: readonly T[],
+) {
+  const rank = (item: T) =>
+    item.uploadStatus === "completed"
+      ? 0
+      : item.uploadStatus === "failed" || item.uploadStatus === "canceled"
+        ? 1
+        : 2;
+  return [...items].sort((left, right) => rank(left) - rank(right));
+}
+
 function ConversationBatch({
   batch,
   labels,
@@ -1394,7 +1420,7 @@ function ConversationBatch({
             {labels.selectedFiles} ({batch.total})
           </h3>
           <ul className="grid min-w-0 gap-2">
-            {batch.items.map((item) => (
+            {completedFirstUploadItems(batch.items).map((item) => (
               <li key={item.id} className="min-w-0">
                 <ItemTrace
                   key={item.id}
@@ -1422,19 +1448,19 @@ function ConversationBatch({
           <div className="grid min-w-0 gap-2">
             {(
               [
-                {
-                  key: "processing",
-                  statuses: ["queued", "running"],
-                  title: labels.itemStatus.running,
-                },
+                { key: "completed", statuses: ["completed"], title: labels.itemStatus.completed },
+                { key: "failed", statuses: ["failed"], title: labels.itemStatus.failed },
+                { key: "canceled", statuses: ["canceled"], title: labels.itemStatus.canceled },
                 {
                   key: "attention",
                   statuses: ["needs_password", "blocked", "waiting_processing", "waiting_upload"],
                   title: labels.pendingProcessing,
                 },
-                { key: "completed", statuses: ["completed"], title: labels.itemStatus.completed },
-                { key: "failed", statuses: ["failed"], title: labels.itemStatus.failed },
-                { key: "canceled", statuses: ["canceled"], title: labels.itemStatus.canceled },
+                {
+                  key: "processing",
+                  statuses: ["queued", "running"],
+                  title: labels.itemStatus.running,
+                },
               ] as const
             ).flatMap((group) => {
               const items = batch.items.filter(
@@ -1513,10 +1539,10 @@ export function UploaderQueueBody({
     conversationBatchId,
     summaryBatchId,
     draft.map((entry) => entry.id),
-    batch?.items.map((item) => [item.id, item.status, item.stage]),
+    batch?.items.map((item) => [item.id, item.status, item.stage, item.uploadStatus]),
   ]);
   useUploaderConversationMotion(content, motionVersion);
-  useUploaderConversationScroll(content);
+  const { following, resumeFollowing } = useUploaderConversationScroll(content, motionVersion);
   useEffect(() => {
     if (!scrollRequest) return;
     const root = content.current;
@@ -1572,6 +1598,17 @@ export function UploaderQueueBody({
         className="shrink-0"
         style={{ height: "var(--uploader-leading-space, 0px)" }}
       />
+      {batch &&
+      !following &&
+      batch.items.some((item) =>
+        ["waiting_upload", "waiting_processing", "queued", "running"].includes(item.status),
+      ) ? (
+        <div className="sticky top-1 z-20 flex justify-end" data-slot="uploader-resume-following">
+          <Button variant="outline" size="sm" type="button" onClick={resumeFollowing}>
+            {labels.resumeFollowing}
+          </Button>
+        </div>
+      ) : null}
       {batch ? (
         <ConversationBatch
           batch={batch}
@@ -1728,7 +1765,8 @@ export function UploaderQueueFooter({
     const ready = canStartProcessing(batch, queue);
     const review = canViewSummary(batch, queue);
     const active = batchActive(batch, queue.transfers, queue.pending);
-    const startingProcessing = Boolean(queue.pending[batch.id] && !isProcessingStarted(batch));
+    const startingProcessing = queue.pendingOperations[batch.id] === "process";
+    const cancelingBatch = queue.pendingOperations[batch.id] === "cancelBatch";
     return (
       <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 border-t p-3 sm:px-4">
         <BatchFooterCounts batch={batch} transfers={queue.transfers} labels={labels} />
@@ -1746,15 +1784,18 @@ export function UploaderQueueFooter({
             {!startingProcessing && <ArrowRight aria-hidden="true" className="size-3.5" />}
           </Button>
         ) : (
-          active && (
+          (active || cancelingBatch) && (
             <Button
               type="button"
-              variant="ghost"
+              variant="outline"
               size="sm"
               className="ms-auto shrink-0 text-destructive hover:text-destructive"
-              disabled={queue.pending[batch.id]}
+              disabled={
+                queue.pending[batch.id] || batch.items.some((item) => queue.pending[item.id])
+              }
               onClick={() => void queue.cancelBatch(batch.id)}
             >
+              {cancelingBatch && <Spinner aria-hidden="true" className="size-3.5" />}
               {labels.cancelBatch}
             </Button>
           )

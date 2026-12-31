@@ -21,6 +21,7 @@
     "@timestate/feature-breadcrumbs-kit": "workspace:*",
     "zustand": "catalog:",
     "class-variance-authority": "0.7.1",
+    "@timestate/feature-field-kit": "workspace:*",
     "@timestate/feature-intl": "workspace:*"
   },
   "devDependencies": {

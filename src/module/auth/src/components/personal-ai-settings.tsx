@@ -3,6 +3,7 @@ import type { AiPreferenceRecord, AiUsageRecord } from "../schema/auth.ai.schema
 import { ChevronDown, KeyRound, ShieldCheck } from "lucide-react";
 import { type ReactNode, useId, useState } from "react";
 
+import { InlineTextField, MenuSelectField, SwitchField } from "@timestate/feature-field-kit";
 import { FormSection, FormShell } from "@timestate/feature-form-kit/layout";
 import { deviceNumberFormatter, getMessages } from "@timestate/feature-intl";
 import { Badge } from "@timestate/packages-ui/components/badge";
@@ -11,7 +12,6 @@ import { Button } from "@timestate/packages-ui/components/button";
 import { Card } from "@timestate/packages-ui/components/card";
 import { QuotaAllowance } from "@timestate/packages-ui/components/quota-allowance";
 import { Spinner } from "@timestate/packages-ui/components/spinner";
-import { Switch } from "@timestate/packages-ui/components/switch";
 
 import { AiUsageBreakdown, providerName } from "./personal-ai-usage-breakdown.js";
 
@@ -78,7 +78,8 @@ export function PersonalAiPreference({
             </span>
           )}
         </div>
-        <Switch
+        <SwitchField
+          label={labels.aiEnableLabel}
           id={id}
           aria-describedby={description}
           checked={preference.enabled}
@@ -107,26 +108,29 @@ export function PersonalAiPreference({
                     : labels.aiProviderNotConfigured}
                 </Badge>
               </div>
-              <div className="relative min-w-0">
-                <select
-                  aria-label={labels.aiProvider}
-                  className={modelSelectClass}
-                  value={preference.provider}
-                  disabled={pending}
-                  onChange={(e) =>
-                    onProviderChange(e.target.value as AiPreferenceRecord["provider"])
-                  }
-                >
-                  {(preference.development || preference.provider === "ollama") && (
-                    <option disabled={!preference.development} value="ollama">
-                      Ollama (development only)
-                    </option>
-                  )}
-                  <option value="google">Google Gemini</option>
-                  <option value="gateway">Vercel AI Gateway</option>
-                </select>
-                <SelectChevron />
-              </div>
+              <MenuSelectField
+                label={labels.aiProvider}
+                hideLabel
+                value={preference.provider}
+                disabled={pending}
+                options={[
+                  ...(preference.development || preference.provider === "ollama"
+                    ? [
+                        {
+                          value: "ollama",
+                          label: "Ollama (development only)",
+                          disabled: !preference.development,
+                        },
+                      ]
+                    : []),
+                  { value: "google", label: "Google Gemini" },
+                  { value: "gateway", label: "Vercel AI Gateway" },
+                ]}
+                onValueChange={(next) => {
+                  if (next === "ollama" || next === "google" || next === "gateway")
+                    onProviderChange(next);
+                }}
+              />
               <dl className="grid gap-2 divide-y">
                 {(["ollama", "google", "gateway"] as const)
                   .filter(
@@ -166,7 +170,7 @@ export function PersonalAiPreference({
                     ["vision", "OCR / vision", "ocr"],
                   ] as const
                 ).map(([purpose, label, operation]) => (
-                  <label
+                  <div
                     key={purpose}
                     className="grid min-w-0 items-center gap-2 sm:grid-cols-[minmax(7rem,1fr)_minmax(0,2fr)]"
                   >
@@ -174,25 +178,21 @@ export function PersonalAiPreference({
                       <PurposeIcon operation={operation} />
                       {label}
                     </span>
-                    <span className="relative min-w-0">
-                      <select
-                        className={modelSelectClass}
-                        disabled={pending || !preference.modelOptions?.[purpose].length}
-                        value={preference.selectedModels?.[purpose] ?? ""}
-                        onChange={(e) => onModelChange?.(purpose, e.target.value)}
-                      >
-                        {!preference.modelOptions?.[purpose].length && (
-                          <option value="">No installed model</option>
-                        )}
-                        {preference.modelOptions?.[purpose].map((model) => (
-                          <option key={model} value={model}>
-                            {model}
-                          </option>
-                        ))}
-                      </select>
-                      <SelectChevron />
-                    </span>
-                  </label>
+                    <MenuSelectField
+                      label={label}
+                      hideLabel
+                      value={preference.selectedModels?.[purpose] || null}
+                      disabled={pending || !preference.modelOptions?.[purpose].length}
+                      placeholder="No installed model"
+                      options={(preference.modelOptions?.[purpose] ?? []).map((model) => ({
+                        value: model,
+                        label: model,
+                      }))}
+                      onValueChange={(next) => {
+                        if (next) onModelChange?.(purpose, next);
+                      }}
+                    />
+                  </div>
                 ))}
               </div>
             </FormSection>
@@ -229,18 +229,6 @@ export function PersonalAiPreference({
   );
 }
 
-const modelSelectClass =
-  "min-h-9 w-full min-w-0 appearance-none truncate rounded-md border border-input bg-background ps-3 pe-8 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60 sm:text-sm";
-
-function SelectChevron() {
-  return (
-    <ChevronDown
-      aria-hidden="true"
-      className="pointer-events-none absolute end-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
-    />
-  );
-}
-
 function CredentialField({
   credential,
   onChange,
@@ -265,7 +253,7 @@ function CredentialField({
   }
   return (
     <div className="grid min-w-0 gap-3 rounded-md border p-3">
-      <label className="grid min-w-0 gap-2 text-sm">
+      <div className="grid min-w-0 gap-2 text-sm">
         <span className="flex min-w-0 items-center justify-between gap-2">
           <span className="flex min-w-0 items-center gap-2 font-medium">
             <KeyRound aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
@@ -275,7 +263,8 @@ function CredentialField({
             {credential.configured ? "Saved" : "No personal key"}
           </Badge>
         </span>
-        <input
+        <InlineTextField
+          label={providerName(credential.provider)}
           type="password"
           autoComplete="off"
           spellCheck={false}
@@ -284,7 +273,7 @@ function CredentialField({
           onChange={(e) => setKey(e.target.value)}
           placeholder={credential.configured ? "Key saved" : "Enter an API key"}
         />
-      </label>
+      </div>
       <div className="flex flex-wrap items-center gap-2">
         <Button
           size="sm"

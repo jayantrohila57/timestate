@@ -5,6 +5,8 @@ import { useEffect, useRef } from "react";
 
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@timestate/packages-ui/components/tabs";
 
+import { PageHeading } from "./page-heading.js";
+
 export type SectionTab = {
   value: string;
   label: string;
@@ -19,7 +21,8 @@ export type SectionTabsProps = {
   /** Explicit tab families when a parent URL also contains independent section layouts. */
   sectionMembers?: readonly { path: string; exact?: boolean }[];
   title: string;
-  description: string;
+  description?: string | undefined;
+  icon?: LucideIcon | undefined;
   headingLevel?: 1 | 2;
   actions?: ReactNode;
   items: readonly SectionTab[];
@@ -36,6 +39,7 @@ export function SectionTabs({
   sectionMembers,
   title,
   description,
+  icon,
   headingLevel = 1,
   actions,
   items,
@@ -47,7 +51,6 @@ export function SectionTabs({
   // Fuzzy not-found URLs can have an unmatched tab segment. Keep the outlet visible.
   const matching = items.find((item) => item.value === active);
   const selected = active === "" ? null : (matching ?? items[0])?.value;
-  const Heading = headingLevel === 1 ? "h1" : "h2";
   useEffect(() => {
     const container = scrollRef.current;
     const activeTab = container?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
@@ -89,13 +92,13 @@ export function SectionTabs({
       data-shell-section-public-path={publicSectionPath}
       data-shell-section-members={sectionMembers ? JSON.stringify(sectionMembers) : undefined}
     >
-      <header className="app-section-heading">
-        <div className="app-section-heading-text">
-          <Heading>{title}</Heading>
-          <p>{description}</p>
-        </div>
-        {actions && <div className="app-section-heading-actions">{actions}</div>}
-      </header>
+      <PageHeading
+        title={title}
+        description={description}
+        icon={icon}
+        headingLevel={headingLevel}
+        actions={actions}
+      />
       <Tabs value={selected ?? null} className="app-section-tabs">
         <div ref={scrollRef} className="app-section-tab-scroll">
           <TabsList

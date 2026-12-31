@@ -1,3 +1,9 @@
+import { useState } from "react";
+
+import { Button } from "@timestate/packages-ui/components/button";
+
+import { monitoringConsent, setMonitoringConsent } from "./public-monitoring";
+
 const sections = [
   {
     title: "Fictional-data alpha",
@@ -37,6 +43,13 @@ const sections = [
 ] as const;
 
 export function PrivacyNotice() {
+  const [monitoring, setMonitoring] = useState(monitoringConsent);
+  const [saveFailed, setSaveFailed] = useState(false);
+  function updateMonitoring(enabled: boolean) {
+    const saved = setMonitoringConsent(enabled);
+    setSaveFailed(!saved);
+    if (saved || !enabled) setMonitoring(enabled);
+  }
   return (
     <article className="grid min-w-0 gap-4 text-start text-sm">
       <p className="text-xs text-muted-foreground">Last updated: 29 December 2026</p>
@@ -50,6 +63,40 @@ export function PrivacyNotice() {
           <p className="leading-relaxed text-muted-foreground">{content}</p>
         </section>
       ))}
+      <section className="grid gap-2">
+        <h2 className="font-semibold">Optional public website measurement</h2>
+        <p className="leading-relaxed text-muted-foreground">
+          With your permission, Vercel Web Analytics and Speed Insights measure visits and
+          performance on public landing and privacy pages only. Sign-in, private workspace pages,
+          queries, document contents and financial records are excluded. Your choice is saved in
+          this browser; allowing measurement applies on the next full page load.
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            type="button"
+            size="sm"
+            variant={monitoring ? "default" : "outline"}
+            aria-pressed={monitoring}
+            onClick={() => updateMonitoring(true)}
+          >
+            Allow measurement
+          </Button>
+          <Button
+            type="button"
+            size="sm"
+            variant={!monitoring ? "default" : "outline"}
+            aria-pressed={!monitoring}
+            onClick={() => updateMonitoring(false)}
+          >
+            Do not allow
+          </Button>
+        </div>
+        {saveFailed && (
+          <p role="alert" className="text-xs text-destructive">
+            Your browser could not save your choice.
+          </p>
+        )}
+      </section>
       <section className="grid gap-1">
         <h2 className="font-semibold">Privacy contact</h2>
         <p className="leading-relaxed text-muted-foreground">

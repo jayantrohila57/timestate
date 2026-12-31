@@ -31,6 +31,11 @@ export type RegisterMcpOnFastifyOptions<TContext extends Context> = {
   serverName?: string;
   serverVersion?: string;
   onError?: (error: unknown) => void;
+  onToolCall?: (
+    context: TContext,
+    path: string,
+    outcome: "success" | "failed" | "error",
+  ) => Promise<void>;
 };
 
 export function registerMcpOnFastify<TContext extends Context>(
@@ -43,14 +48,34 @@ export function registerMcpOnFastify<TContext extends Context>(
   const makeRegistrar = (allowedPaths: ReadonlySet<string>) =>
     createTimestateMcpRegistrar(options.router, {
       allowedProcedurePaths: allowedPaths,
-      clientInterceptors:
-        options.onError === undefined
-          ? undefined
-          : [
-              onError((error) => {
-                options.onError?.(error);
-              }),
-            ],
+      clientInterceptors: [
+        ...(options.onError ? [onError((error) => options.onError?.(error))] : []),
+        async ({ context, path, next }) => {
+          const key = path.join("/");
+          let outcome: "success" | "failed" | "error" = "error";
+          try {
+            const result = await next();
+            outcome =
+              typeof result === "object" &&
+              result !== null &&
+              "status" in result &&
+              result.status === "failed"
+                ? "failed"
+                : typeof result === "object" &&
+                    result !== null &&
+                    "status" in result &&
+                    result.status === "error"
+                  ? "error"
+                  : "success";
+            return result;
+          } finally {
+            if (options.onToolCall && allowedPaths.has(key))
+              await options
+                .onToolCall(context as TContext, key, outcome)
+                .catch(() => options.onError?.(new Error("MCP audit recording failed")));
+          }
+        },
+      ],
     });
 
   const authorizedContexts = new WeakMap<Request, TContext>();

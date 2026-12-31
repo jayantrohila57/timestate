@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import { MenuSelectField } from "@timestate/feature-field-kit";
 import { getMessages } from "@timestate/feature-intl";
 import { Badge } from "@timestate/packages-ui/components/badge";
 import { Button } from "@timestate/packages-ui/components/button";
@@ -28,6 +29,8 @@ import { notificationKinds } from "../schema/notifications.schema.js";
 export type PersonalNotificationsProps = {
   data: z.infer<typeof notificationList>;
   empty?: ReactNode;
+  /** When the host provides its own page identity, render only the inbox actions here. */
+  showPageIdentity?: boolean | undefined;
   unreadCount: number;
   status: NotificationStatus;
   kind: NotificationKind | "all";
@@ -108,6 +111,7 @@ function NotificationRow({
 export function PersonalNotifications({
   data,
   empty,
+  showPageIdentity = true,
   unreadCount,
   status,
   kind,
@@ -158,14 +162,20 @@ export function PersonalNotifications({
   }
   return (
     <section aria-label={labels.notifications} className="grid min-w-0 gap-2.5">
-      <div className="flex min-w-0 flex-wrap items-center gap-2.5 rounded-md border bg-muted/20 p-3">
-        <span className="grid size-9 shrink-0 place-items-center rounded-md border bg-background text-muted-foreground">
-          <Bell aria-hidden className="size-5" />
-        </span>
-        <div className="min-w-0 flex-1 basis-32">
-          <p className="text-sm font-medium">{settings.inboxTitle}</p>
-          <p className="text-xs text-muted-foreground">{settings.inboxDescription}</p>
-        </div>
+      <div
+        className={`flex min-w-0 flex-wrap items-center gap-2.5 ${showPageIdentity ? "rounded-md border bg-muted/20 p-3" : ""}`}
+      >
+        {showPageIdentity && (
+          <>
+            <span className="grid size-9 shrink-0 place-items-center rounded-md border bg-background text-muted-foreground">
+              <Bell aria-hidden className="size-5" />
+            </span>
+            <div className="min-w-0 flex-1 basis-32">
+              <p className="text-sm font-medium">{settings.inboxTitle}</p>
+              <p className="text-xs text-muted-foreground">{settings.inboxDescription}</p>
+            </div>
+          </>
+        )}
         <div className="flex shrink-0 items-center gap-2">
           <Badge variant={unreadCount > 0 ? "info" : "outline"}>
             {format.format(unreadCount)} {labels.unread}
@@ -199,24 +209,22 @@ export function PersonalNotifications({
           ))}
         </fieldset>
         <div className="flex min-w-0 items-center gap-1.5">
-          <select
-            aria-label={settings.typeFilter}
+          <MenuSelectField
+            label={settings.typeFilter}
+            hideLabel
+            compact
+            className="min-w-28 max-w-48"
             value={kind}
-            onChange={(event) => {
+            options={[
+              { value: "all", label: settings.allTypes },
+              ...notificationKinds.map((type) => ({ value: type, label: types[type] })),
+            ]}
+            onValueChange={(value) => {
               setActionFailed(false);
-              const value = event.target.value;
               if (value === "all" || notificationKinds.includes(value as NotificationKind))
                 onKindChange(value as NotificationKind | "all");
             }}
-            className="h-7 max-w-48 rounded-md border bg-background px-2 text-xs focus-visible:outline-2 focus-visible:outline-ring"
-          >
-            <option value="all">{settings.allTypes}</option>
-            {notificationKinds.map((type) => (
-              <option key={type} value={type}>
-                {types[type]}
-              </option>
-            ))}
-          </select>
+          />
           {onRefresh && (
             <Button
               variant="outline"

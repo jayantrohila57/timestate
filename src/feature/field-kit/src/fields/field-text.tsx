@@ -5,7 +5,7 @@ import type { FieldBaseProps, FieldValueProps } from "../core.js";
 
 import { Input } from "@timestate/packages-ui/components/input";
 
-import { FieldShell, useFieldKitLocalization } from "../core.js";
+import { defineFieldPlugin, FieldShell, requiredIssue, useFieldKitLocalization } from "../core.js";
 
 export type TextFieldProps = FieldBaseProps &
   FieldValueProps<string> & {
@@ -61,3 +61,15 @@ export function TextField({
     </FieldShell>
   );
 }
+
+export const textPlugin = defineFieldPlugin<string, TextFieldProps>({
+  id: "text",
+  Component: TextField,
+  empty: "",
+  validate: (value, options) =>
+    options.required && !value.trim()
+      ? requiredIssue
+      : options.maxLength !== undefined && value.length > options.maxLength
+        ? { key: "field.text.maxLength", fallback: "Value is too long." }
+        : undefined,
+});

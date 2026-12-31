@@ -1,11 +1,15 @@
 import type { UploaderAdapter, UploaderBatch } from "@timestate/feature-uploader-kit/types";
 import type { AiActivityMetaRow } from "@timestate/packages-ui/components/ai-activity-meta";
 
-import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { UploaderProvider } from "@timestate/feature-uploader-kit/provider";
-import { UploaderQueueBody, UploaderQueueFooter } from "@timestate/feature-uploader-kit/queue";
+import {
+  completedFirstUploadItems,
+  UploaderQueueBody,
+  UploaderQueueFooter,
+} from "@timestate/feature-uploader-kit/queue";
 import {
   UploaderQueueProvider,
   useUploaderQueue,
@@ -41,11 +45,12 @@ describe("recorded AI activity metadata", () => {
     const meta = screen.getByRole("region", { name: "Recorded AI" });
     const disclosure = within(meta).getByRole("button");
     expect(disclosure.getAttribute("aria-expanded")).toBe("false");
-    expect(disclosure.textContent).toContain("1,00,004 recorded tokens");
+    expect(meta.textContent).toContain("1,00,004 recorded tokens");
+    expect(meta.textContent).not.toContain("qwen3:0.6b");
     expect(within(meta).queryAllByRole("listitem")).toHaveLength(0);
     fireEvent.click(disclosure);
     expect(disclosure.getAttribute("aria-expanded")).toBe("true");
-    const rows = within(meta).getAllByRole("listitem");
+    const rows = screen.getAllByRole("listitem");
     expect(rows).toHaveLength(2);
     const [first, second] = rows;
     if (!(first && second)) throw new Error("Expected both module rows");
@@ -55,8 +60,18 @@ describe("recorded AI activity metadata", () => {
     expect(within(first).getByText("Unreported", { selector: "dd" })).toBeTruthy();
     expect(within(first).getByText("1,00,000", { selector: "dd" })).toBeTruthy();
     expect(within(second).getByText("4", { selector: "dd" })).toBeTruthy();
+    expect(screen.getByRole("dialog")).toBeTruthy();
   });
 
+  it("reveals details on focus without expanding the row", async () => {
+    render(<AiActivityMeta rows={[usage]} />);
+    const region = screen.getByRole("region", { name: "AI activity" });
+    const trigger = within(region).getByRole("button", { name: "AI activity" });
+    act(() => trigger.focus());
+    await waitFor(() => expect(screen.getByRole("dialog")).toBeTruthy());
+    expect(within(region).queryByText("qwen3:0.6b", { exact: false })).toBeNull();
+    expect(screen.getAllByRole("listitem")).toHaveLength(1);
+  });
   it("renders nothing without recorded activity", () => {
     const view = render(<AiActivityMeta rows={[]} />);
     expect(view.container.firstChild).toBeNull();
@@ -188,6 +203,19 @@ describe("uploader activity context", () => {
 });
 
 describe("uploader automatic disclosure", () => {
+  it("stably partitions upload rows without changing their identity or input order", () => {
+    const items = [
+      { id: "a", uploadStatus: "uploading" },
+      { id: "b", uploadStatus: "completed" },
+      { id: "c", uploadStatus: "failed" },
+      { id: "d", uploadStatus: "completed" },
+      { id: "e", uploadStatus: "uploading" },
+    ] as const;
+    const sorted = completedFirstUploadItems(items);
+    expect(sorted.map((item) => item.id)).toEqual(["b", "d", "c", "a", "e"]);
+    expect(sorted[0]).toBe(items[1]);
+    expect(items.map((item) => item.id)).toEqual(["a", "b", "c", "d", "e"]);
+  });
   it("collapses successful transfers and stages, but leaves password and retry cases open", async () => {
     vi.stubGlobal(
       "ResizeObserver",
@@ -241,7 +269,7 @@ describe("uploader automatic disclosure", () => {
       submitPassword: invalid,
       startProcessing: invalid,
     };
-    render(
+    const { container } = render(
       <UploaderProvider>
         <UploaderQueueProvider adapter={adapter}>
           <Probe />
@@ -328,6 +356,25 @@ describe("uploader automatic disclosure", () => {
     expect(trigger("processing", "two").getAttribute("aria-expanded")).toBe("true");
     expect(trigger("processing", "two").textContent).toContain("Waiting to retry");
     expect(trigger("processing", "three").getAttribute("aria-expanded")).toBe("true");
+    const cancelBatch = screen.getByRole("button", { name: "Cancel batch" });
+    expect(cancelBatch.className).toContain("border-input");
+    expect(cancelBatch.className).not.toContain("border-transparent");
+
+    expect(
+      [...document.querySelectorAll("[data-uploader-status-group]")].map((element) =>
+        element.getAttribute("data-uploader-status-group"),
+      ),
+    ).toEqual(["completed", "attention", "processing"]);
+    Object.defineProperty(container, "scrollHeight", { configurable: true, value: 800 });
+    Object.defineProperty(container, "clientHeight", { configurable: true, value: 300 });
+    container.scrollTop = 100;
+    fireEvent.wheel(container, { deltaY: -20 });
+    const resume = screen.getByRole("button", { name: "Resume following" });
+    expect(resume).toBeTruthy();
+    expect(container.scrollTop).toBe(100);
+    fireEvent.click(resume);
+    expect(container.scrollTop).toBe(800);
+    expect(screen.queryByRole("button", { name: "Resume following" })).toBeNull();
     expect(invalid).not.toHaveBeenCalled();
   });
 });

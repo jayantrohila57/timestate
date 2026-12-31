@@ -4,23 +4,13 @@ import type { SessionUser } from "@timestate/module-auth/client";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "use-intl";
 
+import { SwitchField } from "@timestate/feature-field-kit";
 import {
   type SettingsLeafPath,
   ShellPageEmptyState,
   ShellSectionState,
   useSettingsDialog,
 } from "@timestate/feature-shell-kit";
-import {
-  activityActionLabel,
-  activityFilterForSelection,
-  PersonalActivityDetail,
-  PersonalActivityFilters,
-  PersonalActivityHeatmap,
-  PersonalActivityList,
-  useActivityGet,
-  useActivityList,
-  useActivityStats,
-} from "@timestate/module-activity/client";
 import {
   PersonalAccountDeletion,
   PersonalConnectedAccounts,
@@ -63,8 +53,8 @@ import {
 } from "@timestate/module-notifications/client";
 import { settingsDialogItems } from "@timestate/packages-config/url-registry";
 import { Button } from "@timestate/packages-ui/components/button";
-import { Switch } from "@timestate/packages-ui/components/switch";
 
+import { ActivityFeedContent, ActivityFeedDetailContent } from "@/lib/activity-feed";
 import { authScope } from "@/lib/auth-scope";
 
 type AccountContentProps = { locale: string; session: SessionUser };
@@ -96,121 +86,27 @@ export function AccountActivityListContent({
   session,
   onActivity,
 }: AccountContentProps & { onActivity?: (id: string) => void }) {
-  const t = useTranslations("AuthSections");
-  const [offset, setOffset] = useState(0);
-  const [selection, setSelection] = useState<string | undefined>();
-  const [outcome, setOutcome] = useState<"success" | "failed" | "error" | undefined>();
-  const [day, setDay] = useState<string | undefined>();
-  const [range] = useState(() => {
-    const to = new Date();
-    to.setUTCHours(23, 59, 59, 999);
-    const from = new Date(to);
-    from.setUTCHours(0, 0, 0, 0);
-    from.setUTCDate(from.getUTCDate() - 90);
-    return { from: from.toISOString(), to: to.toISOString() };
-  });
-  const scope = authScope(locale as SupportedLocale, session.id);
-  const stats = useActivityStats(scope, {
-    query: { ...range, bucket: "day" },
-    params: {},
-    body: {},
-  });
-  const query = useActivityList(scope, {
-    query: {
-      limit: 25,
-      offset,
-      ...activityFilterForSelection(selection),
-      ...(outcome ? { outcome } : {}),
-      ...(day ? { from: `${day}T00:00:00.000Z`, to: `${day}T23:59:59.999Z` } : {}),
-    },
-    params: {},
-    body: {},
-  });
-  let state: "loading" | "error" | "empty" | "data" = "empty";
-  if (query.isPending) state = "loading";
-  else if (query.isError) state = "error";
-  else if (query.data?.total) state = "data";
   return (
-    <div className="grid gap-3 min-w-0">
-      {stats.data && (
-        <PersonalActivityHeatmap
-          data={stats.data}
-          locale={locale}
-          selectedDate={day}
-          onDateChange={(date) => {
-            setDay(date);
-            setOffset(0);
-          }}
-        />
-      )}
-      <PersonalActivityFilters
-        locale={locale}
-        actionId={selection}
-        outcome={outcome}
-        onActionIdChange={(value) => {
-          setSelection(value);
-          setOffset(0);
-        }}
-        onOutcomeChange={(value) => {
-          setOutcome(value);
-          setOffset(0);
-        }}
-        onRefresh={() => {
-          void query.refetch();
-          void stats.refetch();
-        }}
-        refreshing={query.isFetching || stats.isFetching}
-      />
-      <ShellSectionState
-        state={state}
-        empty={
-          <ShellPageEmptyState
-            title={t("activityEmptyTitle")}
-            description={t("activityEmptyDescription")}
-          />
-        }
-      >
-        {query.data && (
-          <PersonalActivityList
-            data={query.data}
-            locale={locale}
-            onPageChange={setOffset}
-            renderLink={(item) => (
-              <Button
-                type="button"
-                variant="link"
-                className="h-auto min-w-0 whitespace-normal break-words p-0 text-start"
-                title={item.actionId}
-                onClick={() => onActivity?.(item.id)}
-              >
-                {activityActionLabel(item.actionId, locale)}
-              </Button>
-            )}
-          />
-        )}
-      </ShellSectionState>
-    </div>
+    <ActivityFeedContent locale={locale} ownerId={session.id} onOpen={(id) => onActivity?.(id)} />
   );
 }
-
 export function AccountActivityDetailContent({
   locale,
   session,
   activityId,
 }: AccountContentProps & { activityId: string }) {
-  const query = useActivityGet(authScope(locale as SupportedLocale, session.id), {
+  const profile = usePersonalProfile(authScope(locale as SupportedLocale, session.id), {
     query: {},
-    params: { id: activityId },
+    params: {},
     body: {},
   });
-  let state: "loading" | "error" | "empty" | "data" = "empty";
-  if (query.isPending) state = "loading";
-  else if (query.isError) state = "error";
-  else if (query.data) state = "data";
   return (
-    <ShellSectionState state={state}>
-      {query.data && <PersonalActivityDetail item={query.data} locale={locale} />}
-    </ShellSectionState>
+    <ActivityFeedDetailContent
+      locale={locale}
+      ownerId={session.id}
+      activityId={activityId}
+      ownerName={profile.data?.name}
+    />
   );
 }
 
@@ -237,6 +133,7 @@ export function AccountNotificationsInboxContent({ locale, session }: AccountCon
     <ShellSectionState state={state}>
       {query.data && count.data && (
         <PersonalNotifications
+          showPageIdentity={false}
           data={query.data}
           empty={
             <ShellPageEmptyState
@@ -301,7 +198,8 @@ export function AccountNotificationsContent({ locale, session }: AccountContentP
                   </p>
                   <p className="text-xs text-muted-foreground">{description}</p>
                 </div>
-                <Switch
+                <SwitchField
+                  label={title}
                   aria-labelledby={`notification-pref-${key}`}
                   checked={query.data?.[key] ?? true}
                   disabled={update.isPending || query.isFetching}
@@ -572,15 +470,22 @@ export function AccountDialogContent({
   if (page === settingsDialogItems.accountActivity.id)
     return (
       <div className="grid min-w-0 gap-3">
-        {activityId ? (
+        <div hidden={Boolean(activityId)}>
+          <AccountActivityListContent {...props} onActivity={onActivity} />
+        </div>
+        {activityId && (
           <>
-            <Button type="button" variant="outline" size="sm" onClick={onActivityBack}>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={onActivityBack}
+              className="justify-self-start"
+            >
               {t("Shell.goBack")}
             </Button>
             <AccountActivityDetailContent {...props} activityId={activityId} />
           </>
-        ) : (
-          <AccountActivityListContent {...props} onActivity={onActivity} />
         )}
       </div>
     );

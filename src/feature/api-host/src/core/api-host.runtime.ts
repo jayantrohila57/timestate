@@ -15,8 +15,11 @@ import { createLogger } from "@timestate/packages-logger";
 import { createOllamaClient } from "@timestate/packages-ollama";
 import { createS3Client } from "@timestate/packages-storage";
 
+import { tracedObjectStorage } from "./api-host.storage-traced.js";
+
 export type CreateApiHostRuntimeOptions = {
   rootDir: string;
+  serviceName?: "timestate-api" | "timestate-jobs";
   onAuthSessionCreated?: (userId: string) => Promise<void>;
 };
 
@@ -62,7 +65,10 @@ export function createApiHostRuntime(options: CreateApiHostRuntimeOptions): ApiH
     process.env["VERCEL"] === "1"
       ? timestateApiEnv.schema.parse(process.env)
       : timestateApiEnv.load({ rootDir: options.rootDir });
-  const logger = createLogger({ name: "timestate-api", level: env.LOG_LEVEL });
+  const logger = createLogger({
+    name: options.serviceName ?? "timestate-api",
+    level: env.LOG_LEVEL,
+  });
   const database = createDb({
     connectionString: env.DATABASE_URL,
     ...(env.VERCEL === "1"
@@ -76,13 +82,14 @@ export function createApiHostRuntime(options: CreateApiHostRuntimeOptions): ApiH
     secretAccessKey: env.S3_SECRET_ACCESS_KEY,
     forcePathStyle: true,
   });
-  const objectStorage =
+  const rawObjectStorage =
     env.OBJECT_STORAGE_PROVIDER === "blob"
       ? createVercelBlobObjectStorageService({
           storeId: env.BLOB_STORE_ID,
           token: env.BLOB_READ_WRITE_TOKEN,
         })
       : createObjectStorageService({ client: s3, bucket: env.S3_BUCKET });
+  const objectStorage = tracedObjectStorage(rawObjectStorage, env.OBJECT_STORAGE_PROVIDER);
   const ollama = createOllamaClient({ baseUrl: env.OLLAMA_BASE_URL });
 
   if (env.OBJECT_STORAGE_PROVIDER === "s3")

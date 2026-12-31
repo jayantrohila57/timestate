@@ -2,7 +2,21 @@ import type { PrivateFilesExecutor } from "@timestate/module-private-files";
 
 import { createHash } from "node:crypto";
 
-import { and, asc, count, desc, eq, exists, inArray, isNull, lt, sql } from "drizzle-orm";
+import {
+  and,
+  asc,
+  count,
+  desc,
+  eq,
+  exists,
+  gte,
+  ilike,
+  inArray,
+  isNull,
+  lt,
+  or,
+  sql,
+} from "drizzle-orm";
 
 import {
   fileCategory,
@@ -324,7 +338,66 @@ export const workflowRepo = {
               ),
           )
         : undefined;
-    const where = and(eq(importWorkflowBatch.ownerId, ownerId), active);
+    // This exact aggregate mirrors aggregateWorkflowStatus, including precedence of
+    // waiting uploads, active processing, password requests and terminal mixtures.
+    const status = filter.status
+      ? sql`(
+      select case
+        when count(*) filter (where status <> 'completed') = 0 then 'completed'
+        when count(*) filter (where status <> 'canceled') = 0 then 'canceled'
+        when count(*) filter (where status <> 'blocked') = 0 then 'blocked'
+        when bool_or(status = 'waiting_upload') then case when bool_or(status in ('running','completed','failed','blocked','needs_password','canceled')) then 'running' else 'pending' end
+        when bool_or(status in ('queued','running')) then 'running'
+        when bool_or(status = 'waiting_processing') then 'waiting_processing'
+        when bool_or(status = 'needs_password') then 'needs_password'
+        when count(*) filter (where status <> 'failed') = 0 then 'failed'
+        when count(*) filter (where status not in ('completed','failed','blocked','needs_password','canceled')) = 0 then 'partial'
+        when bool_or(status in ('running','completed','failed','blocked','needs_password','canceled')) then 'running'
+        else 'pending' end
+      from import_workflow_item where owner_id=${ownerId} and batch_id=${importWorkflowBatch.id}
+    ) = ${filter.status}`
+      : undefined;
+    const pattern = filter.q
+      ? `%${filter.q.replace(/[\\%_]/gu, (value) => `\\${value}`)}%`
+      : undefined;
+    const search = pattern
+      ? exists(
+          db
+            .select({ id: importWorkflowItem.id })
+            .from(importWorkflowItem)
+            .innerJoin(
+              fileUpload,
+              and(eq(fileUpload.id, importWorkflowItem.uploadId), eq(fileUpload.ownerId, ownerId)),
+            )
+            .leftJoin(
+              privateFile,
+              and(
+                eq(privateFile.id, importWorkflowItem.fileId),
+                eq(privateFile.ownerId, ownerId),
+                isNull(privateFile.deletedAt),
+              ),
+            )
+            .where(
+              and(
+                eq(importWorkflowItem.ownerId, ownerId),
+                eq(importWorkflowItem.batchId, importWorkflowBatch.id),
+                or(ilike(fileUpload.fileName, pattern), ilike(privateFile.fileName, pattern)),
+              ),
+            ),
+        )
+      : undefined;
+    const to = filter.createdTo ? new Date(`${filter.createdTo}T00:00:00.000Z`) : undefined;
+    if (to) to.setUTCDate(to.getUTCDate() + 1);
+    const where = and(
+      eq(importWorkflowBatch.ownerId, ownerId),
+      active,
+      status,
+      search,
+      filter.createdFrom
+        ? gte(importWorkflowBatch.createdAt, new Date(`${filter.createdFrom}T00:00:00.000Z`))
+        : undefined,
+      to ? lt(importWorkflowBatch.createdAt, to) : undefined,
+    );
     const cursor = filter.cursor ? await this.batch(db, ownerId, filter.cursor) : undefined;
     if (filter.cursor && !cursor)
       return { items: [], total: 0, limit: filter.limit, offset: filter.offset, nextCursor: null };

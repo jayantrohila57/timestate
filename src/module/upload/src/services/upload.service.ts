@@ -17,6 +17,7 @@ import {
 import { maxInlineBytes } from "@timestate/module-private-files/schemas";
 import { sha256Hex } from "@timestate/packages-crypto";
 import { failed, success, type TimestateResponse } from "@timestate/packages-errors";
+import { emitCommittedMetric } from "@timestate/packages-logger/metrics";
 
 import { uploadRepository as repo, toUpload } from "../repositories/upload.repository.js";
 import {
@@ -33,6 +34,21 @@ const owner = (ctx: TimestateRpcContext) => {
 const missing = () => failed("Upload not found", { code: "NOT_FOUND" });
 const invalid = (message: string) => failed(message, { code: "VALIDATION_FAILED" });
 const active = (status: string) => status === "initiated" || status === "uploading";
+function uploadTerminalMetric(
+  committed: boolean,
+  outcome: "completed" | "reused" | "failed" | "canceled",
+  row: { createdAt: Date; totalBytes: number },
+) {
+  emitCommittedMetric(committed, "timestate.upload.terminal", 1, { outcome });
+  emitCommittedMetric(
+    committed,
+    "timestate.upload.elapsed_ms",
+    Math.max(0, Date.now() - row.createdAt.getTime()),
+    { outcome },
+  );
+  if (outcome === "completed" || outcome === "reused")
+    emitCommittedMetric(committed, "timestate.upload.bytes", row.totalBytes, { outcome });
+}
 const storage = (ctx: TimestateRpcContext) => ctx.objectStorage;
 async function notice(
   db: PrivateFilesExecutor,
@@ -271,14 +287,17 @@ export const uploadService = {
         code: "STORAGE_PING_FAILED",
       });
     }
-    const markFailed = (code: string, suffix: string) =>
-      files.transaction(ctx.database, ownerId, async (tx) => {
+    const markFailed = async (code: string, suffix: string) => {
+      const result = await files.transaction(ctx.database, ownerId, async (tx) => {
         const latest = await repo.find(tx, ownerId, id);
-        if (!(latest && active(latest.status))) return latest;
+        if (!(latest && active(latest.status))) return { row: latest, changed: false };
         const failedRow = await repo.update(tx, ownerId, id, { status: "failed", errorCode: code });
         await notice(tx, ownerId, id, "failed", suffix);
-        return failedRow;
+        return { row: failedRow, changed: true };
       });
+      if (result.row) uploadTerminalMetric(result.changed, "failed", result.row);
+      return result.row;
+    };
     if (offset !== row.totalBytes || (row.sha256Hex && sha256Hex(data) !== row.sha256Hex)) {
       const latest = await markFailed("CHECKSUM_MISMATCH", "checksum");
       if (latest?.status === "completed") return success(toUpload(latest));
@@ -297,18 +316,22 @@ export const uploadService = {
     };
     const reused = await files.transaction(ctx.database, ownerId, async (tx) => {
       const latest = await repo.find(tx, ownerId, id);
-      if (!latest) return missing();
-      if (latest.status === "completed") return success(toUpload(latest));
+      if (!latest) return { response: missing(), changed: false };
+      if (latest.status === "completed")
+        return { response: success(toUpload(latest)), changed: false };
       if (!active(latest.status) || latest.receivedBytes !== latest.totalBytes)
-        return invalid("Upload is no longer active");
+        return { response: invalid("Upload is no longer active"), changed: false };
       if (latest.folderId && !(await files.findFolder(tx, ownerId, latest.folderId)))
-        return missing();
+        return { response: missing(), changed: false };
       const duplicate = await findVerifiedContentMatch(tx, storage(ctx), ownerId, contentIntent);
-      return duplicate ? finishDuplicate(tx, duplicate) : undefined;
+      return duplicate
+        ? { response: await finishDuplicate(tx, duplicate), changed: true }
+        : undefined;
     });
     if (reused) {
       await discardTerminalUploadChunks(ctx, ownerId, id);
-      return reused;
+      uploadTerminalMetric(reused.changed, "reused", row);
+      return reused.response;
     }
     // Reuse exact validation and final-object creation policy; collect the record only. DB insert and upload state are atomic below.
     const service = createPrivateFileService({
@@ -330,19 +353,28 @@ export const uploadService = {
       } else await notice(ctx.database.db, ownerId, id, "failed", result.problem.code);
       return failed(result.problem.message, { code: result.problem.code });
     }
-    let finalized: { response: TimestateResponse<ReturnType<typeof toUpload>>; retained: boolean };
+    let finalized: {
+      response: TimestateResponse<ReturnType<typeof toUpload>>;
+      retained: boolean;
+      changed: boolean;
+    };
     try {
       finalized = await files.transaction(ctx.database, ownerId, async (tx) => {
         const latest = await repo.find(tx, ownerId, id);
-        if (!latest) return { response: missing(), retained: false };
+        if (!latest) return { response: missing(), retained: false, changed: false };
         if (latest.status === "completed")
-          return { response: success(toUpload(latest)), retained: false };
+          return { response: success(toUpload(latest)), retained: false, changed: false };
         if (!active(latest.status) || latest.receivedBytes !== latest.totalBytes)
-          return { response: invalid("Upload is no longer active"), retained: false };
+          return {
+            response: invalid("Upload is no longer active"),
+            retained: false,
+            changed: false,
+          };
         if (latest.folderId && !(await files.findFolder(tx, ownerId, latest.folderId)))
-          return { response: missing(), retained: false };
+          return { response: missing(), retained: false, changed: false };
         const duplicate = await findVerifiedContentMatch(tx, storage(ctx), ownerId, contentIntent);
-        if (duplicate) return { response: await finishDuplicate(tx, duplicate), retained: false };
+        if (duplicate)
+          return { response: await finishDuplicate(tx, duplicate), retained: false, changed: true };
         await files.insertFile(tx, {
           ...result.value,
           folderId: latest.folderId ?? (await files.ensureUncategorizedFolder(tx, ownerId)),
@@ -353,7 +385,7 @@ export const uploadService = {
           errorCode: null,
         });
         await notice(tx, ownerId, id, "completed");
-        return { response: success(toUpload(completed)), retained: true };
+        return { response: success(toUpload(completed)), retained: true, changed: true };
       });
     } catch (err) {
       ctx.logger.warn(
@@ -364,19 +396,27 @@ export const uploadService = {
     }
     if (!finalized.retained) await discardObject(ctx, result.value.objectKey);
     await discardTerminalUploadChunks(ctx, ownerId, id);
+    uploadTerminalMetric(finalized.changed, finalized.retained ? "completed" : "reused", row);
     return finalized.response;
   },
   async cancel(ctx: TimestateRpcContext, id: string) {
     const ownerId = owner(ctx);
     const result = await files.transaction(ctx.database, ownerId, async (tx) => {
+      const previous = await repo.find(tx, ownerId, id);
       const row = await cancelActiveUploadInTransaction(tx, ownerId, id);
-      if (!row) return missing();
-      return row.status === "canceled"
-        ? success(toUpload(row))
-        : invalid("Upload is no longer active");
+      if (!row) return { response: missing(), row, changed: false };
+      return {
+        response:
+          row.status === "canceled"
+            ? success(toUpload(row))
+            : invalid("Upload is no longer active"),
+        row,
+        changed: Boolean(previous && active(previous.status) && row.status === "canceled"),
+      };
     });
     await discardTerminalUploadChunks(ctx, ownerId, id);
-    return result;
+    if (result.row) uploadTerminalMetric(result.changed, "canceled", result.row);
+    return result.response;
   },
   async get(ctx: TimestateRpcContext, id: string) {
     const row = await repo.find(ctx.database.db, owner(ctx), id);

@@ -163,8 +163,7 @@ function RelatedCrumb({
   const [open, setOpen] = useState(false);
   const label = <EntryLabel item={item} />;
   const hasChildren = Boolean(item.children?.length);
-  const style =
-    "inline-flex min-w-0 items-center gap-1 rounded-sm focus-visible:ring-2 focus-visible:ring-ring";
+  const style = `breadcrumbs-kit-label inline-flex min-w-0 items-center gap-1 rounded-sm focus-visible:ring-2 focus-visible:ring-ring ${item.iconOnly ? "px-1" : ""}`;
   const linkStyle = `${style} cursor-pointer hover:underline focus-visible:underline`;
   const staticStyle = `${style} cursor-default no-underline`;
 
@@ -199,7 +198,7 @@ function RelatedCrumb({
             size="xs"
             aria-label={item.childrenLabel ?? item.label}
             aria-current={current ? "page" : undefined}
-            className={`${linkStyle} h-auto min-h-0 border-0 bg-transparent p-0 font-normal text-xs hover:bg-transparent hover:text-current`}
+            className={`${linkStyle} h-auto min-h-0 border-0 bg-transparent p-0 hover:bg-transparent hover:text-current`}
           />
         }
       >

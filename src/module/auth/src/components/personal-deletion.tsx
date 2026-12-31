@@ -3,6 +3,7 @@ import type { AccountDeletionOverview } from "../schema/auth.deletion.schema.js"
 import { AlertTriangle, File, Folder, Layers, Upload } from "lucide-react";
 import { useId, useState } from "react";
 
+import { InlineTextField } from "@timestate/feature-field-kit";
 import {
   deviceDateTimeFormatter,
   deviceNumberFormatter,
@@ -10,7 +11,6 @@ import {
 } from "@timestate/feature-intl";
 import { Badge } from "@timestate/packages-ui/components/badge";
 import { Button } from "@timestate/packages-ui/components/button";
-import { Input } from "@timestate/packages-ui/components/input";
 
 import { ACCOUNT_DELETION_CONFIRMATION } from "../schema/auth.deletion.schema.js";
 
@@ -131,7 +131,8 @@ export function PersonalAccountDeletion({
                 {labels.confirmationLabel}:{" "}
                 <code className="break-words">{ACCOUNT_DELETION_CONFIRMATION}</code>
               </label>
-              <Input
+              <InlineTextField
+                label={labels.confirmationLabel}
                 id={confirmationId}
                 value={confirmation}
                 onChange={(event) => setConfirmation(event.target.value)}

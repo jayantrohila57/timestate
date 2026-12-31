@@ -19,7 +19,8 @@
     "@timestate/packages": "workspace:*",
     "drizzle-orm": "catalog:",
     "fastify": "catalog:",
-    "zod": "catalog:"
+    "zod": "catalog:",
+    "@timestate/packages-logger": "workspace:*"
   },
   "devDependencies": {
     "@timestate/packages-typescript-config": "workspace:*",

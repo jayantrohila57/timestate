@@ -178,9 +178,13 @@ describe("modal-only account and settings", () => {
         ).toBeUndefined();
         expect(router.matchRoutes(href).at(-1)?.routeId, href).toMatch(/\/\$$/);
       }
-    expect(routeEntries("web")).toHaveLength(41);
+    expect(routeEntries("web")).toHaveLength(42);
     expect(routeEntries("web").filter(({ route }) => route.access === "session")).toHaveLength(37);
     for (const locale of urlLocales) {
+      const privacy = routeHref(urlRegistry.web.privacy, { locale });
+      expect(matchUrlRoute("web", privacy)?.id).toBe("web.privacy");
+      expect(isProtectedReturnPath("web", privacy)).toBe(false);
+      expect(router.matchRoutes(privacy).at(-1)?.routeId).toBe("/$locale/_public/privacy");
       const href = `/${locale}/notifications`;
       expect(matchUrlRoute("web", href)?.id).toBe("web.notifications");
       expect(isProtectedReturnPath("web", href)).toBe(true);
@@ -613,13 +617,15 @@ describe("single Web SPA route migration", () => {
       expect(
         within(dialog).getByRole("switch", { name: "Enable AI" }).getAttribute("aria-checked"),
       ).toBe("true");
-      expect(within(dialog).getByRole("option", { name: "Google Gemini" })).toBeTruthy();
-      expect(within(dialog).getByRole("option", { name: "Vercel AI Gateway" })).toBeTruthy();
+      fireEvent.click(within(dialog).getByRole("button", { name: /^AI provider / }));
+      expect(await screen.findByRole("menuitemradio", { name: "Google Gemini" })).toBeTruthy();
+      expect(screen.getByRole("menuitemradio", { name: "Vercel AI Gateway" })).toBeTruthy();
+      fireEvent.keyDown(screen.getByRole("menu"), { key: "Escape" });
       fireEvent.click(within(dialog).getByRole("button", { name: "Language & Region" }));
       expect(
         dialog.querySelectorAll('[data-settings-card] [data-slot="form-section"]'),
       ).toHaveLength(1);
-      expect(within(dialog).getByText("Time zone", { exact: true })).toBeTruthy();
+      expect(within(dialog).getByTitle("Time zone")).toBeTruthy();
       expect(dialog.querySelectorAll('[data-settings-card] [data-slot="card"]')).toHaveLength(0);
       fireEvent.click(within(dialog).getByRole("button", { name: "Currency & Formats" }));
       expect(

@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -9,9 +10,20 @@ import { defineConfig } from "vite";
 import { startupShellPlugin } from "../../feature/shell-kit/src/startup-html.ts";
 
 const appRoot = path.dirname(fileURLToPath(import.meta.url));
+const { version: productVersion } = JSON.parse(
+  readFileSync(new URL("../../../package.json", import.meta.url), "utf8"),
+) as { version: string };
 
 export default defineConfig({
   base: "/",
+  define: {
+    "import.meta.env.VITE_TIMESTATE_VERSION": JSON.stringify(productVersion),
+    "import.meta.env.VITE_VERCEL_OBSERVABILITY_CLIENT_CONFIG": JSON.stringify(
+      process.env["VITE_VERCEL_OBSERVABILITY_CLIENT_CONFIG"] ??
+        process.env["VERCEL_OBSERVABILITY_CLIENT_CONFIG"] ??
+        "",
+    ),
+  },
   plugins: [
     startupShellPlugin("web"),
     tanstackRouter({

@@ -1,4 +1,4 @@
-import { useRouterState } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import {
   ActivityIcon,
   ArrowLeftRightIcon,
@@ -29,6 +29,7 @@ import {
   WalletCardsIcon,
   WalletIcon,
 } from "lucide-react";
+import { useEffect } from "react";
 import { useTranslations } from "use-intl";
 
 import {
@@ -38,6 +39,7 @@ import {
   useNavAccordion,
   useSettingsDialog,
   useShellKit,
+  useUiActionBindings,
 } from "@timestate/feature-shell-kit";
 import {
   CommittedNavLink,
@@ -47,9 +49,9 @@ import {
   useRoutePresentationList,
 } from "@timestate/feature-url-registry";
 import {
+  type FinanceDomain,
+  financeText,
   helpSupportDialog,
-  isRoutePath,
-  matchUrlRoute,
   routeHref,
   routeIdOf,
   urlNavigation,
@@ -58,6 +60,8 @@ import {
 import { Button } from "@timestate/packages-ui/components/button";
 
 import { accountRouteIcons } from "@/lib/account-section";
+import { financeHref, resolveFinancePage, useFinanceCatalog } from "@/lib/finance-catalog";
+import { useCurrentPagePresentation } from "@/lib/page-presentation";
 
 export const webRouteIcons = {
   "layout-dashboard": LayoutDashboardIcon,
@@ -188,45 +192,29 @@ function MastersNavigation({ locale }: { locale: string }) {
   );
 }
 
-type FinanceDomain = (typeof urlNavigation.web.finance)[number];
-const sectionIcons = { ...webRouteIcons, ...accountRouteIcons };
+export const sectionIcons = { ...webRouteIcons, ...accountRouteIcons };
 
 function FinanceNavigationGroup({ locale }: { locale: string }) {
-  return <DomainNavigationGroup locale={locale} domains={urlNavigation.web.finance} />;
-}
-
-function DomainNavigationGroup({
-  locale,
-  domains,
-}: {
-  locale: string;
-  domains: readonly FinanceDomain[];
-}) {
+  const query = useFinanceCatalog();
+  const domains = query.data?.domains ?? [];
   const pathname = useRouterState({ select: committedRoutePathname });
-  const active = domains.find(({ children }) =>
-    children.some((route) => isRoutePath(pathname, routeHref(route, { locale }), true)),
-  )?.parent.path;
+  const active = resolveFinancePage(pathname, domains)?.domain.id;
   const { preview, toggle } = useNavAccordion(active);
-
   return (
     <>
-      {domains.map((domain) => {
-        const path = domain.parent.path;
-        return (
-          <FinanceNavigation
-            key={path}
-            domain={domain}
-            locale={locale}
-            open={path === active || path === preview}
-            pinned={path === active}
-            onToggle={() => toggle(path)}
-          />
-        );
-      })}
+      {domains.map((domain) => (
+        <FinanceNavigation
+          key={domain.id}
+          domain={domain}
+          locale={locale}
+          open={active === domain.id || preview === domain.id}
+          pinned={active === domain.id}
+          onToggle={() => toggle(domain.id)}
+        />
+      ))}
     </>
   );
 }
-
 function FinanceNavigation({
   domain,
   locale,
@@ -241,38 +229,30 @@ function FinanceNavigation({
   onToggle: () => void;
 }) {
   const { closeMobile } = useShellKit();
-  const t = useTranslations();
-  const { parent, children } = domain;
-  const view = useRoutePresentation(routeIdOf("web", parent), "sidebar");
-  const childViews = useRoutePresentationList(
-    children.map((route) => routeIdOf("web", route)),
-    "sidebar",
-  );
-
+  const pathname = useRouterState({ select: committedRoutePathname });
+  const active = resolveFinancePage(pathname, [domain])?.category?.id;
   return (
     <ShellNavDisclosure
-      label={t(view.labelKey)}
-      icon={sectionIcons[parent.icon]}
-      indicators={<LocalizedRouteIndicators presentation={view} />}
+      label={financeText(domain.label, locale)}
+      icon={sectionIcons[domain.icon]}
       open={open}
       pinned={pinned}
       onToggle={onToggle}
     >
-      {children.map((route, index) => {
-        const presentation = childViews[index];
+      {domain.categories.map((category) => {
+        const href = financeHref(locale, domain, category);
         return (
-          <CommittedNavLink
-            key={route.path}
-            to={route.path}
-            activePath={routeHref(route, { locale })}
-            title={t(presentation?.labelKey ?? route.labelKey)}
-            params={{ locale }}
+          <Link
+            key={category.id}
+            to={href}
+            title={financeText(category.label, locale)}
+            aria-current={active === category.id ? "page" : undefined}
+            data-status={active === category.id ? "active" : undefined}
             onClick={closeMobile}
           >
-            <ShellNavIcon icon={sectionIcons[route.icon]} />
-            <span className="shell-nav-label">{t(presentation?.labelKey ?? route.labelKey)}</span>
-            {presentation && <LocalizedRouteIndicators presentation={presentation} />}
-          </CommittedNavLink>
+            <ShellNavIcon icon={sectionIcons[category.icon]} />
+            <span className="shell-nav-label">{financeText(category.label, locale)}</span>
+          </Link>
         );
       })}
     </ShellNavDisclosure>
@@ -286,6 +266,28 @@ export function LibraryFooterNavigation() {
   const onOpenSettings = useSettingsDialog((state) => state.openSettings);
   const { closeMobile } = useShellKit();
   const t = useTranslations();
+  const invoke = useUiActionBindings([
+    {
+      id: "ui.settings.open",
+      label: t("Web.nav.settings"),
+      scope: "global",
+      exposure: "searchable",
+      run: () => {
+        closeMobile();
+        onOpenSettings();
+      },
+    },
+    {
+      id: "ui.help.open",
+      label: t(helpSupportDialog.labelKey),
+      scope: "global",
+      exposure: "searchable",
+      run: () => {
+        closeMobile();
+        onOpenHelp();
+      },
+    },
+  ]);
   return (
     <ShellNavGroup label={t(urlNavigationGroups["web.legalSettings"].labelKey)} collapsible={false}>
       <Button
@@ -298,8 +300,7 @@ export function LibraryFooterNavigation() {
         aria-expanded={settingsOpen}
         data-active-child={settingsOpen ? "true" : undefined}
         onClick={() => {
-          closeMobile();
-          onOpenSettings();
+          void invoke("ui.settings.open").catch(() => undefined);
         }}
       >
         <ShellNavIcon icon={webRouteIcons.settings} />
@@ -315,8 +316,7 @@ export function LibraryFooterNavigation() {
         aria-expanded={helpOpen}
         data-active-child={helpOpen ? "true" : undefined}
         onClick={() => {
-          closeMobile();
-          onOpenHelp();
+          void invoke("ui.help.open").catch(() => undefined);
         }}
       >
         <ShellNavIcon icon={sectionIcons[helpSupportDialog.icon]} />
@@ -326,9 +326,16 @@ export function LibraryFooterNavigation() {
   );
 }
 
-export function useLibraryRouteTitle(pathname: string) {
+export function useLibraryRouteTitle(pathname: string, catalogTitle?: string) {
   const t = useTranslations();
-  const id = matchUrlRoute("web", pathname)?.id ?? "web.library";
-  const presentation = useRoutePresentation(id, "breadcrumb");
-  return t(presentation.titleKey);
+  const { title: staticTitle } = useCurrentPagePresentation(pathname, "web.library");
+  const title = catalogTitle ?? staticTitle;
+  const brand = t("Common.appName");
+  useEffect(() => {
+    document.title = title === brand ? brand : `${title} · ${brand}`;
+    return () => {
+      document.title = brand;
+    };
+  }, [brand, title]);
+  return title;
 }

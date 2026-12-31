@@ -9,8 +9,12 @@ import {
 } from "lucide-react";
 import { useSyncExternalStore } from "react";
 
-import { type AccountIdentity, ActionKit } from "@timestate/feature-action-kit";
-import { Badge } from "@timestate/packages-ui/components/badge";
+import {
+  type AccountIdentity,
+  ActionKit,
+  type UiAction,
+  useUiActionBindings,
+} from "@timestate/feature-action-kit";
 import { Button } from "@timestate/packages-ui/components/button";
 import { Group, GroupSeparator } from "@timestate/packages-ui/components/group";
 import { Separator } from "@timestate/packages-ui/components/separator";
@@ -50,6 +54,7 @@ const defaultLabels = {
 };
 export type ApplicationShellProps = {
   brand: string;
+  brandVersion?: string;
   title: string;
   breadcrumbs?: ReactNode;
   navigation: ReactNode;
@@ -63,6 +68,12 @@ export type ApplicationShellProps = {
     documentNavigation?: boolean;
     onNavigate?: (href: string) => void;
   };
+  signOutConfirmation?: {
+    title: string;
+    description: string;
+    cancelLabel: string;
+    confirmLabel: string;
+  };
   signingOut: boolean;
   onSignOut: () => void | Promise<void>;
   children: ReactNode;
@@ -73,7 +84,7 @@ export type ApplicationShellProps = {
   onSidebarOpenChange?: (open: boolean) => void;
 };
 
-function SidebarBrand({ brand }: { brand: string }) {
+function SidebarBrand({ brand, version }: { brand: string; version?: string }) {
   return (
     <div className="app-shell-brand">
       <span
@@ -85,10 +96,10 @@ function SidebarBrand({ brand }: { brand: string }) {
       </span>
       <div className="app-shell-brand-copy">
         <span className="app-shell-brand-title">{brand}</span>
+        <span className="app-shell-brand-stage" title={version ? `Beta · v${version}` : "Beta"}>
+          Beta{version ? ` · v${version}` : ""}
+        </span>
       </div>
-      <Badge variant="outline" size="sm" className="app-shell-brand-alpha">
-        Alpha
-      </Badge>
     </div>
   );
 }
@@ -102,10 +113,20 @@ function SidebarCollapse({
   expandLabel: string;
   direction: "ltr" | "rtl";
 }) {
-  const { compact, open, mobileOpen, sidebarId, setOpen, closeMobile } = useShellKit();
+  const { compact, open, mobileOpen, sidebarId, setOpen } = useShellKit();
   const expanded = compact ? mobileOpen : open;
   const Icon = expanded ? PanelLeftCloseIcon : PanelLeftOpenIcon;
   const label = expanded ? collapseLabel : expandLabel;
+  const { setMobileOpen } = useShellKit();
+  const invoke = useUiActionBindings([
+    {
+      id: "ui.sidebar.toggle",
+      label,
+      scope: "global",
+      exposure: "searchable",
+      run: () => (compact ? setMobileOpen(!mobileOpen) : setOpen(!open)),
+    },
+  ]);
   return (
     <div
       className="flex h-7 items-center justify-end px-1"
@@ -125,7 +146,9 @@ function SidebarCollapse({
               aria-expanded={expanded}
               aria-controls={sidebarId}
               data-slot="shell-brand-toggle"
-              onClick={() => (compact ? closeMobile() : setOpen(!open))}
+              onClick={() => {
+                void invoke("ui.sidebar.toggle").catch(() => undefined);
+              }}
             />
           }
         >
@@ -139,6 +162,7 @@ function SidebarCollapse({
 
 export function ApplicationShell({
   brand,
+  brandVersion,
   title,
   breadcrumbs,
   navigation,
@@ -148,6 +172,7 @@ export function ApplicationShell({
   navigationFooter,
   account,
   signingOut,
+  signOutConfirmation,
   onSignOut,
   children,
   labels = defaultLabels,
@@ -163,6 +188,44 @@ export function ApplicationShell({
     () => false,
   );
 
+  const shellActions: UiAction[] = [
+    {
+      id: "ui.navigation.back",
+      label: labels.goBack,
+      icon: <ArrowLeftIcon className="size-4" />,
+      scope: "global",
+      exposure: "searchable",
+      run: () => navigateBackSafely(backNavigation),
+    },
+    {
+      id: "ui.navigation.forward",
+      label: labels.goForward,
+      icon: <ArrowRightIcon className="size-4" />,
+      scope: "global",
+      exposure: "searchable",
+      canRun: () =>
+        forwardAvailable ? { enabled: true } : { enabled: false, reason: labels.goForward },
+      run: () => navigateForwardSafely(backNavigation),
+    },
+    ...(["light", "dark", "system"] as const).map((mode) => ({
+      id: `ui.theme.${mode}` as const,
+      label: `${labels.toggleTheme}: ${mode === "light" ? labels.lightTheme : mode === "dark" ? labels.darkTheme : labels.systemTheme}`,
+      scope: "global" as const,
+      exposure: "searchable" as const,
+      run: () => setTheme(mode),
+    })),
+    {
+      id: "ui.account.sign-out",
+      label: labels.signOut,
+      scope: "global",
+      exposure: "searchable",
+      canRun: () =>
+        signingOut ? { enabled: false, reason: labels.signingOut } : { enabled: true },
+      ...(signOutConfirmation ? { confirmation: signOutConfirmation } : {}),
+      run: onSignOut,
+    },
+  ];
+  const invoke = useUiActionBindings(shellActions);
   return (
     <ShellKit.Provider
       className="app-shell app-protected-shell"
@@ -178,7 +241,7 @@ export function ApplicationShell({
         label={labels.navigation}
         description={brand}
         railLabels={{ expand: labels.expandNavigation, collapse: labels.collapseNavigation }}
-        header={<SidebarBrand brand={brand} />}
+        header={<SidebarBrand brand={brand} {...(brandVersion ? { version: brandVersion } : {})} />}
         headerAction={navigationAction}
         footer={
           <SidebarCollapse
@@ -209,7 +272,7 @@ export function ApplicationShell({
                 action={{
                   label: labels.goBack,
                   icon: <ArrowLeftIcon aria-hidden className="size-4 rtl:rotate-180" />,
-                  onAction: () => navigateBackSafely(backNavigation),
+                  onAction: () => invoke("ui.navigation.back"),
                 }}
               />
               <GroupSeparator />
@@ -220,7 +283,7 @@ export function ApplicationShell({
                   label: labels.goForward,
                   disabled: !forwardAvailable,
                   icon: <ArrowRightIcon aria-hidden className="size-4 rtl:rotate-180" />,
-                  onAction: () => navigateForwardSafely(backNavigation),
+                  onAction: () => invoke("ui.navigation.forward"),
                 }}
               />
             </Group>
@@ -230,7 +293,7 @@ export function ApplicationShell({
               {headerActions}
               <ActionKit.ThemeButton
                 value={theme}
-                onChange={setTheme}
+                onChange={(mode) => invoke(`ui.theme.${mode}`)}
                 variant="icon"
                 appearance="outline"
                 label={labels.toggleTheme}
@@ -262,7 +325,8 @@ export function ApplicationShell({
                 errorMessage={labels.signOutError}
                 signOut={{
                   label: signingOut ? labels.signingOut : labels.signOut,
-                  onAction: onSignOut,
+                  onAction: () => invoke("ui.account.sign-out", Boolean(signOutConfirmation)),
+                  ...(signOutConfirmation ? { confirmation: signOutConfirmation } : {}),
                   disabled: signingOut,
                   destructive: true,
                 }}

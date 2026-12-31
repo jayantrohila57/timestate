@@ -3,7 +3,7 @@ import { FilesIcon, LockKeyholeIcon, WalletCardsIcon } from "lucide-react";
 import { useTranslations } from "use-intl";
 
 import { PublicFrame, PublicHomeFrame } from "@timestate/feature-shell-kit";
-import { helpSupportDialog } from "@timestate/packages-config/url-registry";
+import { helpSupportDialog, urlRegistry } from "@timestate/packages-config/url-registry";
 import { Button } from "@timestate/packages-ui/components/button";
 
 import {
@@ -54,8 +54,12 @@ function PublicLayout() {
           notice: web("homeTermsNotice"),
           actions: (
             <div className="flex flex-wrap items-center gap-2">
-              <Link to="/$locale/privacy" params={{ locale }} className="text-xs underline">
-                Privacy notice
+              <Link
+                to={urlRegistry.web.privacy.path}
+                params={{ locale }}
+                className="text-xs underline"
+              >
+                {t(urlRegistry.web.privacy.labelKey)}
               </Link>
               <Button
                 type="button"

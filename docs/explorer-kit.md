@@ -15,3 +15,7 @@ The desktop toolbar is 40px tall with compact 24px controls and 14px icons; narr
 The toolbar includes an anchored Settings popover scaffold. Folder names are protected from renaming by the shared domain service; file update behavior remains separate. Empty and error views use COSS Empty/Card and local decorative hairline SVG illustrations. Search result selections navigate to an actual folder or validated file detail; no fake rows, no persisted search text.
 
 Bin is an Explorer Views shortcut with canonical `?perspective=bin` state and distinct unavailable scaffold; it does not imply a completed trash listing or restoration API. The former Library Bin route redirects here.
+
+## Continuous workspace toolbar
+
+The Library uses one continuous file surface instead of an internal navigation sidebar. A responsive toolbar owns navigation, search, folder creation, sort, view modes and maximize; the existing editable breadcrumb/address moves to a full-width row below. The toolbar Folders menu preserves the keyboard-operable tree, Views perspectives and Tags shortcuts with their existing real host callbacks. No application-level navigation, URL state, permissions or file data changes.

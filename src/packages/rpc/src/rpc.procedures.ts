@@ -15,6 +15,10 @@ const withRequestId = base.middleware(async ({ context, next }) => {
 
 const requireUser = base.middleware(async ({ context, next }, _input, done) => {
   if (context.user === null) {
+    context.logger.warn(
+      { module: "auth", requestId: context.requestId, errorCode: "UNAUTHORIZED" },
+      "auth.unauthorized",
+    );
     return done({ output: unauthorizedResponse(context) });
   }
   return next();

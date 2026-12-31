@@ -3,15 +3,16 @@ import type {
   ExplorerSortCriterion,
   ExplorerSortDirection,
 } from "@timestate/feature-explorer-kit";
+import type { folderList } from "@timestate/module-folder/client";
 import type { FolderBranch } from "@/lib/library-folders";
 
 import { useQueries } from "@tanstack/react-query";
 
+import { type Category, useCategoryList } from "@timestate/module-category/client";
 import { fileList } from "@timestate/module-file/client";
-import { folderList } from "@timestate/module-folder/client";
 
-import { folderPageInput, folderPageSize, rootFolderKey } from "@/lib/library-folders";
-import { sortLibraryItems, toLibraryFile, toLibraryFolder } from "@/lib/library-items";
+import { folderPageSize } from "@/lib/library-folders";
+import { sortLibraryItems, toLibraryFile } from "@/lib/library-items";
 
 type Common = {
   enabled: boolean;
@@ -25,6 +26,7 @@ type Common = {
 };
 
 /** Route-layer data composition, not a UI feature or business record. */
+export type LibraryCategoryFilter = Category | "uncategorized";
 export function useLibraryCategoryListing({
   enabled,
   scope,
@@ -34,71 +36,64 @@ export function useLibraryCategoryListing({
   sortCriterion,
   sortDirection,
   locale,
-  rootBranch,
-  onRetryRoot,
-}: Common & { rootBranch?: FolderBranch | undefined; onRetryRoot: () => void }) {
-  // Virtual views use real owner-scoped records without modifying the physical tree.
-  const domainRoots = (rootBranch?.items ?? []).filter(
-    (node) => node.systemKey && node.systemKey !== "uncategorized",
+  category,
+}: Common & { category?: LibraryCategoryFilter | undefined }) {
+  // Taxonomy is independent of physical folders. List actual files by their persisted category.
+  const summary = useCategoryList(
+    scope,
+    { query: {}, params: {}, body: {} },
+    { enabled, staleTime: 30_000 },
   );
-  const categoryKey = (parentId: string) => JSON.stringify(["categories", parentId, q]);
-  const categoryPages = enabled
-    ? domainRoots.flatMap((root) =>
-        Array.from({ length: contentPageCounts[categoryKey(root.id)] ?? 1 }, (_, index) => ({
-          parentId: root.id,
-          offset: index * folderPageSize,
-        })),
-      )
+  const key = JSON.stringify(["taxonomy-category", category, q]);
+  const pages = enabled
+    ? Array.from({ length: contentPageCounts[key] ?? 1 }, (_, index) => index * folderPageSize)
     : [];
-  const categoryQueries = useQueries({
-    queries: categoryPages.map(({ parentId, offset }) => {
-      const input = folderPageInput(parentId, offset);
-      return folderList.query(
+  const queries = useQueries({
+    queries: pages.map((offset) =>
+      fileList.query(
         scope,
-        { ...input, query: { ...input.query, ...(q ? { name: q } : {}) } },
+        {
+          query: {
+            limit: folderPageSize,
+            offset,
+            tagMode: "all",
+            ...(category ? { category } : {}),
+            ...(q ? { name: q } : {}),
+          },
+          params: {},
+          body: {},
+        },
         { staleTime: 30_000 },
-      );
-    }),
+      ),
+    ),
   });
-  const categoryRows = new Map<string, ReturnType<typeof toLibraryFolder>>();
-  for (const [index, result] of categoryQueries.entries())
-    for (const row of result.data?.items ?? [])
-      if (row.parentId === categoryPages[index]?.parentId)
-        categoryRows.set(row.id, toLibraryFolder(row));
-  const categoryMore = domainRoots.filter((root) => {
-    const last = categoryQueries
-      .filter((result, index) => categoryPages[index]?.parentId === root.id && result.data)
-      .at(-1)?.data;
-    return Boolean(last && last.offset + last.items.length < last.total);
-  });
-  let categoryStatus: FolderBranch["status"] = "ready";
-  if (rootBranch?.status === "error" || categoryQueries.some((result) => result.isError))
-    categoryStatus = "error";
-  else if (
-    rootBranch?.status !== "ready" ||
-    categoryQueries.some((result, index) => categoryPages[index]?.offset === 0 && result.isPending)
-  )
-    categoryStatus = "loading";
-  const categoriesLoadingMore =
-    categoryStatus === "ready" && categoryQueries.some((result) => result.isPending);
-  const categoryListing = {
-    items: sortLibraryItems([...categoryRows.values()], sortCriterion, sortDirection, locale),
-    status: categoryStatus,
-    loadingMore: categoriesLoadingMore,
-    hasMore:
-      categoryStatus === "ready" && (categoryMore.length > 0 || Boolean(rootBranch?.hasMore)),
+  const rows = new Map<string, ReturnType<typeof toLibraryFile>>();
+  for (const query of queries)
+    for (const row of query.data?.items ?? []) {
+      if (
+        !category ||
+        (category === "uncategorized" ? row.category === null : row.category === category)
+      )
+        rows.set(row.id, toLibraryFile(row));
+    }
+  let status: FolderBranch["status"] = "ready";
+  if (queries.some((x) => x.isError)) status = "error";
+  else if (queries[0]?.isPending) status = "loading";
+  const last = queries.filter((x) => x.data).at(-1)?.data;
+  const loadingMore = status === "ready" && queries.some((x) => x.isPending);
+  return {
+    summary,
+    items: sortLibraryItems([...rows.values()], sortCriterion, sortDirection, locale),
+    status,
+    loadingMore,
+    hasMore: status === "ready" && Boolean(last && last.offset + last.items.length < last.total),
     onLoadMore: () => {
-      if (categoriesLoadingMore) return;
-      for (const root of categoryMore)
-        actions.loadMoreContent(categoryKey(root.id), folderPageSize);
-      if (rootBranch?.hasMore) actions.loadMore(rootFolderKey, folderPageSize);
+      if (!loadingMore) actions.loadMoreContent(key, folderPageSize);
     },
     onRetry: () => {
-      onRetryRoot();
-      for (const result of categoryQueries) if (result.isError) void result.refetch();
+      for (const query of queries) if (query.isError) void query.refetch();
     },
   };
-  return categoryListing;
 }
 
 export function useLibraryTagListing({

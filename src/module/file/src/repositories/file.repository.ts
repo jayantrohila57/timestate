@@ -108,7 +108,7 @@ export const fileRepository = {
     db: PrivateFilesExecutor,
     ownerId: string,
     id: string,
-    fields: Partial<Pick<FileRow, "fileName" | "folderId" | "deletedAt">>,
+    fields: Partial<Pick<FileRow, "fileName" | "folderId" | "deletedAt" | "renameState">>,
   ) {
     return (
       await db

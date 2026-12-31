@@ -1,5 +1,20 @@
 "use client";
 
+export type {
+  UiAction,
+  UiActionContext,
+  UiCommandPaletteLabels,
+} from "@timestate/feature-action-kit";
+
+export {
+  UiActionProvider,
+  UiCommandPalette,
+  useRegisterUiAction,
+  useUiActionBinding,
+  useUiActionBindings,
+  useUiActionRegistry,
+} from "@timestate/feature-action-kit";
+
 export {
   ApplicationShell,
   type ApplicationShellProps,
@@ -55,6 +70,14 @@ export {
   ShellTrigger,
   useShellKit,
 } from "./shell-kit.js";
+export {
+  getListScrollEdges,
+  ShellList,
+  ShellListContent,
+  ShellListFooter,
+  ShellListRoot,
+  ShellListToolbar,
+} from "./shell-list.js";
 export { initializeShellTheme, useShellTheme } from "./theme.js";
 export { shellViewTransitionOptions } from "./view-transition.js";
 export {

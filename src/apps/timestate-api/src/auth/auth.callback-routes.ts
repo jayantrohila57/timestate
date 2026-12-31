@@ -3,6 +3,7 @@ import type { TimestateApiRuntime } from "@/runtime/runtime.types.js";
 
 import { safeAppReturnTo } from "@timestate/packages/config";
 import { sendWebResponseToFastify } from "@timestate/packages/mcp";
+import { setSafeSpanFields, withSafeSpan } from "@timestate/packages-logger";
 
 /** Only the required public callbacks are exposed. Better Auth validates OTP/OAuth state and issues cookies. */
 export function registerAuthCallbackRoutes(server: FastifyInstance, runtime: TimestateApiRuntime) {
@@ -41,7 +42,11 @@ export function registerAuthCallbackRoutes(server: FastifyInstance, runtime: Tim
       }
       url.searchParams.set("errorCallbackURL", safeError);
     }
-    const response = await runtime.auth.handler(new Request(url, { method: "GET", headers }));
+    const response = await withSafeSpan("auth.callback", { module: "auth" }, async (span) => {
+      const result = await runtime.auth.handler(new Request(url, { method: "GET", headers }));
+      setSafeSpanFields(span, { statusCode: result.status });
+      return result;
+    });
     const safeHeaders = new Headers(response.headers);
     safeHeaders.set("cache-control", "no-store");
     safeHeaders.set("referrer-policy", "no-referrer");

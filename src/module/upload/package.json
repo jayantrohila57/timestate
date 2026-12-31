@@ -57,7 +57,9 @@
     "@timestate/packages-ui": "workspace:*",
     "lucide-react": "1.96.0",
     "@timestate/feature-uploader-kit": "workspace:*",
-    "pdfjs-dist": "5.4.149"
+    "pdfjs-dist": "5.4.149",
+    "@timestate/packages-logger": "workspace:*",
+    "@timestate/feature-field-kit": "workspace:*"
   },
   "devDependencies": {
     "@timestate/packages-typescript-config": "workspace:*",

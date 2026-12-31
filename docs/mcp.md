@@ -53,3 +53,5 @@ pnpm --filter @timestate/timestate-api exec vitest run src/mcp/mcp.e2e.test.ts
 ```
 
 See [Auth](auth.md), [Permissions](permissions.md) and [Integration](integration.md).
+
+Future authenticated tool invocations record one owner-scoped audit event at the actual MCP procedure interceptor, with an allowlisted procedure path and outcome only. Tool arguments, output payloads, credentials and historical calls are never reconstructed.

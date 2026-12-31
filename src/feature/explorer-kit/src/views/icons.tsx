@@ -21,7 +21,7 @@ export function ExplorerIconsView(props: ExplorerViewProps) {
           <fieldset
             aria-label={labels.items}
             data-explorer-collection=""
-            className="min-w-0 grid grid-cols-[repeat(auto-fill,minmax(min(100%,6.5rem),1fr))] gap-2 p-2"
+            className="min-w-0 grid grid-cols-[repeat(auto-fill,minmax(min(100%,6.5rem),1fr))] gap-3 p-3"
           >
             {items.map((item) => (
               <ExplorerItemButton
@@ -33,7 +33,7 @@ export function ExplorerIconsView(props: ExplorerViewProps) {
                 onSelect={onSelect}
                 onOpen={onOpen}
                 labels={labels}
-                className="h-24 min-h-24 flex-col items-center justify-start gap-1 whitespace-normal px-2 py-2 sm:h-24"
+                className="min-h-28 flex-col items-center justify-start gap-1.5 whitespace-normal p-2"
               >
                 <ExplorerItemIcon item={item} size="lg" />
                 <span className="flex w-full min-w-0 flex-col items-center gap-px">
@@ -43,7 +43,7 @@ export function ExplorerIconsView(props: ExplorerViewProps) {
                   <ExplorerItemCount
                     item={item}
                     labels={labels}
-                    className="h-3 max-w-full shrink-0 text-[9px] leading-3"
+                    className="max-w-full shrink-0 text-xs leading-4"
                   />
                 </span>
               </ExplorerItemButton>

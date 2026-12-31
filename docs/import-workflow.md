@@ -2,6 +2,14 @@
 
 The uploader remains an infrastructure workflow. It stores the original private file, verifies bytes and checksums, inspects file metadata, and attempts local text extraction and indexing. After successful text indexing, eligible imports are locally classified and assigned to the established financial folder hierarchy. Classification uses document evidence and a bounded local model response; uncertain, conflicting or unavailable results remain in Uncategorized. Existing user-selected folders and manual categories are never overwritten. It does not create transactions, infer balances, or claim that extracted document text is a verified financial record. Files without a selected folder are placed in the owner’s protected Uncategorized folder. Existing financial folders and data are not changed.
 
+## AI activity display
+
+In uploader processing/results and Import History file details, recorded activity uses one compact label and locally formatted recorded token total. An accessible information icon reveals the existing provider/model, operation, module, requests and token breakdown on hover, keyboard focus or tap. Missing measurements are shown as unreported, never invented. The presentation does not alter the ledger or requests.
+
+## Automatic display names
+
+New uploads retain their exact accepted original filename separately from the display name. After a successful indexed import with confirmed classification, assign a closed-catalog document-type name and, only when explicitly present and unambiguous, ISO statement date. Preserve the original extension and avoid all personal names, account identifiers, amounts and free-form AI text. Name collisions receive a numeric suffix within the owner scope. No additional AI request, object move or content change occurs. Historical records, reused uploads, uncertain classification, or manually renamed/restored files are not automatically renamed. Restore original name is an owner-authorized file update and disables further automatic renaming.
+
 ## API lifecycle
 
 All JSON responses use the existing `{status, message, data, error}` contract. The session owner is the only identity used to locate private uploads, batches, files, and search results. The viewer role can read its own batches/index but cannot initiate, transfer, retry, cancel, or unlock imports.
@@ -37,3 +45,17 @@ The account AI preference and token allowance are checked before actual provider
 The final summary has a persistent footer **Done** action. It clears only the current uploader conversation, returns to an empty file-selection step without closing the sheet, and leaves all durable files, unfinished password requests and Import History untouched. The summary retains its optional library/history navigation links.
 
 Classification is journaled as separate classification and organization substeps within the indexing stage. The original bytes, hash, object key and source citations remain unchanged. An eligible classification assigns a known file category and routes to the owner's existing system root and category child (creating a missing trusted child, never an AI-generated name). Unsupported, password-waiting and OCR-required documents are not classified until successfully extracted. Historical imports are not silently reprocessed.
+
+## History filters and pagination
+
+History uses owner-scoped filename search, aggregate batch status, inclusive UTC date bounds and offset/limit pagination. Search is literal and bounded; both result rows and total count share the same predicates. Clear/apply reset to page one, page-size changes reset the offset and page jumps respect the returned total. A Field Kit toolbar owns input controls while the host owns URL/query state.
+
+## Active work follows the bottom
+
+Stable completed-first order puts terminal and deferred rows before active/pending rows for transfer and processing. Existing row keys and disclosure state are preserved. The sheet follows active work only if following is enabled; user scrolling or interacting pauses it, and a small Resume following control restores the bottom view without changing any workflow state.
+
+## Browser request pacing
+
+The authenticated uploader treats SSE as invalidation hints, not authoritative status. Coalesce stream bursts without resetting the deadline, refresh known active/selected batches by ID, and reserve the full recent-plus-unresolved recovery scan for startup, manual actions, reconnect/focus, idle event discovery and periodic recovery. A visible active queue remains responsive with bounded polling when SSE is unavailable; fall back more slowly when idle or disconnected after failures, skip idle hidden/offline polling, and clear timers/subscriptions on disconnect. The History list/detail poll only while a displayed batch has active upload/processing work (retry transient errors more slowly); terminal history still refreshes on explicit actions, focus and SSE invalidation. Internal workflow events remain replayable and owner-scoped, but their visibility flag prevents notification badge/list refetches for events hidden from the inbox. Coalesced invalidation retains visible action/terminal events and legacy events without the flag conservatively.
+
+Expected encryption blockers and deferred-password actions use attention/pending feedback, not a failed-upload title or a false processing-complete claim. Only an entirely completed batch receives the successful processing-complete title. The durable workflow state is unchanged.

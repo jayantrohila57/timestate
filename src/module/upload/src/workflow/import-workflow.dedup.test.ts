@@ -14,6 +14,8 @@ const file = {
   ownerId: "owner",
   folderId: "categorized",
   fileName: "original.txt",
+  originalFileName: "original.txt",
+  renameState: "pending" as const,
   mimeType: "text/plain",
   sizeBytes: 12,
   objectKey: "owned-object",

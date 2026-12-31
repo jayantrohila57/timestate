@@ -19,6 +19,7 @@ import {
   type TimestateResponse,
   validationFailedFromZod,
 } from "@timestate/packages-errors";
+import { setSafeSpanFields, withSafeSpan } from "@timestate/packages-logger";
 
 import { withResponseMessage } from "./rpc.response-messages.js";
 
@@ -29,24 +30,29 @@ export type EnvelopeMeta = {
 export function logTimestateResponse(
   logger: Logger,
   response: TimestateResponse<unknown>,
-  meta: EnvelopeMeta & { requestId: string },
+  meta: EnvelopeMeta & { requestId: string; durationMs?: number },
 ): void {
   const fields = {
     procedure: meta.procedure,
     requestId: meta.requestId,
     status: response.status,
-    code: response.error?.code,
+    errorCode: response.error?.code,
+    durationMs: meta.durationMs,
+    module: "rpc",
+    outcome: response.status,
   };
 
   switch (response.status) {
     case "success":
-      logger.info(fields, "rpc response");
+      if (/^(?:health\.|.*(?:Get|List|Count|Status|Health|Stage)$)/u.test(meta.procedure))
+        logger.debug(fields, "rpc.response");
+      else logger.info(fields, "rpc.response");
       break;
     case "failed":
-      logger.warn(fields, "rpc failed");
+      logger.warn(fields, "rpc.failed");
       break;
     case "error":
-      logger.error(fields, "rpc error");
+      logger.error(fields, "rpc.error");
       break;
   }
 }
@@ -98,51 +104,70 @@ export async function runEnvelope<TInputDef extends RpcProcedureInputDef, TData>
     request: RpcProcedureRequest<z.infer<TInputDef["schema"]> & RpcClientInput>,
   ) => EnvelopeRun<TData>,
 ): Promise<TimestateResponse<TData>> {
-  const parsed = inputDef.schema.safeParse(rawInput);
-  if (!parsed.success) {
-    const response = withResponseMessage(meta.procedure, validationFailedFromZod(parsed.error));
-    logTimestateResponse(context.logger, response, { ...meta, requestId: context.requestId });
-    return response;
-  }
+  return withSafeSpan(
+    "rpc.procedure",
+    { module: "rpc", procedure: meta.procedure },
+    async (span) => {
+      const startedAt = performance.now();
+      function finish(response: TimestateResponse<TData>) {
+        const durationMs = Math.max(0, performance.now() - startedAt);
+        setSafeSpanFields(span, {
+          outcome: response.status,
+          errorCode: response.error?.code,
+          durationMs,
+        });
+        logTimestateResponse(context.logger, response, {
+          ...meta,
+          requestId: context.requestId,
+          durationMs,
+        });
+        return response;
+      }
+      const parsed = inputDef.schema.safeParse(rawInput);
+      if (!parsed.success) {
+        const response = withResponseMessage(meta.procedure, validationFailedFromZod(parsed.error));
+        return finish(response);
+      }
 
-  const request = {
-    ...parsed.data,
-    headers: context.headers,
-  } as RpcProcedureRequest<z.infer<TInputDef["schema"]> & RpcClientInput>;
+      const request = {
+        ...parsed.data,
+        headers: context.headers,
+      } as RpcProcedureRequest<z.infer<TInputDef["schema"]> & RpcClientInput>;
 
-  let response: TimestateResponse<TData>;
+      let response: TimestateResponse<TData>;
 
-  try {
-    const output = await run(request);
-    if (isTimestateResponse<TData>(output)) {
-      response = output;
-    } else if (
-      typeof output === "object" &&
-      output !== null &&
-      "ok" in output &&
-      "problem" in output &&
-      isFail(output as Result<TData>)
-    ) {
-      response = problemToFailed((output as Extract<Result<TData>, { ok: false }>).problem);
-    } else if (
-      typeof output === "object" &&
-      output !== null &&
-      "ok" in output &&
-      "value" in output &&
-      isOk(output as Result<TData>)
-    ) {
-      response = success((output as { ok: true; value: TData }).value);
-    } else {
-      response = success(output as TData);
-    }
-  } catch (err) {
-    const problem = fromUnknown(err);
-    response = error(problem.message, { code: problem.code });
-  }
+      try {
+        const output = await run(request);
+        if (isTimestateResponse<TData>(output)) {
+          response = output;
+        } else if (
+          typeof output === "object" &&
+          output !== null &&
+          "ok" in output &&
+          "problem" in output &&
+          isFail(output as Result<TData>)
+        ) {
+          response = problemToFailed((output as Extract<Result<TData>, { ok: false }>).problem);
+        } else if (
+          typeof output === "object" &&
+          output !== null &&
+          "ok" in output &&
+          "value" in output &&
+          isOk(output as Result<TData>)
+        ) {
+          response = success((output as { ok: true; value: TData }).value);
+        } else {
+          response = success(output as TData);
+        }
+      } catch (err) {
+        const problem = fromUnknown(err);
+        response = error(problem.message, { code: problem.code });
+      }
 
-  response = withResponseMessage(meta.procedure, response);
-  logTimestateResponse(context.logger, response, { ...meta, requestId: context.requestId });
-  return response;
+      response = withResponseMessage(meta.procedure, response);
+      return finish(response);
+    },
+  );
 }
 
 export function unauthorizedResponse(

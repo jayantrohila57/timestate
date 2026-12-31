@@ -15,6 +15,7 @@ import { Popover, PopoverPopup, PopoverTrigger } from "@timestate/packages-ui/co
 import { Separator } from "@timestate/packages-ui/components/separator";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "@timestate/packages-ui/components/tooltip";
 
+import { PageHeading } from "./page-heading.js";
 import { ShellKit, useShellKit } from "./shell-kit.js";
 import { useShellTheme } from "./theme.js";
 
@@ -470,20 +471,17 @@ export function ShellExpandableNavGroup({
 export function SectionFrame({
   title,
   description,
+  icon,
   children,
 }: {
   title: string;
-  description: string;
+  description?: string | undefined;
+  icon?: LucideIcon | undefined;
   children: ReactNode;
 }) {
   return (
     <section className="app-section-panel">
-      <header className="app-section-heading">
-        <div className="app-section-heading-text">
-          <h1>{title}</h1>
-          <p>{description}</p>
-        </div>
-      </header>
+      <PageHeading title={title} description={description} icon={icon} />
       {children}
     </section>
   );

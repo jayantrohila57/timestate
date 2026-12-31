@@ -22,7 +22,8 @@
     "@timestate/packages-ollama": "workspace:*",
     "@timestate/packages-rate-limit": "workspace:*",
     "ai": "^7.1.21",
-    "zod": "catalog:"
+    "zod": "catalog:",
+    "@timestate/packages-logger": "workspace:*"
   },
   "devDependencies": {
     "@timestate/packages-typescript-config": "workspace:*",

@@ -6,6 +6,7 @@ import { BellIcon, CheckIcon, CircleIcon } from "lucide-react";
 import { useState } from "react";
 import { useTranslations } from "use-intl";
 
+import { useUiActionBindings } from "@timestate/feature-shell-kit";
 import {
   listQueryOptions,
   unreadCountQueryOptions,
@@ -13,6 +14,7 @@ import {
   useNotificationMarkRead,
   useNotificationMarkUnread,
 } from "@timestate/module-notifications/client";
+import { urlRegistry } from "@timestate/packages-config/url-registry";
 import { Button } from "@timestate/packages-ui/components/button";
 import {
   Popover,
@@ -51,6 +53,28 @@ export function NotificationBell({
     setFailed(false);
     void operation().catch(() => setFailed(true));
   };
+  const actions = useUiActionBindings([
+    {
+      id: "ui.notifications.open",
+      label: t("inboxTitle"),
+      scope: "global",
+      exposure: "searchable",
+      run: () => setOpen(true),
+    },
+    {
+      id: "ui.notifications.mark-all-read",
+      label: labels("markAllRead"),
+      scope: "global",
+      exposure: "searchable",
+      canRun: () =>
+        pending || unreadCount === 0
+          ? { enabled: false, reason: t("noMatching") }
+          : { enabled: true },
+      run: async () => {
+        await all.mutateAsync(empty);
+      },
+    },
+  ]);
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
@@ -81,7 +105,7 @@ export function NotificationBell({
               size="xs"
               variant="ghost"
               disabled={pending || unreadCount === 0}
-              onClick={() => invoke(() => all.mutateAsync(empty))}
+              onClick={() => invoke(() => actions("ui.notifications.mark-all-read"))}
             >
               {labels("markAllRead")}
             </Button>
@@ -134,7 +158,7 @@ export function NotificationBell({
             </p>
           )}
           <Link
-            to="/$locale/notifications"
+            to={urlRegistry.web.notifications.path}
             params={{ locale }}
             onClick={() => setOpen(false)}
             className="block rounded-md border p-2 text-center text-xs font-medium hover:bg-muted focus-visible:outline-ring"

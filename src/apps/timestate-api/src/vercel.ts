@@ -1,7 +1,17 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 
+import {
+  setSafeSpanFields,
+  withOperationContext,
+  withSafeSpan,
+  withVercelRequestTrace,
+} from "@timestate/packages-logger";
+import { initializeTelemetry } from "@timestate/packages-logger/instrumentation";
+
 import { getTimestateApiRuntime } from "./runtime/runtime.client.js";
 import { createServer } from "./server/server.client.js";
+
+initializeTelemetry("timestate-api");
 
 let ready: Promise<ReturnType<typeof createServer>> | undefined;
 
@@ -20,6 +30,28 @@ function getServer() {
 }
 
 export default async function handler(request: IncomingMessage, response: ServerResponse) {
+  return withVercelRequestTrace(() =>
+    withOperationContext({}, () =>
+      withSafeSpan("http.request", { module: "http", method: request.method }, async (span) => {
+        try {
+          await handleRequest(request, response);
+        } finally {
+          setSafeSpanFields(span, {
+            statusCode: response.statusCode,
+            outcome:
+              response.statusCode >= 500
+                ? "error"
+                : response.statusCode >= 400
+                  ? "rejected"
+                  : "success",
+          });
+        }
+      }),
+    ),
+  );
+}
+
+async function handleRequest(request: IncomingMessage, response: ServerResponse) {
   try {
     const server = await getServer();
     await new Promise<void>((resolve, reject) => {

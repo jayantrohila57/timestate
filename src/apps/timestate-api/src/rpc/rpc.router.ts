@@ -15,6 +15,7 @@ import { uploadRoutes } from "@timestate/module/upload";
 import { timestateApiBrowserOrigins } from "@timestate/packages/config";
 import { rpcBase } from "@timestate/packages/rpc";
 
+import { createFinanceRouter } from "./rpc.finance-router.js";
 import { createLibraryStatsRouter, createStatsRouter } from "./rpc.stats-router.js";
 
 export function createAppRouter(runtime: TimestateApiRuntime) {
@@ -32,6 +33,7 @@ export function createAppRouter(runtime: TimestateApiRuntime) {
       },
     }),
     health: healthRouter,
+    finance: createFinanceRouter(),
     library: rpcBase.router({
       ...fileRoutes(),
       ...folderRoutes(),
@@ -53,7 +55,7 @@ export type AppRouter = ReturnType<typeof createAppRouter>;
 /** Keep established MCP wire names while using the exact canonical domain procedures. */
 export function createMcpCompatibilityRouter(router: AppRouter) {
   const { stats: libraryStats, ...libraryProcedures } = router.library;
-  const { library: _library, stats, ...other } = router;
+  const { library: _library, stats, finance: _finance, ...other } = router;
   return rpcBase.router({
     ...other,
     privateFiles: rpcBase.router(libraryProcedures),
